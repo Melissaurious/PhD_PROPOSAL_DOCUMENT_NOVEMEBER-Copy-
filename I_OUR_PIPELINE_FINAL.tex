@@ -152,47 +152,162 @@ possibility, but the recurrence counts alone do not establish it.
 \subsection{Composition and characteristics of the RT collection}
 \label{sec:gc:composition}
 
-The 501,561 exact RT protein sequences provide the sequence-level population
-for describing the family composition and predicted protein characteristics
-of the RT-anchored collection. Across the original output, 42 family labels
-were reported. Where a sequence carried unresolved or conflicting labels,
-it was retained in the overall protein resource but not assigned to a single
-family for family-specific comparisons.
+To examine the composition of the mined collection without repeatedly
+counting identical proteins, family frequencies were calculated from the
+501,561 exact RT amino-acid sequences defined in
+Section~\ref{sec:gc:units}. The mining output contained 42 RT-family
+labels. These labels describe the assignments made by the discovery
+pipeline; the following summaries characterize that output rather than
+reassigning proteins to new families.
 
-The Retron-labelled subset comprises 78,287 exact RT protein sequences.
-A family-composition figure will place this subset in the context of the
-other annotated RT families. Protein lengths will be considered alongside
-the completeness of the original coding-sequence predictions, since
-partially predicted genes can produce shortened protein sequences.
+RVT-GII was the most represented family, accounting for 51.17\% of exact
+RT sequences, followed by Retron (78,287 sequences; 15.61\%) and
+RVT-DGRs (15.17\%). Thus, retron-labelled RTs constituted the
+second-largest family in this sequence-level collection. These
+proportions describe distinct predicted protein sequences, not the
+fraction of genomes or organisms containing each RT family.
 
-% TODO EVIDENCE (section 3): Reconcile the family-specific numerators,
-% ambiguous/multiple labels, and complete/partial-call denominators with
-% the accepted frozen analytical population before adding percentages.
-% FIGURE TODO F4 (planned label fig:rt-family-composition):
-% Sorted horizontal family counts (exact proteins); highlight Retron.
-% Consider side-by-side or faceted Bacteria/Archaea fractions, with explicit
-% denominators, instead of overlapping bars with very different sample sizes.
-% FIGURE TODO F5 (planned label fig:rt-length-completeness):
-% RT protein lengths by major family, displaying complete/partial annotations.
-% Do not describe the plot as "complete calls only" without checking inclusion.
+Some identical sequences appeared under more than one family label across
+their genomic occurrences. In the underlying characterization, 7,593
+proteins had unresolved or conflicting assignments, and a further 12
+occurred under two labels. The overall exact-protein inventory retains
+these sequences; a mutually exclusive family-composition plot must
+identify them separately rather than count one sequence in multiple
+family bars.
+
+% FIGURE PLACEHOLDER: RT family composition (planned fig:rt-family-composition).
+% Scientific question: What protein-family labels make up the exact RT
+% sequence collection, and where does Retron rank?
+% Proposed layout: sorted horizontal bars for the largest family labels,
+% with Retron highlighted and smaller families grouped as "other".
+% Unit: exact RT amino-acid sequence (not record or locus).
+% Use single-label families as exclusive categories; report the 7,593
+% unresolved/conflicting and 12 dual-labelled sequences separately.
+% No per-record comparison is needed in this figure.
+% VERIFY BEFORE PLOTTING: Exact numerators, full vs plotted denominators,
+% and whether "other" contains the intended number of family labels.
+%
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=\linewidth]{<approved_family_composition_figure>}
+%   \caption{Composition of the exact RT protein collection by family label.
+%   The Retron family is highlighted. The caption will identify the plotted
+%   population and the treatment of ambiguous family assignments.}
+%   \label{fig:rt-family-composition}
+% \end{figure}
+
+The predicted RT proteins also vary in length across and within families.
+Because the sequences originated from annotated coding regions, their
+lengths depend in part on the boundaries of those gene predictions.
+The original completeness annotation distinguishes gene calls whose
+ends were fully predicted from calls marked as partial. At the level of
+individual calls, 88.19\% were annotated as complete at both ends.
+At the level of exact protein sequences, 31.62\% were partial at every
+recorded occurrence. These percentages use different counting units:
+the same complete sequence can occur at many loci, whereas a partial
+sequence may be observed only once.
+
+For retron-labelled proteins classified as complete in the original
+length analysis, the reported median length was 366 amino acids.
+Length distributions should therefore be presented with completeness
+information, rather than pooling shortened partial predictions with
+other gene calls and interpreting the resulting differences entirely
+as family-level protein architecture. The completeness annotation is
+retained as descriptive information; it was not used to remove proteins
+from this collection.
+
+% FIGURE PLACEHOLDER: Protein lengths and prediction completeness
+% (planned fig:rt-length-completeness).
+% Scientific question: How do predicted RT lengths vary among the main
+% families, and what part of the distribution reflects partial calls?
+% Suggested view: per-family medians, IQRs and distributions, with
+% completeness classification stated explicitly.
+% IMPORTANT: The historical plot omitted proteins observed as complete
+% in some occurrences and partial in others. Replot from the accepted
+% tables using exclusive categories (complete-only, partial-only, mixed)
+% or clearly document a different rule; never silently omit the mixed set.
+% VERIFY: definition of "complete retron proteins" underlying median 366 aa;
+% family-specific length counts, empty groups and figure denominator.
+% No figure or new numerical table is inserted until this is resolved.
+%
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=\linewidth]{<approved_length_figure>}
+%   \caption{Predicted RT protein lengths across families, with gene-call
+%   completeness represented using clearly defined, non-overlapping classes.}
+%   \label{fig:rt-length-completeness}
+% \end{figure}
+
+The family spectrum was also examined separately in Bacteria and
+Archaea. In the previously characterized, domain-assigned exact-protein
+populations (484,917 bacterial and 7,202 archaeal sequences),
+RVT-GII was the largest family in both domains. Retron-labelled
+sequences represented 15.8\% of the bacterial population and 4.5\%
+of the archaeal population, whereas RVT-DGRs accounted for 14.8\%
+and 37.3\%, respectively. These differences are most clearly
+displayed as proportions within each domain, given the markedly
+different numbers of sequences available for comparison.
+
+% FIGURE PLACEHOLDER: Family composition within domains
+% (planned fig:rt-family-by-domain).
+% Scientific question: Does the representation of major RT families differ
+% between the bacterial and archaeal exact-protein subsets?
+% Proposed layout: aligned panels or mirrored horizontal bars with
+% within-domain percentages (NOT overlapping raw-count bars).
+% Show n_Bacteria=484,917 and n_Archaea=7,202.
+% VERIFY: how the domain-assigned analysis handles proteins outside these
+% subsets, shared sequences, and conflicting family labels.
+% Consider merging this as panel B of the family figure rather than
+% introducing a separate figure solely for three percentages.
+%
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=\linewidth]{<approved_domain_composition_figure>}
+%   \caption{Representation of major RT-family labels within each
+%   taxonomic domain; each domain has its own exact-protein denominator.}
+%   \label{fig:rt-family-by-domain}
+% \end{figure}
+
+% TABLE DECISION (section 3): No main family-count table is required if
+% the approved composition figure gives legible counts and denominators.
+% A full 42-label count table may be placed in supplementary material.
+% Scientific references / provenance: CHAPTER_WRITING_PACKAGE.md §3,
+% records G04 (families), G13 (length), G15 (domain composition).
+% CONFIRM final figure numbers and all quantitative definitions against
+% the independently accepted analytical release before manuscript lock.
+
 
 \subsubsection{Taxonomic representation}
 \label{sec:gc:taxonomy}
 
-The taxonomic annotations provide a complementary view of the collection,
-although their completeness and resolution depend on the originating
-catalogue. We therefore distinguish the availability of taxonomic
-assignments from the number of RT detections attributed to each taxon.
-The uneven deposition of named species has already been described in
-Section~\ref{sec:gc:units}; this subsection focuses on the taxonomic
-information that can be used in subsequent analyses.
+The source records include taxonomic labels, but their rank coverage
+depends on the annotation system used. Genus and species assignments
+are available for most records under both NCBI and GTDB taxonomy,
+whereas the higher-rank fields retained in this collection are
+substantially more complete for GTDB-assigned records. The two systems
+were therefore considered separately rather than combining their
+names into a single taxonomic summary.
 
-% TODO EVIDENCE (taxonomy): Verify domain, genus, and species annotation
-% coverage for each taxonomy source; do not infer MAG/isolates from a label.
-% TABLE/FIGURE OPTION T-taxonomy: compact rank-availability table or plot.
-% OPTIONAL comparison with Mestre (2020) only if matched source units and
-% reproducible taxonomy make the comparison scientifically meaningful.
+The preceding analysis of deposition redundancy already illustrates
+why the number of records attributed to a species is not a measure of
+its RT sequence diversity. Here, taxonomic annotation is considered
+primarily as information available for subsequent lineage-specific
+analyses, without attempting to reconstruct missing classifications
+or infer whether individual genomes originated from isolates or
+metagenomic assemblies.
 
+% TAXONOMY TABLE / FIGURE PLACEHOLDER (optional):
+% One compact availability table or dot plot showing genus/species
+% and (if relevant) higher-rank field coverage for NCBI and GTDB records.
+% Report proportions and the row denominator for each assignment system.
+% Source figures claim genus ~99.8% in both, species 99.76% NCBI and
+% 98.12% GTDB; CHECK the denominators before inserting (the published
+% package's taxonomy group counts sum to raw RT records rather than
+% the stated distinct-record population).
+% Note that unpopulated higher-rank fields in this export do not imply
+% the NCBI taxonomy itself lacks those ranks.
+% Optional Mestre genus comparison deferred unless matched and meaningful.
+% This subsection may remain two paragraphs without a dedicated figure.
 
 % ======================================================================
 % SECTION 4: RETRON RTs AND RNA-CANDIDATE EVIDENCE
