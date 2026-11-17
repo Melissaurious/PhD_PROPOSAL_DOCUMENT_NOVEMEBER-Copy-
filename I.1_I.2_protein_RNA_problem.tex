@@ -1,0 +1,51 @@
+% PART I DRAFT — I.1 and I.2
+% Status: substantive first draft for joint scientific/editorial review.
+% Paste into your main thesis after the Part I heading; adjust subsection level as needed.
+% Required packages for the table: \usepackage{booktabs,tabularx}
+% Citation keys refer to THESIS_PART_I_1_I_2_REFERENCES.bib.
+% The optional table can be moved to a later Methods/model-comparison section if desired.
+
+\subsection{The protein--RNA partner problem}
+\label{subsec:protein_rna_partner_problem}
+
+Protein--RNA interactions are essential to the regulation, processing and translation of RNA, as well as to the assembly and activity of ribonucleoprotein complexes. They encompass diverse molecular relationships: regulatory proteins recognize transcripts during processes such as splicing and RNA turnover; large ribonucleoprotein assemblies, including the ribosome, require coordinated protein--RNA organization; and RNA-associated enzymes may depend on specific RNA partners for their activity. In these systems, the biological consequence of an interaction depends not only on the identities of the individual molecules but also on which protein and RNA are paired, how they recognize one another, and whether the resulting complex is functional \cite{Xiang2024CLIPReview,Colantoni2020PartnerWorkflow}.
+
+This motivates a \emph{protein--RNA partner problem}: given a protein and a set of candidate RNAs, can we identify its relevant molecular partners, distinguish among alternative combinations, and anticipate the consequences of pairing them? Several questions are embedded in this formulation. A protein and an RNA may be associated in a natural biological system, may interact physically under defined conditions, and may together support a specific biochemical activity. These are related but distinct properties. For example, a pair can be associated in a genome without having been experimentally shown to bind, whereas physical interaction alone need not be sufficient for a productive catalytic reaction.
+
+Molecular recognition may depend on protein sequence and conformation, RNA sequence and folded architecture, and the physicochemical complementarity of their interfaces \cite{Auweter2006RNARecognition}. Accordingly, specificity is not merely the ability of a protein to bind RNA, but its preference or functional discrimination among alternative RNA partners. For computational modelling, this distinction matters: accurately identifying a naturally matched pair does not necessarily demonstrate that a model has learned the molecular determinants of recognition. A prediction may instead reflect shared ancestry, sequence-family membership, or other correlations present in the training data.
+
+Understanding molecular partner specificity therefore requires both an explicit definition of the prediction target and evidence appropriate to that target. Existing experimental approaches provide complementary observations of protein--RNA relationships, but they do not all measure the same biological property. This difference shapes the labels used to train and evaluate machine-learning models.
+
+\subsection{Experimental evidence and machine-learning labels}
+\label{subsec:protein_rna_evidence_and_labels}
+
+Experimental methods characterize protein--RNA relationships at different levels, ranging from associations observed in cells to direct binding measurements, three-dimensional interfaces and downstream biochemical activity. These observations are useful for computational modelling, but the meaning of a positive label depends on how that observation was obtained.
+
+Crosslinking and immunoprecipitation methods, including enhanced CLIP (eCLIP), identify RNA regions enriched through association with a selected protein in a particular cellular context \cite{VanNostrand2016eCLIP,Xiang2024CLIPReview}. They are valuable for mapping binding-associated sites, but the resulting read-enrichment or peak labels are not direct measurements of binding affinity or catalytic function. In contrast, systematic evolution of ligands by exponential enrichment (SELEX) iteratively selects RNA sequences that are retained under defined \emph{in vitro} binding and selection conditions, revealing sequence preferences without automatically providing an equilibrium dissociation constant for every selected sequence \cite{TuerkGold1990SELEX}.
+
+Targeted biochemical methods, such as electrophoretic mobility shift assays, fluorescence anisotropy and surface plasmon resonance, can test specific protein--RNA combinations and, with appropriate experimental design, quantify binding affinity or kinetics \cite{Colantoni2020PartnerWorkflow}. Experimentally resolved structures can reveal the arrangement of the molecules and their contact interfaces; public resources such as the Protein Data Bank make these observations available for structural analysis \cite{Burley2025RCSBPDB}. Neither a structural contact map nor an affinity measurement, however, establishes that the complex performs a particular biochemical reaction. Functional assays address that additional question by measuring a defined outcome, which may also depend on the molecular state of the components and the experimental conditions.
+
+\begin{table}[tbp]
+\centering
+\caption{Examples of evidence used to define protein--RNA machine-learning targets. The interpretation of a label is determined by the underlying observation, not by the model architecture.}
+\label{tab:protein_rna_evidence_levels}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{0.19\textwidth}p{0.25\textwidth}p{0.23\textwidth}X@{}}
+\toprule
+\textbf{Evidence source} & \textbf{Typical observation} & \textbf{Possible modelling target} & \textbf{Not established by itself} \\
+\midrule
+CLIP/eCLIP & Enriched RNA regions associated with a protein in cells & Binding-site or region classification & Equilibrium affinity or biochemical activity \\
+SELEX & RNA sequence enrichment after \emph{in vitro} selection & Sequence preference or relative enrichment & Native cellular pairing or function \\
+Direct binding assays & Binding signal, dissociation constant or kinetic parameters, depending on assay & Pair interaction or affinity regression & Catalytic activity or native biological relevance \\
+Experimental complex structure & Molecular geometry and resolved intermolecular contacts & Interface, contact or complex-structure prediction & Affinity, kinetics or biochemical activity \\
+Functional assay & Quantitative outcome of a defined biochemical process & Activity regression or functional compatibility classification & A unique mechanism explaining the outcome, or direct binding in every case \\
+Genomic association & Co-localized or otherwise inferred natural protein--RNA components & Putative cognate-partner retrieval & Direct binding, affinity or activity \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+These differences carry directly into the interpretation of computational predictions. Protein--RNA models may predict whether an interaction is likely, where a protein binds an RNA, how strongly a pair associates, which residues and nucleotides contact one another, or which RNA is the preferred partner among alternatives. Other approaches learn conditional sequence distributions that can be used for partner scoring or generation. These outputs are not interchangeable: a score trained to classify cellular binding sites, for example, cannot be assumed to predict the activity of an enzyme--RNA pair. Published benchmarks also show that training-data composition and the way nonbinding examples are constructed can substantially affect apparent model performance \cite{Horlacher2023RPIBenchmark,Krautwurst2024RPIPrediction}.
+
+Negative labels require particular care. The absence of a reported interaction may mean only that the pair has not been tested or detected. Likewise, randomly recombining known proteins and RNAs creates \emph{unobserved} or \emph{putative noncognate} pairs, not experimentally established nonbinding or inactive combinations. This distinction is especially important when proteins and RNAs are evolutionarily related: a model could recover family-level associations without distinguishing the determinants of partner-specific function. Evaluation should therefore separate natural-partner retrieval from direct binding or activity prediction and, where possible, test generalization beyond closely related training examples.
+
+Comparative genomic data offer a complementary source of candidate protein--RNA relationships. When a protein and an RNA can be assigned to the same natural system, that association can supply a \emph{putative cognate-pair label} without requiring direct biochemical measurement of every combination. Such data can support large-scale analyses of correspondence, provided that annotation uncertainty and evolutionary confounding are considered. Whether these associations also encode information about molecular recognition or functional compatibility must be evaluated independently. The following sections introduce retron systems as a setting in which natural protein--RNA associations can be studied alongside a measurable biochemical outcome.

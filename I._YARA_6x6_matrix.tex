@@ -1,0 +1,308 @@
+% Revised from I._YARA_6x6_matrix.tex (15 November 2026).
+% This is a thesis section intended to be included in the existing main .tex file.
+% Existing BibTeX keys and figure filenames from the source are preserved.
+% Explanatory and pending-work notes are deliberately retained as LaTeX comments.
+% No 6x6 RT-DNA measurements, normalization values, or replicate metadata were
+% available in the source; this version does not present the matrix as completed.
+
+\section{Selection of retron systems for cell-free RT--ncRNA compatibility testing}
+\label{sec:cell_free_retron_selection}
+
+\subsection{Selection of retron systems}
+
+To examine the functional compatibility and specificity of retron reverse
+transcriptases (RTs) and their associated non-coding RNAs (ncRNAs), six retron
+systems were selected: Kva1, Tsp1, Ebu1, Cxx1, Kva2, and Eas1
+(Table~\ref{tab:system_summary}). Selection combined two sources of prior
+evidence: retron systems investigated in published work on multiplexed
+retron-based applications \cite{han2026detectrons} and candidates with strong
+RT-DNA production signals in preliminary in-house digital-PCR screening.
+The aim was to prioritize experimentally promising systems while sampling
+multiple retron subtypes and RT phylogenetic clades. The selection and
+subsequent comparisons provide a molecularly diverse panel for testing
+whether an RT supports DNA synthesis with its cognate ncRNA, with alternative
+ncRNAs, or with both.
+
+% TODO -- Confirm which of the six systems came from the published study and
+% which were prioritized from the in-house screen; distinguish selection for
+% activity from any prior evidence specifically concerning RT--ncRNA specificity.
+% IMPORTANT -- Multiplexed RNA sensing/barcoding in the Detectrons study does
+% not by itself demonstrate orthogonality of non-cognate RT--ncRNA pairs.
+% If a different publication supplied or tested the selected retrons, update
+% the citation and state exactly what was established experimentally.
+
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.18}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llllcccc@{}}
+    \toprule
+    \textbf{System} &
+    \textbf{Organism of origin} &
+    \textbf{Phylum} &
+    \textbf{Retron subtype} &
+    \textbf{RT clade} &
+    \textbf{RT (aa)} &
+    \textbf{YxDD position} &
+    \textbf{ncRNA (nt)} \\
+    \midrule
+    Kva1 & \textit{Klebsiella variicola} & Proteobacteria & II-A1 & 1 & 318 & 183 & 232 \\
+    Tsp1 & \textit{Tolypothrix} sp. NIES-40 & Cyanobacteria & XIII & 10 & 471 & 340 & 238 \\
+    Ebu1 & \textit{Enterobacter bugandensis} & Proteobacteria & III-A2 & 9 & 334 & 210 & 205 \\
+    Cxx1 & \textit{Nitrospira} sp. ST-bin & Nitrospirae & XI & 8 & 544 & 196 & 122 \\
+    Kva2 & \textit{Klebsiella variicola} & Proteobacteria & IX & 7 & 327 & 221 & 173 \\
+    Eas1 & \textit{Enterobacter asburiae} & Proteobacteria & III-A3 & 9 & 378 & 245 & 266 \\
+    \bottomrule
+  \end{tabular}%
+  }
+  \caption[Characteristics of the selected retron systems]{
+  Molecular and taxonomic characteristics of the six retron RT--ncRNA systems.
+  RT clades follow the classification of Mestre et al.~\cite{mestre2020}.
+  RT lengths are reported in amino acids (aa), ncRNA lengths in nucleotides (nt),
+  and YxDD positions indicate the position of the conserved RT catalytic motif.
+  }
+  \label{tab:system_summary}
+\end{table}
+
+% TODO -- Verify why the Cxx1 ncRNA is 122 nt in the analyzed/tested construct,
+% whereas the source material mentions a 142-nt published sequence extent.
+% Confirm the exact sequence used before describing any experimental conclusions.
+% No need to add accessions and construct boundaries to this introductory table
+% unless requested by a supervisor or needed to resolve a reproducibility issue.
+
+\subsection{Sequence and predicted-structure diversity}
+
+The six RTs represent six retron subtypes distributed across five phylogenetic
+clades \cite{mestre2020}, with protein lengths of 318--544 amino acids
+(Table~\ref{tab:system_summary}). To characterize their divergence, all 15
+pairwise protein comparisons were aligned globally with Biopython
+\texttt{PairwiseAligner} (v1.88), using BLOSUM62 and gap-opening and
+extension penalties of $-11$ and $-1$, respectively. Amino-acid identity was
+calculated over aligned residue pairs, and alignment coverage was recorded.
+
+Pairwise RT identities ranged from 27.6\% to 35.9\% (mean 31.0\%;
+Fig.~\ref{fig:6x6_similarity}a). Ebu1 and Eas1 were the most similar
+(35.9\%) and belong to clade 9, despite representing different retron
+subtypes. Kva1 and Kva2, although both originating from
+\textit{Klebsiella variicola}, shared 34.3\% identity and belong to
+separate clades (1 and 7). Thus, the selected RTs are relatively divergent
+homologs, but sequence divergence alone does not demonstrate distinct
+substrate preferences or functional orthogonality.
+
+The six ncRNAs ranged from 122 to 266 nt. Their pairwise primary-sequence
+similarity was evaluated with global nucleotide alignments (match $+2$,
+mismatch $-1$, gap opening $-5$, gap extension $-2$). Because percentage
+identity can be inflated by chance similarities in compositionally
+constrained RNAs, each observed alignment was compared with 1,000
+independently generated dinucleotide-preserving shuffled comparisons.
+These shuffles preserve sequence length and nucleotide/dinucleotide
+composition, providing a pair-specific null distribution against which
+observed similarity was standardized as a $z$-score. Empirical significance
+was evaluated across the 15 RNA pairs with correction for multiple testing.
+
+Nucleotide identities ranged from 45.0\% to 54.5\%, but the corresponding
+$z$-scores ranged from $-2.09$ to $+0.83$ (Fig.~\ref{fig:6x6_similarity}b).
+None showed statistically significant \emph{positive} similarity after
+multiple-testing correction, including when an alternative length-normalized
+alignment score was considered. Accordingly, the apparent nucleotide
+identities do not provide evidence of similarity exceeding the expectation
+under this composition-preserving null model.
+
+Because retron ncRNA function also depends on RNA folding, minimum-free-energy
+(MFE) secondary structures were predicted with RNAfold (ViennaRNA v2.6.0;
+$37\,^{\circ}\mathrm{C}$, default thermodynamic parameters). Predicted folding
+energies ranged from $-30.8$ to $-126.5$ kcal/mol, and the fractions of
+nucleotides in predicted base pairs ranged from 0.67 to 0.75. To compare
+structures despite unequal RNA lengths, the RNAfold predictions were aligned
+with RNAforester (v2.0.1), with sequence contributions disabled. Structural
+alignment scores were standardized against 1,000 independently shuffled and
+refolded RNA-pair comparisons, again preserving nucleotide and dinucleotide
+composition.
+
+% WHY THESE METHODS (learning note, not needed in thesis prose):
+% RNAfold estimates a minimum-free-energy secondary structure using an RNA
+% thermodynamic model; one predicted fold is not proof of the actual fold.
+% RNAforester compares structures by aligning tree representations of their
+% base-pairing patterns, making it more appropriate than position-by-position
+% comparisons for RNAs of different lengths. Disabling nucleotide sequence
+% contributions focuses its score on the structural arrangement.
+% Both observed similarities and their shuffled controls are processed by the
+% same prediction/alignment steps. A large positive z-score means that the
+% observed alignment is unusually similar relative to that chosen null,
+% not that the RNAs are structurally homologous or functionally interchangeable.
+
+The highest predicted structural similarity was between Tsp1 and Eas1
+($z=2.98$, Holm-adjusted $p=0.030$; Fig.~\ref{fig:6x6_similarity}c).
+Ebu1--Eas1 also showed elevated similarity ($z=2.34$), but this was not
+significant after correction ($p=0.070$). Thus, some ncRNAs may share
+predicted structural features despite sequence divergence. These results
+are hypotheses for functional testing, not experimental evidence of RNA
+structure, shared recognition determinants, or cross-reactivity.
+
+% EXTENDED METHOD NOTE (deliberately preserved for review):
+% A separate exploratory analysis used RNAdistance to compute base-pair
+% distances between independently predicted RNAfold MFE structures, with
+% distances normalized by the combined lengths of the corresponding RNAs.
+% Such distances are descriptive: unequal RNA lengths and the absence of
+% established positional correspondence limit inference about structural
+% homology. RNAforester is preferred here because it performs a structural
+% alignment. Reinstate the RNAdistance results only if they answer a
+% distinct question and there is a corresponding panel/figure available.
+%
+% METHOD NOTE: Verify the empirical P-value definition (including any +1
+% permutation correction) and the multiple-testing procedure used for the
+% nucleotide analyses; the source explicitly names Holm for the structural
+% analysis but not the nucleotide correction procedure.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{F3_molecular_diversity_revised_molecule_colours_amber.png}
+  \caption[Sequence and predicted-structure diversity of six retron systems]{
+  Molecular diversity among the six selected retron RT--ncRNA systems.
+  \textbf{(a)} Pairwise RT amino-acid identity from global alignment using
+  BLOSUM62; alignment coverage is also indicated.
+  \textbf{(b)} Pairwise ncRNA nucleotide identity and similarity $z$-scores
+  relative to 1,000 dinucleotide-preserving shuffled comparisons per pair.
+  \textbf{(c)} Sequence-independent RNAforester alignment of RNAfold-predicted
+  MFE secondary structures, expressed as $z$-scores relative to 1,000
+  independently shuffled and refolded RNA-pair controls. Positive scores
+  indicate greater similarity than expected under the corresponding null
+  model. RNA secondary structures are computational predictions and have not
+  been experimentally validated in this analysis.
+  }
+  \label{fig:6x6_similarity}
+\end{figure}
+
+\subsection{Rationale and design of the cell-free compatibility matrix}
+
+Cell-free protein expression (CFPE) synthesizes proteins outside intact cells
+using cellular extracts containing transcriptional and translational
+machinery or purified, reconstituted systems such as PURE
+\cite{silverman2020,shimizu2001}. Separately, \textit{in vitro}
+transcription (IVT) can produce RNA from defined DNA templates using an RNA
+polymerase, such as T7 RNA polymerase, and ribonucleoside triphosphates
+\cite{milligan1987,beckert2011}. Together, these techniques provide a
+flexible framework for supplying RT proteins and ncRNAs as separate
+components for retron compatibility assays (Fig.~\ref{fig:in_vitro_methods}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{in_vitro_methods.png}
+  \caption[Cell-free protein expression and in vitro RNA transcription]{
+  Overview of the techniques used to prepare protein and RNA components.
+  \textbf{(A)} Cell-free protein expression combines a DNA template with
+  transcription/translation machinery, energy substrates, nucleotides,
+  and amino acids to synthesize protein without intact cells.
+  \textbf{(B)} \textit{In vitro} transcription uses an RNA polymerase and
+  ribonucleoside triphosphates to synthesize RNA from a DNA template.
+  The capped and polyadenylated mRNA shown in (B) is a generic illustrative
+  RNA product, not the bacterial retron ncRNA used in this study; 5$'$ capping
+  and polyadenylation are not automatic outcomes of a standard IVT reaction.
+  }
+  \label{fig:in_vitro_methods}
+\end{figure}
+
+% FIGURE NOTE -- Panel B is fine as a broad illustration of an mRNA product,
+% but as drawn it can imply that RNA polymerase + NTPs alone yield a 5' cap
+% and poly(A) tail. These require appropriate additional chemistry/enzymatic
+% processing, or a specially encoded/polyadenylated template where relevant.
+% For mechanistic accuracy, either (i) mark those features as optional,
+% (ii) add the extra processing step, or (iii) show a simple uncapped RNA
+% product. It is not necessary to redraw this as an msr--msd retron RNA
+% if the purpose is only to explain the generic techniques.
+
+For the present question, this assay is better suited than a genome-editing
+endpoint because it addresses RT-DNA synthesis without additionally requiring
+DNA-donor utilization, genome-targeting machinery, or cellular DNA-repair
+processes. A systematic retron census found substantial diversity in both
+RT-DNA production and editing performance; in that study, bacterial RT-DNA
+production did not correlate with human-cell editing performance at the
+level of individual retrons \cite{khan2025}. Cell-free reactions
+also avoid intact-cell constraints such as delivery, growth, and some
+host-specific regulation. However, crude extracts retain biochemical
+complexity, and cell-free conditions do not necessarily reproduce the
+activity of a retron in bacteria or mammalian cells. The advantage here is
+closer alignment between the assay endpoint and the process under study,
+not universal superiority over cellular assays.
+
+To test functional compatibility, the selected RTs and ncRNAs were organized
+into a complete $6\times6$ cross-combination matrix, containing six cognate
+(naturally associated) and 30 non-cognate (recombined) RT--ncRNA pairs.
+For each RT, the matrix is designed to compare its ability to produce RT-DNA
+with its native RNA against its activity with the other five RNAs. Conversely,
+each ncRNA can be examined against six RTs. Prior work on retron editing has
+also highlighted the importance of experimentally assessing cross-reactivity
+rather than inferring compatibility from sequence identity alone
+\cite{buffington2024}.
+
+% EXPERIMENTAL STATUS -- Do not write that all 36 pairs were measured or
+% tested in triplicate until the normalized data and replicate metadata are
+% available. A full triplicate design would yield 108 reactions if there
+% are three independent reaction replicates per pair, but this remains to
+% be confirmed (versus repeated digital-PCR wells).
+%
+% TODO WITH MATRIX DATA -- Report (1) the raw and normalized RT-DNA yields,
+% (2) what the denominator/normalization represents, (3) independent versus
+% technical replicates and uncertainty, (4) background and no-RT/no-ncRNA
+% controls, (5) confirmation that the measured signal is RT-derived DNA
+% rather than DNA-template carryover, (6) assay-specific detection limits
+% and calibration, and (7) RT and RNA abundance/stability where feasible.
+%
+% IMPORTANT PRELIMINARY OBSERVATION -- Subsequent experiments reportedly
+% showed that even cognate (diagonal) combinations are not yet reproducible.
+% Investigate this before interpreting off-diagonal signals as specificity
+% or lack of specificity. Do not report quantitative orthogonality until
+% this is resolved or explicitly characterized.
+
+% RT-DNA production was selected as a functional readout because it measures
+% the outcome of productive reverse transcription. It is \emph{not} a direct
+% measurement of RT--ncRNA binding: an RNA may bind an RT but fail to support
+% correct priming or DNA synthesis. Likewise, low RT-DNA abundance can reflect
+% limited RT expression, RNA instability or misfolding, inefficient initiation
+% or elongation, or RT-DNA instability. Accordingly, apparent cross-reactivity
+% or orthogonality must be interpreted in the context of verified product
+% formation, assay background, and measurement reproducibility.
+
+
+Although RT-DNA production provides a functional readout of
+productive reverse transcription, it does not directly
+measure RT--ncRNA binding. RT-DNA abundance may also be
+influenced by differences in RT and ncRNA availability,
+RNA folding, and product stability. Appropriate normalization,
+experimental controls, and reproducible measurements are
+therefore necessary to distinguish functional compatibility
+from other sources of variation.
+
+The matrix distinguishes \emph{activity} from \emph{selectivity}: an RT that
+produces abundant RT-DNA with multiple ncRNAs is active but not necessarily
+specific, whereas functional orthogonality would require productive activity
+with intended partners and limited non-cognate activity under comparable
+conditions. This also motivates comparing the measured matrix with protein
+sequence relationships and RNA predicted-structure similarities. Such
+comparisons ask whether molecular similarity is associated with productive
+biochemical compatibility; the sequence and structure analyses alone cannot
+answer that question.
+
+Finally, the matrix could serve as a functional benchmark for computational
+models that score RT--ncRNA associations, including models trained to infer
+protein--RNA pairing or binding, and for ncRNAs proposed by conditional
+sequence-generation models. Unlike genomic co-occurrence or a learned
+association score, measured RT-DNA production tests a specific biochemical
+outcome. Agreement would therefore support predictive relevance to this
+functional endpoint, not directly validate a model's ability to predict
+physical binding. These model-based comparisons should be treated as a
+subsequent analysis once assay reproducibility and normalization are established.
+
+% TODO FOR FOLLOW-UP DISCUSSION -- Compare cognate versus non-cognate RT-DNA
+% production as well as absolute versus within-RT-normalized values. Consider
+% whether sequence identity and RNAforester scores predict observed activity;
+% comparisons sharing the same six RTs/RNAs are not statistically independent.
+% Distinguish RT--ncRNA association/binding objectives from conditional RNA
+% generation, and separately test generated RNA candidates if appropriate.
+% The current section deliberately includes the rationale but no invented
+% matrix results or model-performance claims.
+
+
+Cognate RT–ncRNA pairs were selected based on their established association within retron systems, providing a strong biological prior for functional interaction. Because retron-mediated RT-DNA synthesis requires productive recognition of the ncRNA by its associated RT, experimentally verified RT-DNA production provides functional evidence of their molecular interaction. However, RT-DNA abundance cannot be interpreted directly as binding affinity, and the absence of detectable product does not necessarily indicate the absence of binding.

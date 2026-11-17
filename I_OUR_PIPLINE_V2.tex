@@ -1,0 +1,577 @@
+% Suggested existing figure: REVIEW/corpus_characterization_2026-11-16/
+% figures/F1_redundancy_collapse_by_family.png.
+% Internal evidence: CORPUS-01, CORPUS-02, CORPUS-03, CORPUS-07, CORPUS-08.
+
+
+\subsection{Taxonomic representation and deposition concentration}
+\label{subsec:rt-corpus-taxonomy}
+
+The taxonomic composition of the RT-anchored records was shaped both by source
+database representation and by the taxonomy available for each record. Of the
+\num{3059700} RT-anchored records, \num{2267726} carried an NCBI-formatted
+lineage, \num{769698} a GTDB-formatted lineage and \num{22276} no usable lineage.
+The two lineage formats were not directly interchangeable: GTDB supplied seven
+explicitly labelled ranks, whereas the NCBI-derived lineage stored in this
+dataset generally allowed recovery only of domain, genus and species. In
+particular, phylum assignments were unavailable for the NCBI subset from the
+stored lineage field. For that reason, the two taxonomy systems were not pooled
+into a single phylum-level abundance distribution.
+
+Within the NCBI-labelled population, a small number of species contributed a
+disproportionate fraction of RT predictions. In the comparable subset of
+\num{2253802} first-copy records with a species assignment, the ten most
+represented species accounted for 66.21\% of records, compared with 17.21\%
+of the \num{412555} exact RT protein sequences represented in that population.
+The three most represented species---\textit{Escherichia coli},
+\textit{Salmonella enterica} and \textit{Klebsiella pneumoniae}---accounted for
+47.1\% of these records. Consequently, a high number of RT predictions for a
+given taxon cannot be interpreted directly as greater RT diversity or a higher
+biological prevalence across bacteria and archaea.
+
+The reduction in concentration at the exact-protein level illustrates a strong
+sampling effect, although it does not by itself reveal its cause. Identical
+proteins may occur in multiple named species, so the protein-based top-ten
+share is an upper bound rather than a partition of uniquely species-assigned
+proteins. Moreover, collapsing repeated physical-locus records removed little
+of the observed concentration among the leading NCBI species; the stronger
+change arose when identical RT protein sequences were collapsed. We therefore
+retain record counts to describe the deposited corpus and use exact-protein
+counts as a complementary measure of observed sequence diversity, without
+interpreting either as a sampling-corrected ecological prevalence.
+
+% Suggested existing figure: REVIEW/corpus_characterization_2026-11-16/
+% figures/F2_deposition_redundancy_ncbi_species.png.
+% Internal evidence: TAXON-01 through TAXON-05, especially TAXON-03 (not OLD).
+
+
+\subsection{Contribution and agreement of RT-discovery tools}
+\label{subsec:rt-corpus-tools}
+
+Tool provenance was assessed separately from the family and taxonomic
+summaries. After removal of duplicate tool-call lines, the tool-attribution
+dataset contained \num{3051238} records. Of these, \num{2549282} (83.55\%)
+carried a call from one tool and \num{501956} (16.45\%) carried calls from
+multiple tools. MyRT contributed calls to \num{3003279} records (98.43\%),
+PADLOC to \num{453483} (14.86\%) and DefenseFinder to \num{449137} (14.72\%);
+these categories overlap and therefore do not sum to the dataset total.
+
+The meaning of tool multiplicity was strongly dependent on RT-family label.
+Almost all PADLOC and DefenseFinder calls in this corpus were associated with
+the Retron label (99.9985\% and 99.9993\%, respectively), whereas MyRT covered
+a broad range of RT families. Thus, a single-tool call for the other RT-family
+labels usually reflected the scope of the tools used, rather than negative
+evidence from independent classifiers. Within the Retron-labelled records,
+53.17\% were called by all three tools, while 7.23\% were not called by MyRT.
+These observations demonstrate the contribution of combining tools to retron
+candidate recovery, without making cross-family tool multiplicity a general
+confidence measure.
+
+Among \num{365708} records called by both PADLOC and DefenseFinder, 98.31\%
+had identical retron type sets at the Roman-numeral level, 1.30\% had
+partially overlapping type sets and 0.39\% had disjoint assignments. This
+agreement indicates substantial consistency between the two tools' reported
+type labels, but is not independent experimental confirmation of retron
+identity, because the methods rely on related RT-homology evidence and share
+parts of their model basis. Interpretation of retron candidates therefore
+requires evidence beyond agreement between computational tool labels.
+
+% Suggested existing figure: REVIEW/corpus_characterization_2026-11-16/
+% figures/F3_tool_corroboration_retron_vs_rest.png.
+% Internal evidence: TOOL-01 through TOOL-06.
+
+
+\section{Reference-guided characterisation of retron RT--ncRNA genomic organisation}
+\label{sec:retron-reference-architecture}
+
+\subsection{Selection and verification of published retron references}
+\label{subsec:published-reference-selection}
+
+To establish an empirical context for interpreting RT--ncRNA genomic
+associations, we examined published retron systems from the collections of
+Khan \textit{et al.}~\cite{khan2024} and Buffington \textit{et al.}~\cite{buffington2025}.
+The analysis was restricted to genomic placements at the published accessions
+for which the published RNA sequence could be located; placements on
+substitute genomes and ncRNA intervals obtained only from pipeline covariance-
+model predictions were excluded. Starting from 175 Khan entries and 105
+Buffington entries, the selected reference populations comprised 167 Khan
+systems (168 placements) and 65 Buffington systems (100 placements), for a
+total of 232 published systems and 268 placements. Multiple placements were
+retained where present, and system-level and placement-level counts were kept
+distinct.
+
+The two panels were not treated as interchangeable sources of sequence
+evidence. For Khan, published RTs were located by protein similarity searches
+and the published ncRNAs by nucleotide alignments. For Buffington, the
+published accession and RT sequence were cross-checked against the retrieved
+record, while the published \textit{msr}--\textit{msd} sequence was located by
+verbatim matching in the genomic window. We subsequently evaluated RT
+correspondence explicitly, comparing the assigned RT anchor with the
+published protein and neighbouring translated coding sequences. This
+additional check was necessary because a correct RNA match at a genomic
+location does not necessarily establish that the pipeline selected the
+correct nearby RT.
+
+Genomic distances were calculated from 1-based inclusive coordinates,
+relative to the transcriptional orientation of the assigned RT gene. The ncRNA
+was classified as upstream, overlapping the RT coding sequence at its 5' end,
+or downstream; positive separations counted the nucleotides strictly between
+features. Because these measurements depend on RT gene boundaries, especially
+at the 5' end, the resulting position classes describe the mapped genomic
+annotations rather than independently established transcriptional boundaries.
+
+% NOTE FOR THESIS INTEGRATION: verify the bibliography key `khan2024`.
+% Internal evidence: geometry_characterization_2026-11-15, THESIS_HANDOFF §§2--4.
+
+
+\subsection{Genomic organisation and subtype-dependent arrangements}
+\label{subsec:published-reference-geometry}
+
+Co-orientation was a consistent property of the selected placements: all 268
+published-RNA placements placed the ncRNA and their assigned RT gene on the
+same strand, including the 237 placements for which independent checks
+supported the correspondence of both the RT anchor and the published RNA at
+the locus. In the Khan panel, 111 of 168 placements placed the ncRNA upstream
+of the RT, at a median separation of 28\,bp. A further 54 placements
+positioned the ncRNA across the annotated 5' end of the RT coding sequence,
+with a median overlap of 22\,bp. Only three Khan placements had a downstream
+ncRNA, at distances of 149, 163 and 174\,bp. Thus, upstream placement and 5'
+overlap together accounted for nearly all recovered Khan reference
+arrangements, although the boundary between these two classes can depend on
+the predicted RT translation start.
+
+In the Buffington panel, the 83 placements with correspondence to both the
+published RT and \textit{msr}--\textit{msd} sequence included 80 upstream
+placements, with a median upstream gap of 42\,bp. The other three were
+downstream, at much greater distances of 966, 2,893 and 6,125\,bp, with one,
+two and seven intervening coding sequences, respectively. Although these
+records contain the published sequences, such distant co-occurrences within a
+genome do not, on their own, establish a functional downstream RT--ncRNA
+arrangement. The panels therefore support a strong tendency toward compact,
+co-oriented genomic organisation, but should not be pooled into one
+unqualified geometry distribution because their mapping and verification
+standards differ.
+
+The Khan references also revealed subtype-associated variation. Fourteen of
+15 type III-A3 systems and all five type IX systems had an ncRNA overlapping
+the annotated RT 5' end. In contrast, all eight type III-A2 systems, all seven
+type II-A1 systems and all six type VI systems had upstream arrangements.
+Median upstream separations were larger in type II-A1 (963\,bp) and type VI
+(426\,bp) than in many other subtypes. These subtype-level samples were small
+and the observed distributions are therefore descriptive rather than
+sufficient for deriving universal subtype-specific acceptance thresholds.
+
+In two type II-A1 references, PADLOC identified an \texttt{NDT\_II-A}
+accessory protein on the coding sequence located between the published ncRNA
+and the RT. The genes were co-oriented, with the NDT and RT coding regions
+overlapping by 14\,bp, supporting an ncRNA--NDT--RT genomic organisation in
+these cases. Two additional short intervening proteins remained unidentified,
+and one locus could not be inspected from the exported records. The two
+positively annotated examples nevertheless show why a strict requirement for
+immediate RT--ncRNA adjacency would discard plausible multi-component retron
+systems.
+
+% Suggested existing figure: REVIEW/geometry_characterization_2026-11-15/
+% figures/F01_reference_geometry.png, AFTER the corrections proposed in
+% THESIS_HANDOFF §8 (especially anchor-status legend and boundary caveat).
+% Internal evidence: geometry THESIS_HANDOFF §§4--5, 7.1, E1, E5.
+
+
+\subsection{Reference-based assessment of RT--ncRNA candidate recovery}
+\label{subsec:published-reference-evaluation}
+
+The reference comparison also provided a direct test of selected assumptions
+in the discovery workflow. In 13 placements representing ten Buffington
+systems, the RT assigned to the recovered ncRNA was not the published RT; the
+published RT instead corresponded to a different nearby coding sequence. This
+failure was not explained by alternative start-codon calls. It demonstrates
+that RNA sequence correspondence, RT identity and their apparent genomic
+proximity must be evaluated separately. The verified RT--RNA reference subset
+comprised 237 placements across 206 published systems and 207 distinct loci,
+but this subset establishes sequence-supported native genomic association,
+not experimentally confirmed biochemical interaction for every pair.
+
+The published references additionally exposed a limitation in ncRNA recovery.
+At seven type II-A2 reference loci, strong covariance-model matches to the
+published ncRNA had been excluded because the implemented processing path
+restricted emitted candidates to intergenic regions. The affected hits
+overlapped the RT coding sequence; their exclusion therefore arose from the
+positional filter rather than excessive RT--ncRNA separation. A separate
+candidate-selection procedure also retained only one hit per intergenic
+region, so correcting the positional filter alone would not resolve all
+potential ambiguity among candidate ncRNAs. The analysed ncRNA records were generated before corrective patches were
+prepared, and the patched pipeline had not been deployed or used to regenerate
+these results. Missing annotations cannot therefore be treated as evidence
+that a locus lacks an ncRNA.
+
+The reference panels provide different kinds of support and should remain
+distinct in subsequent evaluation. The Khan data include 62 published systems
+with detected RT-DNA production, of which 56 have sufficient exported records
+for genomic geometry analysis. This functional-positive set is not equivalent
+to the 206-system sequence-supported native-association subset, nor is
+RT-DNA production equivalent to a genome-editing endpoint. Importantly, no
+experimentally characterised systems were documented within the mined RT
+population itself. The external published references are therefore useful for
+assessing recovery and identifying failure modes, but they do not constitute
+an experimentally labelled validation sample of the full mined database.
+
+Together, these results identify genomic features that can inform subsequent
+retron candidate curation without defining an unsupported universal distance
+cutoff. Strand orientation, upstream or overlapping ncRNA location, genomic
+separation and accessory-gene context provide biologically grounded
+descriptors, while RT-anchor verification is necessary before drawing a
+pair-level conclusion from geometry. These considerations motivate the
+subsequent evaluation of mined retron candidates; they do not imply that a
+corpus-wide anchor check, ncRNA re-scan or revised curation rule had already
+been applied to the dataset characterised above.
+
+% Internal evidence: geometry THESIS_HANDOFF §§6, 7 (E4, E6), 9;
+% corpus THESIS_HANDOFF §§8--10. The RT-anchor failure remains unassessed
+% at database scale (ISS-010); pipeline patches were not deployed.
+
+
+\\
+
+CHECK
+
+
+
+
+
+\section{Large Scale Mining of bacterial Reverse Transcriptases}
+
+\subsection{Composition of the RT mining corpus}
+\label{subsec:rt-corpus-composition}
+
+The genomic input comprised \num{4043557} bacterial and archaeal genome
+entries drawn from six source collections: NCBI, GTDB, the GEM catalogue of
+metagenome-assembled genomes, and the MGnify marine, soil and human-gut (UHGG)
+catalogues (Table~\ref{table:genome_comparison}). Bacterial entries accounted
+for \num{3983326} of the total and archaeal entries for \num{60231}. 
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Database} & \textbf{Bacterial genomes} & \textbf{Archaeal genomes} \\
+\midrule
+NCBI                       & 2{,}864{,}737 & 32{,}837 \\
+GTDB                       &   715{,}230 & 17{,}245 \\
+GEM                        &    49{,}467 &  3{,}038 \\
+MGnify marine              &    45{,}621 &  5{,}242 \\
+MGnify soil                &    20{,}209 &     699 \\
+MGnify human gut (UHGG)    &   288{,}062 &  1{,}170 \\
+\midrule
+\textbf{Total}             & \textbf{3{,}983{,}326} & \textbf{60{,}231} \\
+\bottomrule
+\end{tabular}
+\caption[Genomes screened for reverse transcriptases]{Bacterial and archaeal
+genome entries screened for reverse transcriptases, grouped by source
+collection (\num{4043557} entries in total). }
+
+
+\label{table:genome_comparison}
+\end{table}
+
+
+The discovery output yielded \num{3358182} retained detection entries with exported genomic windows, capturing candidate systems where either a reverse transcriptase (RT) was identified (\textbf{RT-anchored records}; \num{3059700} entries distributed across 42 family-labelled output shards) or no RT was detected but a retron ncRNA was found (\textbf{ncRNA-anchored records}; \num{298482} entries from a separate detection mode). From this point onward, all downstream analyses proceed exclusively on the RT-anchored systems. Accordingly, the reported family composition and redundancy should not be extrapolated to the ncRNA-anchored entries, whose composition was not characterised in this analysis.
+
+
+\subsection{Analytical populations and counting units}
+\label{sec:gc:units}
+
+
+Several representations are required because a detection record, an
+accession-defined genomic position and an exact protein sequence answer
+different questions. A \emph{source record} is one RT-anchored detection written
+for a deposited assembly and its surrounding genomic region. Removing
+byte-identical duplicate records yields \emph{distinct records}. A
+\emph{genomic locus} is identified by its deposited sequence identifier,
+coordinates and strand, whereas a \emph{normalised locus} groups positions
+whose accession identifiers are treated as alternative representations of the
+same assembly position. An \emph{exact RT protein} is a unique amino-acid
+sequence, with identity at every residue. Finally, a \emph{genome} denotes a
+distinct normalised assembly identifier contributing an RT detection, rather
+than a distinct species or an independent evolutionary sample.
+
+Table~\ref{tab:gc-units} gives the sizes of the principal populations. The
+3,059,700 RT-anchored source records contain 8,462 duplicate records, leaving
+3,051,238 distinct records. These correspond to 2,847,312 accession-defined
+loci, 2,475,684 normalised loci and 501,561 exact RT sequences across
+1,542,433 contributing genomes. The approximately 6.1-fold difference between
+distinct records and exact proteins reflects repeated representation of
+sequences, not the rejection of lower-quality predictions. In particular,
+normalised loci are an identifier-based approximation to non-duplicated
+genomic positions: accession normalisation alone does not independently verify
+that every merged identifier refers to the same biological locus.
+
+\begin{table}[htbp]
+\centering\small
+\caption[Principal RT collection populations and units]{Principal populations
+and counting units used in this chapter. Counts at different units are not
+successive quality-filtering stages. The ncRNA-candidate population is a
+separate evidence layer, not an RT--RNA pair collection.}
+\label{tab:gc-units}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Population & Unit & Number \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Mining output}} \\
+All detections & detected locus & 3,358,182 \\
+RT-anchored detections & source record & 3,059,700 \\
+RNA-anchored detections & detected locus & 298,482 \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{RT-anchored collection}} \\
+Distinct RT records & distinct record & 3,051,238 \\
+Accession-defined RT loci & genomic locus & 2,847,312 \\
+Normalised RT loci & normalised locus & 2,475,684 \\
+Exact RT proteins & amino-acid sequence & 501,561 \\
+Contributing genomes & normalised assembly & 1,542,433 \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Retron-labelled subset}} \\
+Retron source records & source record & 665,321 \\
+Distinct retron records & distinct record & 663,308 \\
+Accession-defined retron loci & genomic locus & 632,688 \\
+Normalised retron loci & normalised locus & 563,701 \\
+Exact retron RT proteins & amino-acid sequence & 78,287 \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Separate ncRNA evidence}} \\
+Recovered ncRNA candidate observations & candidate hit & 393,690 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These representations are useful for different purposes. Distinct records
+support statistics per reported detection; genomic loci support positional
+analyses; normalised loci reduce repeated accession representation; and exact
+proteins describe the number of different amino-acid sequences without
+asserting evolutionary independence. Genome counts provide the breadth of
+assemblies in which RTs were recovered, but not a denominator for the frequency
+of RTs among all screened genomes. For downstream analyses, the counting unit
+and its associated population must therefore accompany each quantitative
+claim.
+
+The input resources contribute very unevenly to the recovered collection
+(Table~\ref{tab:gc-sources}). Bacterial sequence-archive records account for
+73.79\,\% of distinct RT entries and bacterial reference-taxonomy records for
+19.68\,\%; human-gut environmental records contribute a further 4.66\,\%.
+These proportions describe recovered detections rather than the relative
+number of assemblies searched. Source-specific genome and exact-protein counts
+are counts of objects \emph{observed in} each resource and cannot be summed to
+obtain a non-overlapping total, because assemblies and sequences occur in
+multiple sources.
+
+\begin{table}[htbp]
+\centering\small
+\caption[Genomic sources represented among recovered RTs]{Sources of the
+RT-anchored collection, counted in distinct detection records. Only the record
+column partitions the collection; genome and exact-protein columns represent
+objects observed in each source and may overlap between sources.}
+\label{tab:gc-sources}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Genomic source & Records & \% & Genomes observed & Proteins observed \\
+\midrule
+Sequence archive, bacteria & 2,251,359 & 73.79 & 1,237,519 & 409,992 \\
+Reference taxonomy, bacteria & 600,551 & 19.68 & 299,306 & 220,934 \\
+Environmental, human gut & 142,185 & 4.66 & 87,226 & 72,910 \\
+Metagenome-derived catalogue & 22,271 & 0.73 & 13,645 & 15,852 \\
+Environmental, soil & 15,658 & 0.51 & 5,461 & 14,086 \\
+Environmental, marine & 7,952 & 0.26 & 4,817 & 6,009 \\
+Sequence archive, archaea & 7,915 & 0.26 & 4,047 & 6,956 \\
+Reference taxonomy, archaea & 3,347 & 0.11 & 1,806 & 2,766 \\
+\midrule
+Collection total (distinct) & 3,051,238 & 100.00 & 1,542,433 & 501,561 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Redundancy and its consequences for interpretation}
+\label{sec:gc:redundancy}
+
+Repeated representation arises at several levels. A deposited detection can
+appear more than once as an identical record; the same genomic position can be
+represented under alternative accession identifiers; and identical protein
+sequences can recur in different assemblies or genuinely different genomic
+contexts. These mechanisms must not be conflated. In particular, collapsing
+exact protein sequences does not distinguish over-sampled organisms from
+biologically repeated or conserved proteins, and it does not identify
+independent evolutionary lineages.
+
+Uneven species sampling illustrates the effect. Among 2,253,802 distinct
+entries carrying a sequence-archive species assignment and the 412,555 exact
+RT proteins represented by those entries, the ten most frequently represented
+species account for 66.21\,\% of records but 17.21\,\% of exact proteins.
+The contrast shows that record abundance is strongly influenced by repeated
+representation of particular species. Protein sequences may occur in more
+than one species, however, so the species-attributed protein shares are not a
+strict partition of all proteins.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures_db_thesis_section/F2_deposition_redundancy_ncbi_species.png}
+\caption[Repeated RT representation among species]{Distinct detection
+records per exact RT protein for the ten most heavily represented species in
+the sequence-archive subset. High ratios indicate repeated recovery of the
+same sequences in deposited assemblies; they do not by themselves establish
+whether recurrence is caused by sampling intensity or biological conservation.}
+\label{fig:gc-bias}
+\end{figure}
+
+The effect also differs between RT family labels. Figure~\ref{fig:gc-redundancy}
+compares the proportions represented by leading family labels using source
+records and exact protein sequences. The shifts in the ranking indicate that
+frequent recovery and exact sequence representation are distinct properties
+of the collection. Thus, neither raw records nor unique sequences should be
+used as a universal measure of biological family prevalence.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures_db_thesis_section/F1_redundancy_collapse_by_family.png}
+\caption[RT family representation at two counting units]{Contributions of
+the twelve largest RT family labels measured in source records and in exact
+protein sequences. Denominators are 3,059,700 RT-anchored source records and
+501,561 exact RT proteins, respectively. The ranking changes between units,
+revealing differences in exact-sequence recurrence across family labels.}
+\label{fig:gc-redundancy}
+\end{figure}
+
+\subsection{Composition and characteristics of the RT collection}
+\label{sec:gc:composition}
+
+The discovery procedure assigned the RT detections to 42 family labels.
+These are assignments originating from the mining workflow, not an independent
+functional classification. At the source-record level each detection has one
+family label, whereas exact sequences need not form a strictly exclusive
+partition across labels. Among the 501,561 exact RT proteins, 493,956 occur
+under a single family label, 7,593 are assigned to the procedure's
+conflict-label group and 12 occur under more than one label. Consequently,
+per-label protein counts should specify whether they describe label
+membership in the full collection or the exclusively single-labelled subset.
+
+The largest label, RVT-GII, accounts for 52.90\,\% of source records and
+51.17\,\% of exact protein sequences. The retron label decreases from
+21.74\,\% of records to 15.61\,\% of proteins, whereas RVT-DGRs increases
+from 7.46\,\% to 15.17\,\%. RVT-UG11 is fourth by record count but twentieth
+by exact-protein count, with approximately 59 source records per protein.
+These observations establish that family rankings depend on the counting unit;
+they do not by themselves establish whether high recurrence results from
+strong sequence conservation, organism sampling or both. The complete
+42-label count table is suitable for supplementary presentation, while
+Figure~\ref{fig:gc-redundancy} carries the main comparison.
+
+\subsubsection{Taxonomic representation}
+\label{sec:gc:taxonomy}
+
+Taxonomic summaries are constrained by differences in the assignment systems.
+The original taxonomic fields are available for 769,698 RT-anchored records
+assigned by the reference taxonomy and 2,267,726 records assigned by the
+sequence archive; a further 22,276 records are unassigned. All entries in the
+reference-taxonomy population have a phylum field, but the phylum field is
+empty across the sequence-archive population (Table~\ref{tab:gc-taxonomy}).
+A phylum-level summary of the complete RT collection therefore cannot be
+supported from the recorded assignments alone. Phylum-level comparisons must
+be explicitly restricted to the reference-taxonomy population, whose naming
+also includes identifiers from different taxonomy releases.
+
+\begin{table}[htbp]
+\centering\small
+\caption[Availability of taxonomic assignments]{Availability of taxonomic
+ranks in the recorded assignment systems. The denominator is the RT-anchored
+\emph{source-record} population within each system, not the deduplicated
+record or genome population. Distinct species are counted within each
+assignment system and should not be interpreted as a matched comparison of
+taxonomic resolution.}
+\label{tab:gc-taxonomy}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Assignment system & Records & Phylum & Genus & Species & Distinct species \\
+\midrule
+Reference taxonomy & 769,698 & 100.0\,\% & 98.1\,\% & 98.1\,\% & 56,152 \\
+Sequence archive & 2,267,726 & 0.0\,\% & 99.8\,\% & 99.8\,\% & 17,037 \\
+Unassigned & 22,276 & 0.0\,\% & 0.0\,\% & 0.0\,\% & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Contribution of detection methods}
+\label{sec:gc:methods}
+
+An RT-directed protein search and two defence-system annotation tools
+contributed to the mining output \cite{eddy2011hmmer,payne2022padloc,tesson2024}.
+Their coverage and intended targets differ, so the absence of a call from one
+method does not necessarily indicate disagreement with another. Comparison
+of method combinations is most informative within the retron label, where
+the participating tools have overlapping target scope. Even there, shared
+sequence models and homology signals mean that multiple annotations are
+not independent functional validation.
+
+The measured overlap depends on the representation: the retron subset includes
+663,308 distinct records, 632,688 accession-defined loci and 78,287 exact RT
+proteins (Figure~\ref{fig:gc-tools}). Reported multi-method support is more
+frequent in the record-based representation than among exact proteins,
+indicating that repeatedly represented sequences influence apparent
+corroboration. Method-overlap results must therefore report the counting
+unit explicitly and should be interpreted as annotation agreement, not a
+confirmed biological identity.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures_db_thesis_section/N1v3_tool_contribution_by_counting_unit.png}
+\caption[Detection-method representation of the retron subset]{Detection-
+method combinations among retron-labelled distinct records, accession-defined
+loci and exact RT proteins. The three denominators are 663,308 records,
+632,688 loci and 78,287 proteins. Differences between panels show how
+repeated observations affect apparent method overlap.}
+\label{fig:gc-tools}
+\end{figure}
+
+\subsection{Retron-specific populations for subsequent analyses}
+\label{sec:gc:datasets}
+
+The retron-labelled population is defined by the family assignment of the
+mining procedure. It comprises 665,321 source records, or 663,308 after
+removing byte-identical repeated records, representing 632,688
+accession-defined loci, 563,701 normalised loci and 78,287 exact RT proteins
+(Table~\ref{tab:gc-units}). These are descriptive
+representations of the detections. No additional sequence-length,
+completeness, domain-content or RT--RNA geometry threshold was used to
+create the reported retron subset, although the initial recovery remains
+conditioned on the discovery methods and their reporting criteria.
+
+Protein length provides one initial description of this subset.
+Figure~\ref{fig:gc-length} shows the lengths of the 78,287 exact retron RT
+sequences, distinguishing proteins ever observed as complete gene calls from
+those observed only in incomplete gene calls. The shorter tail is influenced
+by the latter group; unstratified length distributions could therefore mix
+biological variation with limitations of gene prediction or sequence
+assembly. This distinction is descriptive and is not used here to remove
+sequences.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures_db_thesis_section/P1_retron_protein_length_by_completeness.png}
+\caption[Length distribution of exact retron RT proteins]{Lengths of 78,287
+exact retron-labelled RT protein sequences, stratified by whether a sequence
+was ever observed as a complete gene call. Shorter sequences are enriched
+among those observed only as incomplete calls.}
+\label{fig:gc-length}
+\end{figure}
+
+Evidence for ncRNAs is represented separately. The recovered RNA-evidence
+layer contains 393,690 \emph{candidate observations}, each defined by a
+reported RNA model match, genomic coordinates and associated search score.
+This number counts candidate hits, not unique RNA sequences, RT-bearing
+loci or RT--RNA pairs. It is also distinct from the 298,482 RNA-anchored
+detections in the initial mining output, which belong to a different detection
+population. Candidate RNA observations can support subsequent analyses of
+candidate distribution, model composition and annotation coverage, but their
+proximity to a reported RT does not establish that the two form a cognate
+retron system.
+
+The analyses that follow can therefore use the RT-anchored collection for
+broad comparative characterisation, the retron-labelled subset for
+retron-focused sequence and locus studies, and the RNA-candidate evidence for
+RNA-side investigations. Establishing correct RT anchors, native RT--RNA
+associations, curation criteria, recovery performance and comparability with
+external resources requires separate evaluation and is not claimed by these
+descriptive counts.

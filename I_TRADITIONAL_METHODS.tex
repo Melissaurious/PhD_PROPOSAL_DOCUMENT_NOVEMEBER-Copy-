@@ -1,0 +1,127 @@
+\section{Traditional methods for retron discovery and annotation}
+\label{sec:traditional-retron-discovery}
+
+\todo{ADD images of tools into the diagram/workflow?}
+
+Computational retron discovery generally combines sequence-based identification of reverse transcriptases (RTs) with the analysis of their genomic neighbourhoods and associated non-coding RNAs (ncRNAs). Profile hidden Markov models (HMMs), built from multiple sequence alignments of representative proteins, capture position-specific conservation and insertion/deletion patterns, allowing homologous RTs and accessory proteins to be detected despite sequence divergence \cite{eddy2011hmmer}. Covariance models (CMs) similarly represent RNA families but additionally account for conserved secondary structure and covarying nucleotide positions; searches with tools such as Infernal can therefore identify structured \textit{msr}--\textit{msd} elements \cite{nawrocki2013infernal}. Both model types depend on the sequences and structures available to construct their reference alignments.
+
+In a typical genome-based workflow, predicted protein-coding genes are screened against RT and defence-related profiles. Candidate loci are then examined for neighbouring effector genes and compatible system architectures, while searches for the cognate \textit{msr}--\textit{msd} ncRNA provide additional evidence for a retron assignment. Phylogenetic placement can refine RT classifications. When established RNA profiles do not recover a plausible ncRNA, additional folding analysis, comparative sequence analysis and manual inspection may be needed. Figure~\ref{fig:retron-workflow} summarises the general workflow; manual refinement may be required for unresolved ncRNA annotations.
+
+Three tools are particularly relevant to this study (Table~\ref{tab:tool_comparison}). \textbf{MyRT} identifies and classifies bacterial RTs from family-specific HMMs and can report retron-like RTs without requiring the rest of the operon \cite{sharifi2022}. \textbf{DefenseFinder} and \textbf{PADLOC}, by contrast, identify antiviral defence systems using protein profiles together with rules governing gene co-occurrence and genomic organization \cite{tesson2024, payne2021padloc}. Of the three tool configurations compared here, PADLOC additionally provides retron ncRNA covariance models, although command-line analyses require these matches to be generated separately and provided to PADLOC; its web server incorporates the search \cite{payne2022padloc}. The bundled MyRT retron HMM examined for this study was built from 91 aligned sequences; this count should not be confused with the number of profiles reported for the other tools. Thus, the same genomic region can be detected as a candidate RT without satisfying the requirements for a complete-system annotation. Moreover, the three reference collections draw on overlapping published RT datasets and retron classifications. Their differing results can be informative, but agreement between tools does not constitute independent experimental validation.
+
+\todo{TODO: Investigate the size and diversity of the reference alignments}
+% TODO: Investigate the size and diversity of the reference alignments
+% used to construct retron-specific HMMs in MyRT, DefenseFinder and PADLOC.
+% MyRT's RVT-Retrons profile contains 91 aligned RT sequences (NSEQ=91).
+% For DefenseFinder (models v2.0.1) and PADLOC-DB (v2.0.0),
+% identify the number of seed sequences per retron-related HMM,
+% their provenance, and the extent of overlap with the Toro/Mestre datasets.
+% Distinguish the number of training sequences from the number of
+% HMM profiles and retron system models.
+% If available, consider whether differences in reference diversity
+% could influence the detection of divergent retron RTs.
+% Only incorporate these details if they contribute to the discussion.
+
+
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption[Comparison of retron discovery tools]{%
+Comparison of MyRT, DefenseFinder and PADLOC based on their
+retron-specific reference models, genomic-context requirements and
+classification outputs. Counts correspond to the database versions
+used in this study and refer to statistical profiles or system
+models, rather than the number of sequences used for their
+construction.}
+\label{tab:tool_comparison}
+
+\begin{tabular}{@{}p{0.22\linewidth}p{0.24\linewidth}p{0.24\linewidth}p{0.24\linewidth}@{}}
+\toprule
+ & \textbf{MyRT} & \textbf{DefenseFinder} & \textbf{PADLOC} \\
+\midrule
+
+Version / database
+ & Bundled models
+ & v2.0.1 model set
+ & PADLOC-DB v2.0.0 \\
+\addlinespace
+
+Primary purpose
+ & Identification and classification of bacterial RTs
+ & Detection of antiviral defence systems
+ & Detection and subtyping of antiviral defence systems \\
+\addlinespace
+
+Retron classification models
+ & 1 retron RT family (RVT-Retrons)
+ & 16 retron subtypes
+ & 18 retron system models \\
+\addlinespace
+
+Retron-related protein HMMs
+ & 1 retron RT profile
+ & 15 RT and 24 accessory profiles
+ & 64 retron-associated protein profiles in total \\
+\addlinespace
+
+\textit{msr}--\textit{msd} covariance models
+ & None
+ & None
+ & 21 CMs, providing additional ncRNA evidence \\
+\addlinespace
+
+Genomic architecture
+ & No mandatory retron operon; neighbouring domains provide context
+ & Mandatory, accessory and forbidden components
+ & Core, secondary, neutral and prohibited components \\
+\addlinespace
+
+Neighbourhood constraints
+ & Up to 4 neighbouring genes (2 upstream, 2 downstream); $\leq 2$\,kb intergenic distance
+ & Model-specific MacSyFinder clustering rules
+ & Model-specific separation rules; \texttt{maximum\_separation: 1} in the retron models \\
+\addlinespace
+
+Classification / acceptance
+ & HMM-based RT classification; phylogenetic placement for ambiguous assignments
+ & Component quorum and genomic organisation requirements
+ & Minimum core/total component requirements and genomic organisation rules \\
+\addlinespace
+
+Prediction level
+ & Candidate retron RT
+ & Predicted retron system/subtype
+ & Predicted retron system/subtype, with optional ncRNA evidence \\
+\midrule
+
+\textbf{Output analysed in this thesis}
+ & \textbf{All RT families}
+ & \textbf{Retron systems}
+ & \textbf{Retron systems} \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+% TODO: Verify the number and provenance of retron HMM seed
+% sequences in the three reference databases.
+% Distinguish seed sequence counts from HMM and system model counts.
+% Also confirm retron-specific model inventories and neighbourhood
+% constraints against the exact installed database versions.
+
+
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\textwidth}{!}{\input{general_workflow2}}
+  \caption[General workflow for retron discovery]{General workflow for retron discovery and annotation, covering protein-profile searches, genomic-context assessment, ncRNA identification and system classification. Manual refinement can supplement the automated steps for unresolved ncRNA candidates.}
+  \label{fig:retron-workflow}
+\end{figure}
+
+Experimental studies illustrate both the utility of these methods and the need to distinguish predicted loci from functionally supported retrons. In a survey of environmental bacteria, \cite{nakamura2025} identified seven new retron systems using physical RT-DNA detection alongside genome analysis. PADLOC annotated complete retron operons in five hosts and a lone RT in another, while the remaining RT was recovered through manual examination of DefenseFinder hits and a broader MyRT search. One unusual locus contained an RT disrupted by a group II intron and lacked a canonical effector. Experimental RT-DNA sequencing also helped characterise the ncRNA products, illustrating why automated system annotation alone can leave genuine retrons incompletely described.
+
+Manual ncRNA refinement has also remained important in larger computational discovery efforts. In a metagenomic survey, Buffington et. al. \cite{buffington2025} searched for candidate RTs and their \textit{msr}--\textit{msd} regions, then manually inspected predicted ncRNAs, particularly where automated searches returned no hit, before selecting high-confidence candidates for experimental screening. The most active retron editors in their mammalian-cell assay came from RT clade 9; however, the authors explicitly noted that this pattern could reflect either biological differences in activity or greater accuracy in predicting cognate ncRNAs from that clade. Independently, Khan et. al. \cite{khan2025} drew on the 1{,}928-sequence collection of \cite{mestre2020} to select retrons for experimental testing and determined 62 previously unknown natural RT-DNA sequences. Together, these studies show that sequence-based predictions can guide functional discovery, while ncRNA annotation and experimental validation remain important when interpreting candidate activity.
+
+More recently, \cite{toro2026} recovered confident \textit{msr}--\textit{msd} assignments with an existing covariance-model panel for 540 of 934 high-confidence candidate RTs in a large metagenomic survey. Because several retron lineages lacked suitable reference ncRNA models, absence of a CM match could not be equated with absence of the ncRNA itself. The quantitative coverage and limitations of these methods in the datasets examined in this thesis are evaluated in the subsequent methodology and results chapters.

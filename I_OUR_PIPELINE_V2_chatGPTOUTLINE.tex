@@ -1,0 +1,269 @@
+% DATABASE_DEEP_CHARACTERIZATION -- revised thesis outline (chapter fragment)
+% Include from the thesis master document using \input{...}.
+% No \documentclass, package imports, document environment, global formatting,
+% custom macros, title page, or table of contents are introduced here.
+% This is an editorial planning scaffold, not finished Results prose.
+% Once the structure is finalized, remove planning notes and checklists before submission.
+
+\noindent\textbf{Purpose.} Reorganize the uploaded old chapter into a defensible, progressively fillable scientific narrative. This is an \emph{editorial scaffold}, not a claim that the old filtering decisions and counts are currently approved. Keep the old \texttt{.tex} unchanged as a source and move validated text into the new structure only when supported by the corresponding analysis.
+
+\noindent\textbf{Governing arc.} \emph{Initial screening $\rightarrow$ understand representation and sampling $\rightarrow$ evaluate RT and ncRNA annotation $\rightarrow$ reconstruct experimentally studied native systems $\rightarrow$ assess curation rules $\rightarrow$ define fit-for-purpose datasets.}
+
+\noindent\textbf{Evidence labels used below.} \emph{Retain} = substantively useful; \emph{condense} = summarize instead of repeating detail; \emph{recheck} = rerun or verify against the current pipeline and its provenance; \emph{defer} = reserve for later sections/chapters or supplement. Old quantitative values are historical, not automatically final.
+
+
+\section{Editorial decisions before writing}
+\label{sec:plan:decisions}
+
+\begin{enumerate}
+\item \textbf{Keep two distinct analyses of redundancy.} Technical duplication/consolidation measures repeated representations; exact-protein recurrence measures sequence identity across loci and host genomes. Neither establishes biological independence. Clustering/strain-aware splits are additional operations, not interchangeable with exact deduplication.
+\item \textbf{Separate all-family description from retron-specific quality and pairing.} Begin with the full RT-anchored mining corpus. Only after establishing its scope and family composition shift the main focus to putative retron RTs and associated RNA candidates.
+\item \textbf{Move discovery-tool provenance earlier.} The old \texttt{sec:dbchar:tools} comes after the proposed filtering funnel, but tool scope conditions every preceding result. Discuss this in the initial characterization instead.
+\item \textbf{Distinguish observations from confidence.} A close upstream same-strand RNA \emph{describes} candidate-locus geometry; it does not by itself verify the correct RT anchor, an RNA's cognate relationship, co-transcription, or function.
+\item \textbf{Do not present the old T1--T4 hierarchy or T3 default as already established.} The 200-bp/no-intervening-CDS/strand/E-value restrictions require known-reference retention, stratification and sensitivity evaluation. Preserve atypical systems and alternative candidates as flags until justified.
+\item \textbf{Keep evaluation endpoints separate.} Recovery of published RT sequences, mapping of native RNAs, correct RT--RNA anchoring, RT-DNA production and other assay readouts are different observations. Experimental references are not a universal ground-truth set for every endpoint.
+\item \textbf{Define the counting unit and denominator at every reported percentage.} In particular, record, genomic locus, cross-accession equivalent locus, exact protein, RNA hit, native-locus pair, and exact sequence pair cannot be substituted for one another. Some groupings partition records but not protein sequences.
+\end{enumerate}
+
+\section{Proposed chapter skeleton with content notes}
+\label{sec:plan:skeleton}
+% ---------------------------------------------------------------------
+% The sections below are the working Results structure. Notes are explicit
+% planning instructions, not paragraphs intended for thesis submission.
+% ---------------------------------------------------------------------
+\section{Characterization and curation of the RT mining corpus}
+\label{sec:dbchar:revised}
+\par\noindent\textbf{Purpose.} Why a large computational detection output cannot immediately be treated as a nonredundant collection of reliable retron RTs or correct native RT--ncRNA systems.\par
+\par\noindent\textbf{Include.} Use a \emph{short} framing paragraph: approximately four million screened genome records are the pipeline input \emph{if the definitive input provenance confirms this}, whereas approximately three million RT-anchored observations are detections, not independent retron systems. Mention the distinct ncRNA-anchored output without pooling it into RT-anchored denominators. Signal that the chapter describes representation, annotation uncertainty, reference-based evaluation, and curated outputs.\par
+\par\noindent\textbf{Figure/table.} No detailed pipeline flowchart if already presented in Methods. A one-sentence cross-reference to the pipeline is enough.\par
+\par\noindent\textbf{Caution.} Do not describe all records as experimentally established systems. Do not confuse number of \emph{screened} genomes with the number of genomes \emph{represented among positive RT detections}.\par
+
+\subsection{Initial characterization of the RT mining corpus}
+\label{sec:dbchar:exploration}
+\par\noindent\textbf{Purpose.} What was recovered, how it is represented, and which sampling and computational biases condition all subsequent counts?\par
+
+\subsubsection{Scope, provenance and counting units}
+\label{sec:dbchar:scope-units}
+\par\noindent\textbf{Include.} State the source genome/assembly collections, total RT-anchored detections, RT family-shard scope, what a raw \emph{record} represents, and what is excluded from this characterization. Define minimally the genomic-locus, supported cross-accession equivalent-locus, exact-protein and locus-pair/sequence-pair grains. Keep processing algorithm details in Methods. Identify relevant flags/predicates and give a compact count reconciliation.\par
+\par\noindent\textbf{Figure/table.} \textbf{Main table A:} counting units and audited population sizes, with one row per \emph{unit} and explicit sample definition. A compact unit diagram is optional if the table already communicates the change of grain.\par
+\par\noindent\textbf{Original chapter.} \texttt{sec:dbchar:units}; \texttt{tab:units}; \texttt{fig:units}. Retain the definitions and distinction between reductions and filters; condense the long taxonomic/singleton discussion and move it below.\par
+\par\noindent\textbf{Caution.} The old table mixes whole-corpus, first-copy and post-QC populations. Split or label clearly; do not subtract overlapping categories. The handoff distinguishes 42 family shards/labels from post-selection categories and an additional ncRNA-anchored shard. An operational ``physical locus'' label requires its documented equivalence assumptions.\par
+\textbf{[TO VERIFY: input genome total and definition; current counts by each unit; correct record-predicate; database versions; citation to pipeline Methods]}
+
+\subsubsection{Composition of detected RT families}
+\label{sec:dbchar:family-composition}
+\par\noindent\textbf{Include.} Report family composition over all RT-anchored records and exact unique proteins, highlighting the retron subset. Show how relative shares/rankings change with counting unit. Identify unusual/multi-assigned categories without mistaking a \texttt{MULTI} output shard for proven cross-family protein ambiguity.\par
+\par\noindent\textbf{Figure/table.} \textbf{Main figure 1:} paired family shares (records vs exact RT proteins) for the major families, all-family values in a supplementary table. Reuse either the current audited paired-dot visualization or adapt the old \texttt{fig:families}; not both.\par
+\par\noindent\textbf{Original chapter.} \texttt{sec:dbchar:families}, excluding detailed length and ambiguous-call paragraphs, which move to quality assessment.\par
+\par\noindent\textbf{Caution.} The old claim that the gap between bars is entirely ``deposition redundancy'' is too strong: exact protein recurrence across distinct genomes is not necessarily technical duplication.\par
+\textbf{[TO VERIFY: family totals/denominators with accepted file-label predicate; categories for ambiguous predictions]}
+
+\subsubsection{Multi-level redundancy and biological recurrence}
+\label{sec:dbchar:redundancy}
+\par\noindent\textbf{Include.} Distinguish repeated prediction records, cross-source accession/locus representations, exact protein recurrence across distinct loci, and biological sampling of highly related strains. Reconcile the unit ladder; explain why identical proteins can recur in genuine different genomic contexts. Discuss exact-sequence identity as an upper bound on sequence-level distinctness and a potential problem for downstream independence.\par
+\par\noindent\textbf{Figure/table.} Use the count table already introduced, plus \emph{one} concise result/example showing unequal collapse across families. An additional genome-source duplication plot is supplementary unless it changes a curation decision.\par
+\par\noindent\textbf{Original chapter.} \texttt{sec:dbchar:units}, especially ``Redundancy of deposition'', ``Consequence'', and the first paragraph of ``What the exact-sequence grain measures''. Move the detailed singleton strata \texttt{tab:singletons} to supplement unless a specific claim requires them.\par
+\par\noindent\textbf{Caution.} Do not claim that non-MAG singletons are independently verified ``real sequences''. Do not infer evolutionary types from exact AA counts. Chao1/saturation discussion at exact-protein grain should be removed from the main narrative unless it serves a central methodological result, and should never be interpreted as biological retron richness.\par
+\textbf{[TO VERIFY: demonstrated technical duplications vs cross-genome recurrence; a chosen diversity grain if used]}
+
+\subsubsection{Taxonomic representation and uneven sampling}
+\label{sec:dbchar:taxonomy}
+\par\noindent\textbf{Include.} Show concentration among heavily sampled species, using \emph{matched populations and denominators} for record-share and exact-protein-share comparisons. Explain why this constrains relative abundance/prevalence claims. Distinguish NCBI and GTDB taxonomy fields, and report coverage/missing rank information where needed.\par
+\par\noindent\textbf{Figure/table.} \textbf{Main figure 2:} one taxonomic-concentration graphic, preferably the updated NCBI record/protein comparison. Old \texttt{fig:taxa} is a candidate for replacement. Domain-level comparison \texttt{fig:domain} is supplementary or omit.\par
+\par\noindent\textbf{Original chapter.} \texttt{sec:dbchar:units}, paragraph ``Redundancy of sampling''; \texttt{fig:taxa}; \texttt{fig:domain}.\par
+\par\noindent\textbf{Caution.} NCBI/GTDB ranks cannot be naively pooled. A protein may occur in multiple species, so unique-protein species membership is not in general a partition. Raw organism counts do not prove biological prevalence or intrinsic RT enrichment.\par
+\textbf{[TO VERIFY: population-specific concentration statistics; genome denominators if making per-genome prevalence claims]}
+
+\subsubsection{Detection-tool scope and annotation provenance}
+\label{sec:dbchar:tool-provenance}
+\par\noindent\textbf{Include.} Briefly characterize myRT, PADLOC and DefenseFinder contributions to \emph{Retron} and non-Retron detections. Compare tool combinations only on compatible denominators. Clarify that different tools search different classes and may share reference-profile lineage. If reporting RNA-carriage differences by tool route, state that the RNA search was performed separately and that selection effects are plausible.\par
+\par\noindent\textbf{Figure/table.} \textbf{Conditional main figure:} audited retron-versus-other-family corroboration (or a smaller retron-only plot). Old \texttt{fig:venn} and \texttt{tab:venn\_agreement} can be combined/condensed; full combination counts supplementary.\par
+\par\noindent\textbf{Original chapter.} Move \texttt{sec:dbchar:tools} here rather than leaving it after the filtering funnel.\par
+\par\noindent\textbf{Caution.} Agreement is not independent functional validation. Single-tool status outside the retron family often reflects tool search scope, not failed detection by other tools. Distinguish an absent call from an unperformed search wherever possible.\par
+\textbf{[TO VERIFY: selected display unit and tool denominator; independent-vs-shared search coverage notes]}
+
+
+
+\subsection{Assessment of annotation quality and candidate retron systems}
+\label{sec:dbchar:quality}
+\par\noindent\textbf{Purpose.} Which observations are technically interpretable, and which pieces of evidence support or weaken RT, RNA or \emph{native association} assignments?\par
+
+\subsubsection{RT coding-sequence integrity and sequence usability}
+\label{sec:dbchar:rt-integrity}
+\par\noindent\textbf{Include.} Describe recovered versus missing coding sequences, contig-edge uncertainty, partial ORFs, noncanonical lengths, ambiguous residues, and where available RT-core coverage/motifs or credible domain fusions. Separate a good protein sequence with unusable genomic context from an unusable protein. Explain which concerns justify a flag, reconstruction, or analysis-specific exclusion.\par
+\par\noindent\textbf{Figure/table.} \textbf{Main table B:} compact quality-issue/measurement/action/evidence matrix. Old \texttt{tab:recovery} may be condensed into one row group or used in supplementary material. Old \texttt{fig:lengths} is supplementary unless a new core/length analysis directly changes a decision.\par
+\par\noindent\textbf{Original chapter.} \texttt{sec:dbchar:qc}; the ``Length distribution'' paragraph and \texttt{fig:lengths} in \texttt{sec:dbchar:families}.\par
+\par\noindent\textbf{Caution.} Protein length alone is not proof of a truncated RT; genuine fusion proteins and divergent RTs may be long or unusual. No-context and low-quality-protein are different flags. Recheck old reconstructed-CDS counts against current code before restating them.\par
+\textbf{[TO VERIFY: current ORF QC audit; RT-core/motif evidence; curation decision labels]}
+
+\subsubsection{Family assignment and unresolved retron identity}
+\label{sec:dbchar:rt-identity}
+\par\noindent\textbf{Include.} Summarize what a Retron label means and what stronger evidence exists (profiles, competing RT-family assignment, phylogenetic placement or conserved RT core where evaluated). Preserve a separately described ambiguous category. Report how many candidates are confidently interpretable versus ambiguous \emph{without inventing a global precision estimate}.\par
+\par\noindent\textbf{Figure/table.} Usually a concise paragraph and, if substantive, one small ambiguity table in supplementary material.\par
+\par\noindent\textbf{Original chapter.} ``Multi-labelled proteins'' and ``Cross-labelled proteins'' from \texttt{sec:dbchar:families}.\par
+\par\noindent\textbf{Caution.} The old ``7,593 multi-labelled proteins'' denotes a classification/output stratum; the audited genuine cross-family protein-label conflicts are much fewer. Profile agreement or reference-tree placement may share ancestry with the discovery profiles.\par
+\textbf{[TO VERIFY: current ambiguous population, HMM margin availability, any RT-core evidence, policy for inclusion or flagging]}
+
+\subsubsection{ncRNA detection, boundary uncertainty and completeness}
+\label{sec:dbchar:rna-evidence}
+\par\noindent\textbf{Include.} State the searched model repertoire, which RNA models are retron-relevant or outgroups, hit confidence/coverage and the fraction of RT candidates with zero, one, or multiple RNA hits. Discuss uncertain RNA boundaries and dependence on the covariance-model alignment span. Explain what ``no hit'' can and cannot mean.\par
+\par\noindent\textbf{Figure/table.} \textbf{Main figure 3:} RNA evidence completeness/ambiguity for the retron population. Old \texttt{fig:ncrna} (length by model), \texttt{fig:cmconf} (E-values), and \texttt{fig:famxmodel} (cross-family matches) are optional supplementary displays, unless one supplies a central quality decision.\par
+\par\noindent\textbf{Original chapter.} \texttt{sec:dbchar:ncrna}. Preserve the insight that a global CM cutoff can penalize models differently, but do not make the cutoff automatic.\par
+\par\noindent\textbf{Caution.} A model hit span is not a measured mature ncRNA boundary; no hit is not proof of absence. A small E-value is evidence of model correspondence, not of the correct native cognate partner. Historical ncRNA outputs may predate later pipeline fixes.\par
+\textbf{[TO VERIFY: current RNA model coverage, call strata, boundaries, revised search/merge provenance]}
+
+\subsubsection{Candidate RT--ncRNA geometry and anchor ambiguity}
+\label{sec:dbchar:candidate-geometry}
+\par\noindent\textbf{Include.} Describe observed strand, upstream/overlap/downstream category, separation, intervening genes and multiple candidate-RNA assignments. Compare records, independent locus representations and exact pairs where meaningful. Explicitly flag extraction-window censoring, contig edges, possible off-target CM matches, coordinate conventions and RT-anchor misassignment. Preserve atypical observations for review.\par
+\par\noindent\textbf{Figure/table.} \textbf{Main or conditional figure:} one compact distribution of \emph{candidate} geometry, perhaps the old \texttt{fig:joint} with revised caveats. Old \texttt{tab:geometry} and \texttt{fig:architecture} could become supplementary; individual outlier classes only if consequential.\par
+\par\noindent\textbf{Original chapter.} \texttt{sec:dbchar:architecture}; \texttt{fig:joint}; \texttt{fig:architecture}; \texttt{tab:geometry}.\par
+\par\noindent\textbf{Caution.} Do not equate majority proximity with a validated boundary for exclusion. A different nearby RT-like CDS may be wrongly anchored to a bona fide published RNA. The old blanket descriptions of opposite-strand, distant and downstream groups as artefacts, and of overlaps as benign, require case-aware checking. Geometry is not biochemical recognition.\par
+\textbf{[TO VERIFY: anchor-correctness investigation; size of windows; unresolvable and multiply anchored placements; geometry denominator]}
+
+\subsection{Experimental-reference characterization and evaluation}
+\label{sec:dbchar:references}
+\par\noindent\textbf{Purpose.} What can published experimentally studied systems substantiate about the pipeline, native organization and proposed curation decisions?\par
+
+\subsubsection{Reference inventory and reconstruction of native loci}
+\label{sec:dbchar:reference-inventory}
+\par\noindent\textbf{Include.} Describe selection of publications with RT and/or ncRNA sequences and experimental readouts; retrieval/reconstruction of \emph{native} genomes; alignment to a published RT/RNA sequence; and provenance of native genomic context. Separate independently mapped native components from engineered variants and uncertain coordinates. Record the assay endpoint for every reference.\par
+\par\noindent\textbf{Figure/table.} \textbf{Main table C:} reference classes and evaluable denominators (published systems, recoverable native genomes, independently anchored RTs, supported native RNAs, assay-positive subsets). \textbf{Main figure 4:} two or three instructive genomic locus diagrams including an anchor-ambiguity case.\par
+\par\noindent\textbf{Original chapter.} This is largely \emph{missing} from the uploaded chapter. Use the separate experimental/native-geometry handoff; do not invent reference denominators from the candidate-corpus statistics.\par
+\par\noindent\textbf{Caution.} An experimentally studied RT does not imply that the native RNA, its exact boundaries or a particular pair was functionally verified. Keep native association, RT-DNA production, editing/defense readouts, and sequence homology separate.\par
+\textbf{[TO VERIFY: paper IDs, system and placement mapping, native accession, reference evidence classes, experimental endpoints]}
+
+\subsubsection{What published native systems reveal about genomic organization}
+\label{sec:dbchar:reference-geometry}
+\par\noindent\textbf{Include.} Summarize strand, direction, distance, intervening CDS, transcript-boundary uncertainty and subtype heterogeneity on a carefully defined \emph{reference} population. Compare candidate-corpus distributions cautiously. Show whether published systems support common arrangements and identify genuine or unresolved exceptions.\par
+\par\noindent\textbf{Figure/table.} Potential \textbf{Main figure 5:} reference-vs-candidate geometry on compatible definitions; otherwise a concise table of reference arrangements and exceptions.\par
+\par\noindent\textbf{Original chapter.} The old \texttt{sec:dbchar:architecture} provides candidate distributions, \emph{not} independent justification for a 200-bp threshold. Reference-derived evidence has to be presented separately.\par
+\par\noindent\textbf{Caution.} Do not infer a strict universal geometry rule from few known subtypes. In the existing reference checks there were documented placements where the pipeline selected a nearby RT-like CDS rather than the published RT; resolve/flag such placements before computing gap distributions or priors. Also account for truncated windows and different intervening-CDS conventions.\par
+\textbf{[TO VERIFY: reference-subset membership and sizes; uncertainty/censoring; comparison figure decision]}
+
+\subsubsection{Pipeline recovery and sensitivity of proposed curation rules}
+\label{sec:dbchar:curation-evaluation}
+\par\noindent\textbf{Include.} Measure separately: known RT recovery when the genome/sequence was in scope; recovery of the published RNA; correct native RT anchor; and assay-positive retention where defined. If suitable non-retron controls exist, evaluate RT-family discrimination on that specific control set. Test how proposed distance, strand, CDS, CM confidence and RT-QC criteria change known-reference retention, diversity and the balance of subtypes.\par
+\par\noindent\textbf{Figure/table.} \textbf{Main table or figure D:} one compact sensitivity/recovery summary with the actual denominators and cases lost. Comprehensive per-system reference details in supplement.\par
+\par\noindent\textbf{Original chapter.} No equivalent independent evaluation in the old chapter; \texttt{tab:funnel} lists cumulative filtering effects \emph{without} this test.\par
+\par\noindent\textbf{Caution.} Tool-reference overlap may make a reference recovery check non-independent. An experimental negative on one assay is not necessarily a non-retron RT. Precision for a handpicked case--control set is not population-wide precision.\par
+\textbf{[TO VERIFY: benchmark denominator, in-scope condition, reference overlap checks, candidate thresholds and false-exclusion cases]}
+
+\subsection{Definition and characterization of curated datasets}
+\label{sec:dbchar:final}
+\par\noindent\textbf{Purpose.} What usable resources emerge, what do their labels mean, and what limitations remain for subsequent analyses and modeling?\par
+
+\subsubsection{Evidence dimensions and analysis-specific eligibility}
+\label{sec:dbchar:evidence-tiers}
+\par\noindent\textbf{Include.} Define explicit fields for (i) RT identity and integrity, (ii) ncRNA annotation, (iii) native-association evidence and alternatives, (iv) system/genomic-context support, (v) experimental readout status, and (vi) technical representation/provenance. Explain which are flags, which are eligibility rules, and which are mutually exclusive representations. Propose collections of all RTs, curated retron RTs, candidate native RT--RNA associations and stronger-supported systems without asserting all are nested.\par
+\par\noindent\textbf{Figure/table.} \textbf{Main table E:} datasets/evidence claims, units, eligibility and possible downstream uses.\par
+\par\noindent\textbf{Original chapter.} \texttt{sec:dbchar:dataset}; \texttt{sec:dbchar:resources}; \texttt{tab:tiers}. Retain the idea of multiple fit-for-purpose outputs; \emph{replace} rather than adopt the old tiers wholesale.\par
+\par\noindent\textbf{Caution.} Do not give a higher evidence grade solely because a candidate passed a geometry rule chosen from the same predicted dataset. Preserve permissible unusual or divergent cases as flags rather than deleting them by default.\par
+\textbf{[TO VERIFY: approved rules; evidence/status fields; release and analysis-eligibility definitions]}
+
+\subsubsection{Curation accounting and final corpus characteristics}
+\label{sec:dbchar:accounting}
+\par\noindent\textbf{Include.} Show what each operation changes, explicitly distinguishing deduplication, annotation rescue, flags, tested exclusions and selection of analysis-specific views. Report final counts with consistent predicates by source record/locus/protein/RNA/pair/cluster as applicable and representation across retron clades. Give reasons for losses without summing overlapping flags as if disjoint.\par
+\par\noindent\textbf{Figure/table.} \textbf{Main figure 6 (only after rules fixed):} transparent accounting or separate representation/evidence flows; \textbf{Main table F:} final resource counts and evidence coverage. The old \texttt{fig:funnel} and \texttt{tab:funnel} are \emph{historical} and should not be reused as approved results without recalculation and reference-based scrutiny.\par
+\par\noindent\textbf{Original chapter.} \texttt{sec:dbchar:dataset}; \texttt{fig:funnel}; \texttt{tab:funnel}; \texttt{tab:tiers}.\par
+\par\noindent\textbf{Caution.} A reduction from 30,427 to 23,680 exact pairs under old thresholds does not by itself demonstrate improved correctness. Record exclusions/flags may overlap; nesting must be demonstrably true before presenting one funnel.\par
+\textbf{[TO VERIFY: final versioned rules, recomputed effects, clade-balance/sensitivity checks and counts by unit]}
+
+\subsubsection{Redundancy control and suitability for downstream tasks}
+\label{sec:dbchar:downstream}
+\par\noindent\textbf{Include.} Describe the distinction between exact sequence identity, similarity-based clusters, potentially related assemblies, shared genomic loci and paired-sequence dependence. Explain which versions support descriptive prevalence (with sampling caveats), RT sequence diversity, native-pair analyses and grouped ML evaluation. Note any unresolved RNA-boundary variation and protein truncation that can inflate exact-pair topology.\par
+\par\noindent\textbf{Figure/table.} No separate large figure unless clustering demonstrably changes the diversity conclusion; otherwise a short paragraph and a cross-reference to the downstream study's train/test split Methods.\par
+\par\noindent\textbf{Original chapter.} \texttt{sec:dbchar:pairs}; \texttt{tab:pairbasis}; the ``many-to-many structure'' and ``considerations before use'' paragraphs of \texttt{sec:dbchar:resources}.\par
+\par\noindent\textbf{Caution.} An exact RT/RNA pair is not necessarily an independently validated cognate association. Identical RT proteins may have different native RNA variants. Different trimmed RNA-hit sequences need not represent biologically distinct RNAs; similarity/length alone also does not prove that they are the same transcript.\par
+\textbf{[TO VERIFY: chosen sequence clustering/coverage conventions, group-aware split design, retained native pair alternatives]}
+
+\subsubsection{Remaining limitations and transition to downstream characterization}
+\label{sec:dbchar:limitations}
+\par\noindent\textbf{Include.} Brief synthesis: source-sampling bias, incomplete RNA-model scope, uncertain genome/annotation quality, reference-set non-independence, insufficient evidence for global precision, unresolved unusual architecture and remaining sequence dependence. Introduce subsequent RT-core, RNA-structure or compatibility studies as \emph{later work}, not as prerequisites to every counting statement here.\par
+\par\noindent\textbf{Figure/table.} No new figure. End with precisely what the released objects do and do not claim.\par
+
+\section{Figure and table disposition --- original uploaded chapter}
+\label{sec:plan:inventory}
+\noindent\textbf{Working rule:} keep a main-text display only if it supports a distinct result or curation decision. File paths and labels below refer to the \emph{old draft}, not to verified or approved new outputs. Figure filenames can be recovered by searching their old labels in \texttt{copy\_final\_DB\_characterization.tex}.
+\begingroup
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.46\linewidth}@{}}
+\toprule
+Old figure/table & Disposition & New placement or action \\
+\midrule
+\endhead
+\texttt{fig:units} & Condense/optional & A.1 unit schematic; favor table if sufficient. \\
+\texttt{tab:units} & Retain, revise & Main A: reconciled definitions, counts and predicates. \\
+\texttt{fig:taxa} & Retain/replace & Main 2: comparable species concentration; use audited updated figures. \\
+\texttt{fig:domain} & Supplement/defer & Domain contrast is optional; small archaeal samples. \\
+\texttt{tab:singletons} & Supplement & Only if singleton analysis supports a necessary result; drop richness speculation. \\
+\texttt{fig:families} & Retain/replace & Main 1: record vs protein family share; avoid duplicating audited current F1. \\
+\texttt{tab:recovery} & Condense, recheck & B.1 quality/action table, with detailed classes in supplement. \\
+\texttt{fig:lengths} & Conditional & B.1; show only if integrity/domain criteria depend on it. \\
+\texttt{fig:ncrna} & Supplement & RNA length model-span caveat in B.3 text. \\
+\texttt{fig:cmconf} & Conditional & B.3 or sensitivity evaluation; model-specific threshold costs matter. \\
+\texttt{fig:famxmodel} & Supplement/omit & Model repertoire is retron-focused; little added main-text evidence. \\
+\texttt{fig:joint} & Retain, revise & B.4 observed \emph{candidate} geometry; explicit anchor/censoring limitations. \\
+\texttt{fig:architecture} & Conditional & B.4 alternative candidate geometry and overlap classes. \\
+\texttt{tab:geometry} & Supplement & B.4, only if not duplicating a joint-geometry plot. \\
+\texttt{tab:pairbasis} & Supplement & D.3: clarify incompatible populations and pair counts. \\
+\texttt{fig:funnel} & Replace after evaluation & D.2: revised approved curation accounting, not old automatic cutoffs. \\
+\texttt{tab:funnel} & Recheck/rebuild & C.3 for rule sensitivity; D.2 for implemented actions. \\
+\texttt{fig:operons} & Retain selectively & C.1 native published-locus examples; candidate-only examples marked. \\
+\texttt{fig:venn} & Conditional & A.5 tool provenance; one display rather than both plot/table. \\
+\texttt{tab:venn\_agreement} & Supplement & Full tool combinations and RNA carriage, separate denominators. \\
+\texttt{tab:tiers} & Replace & D.1--D.2: data objects, evidence level, analysis eligibility. \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{New or substantially revised displays}
+\begin{enumerate}
+\item \textbf{Required:} candidate annotation and RNA-evidence coverage stratified by the retron population, including uncertain/missing calls (B.1--B.3).
+\item \textbf{Required:} experimental-reference inventory with explicit native-RT, native-RNA and assay subsets (C.1).
+\item \textbf{Strongly recommended:} native genomic-locus schematics that include a correctly anchored example and an RT-anchor mismatch case (C.1--C.2).
+\item \textbf{Required if thresholds are used:} sensitivity of curation criteria to reference retention and excluded diversity (C.3).
+\item \textbf{Required when resource is finalized:} summary by resource \emph{and counting unit}, with mutually exclusive loss categories separated from overlapping flags (D.1--D.2).
+\end{enumerate}
+
+\section{Facts that need rechecking before being promoted into Results}
+\label{sec:plan:verification}
+\begin{itemize}
+\item \textbf{Current audited baseline:} the 2026-11-16 corpus-characterization handoff provides verified RT-anchored unit counts, all-family composition, taxonomic denominator comparisons, and detection-tool scope. Use the approved counts/provenance index rather than treating the old draft as the numerical source of truth.
+\item \textbf{Input genome screening total:} the \(\sim\!4\) million input genomes and the old \texttt{GEN} count for positive-corpus genome identifiers are different quantities; document their distinct sources.
+\item \textbf{Multi-label semantics:} distinguish \texttt{MULTI} shard membership, per-record multi-label flags, and true conflicting protein-family labels. An old blanket interpretation conflates them.
+\item \textbf{Source redundancy vs recurrence:} do not equate RefSeq/GenBank-supported twin loci with exact duplicate complete genomes. Do not explain all family-wise record/protein ratios as technical errors.
+\item \textbf{RNA pipeline and pairs:} current RNA annotation outputs and associated counts must be audited against patched/not-yet-deployed changes; do not borrow an all-RT baseline to denominator retron-only \emph{first-copy} placements.
+\item \textbf{Experimental-reference anchors:} investigate cases in which a published RNA was connected to a different nearby RT-like coding sequence. The geometry reference subset must exclude or explicitly flag uncertain anchor assignments and context censoring.
+\item \textbf{Old filters:} downstream/strand/distance/CDS/E-value conditions should not be justified simply because the predicted-data distribution has a strong mode. Quantify known-positive loss and model/clade bias first.
+\item \textbf{Old ``final'' tiers:} T4 recurrence across genome identifiers is not automatic evolutionary independence; document assembly equivalence, strain similarity, and subtype recurrence before claiming independent confirmations.
+\item \textbf{Unique-pair topology:} exact sequence partner counts can change with trimming, ambiguous boundaries, truncated proteins and alternative native loci. Do not assume length variants are always one biological RNA or that each exact pair is functional.
+\end{itemize}
+
+\section{Minimal viable writing and analysis order}
+\label{sec:plan:order}
+\begin{enumerate}
+\item \textbf{Freeze the definitions and source-of-truth counts.} Complete A.1, paired family composition, comparable NCBI/GTDB taxonomic statements, and discovery-tool caveats from the audited handoff.
+\item \textbf{Audit the old QC and RNA figures against current code.} Decide which results warrant a main-text display and which can be collapsed to a table/paragraph. Do not undertake new broad analyses solely to populate every heading.
+\item \textbf{Bring in the existing experimental-reference native-geometry handoff.} Identify evaluable positive subsets, correct RT anchors and assay endpoints. Build C.1--C.2 from this evidence rather than from candidate geometry alone.
+\item \textbf{Specify only the curation decisions that have evidence.} For each rule, capture: problem, quantitative finding, chosen action (flag/merge/exclude), effect on counts and diversity, potential false exclusions, and independent check. Otherwise leave it as \textbf{[TO VERIFY: proposed rule]}.
+\item \textbf{Recompute final resource summaries only after rules are approved.} Report stable units, native-pair alternatives, exact sequence vs cluster representations, and task-specific eligibility. Avoid manufacturing a single universal high-confidence subset.
+\item \textbf{Polish Results prose last.} Each main subsection should follow \emph{question $\rightarrow$ result $\rightarrow$ interpretation $\rightarrow$ implication $\rightarrow$ limitation}. Keep algorithms, command details and full supplementary inventories outside the Results narrative.
+\end{enumerate}
+
+\section{Proposed main-text display budget (not a quota)}
+\begin{tabularx}{\linewidth}{@{}p{0.18\linewidth}p{0.74\linewidth}@{}}
+\toprule
+Priority & Core display \\
+\midrule
+Essential & A: unit/count definition table \\
+Essential & Figure 1: RT-family record share vs exact protein share \\
+Essential & Figure 2: taxonomic concentration with matched denominators \\
+Conditional & Detection-tool provenance figure (if central to interpretation) \\
+Essential & B: technical/biological evidence matrix and RNA evidence coverage \\
+Essential & C: published native-system inventory plus representative genomic diagrams \\
+Essential if filters used & C: reference-retention / threshold-sensitivity summary \\
+Essential after curation & D: final resources, units, confidence, and eligibility summary \\
+\bottomrule
+\end{tabularx}
+
+\noindent\textbf{Final editorial principle.} The chapter does \emph{not} need to prove that every retained RT is an experimentally established retron. It needs to show what the mined population represents; where technical, sampling and annotation uncertainty arise; which evidence supports individual biological claims; what each curation decision actually does; and which resulting representations can responsibly support downstream questions.

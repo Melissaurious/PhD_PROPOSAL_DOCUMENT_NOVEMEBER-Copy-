@@ -1,0 +1,209 @@
+% =====================================================================
+%  Study A — Results skeleton for the deep-learning chapter
+%  Drafted 2026-11-16 from the independent interpretation report.
+%
+%  HOW TO USE THIS FILE
+%  --------------------
+%  This is a SKELETON, not a draft chapter. It carries:
+%    - the section order and the one claim each section must support
+%    - the figure that belongs in each section
+%    - prose only where the number was INDEPENDENTLY VERIFIED
+%    - \needsnum{} wherever a number must come from a receipt
+%
+%  RULE OBSERVED THROUGHOUT: no number appears here unless it was
+%  recomputed from the Gallery B13 matrices AND agreed with the
+%  authoritative value. Everything else is marked, never guessed.
+%  See 13_NUMBER_PRECEDENCE_RULE.md §7 — verify at the moment of writing.
+%
+%  Compare this order against whatever the borg writing session proposes
+%  at its §8. Two independent routes agreeing is worth more than either.
+% =====================================================================
+
+\newcommand{\needsnum}[1]{\textcolor{red}{[NUMBER NEEDED: #1]}}
+\newcommand{\decide}[1]{\textcolor{blue}{[DECISION: #1]}}
+
+\section{Published protein--RNA models on a retron panel}
+
+% ---------------------------------------------------------------------
+\subsection{What these experiments were for}
+% CLAIM: this chapter investigates published methods; it does not search
+% for the best predictor of retron compatibility.
+% SOURCE: R9 (new §I.0).
+% ADDITION NEEDED: R9 separates genomic correspondence, molecular
+% recognition and functional compatibility. It does NOT separate general
+% interaction propensity from pair-specific preference. Every method here
+% was trained for the first and is evaluated on the second. That is the
+% distinction the methods themselves blur, and it belongs here.
+
+\decide{Adopt R9 verbatim, then add the propensity-versus-preference
+paragraph. Five quantities, not three.}
+
+% ---------------------------------------------------------------------
+\subsection{What this panel can test, and where it is powerless}
+% CLAIM: the panel contains no near-neighbour pair, so neither failure
+% nor success could be explained by confusability.
+% FIGURES: B1 (RT identity), B12 (ncRNA similarity and structure).
+
+All fifteen off-diagonal retron RT pairs lie between 27.6\,\% and
+35.9\,\% identity and none reaches 40\,\%; the panel spans six subtypes,
+five clades and three phyla. No model on this panel can be failing through
+near-neighbour confusion, and no model succeeding on it would thereby have
+demonstrated fine-grained discrimination.
+
+Raw ncRNA pairwise identity of 45--55\,\% is nowhere above a
+composition-matched shuffle null: no pair reaches $z=+2$, and two fall
+below it at $z=-2.5$ and $z=-2.0$. Without the null, 50\,\% identity
+between unrelated ncRNAs reads as similarity.
+
+% NOTE: the "entirely within" wording was corrected (C-11). The above is
+% the corrected form.
+
+\needsnum{tier A/B association counts and the within-family power
+statement (13 of 26 at chance)}
+
+% ---------------------------------------------------------------------
+\subsection{Where does each score's variation come from?}
+% CLAIM: one main effect dominates, and which axis dominates is
+% inconsistent — across methods AND within a single method.
+% FIGURE: F6 variance components + Table B7 (labelled).
+
+In nine of the thirteen checkpoint/arm views a single main effect carries
+more than half of the total sum of squares. Which partner dominates is not
+consistent: ZHMolGraph's four arms are ncRNA-dominated twice
+(17.6/74.6/7.8 and 4.8/92.0/3.3), pair-dominated once (26.0/14.4/59.6)
+and RT-dominated once (69.4/24.3/6.3), from a single released bundle.
+
+These are variance shares of the output over this panel. They are not
+learned modality weights, not attention mass, and not causal feature
+importance.
+
+Under an i.i.d.\ Gaussian unstructured-score null the pair share is
+Beta-distributed with mean 71.43\,\% and standard deviation 10.50
+percentage points. Every observed share sits below that reference, so
+these matrices are more main-effect-structured than noise --- a statement
+that requires no diagonal labels at all.
+
+% ---------------------------------------------------------------------
+\subsection{Does the scale the score is read on change the answer?}
+% CLAIM: the output transform alone manufactures pair-specific variance.
+% FIGURE: B9 — PROMOTE TO MAIN TEXT. It licenses every other share.
+
+Applying the sigmoid to an exactly additive logit matrix recovers a
+pair-specific share of 36.6 of the 59.6 probability-scale points reported
+for one ZHMolGraph arm: roughly three-fifths of that panel's apparent pair
+specificity is curvature in the link, not structure in the model.
+
+Ranks within a query are invariant under any monotone transform, so
+Recall@1 and MRR are identical on both scales. Sums across cells are not,
+which is why the assignment comparison is the exception.
+
+% ---------------------------------------------------------------------
+\subsection{Does pair dependence appear in the rankings?}
+% CLAIM: a variance share and a rank statement are different claims, and
+% on this panel they come apart completely.
+% FIGURE: CH2_rank_level_pair_dependence — PROMOTE TO MAIN TEXT.
+
+Of the 225 available comparisons, at most 135 can reverse, and six
+independently random row orderings already produce 112.5 on average
+(s.d.\ 10.3). The informative end of the scale is therefore the low end.
+
+A view with zero preference reversals has one candidate ordering shared by
+all six rows, so its six cognate ranks are a permutation of $1$--$6$ and
+its MRR is exactly $H_6/6 = 0.40833$. CORAL and ProRB both satisfy this.
+CORAL carries an 11.13\,\% pair-specific variance share and zero
+reversals: its pair term moves values without ever changing a preference.
+
+RPIPred W2 sits at the other extreme with 119 reversals --- the 72nd
+percentile of the independent-random-rows reference. Its preferences vary;
+that variation is not distinguishable from rows sharing no preference.
+
+% ---------------------------------------------------------------------
+\subsection{Does any method retrieve the genomic partner?}
+% CLAIM: retrieval does not exceed what an exactly additive matrix gives.
+% FIGURES: CH2_retrieval_vs_additive_baseline; B4 (720-assignment).
+
+For an exactly additive matrix the retrieval metrics are determined:
+$\mathrm{Recall}@1 = 1/n$ and $\mathrm{MRR} = H_n/n$, which for $n=6$ is
+0.16667 and 0.40833. Reporting retrieval without this baseline reports an
+algebraic identity as a result.
+
+Recall@1 is exactly $1/6$ in eight of thirteen views, above it in three
+and below it in two. In seven of thirteen a single ncRNA is top-ranked for
+every RT. MRR exceeds the additive null in six of eighteen matrices ---
+noting that five of those eighteen are monotone re-readings of five
+others and carry identical ranks by construction, so the effective
+denominator for a rank statistic is thirteen.
+
+Across all 720 one-to-one assignments, enumerated rather than sampled, the
+genomic assignment is never the optimum in any view. Its median rank is
+370 against 360.5 for no information, and its best is 8. The thirteen
+ranks are jointly indistinguishable from a uniform distribution
+(Kolmogorov--Smirnov $D = 0.179$, $p = 0.74$) --- stated with the caveat
+that the thirteen views are not independent, and that the test does not
+assume they are.
+
+A position among 720 is a position, never a $p$-value. And because an
+assignment total sums six cells, this rank --- unlike Recall@1 and MRR ---
+is not invariant under a monotone rescaling; each is reported with the
+scale it was computed on.
+
+Restricting to the four best-supported associations does not rescue
+retrieval: mean Recall@1 across the thirteen views is 0.250, exactly
+chance for a $4\times4$ panel.
+
+% ---------------------------------------------------------------------
+\subsection{Is this a property of the method or of the weights released?}
+% CLAIM: the retrieval result rides on the least checkpoint-stable object.
+% FIGURE: CH2_checkpoint_variation_and_rank_stability.
+
+Kendall $\tau$ between fold checkpoints, measured separately on four
+objects: RT main effects $+0.60$ to $+0.87$; ncRNA main effects $+0.07$ to
+$+0.60$; the whole 36-cell ordering $+0.29$ to $+0.63$; the pair residuals
+$+0.02$ to $+0.22$. Folds agree on which RT scores high overall and barely
+on the pair term.
+
+Recall@1 fixes the RT and ranks the candidate ncRNAs, so it depends on the
+ncRNA marginal --- the least stable of the three orderings.
+
+\needsnum{cognate assignment rank span within one family (13--435) and
+lncrnaPI's three siblings (8, 444, 717) --- reported, not independently
+recomputed}
+
+% ---------------------------------------------------------------------
+\subsection{Where in the architecture does a partner effect arise?}
+% CLAIM: for late-fusion methods the pair term is architecturally zero
+% until fusion. Not a defect — that is what late fusion is.
+% FIGURES: CH2_architecture_to_output (cascade);
+%          CH2_positional_partner_dependence.
+% WARNING: never compare a number across those two figures.
+
+\needsnum{the SeqMG-RPI cascade percentages and the three classes of
+zero --- take from 08\_INTERNAL\_REPRESENTATIONS\_REPORT §4}
+
+% SCOPE DISCIPLINE (C-06, C-08, R-02): state only that an output pair
+% share is not recoverable from the representation's. Do not attribute the
+% W1/W2 difference to the classifier head. Do not claim late fusion cannot
+% represent interactions.
+
+% ---------------------------------------------------------------------
+\subsection{What is the model attending to?}
+% CLAIM: attention mass concentrates on padding.
+% FIGURE: CH2_padding_and_attention_audit (new).
+% This subsection does not exist in the current Results and must be created.
+
+\decide{Two padding estimators exist: 70.3--86.2\,\% over all 2804 rows,
+60.3--78.6\,\% over real protein rows. Name which you quote. The lower
+bound is the conservative claim.}
+
+% SCOPE: a finding about the released implementations, not about
+% recognition. Attention is not contact and not causal importance, and no
+% method here was validated against an interface.
+
+% ---------------------------------------------------------------------
+\subsection{The narrowest defensible statement}
+
+\needsnum{sensitivity floor from sr11 --- "the design detects a
+cognate-aligned pair effect of $X$ or larger at 80\,\% power; no view
+exceeds it"}
+
+% The four non-claims from I.14 travel with it unchanged.

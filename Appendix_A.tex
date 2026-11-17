@@ -1,0 +1,84 @@
+
+% Appendix A File
+
+\refstepcounter{chapter}%
+\chapter*{\thechapter \quad Appendix A Title}
+\label{appendixA}
+
+
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\caption{Selected biotechnological applications of retron systems.}
+\label{tab:retron_biotechnological_applications}
+\begin{tabularx}{\textwidth}{
+    >{\raggedright\arraybackslash}p{0.17\textwidth}
+    >{\raggedright\arraybackslash}p{0.20\textwidth}
+    X
+    >{\centering\arraybackslash}p{0.08\textwidth}
+}
+\toprule
+\textbf{Area of Application} &
+\textbf{Application Name} &
+\textbf{Description} &
+\textbf{Ref.} \\
+\midrule
+
+\multirow{2}{*}{%
+    \parbox{0.17\textwidth}{\raggedright\textbf{Precise Genome\\ Engineering}}
+}
+&
+\textbf{CRISPEY}
+(\textit{Cas9-Retron Parallel Editing})
+&
+Couples \textit{in situ} retron-mediated ssDNA production with CRISPR-Cas9 to introduce precise genomic modifications. A chimeric guide RNA incorporates the retron ncRNA into the sgRNA scaffold, physically linking Cas9 targeting with the retron editing template. Following Cas9-mediated double-strand break formation, the retron RT generates msDNA donors that serve as templates for homology-directed repair. This enables \textbf{programmable and parallel introduction of precise genetic variants} and supports pooled genetic perturbation.
+&
+\cite{farzadfard2021, sharon2018}
+\\
+\cline{2-4}
+&
+\textbf{REGES}
+(\textit{Retron-mediated Multiplex Genome Editing System})
+&
+Uses retron RTs to continuously generate ssDNA editing templates for targeted genomic modification. REGES enables \textbf{multiplex genome editing} at multiple genomic loci, with reported efficiencies of approximately \textbf{100\%, 85 $\pm$ 3\%, 69 $\pm$ 14\%, and 25 $\pm$ 14\%} for one-, two-, three-, and four-locus editing, respectively. The system can generate pooled and barcoded variant libraries with degenerate RBS sequences to tune gene expression and can be coupled with mutagenic processes for \textbf{continuous \textit{in vivo} protein evolution}.
+&
+\cite{zhao2022reges}
+\\
+\midrule
+
+\multirow{2}{*}{%
+    \parbox{0.17\textwidth}{\raggedright\textbf{Recording of\\ Molecular Events}}
+}
+&
+\textbf{SCRIBE / HiSCRIBE}
+(\textit{Synthetic Cellular Recorders Integrating Biological Events})
+&
+Converts transient cellular or environmental signals into \textbf{persistent DNA records}. Retrons are placed under inducible promoters and co-expressed with recombination machinery, enabling signal-dependent production and integration of retron-derived ssDNA into defined genomic loci through homologous recombination. Accumulation of DNA-writing events provides a record reflecting the \textbf{magnitude and duration of the input signal}. HiSCRIBE improves recording efficiency through host-genome engineering, achieving \textbf{$>$99\% editing efficiency} and enabling highly efficient, near-universal DNA writing.
+&
+\cite{farzadfard2014scribe, farzadfard2021hiscribe}
+\\
+\cline{2-4}
+&
+\textbf{Retro-Cascorder}
+&
+Uses engineered retron RNA barcodes as molecular ``receipts'' for recording the \textbf{temporal order of gene-expression events}. Retron RTs reverse-transcribe the barcodes into DNA, which is subsequently captured and integrated into CRISPR arrays by the \textbf{Cas1--Cas2 adaptation machinery}. Multiple barcoded retron ncRNAs can be placed under different promoters, allowing distinct transcriptional events to be recorded in the same cell. Sequencing the resulting CRISPR arrays enables reconstruction of the \textbf{order and history of cellular events}.
+&
+\cite{bhattarai2022retrocascorder}
+\\
+\midrule
+
+\textbf{Biosensing and Cellular Control}
+&
+\textbf{QuART}
+&
+Uses retron-mediated reverse transcription to quantitatively measure \textbf{functional mRNA delivery \textit{in vivo}}. Barcoded mRNAs encode a retron RT and its corresponding RNA template; successful cytosolic delivery and translation produce stable cDNA barcodes that serve as a molecular readout of productive intracellular delivery. Demonstrated \textit{in vitro} and in mice, QuART distinguishes \textbf{functional cytosolic delivery from nanoparticle biodistribution} and enables multiplexed evaluation of lipid nanoparticle formulations.
+&
+\cite{wang2025quart}
+\\
+
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,224 @@
+\subsection{Identification of Bacterial Reverse Transcriptases}
+\label{retron_hhms}
+
+The tools presented in Table~\ref{tab:tool_comparison} were selected for demonstrating state-of-the-art performance
+and being widely employed for system annotation and classification in novel
+genomes. Rather than relying on a single method, we ran all three in parallel and
+integrated their outputs. The rationale is not that they interrogate independent sequence evidence --- as discussed at the end of this section, their profile collections share a common provenance --- but that they differ both in the granularity of those collections and in \emph{how they decide what constitutes a system}.
+% The rationale is not that they interrogate independent
+% sequence evidence --- as discussed at the end of this section, their profile
+% databases share a common foundation --- but that they differ in \emph{how they
+% decide what constitutes a system}. 
+
+
+
+PADLOC requires a retron's core genes to be
+present and immediately adjacent; DefenseFinder requires a defined set of mandatory
+components and excludes forbidden ones; MyRT imposes no architectural requirement on retrons, assigning a reverse transcriptase from its own domain content and using the genomic neighbourhood only to refine a class already proposed by the profile search.
+
+% \todo{cross check this last sentence}
+A locus whose effector is divergent,
+displaced or absent therefore fails the architectural criteria of the two
+defence-system callers while remaining detectable at the reverse transcriptase
+level. The three differ on both axes. Their retron profile collections share provenance but not granularity --- a single family-level profile in MyRT against fifteen and sixty-four retron-relevant profiles in DefenseFinder and PADLOC respectively --- and their decision rules differ in stringency. Disagreement between them therefore cannot be attributed to either cause alone; the union is informative because an architectural caller and an RT-level classifier fail on different loci, not because either is independent of the other.
+
+% \todo{cross check this last sentence}
+A locus whose effector is divergent,
+displaced or absent therefore fails the architectural criteria of the two
+defence-system callers while remaining detectable at the reverse transcriptase
+level. The three differ on both axes. Their retron profile collections share provenance but not granularity --- a single family-level profile in MyRT against fifteen and sixty-four retron-relevant profiles in DefenseFinder and PADLOC respectively --- and their decision rules differ in stringency. Disagreement between them therefore cannot be attributed to either cause alone; the union is informative because an architectural caller and an RT-level classifier fail on different loci, not because either is independent of the other.
+
+% \todo{cross check content of the table, i think PADLOC for instance also uses Macsyfinder}
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption[Comparison of the three detection tools]{%
+\textbf{The three detection tools, compared on their retron-relevant content.}
+Counts are for the database versions actually used in this study; earlier and later
+releases of all three differ substantially. The final row is the reason multi-tool
+agreement is interpretable for retrons but not for other RT families.}
+\label{tab:tool_comparison}
+\begin{tabular}{@{}p{0.235\linewidth}p{0.235\linewidth}p{0.235\linewidth}p{0.235\linewidth}@{}}
+\toprule
+ & \textbf{MyRT} & \textbf{DefenseFinder} & \textbf{PADLOC} \\
+\midrule
+Version / database
+ & bundled models
+ & v2.0.1 model set
+ & PADLOC-DB v2.0.0 \\
+\addlinespace
+Purpose
+ & classify \emph{all} bacterial RTs
+ & detect known antiviral defence systems
+ & detect and subtype antiviral defence systems \\
+\addlinespace
+Total HMM profiles
+ & 45
+ & 1{,}198
+ & 5{,}027 \\
+\addlinespace
+Systems / classes defined
+ & 41 RT classes (from 45 profiles)
+ & 556 systems and subtypes
+ & 385 system models \\
+\addlinespace
+Retron models
+ & 1 family profile (RVT-Retrons)
+ & 16 subtypes
+ & 18 system models \\
+\addlinespace
+Retron RT profiles
+ & 1
+ & 15 (\texttt{RT\_Tot\_1}--\texttt{15})
+ & included in the 64 retron profiles \\
+\addlinespace
+Retron accessory profiles
+ & none
+ & 24
+ & 64 retron profiles in total \\
+\addlinespace
+ncRNA (msr--msd) models
+ & none
+ & none
+ & 21 covariance models \\
+\addlinespace
+Architecture rule
+ & domain co-occurrence frequencies in the neighbourhood
+ & mandatory / accessory / forbidden components
+ & core / secondary / neutral / prohibited genes \\
+\addlinespace
+Neighbourhood span
+ & $\pm$4 genes, $\le$2{,}000\,bp intergenic
+ & MacSyFinder clustering rules
+ & \texttt{maximum\_separation:\ 1} in the retron models \\
+\addlinespace
+Ambiguity handling
+ & phylogenetic placement (pplacer) when classes score within $10^{5}$ in $E$-value
+ & system rejected if mandatory genes absent
+ & cluster rejected below the minimum core/total thresholds \\
+\addlinespace
+Reported performance
+ & 90--100\% accuracy
+ & up to 99.4\% sensitivity, 99.97\% specificity
+ & $<$1\% false positives, $>$97\% recall \\
+\midrule
+\textbf{Output retained here}
+ & \textbf{all RVT families}
+ & \textbf{retron systems only}
+ & \textbf{retron systems only} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{wrapfigure}{l}{0.25\textwidth}
+  \includegraphics[width=\linewidth]{myrt_logo.png}
+\end{wrapfigure}
+
+
+\textbf{MyRT} \cite{sharifi2022} was described by its authors as the first pipeline for the prediction of bacterial reverse transcriptases (RTs) together with their classes, going beyond detection to assign each RT to one of 41 classes. It is built on 45 class-specific HMMs derived from 1{,}988 non-redundant \texttt{RV\_T1} domain sequences; the 45 profiles collapse to
+41 reported classes because the five CRISPR subclass profiles (G1--G5) and the two
+Group~II intron profiles (GII-I, GII-II) are reduced to a single CRISPR and a single
+GII class respectively, and a CRISPR-like class is added by the neighbourhood rule
+described below. Detection proceeds in two stages: an initial fast scan flags
+candidate RTs using a combined HMM model ($E$-value $<10^{-4}$), after which a domain-validation step searches candidates against \texttt{cdd-pfamA.hmm}, a combined library of 59{,}083 CDD and Pfam-A domains, and discards candidates lacking a genuine RT-related domain (\texttt{RV\_T1}, \texttt{group\_II\_RT\_mat}, \texttt{RT\_G2\_intron} and related).
+
+A class is assigned directly when only one class is hit, or when the second-best hit's $E$-value is at least $10^{5}$-fold higher than the best. Otherwise, the top three hits are retained and the protein is placed on a reference RT tree with \texttt{pplacer}; the placed class is accepted only if it is among those three hits, and all candidate classes are reported if it is not. Finally, MyRT examines the genomic neighbourhood of each RT (up to two genes upstream and two downstream, four neighbours in total, within a 2{,}000,bp intergenic distance, also
+searched against the CDD/Pfam-A library) to refine classifications --- for instance,
+reassigning RVT-CRISPR to RVT-CRISPR-like when no nearby \emph{cas} genes are
+detected --- based on domain co-occurrence frequencies rather than a fixed
+mandatory/accessory/forbidden architecture. Reported accuracy varies by test set: 93\% on an independent collection of CRISPR-associated RTs, 90\% on RTs from Zimmerly and Wu, and 100\% on a set of 16 experimentally validated retron RTs, eleven of which shared less than 61\% identity with the training data. Only the last is retron-specific, and its small size should be borne in mind.
+
+The profile database used here contains 45 class-specific HMMs covering all
+bacterial RT types: 2 Group~II intron profiles (GII-I, GII-II), 5 CRISPR-Cas
+profiles (G1--G5), 1 DGR profile, 1 retron profile, 7 abortive-infection profiles
+(AbiA, AbiK, AbiP2), four G2L variants, and 29 uncharacterised groups (UG1--UG28
+plus UG28b). Specifically, for retrons the database contains a \emph{single} HMM
+profile (RVT-Retrons), built from 91 retron RT sequences spanning 191 match states of the \texttt{RVT\_1} domain (the \texttt{NSEQ} and \texttt{LENG} fields of the \texttt{RVT-Retrons} model) curated from multiple sources, principally the RT collections of Toro and Nisa-Martínez (2014) and Toro \emph{et al.} (2019) and systematically validated through phylogenetic
+analysis. Retron resolution in MyRT is therefore presence/absence at the family
+level; subtype assignment comes from the two defence-system callers.
+
+
+\begin{wrapfigure}{l}{0.25\textwidth}
+  \includegraphics[width=\linewidth]{defense_finder_logo.png}
+\end{wrapfigure}
+
+\textbf{DefenseFinder} \cite{tesson2024}is a comprehensive detection platform designed to identify
+known antiviral systems in prokaryotic genomes with high sensitivity and
+specificity. Built upon the MacSyFinder~v2 framework for complex macromolecular
+systems, the tool employs a two-step strategy: it first uses profile HMMs to
+identify potential defence-associated proteins, and then applies system-specific
+decision rules to evaluate their genetic architecture. To minimise false positives,
+these rules categorise detected proteins into mandatory components required for
+function, accessory components that may be present, or forbidden components that are
+strictly excluded from the system structure. This architectural validation ensures that proteins are not evaluated in isolation. Across the systems benchmarked by the authors, sensitivity ranged from 97.4\% (DISARM) to 99.4\% (Septu) and specificity from 96.7\% (Septu) to 99.97\% (Thoeris); no retron-specific benchmark was reported, and these figures refer to the v1 model set rather than the one used here.
+
+
+The model set used here is \texttt{defense-finder-models} v2.0.1, run with \texttt{defense-finder} v\emph{[fill in]}. Counting one entry per model definition file, it defines 556 systems and subtypes, supported by 1{,}198 HMM profiles with curated gathering thresholds. Specifically, for retrons the database defines 16 subtypes (I\_A, I\_B, I\_C, II,
+III, IV, V, VI, VII\_1, VII\_2, VIII, IX, X, XI, XII, XIII), supported by 15 HMM
+profiles for reverse transcriptase variants (\texttt{Retron\_\_RT\_Tot\_1} through
+\texttt{\_15}) and a further 24 profiles for subtype-specific accessory genes. Each
+subtype is governed by strict co-occurrence rules that dictate the exact combination
+of mandatory genes required --- such as the NDT and RT\_Tot pairing in Retron\_II ---
+while systematically excluding forbidden genetic arrangements, so that system
+boundaries follow the foundational literature: Mestre \emph{et al.} (2020) [Ref.~9]
+and Millman \emph{et al.} [Ref.~1]. The same model set additionally defines
+anti-retron systems (\emph{rad}, \emph{racc}), which are distinct from retrons and
+were not counted as such.
+
+\begin{wrapfigure}{l}{0.25\textwidth}
+  \includegraphics[width=\linewidth]{padloc-logo.png}
+\end{wrapfigure}
+
+
+The model set used here is \texttt{defense-finder-models} v2.0.1, run with \texttt{defense-finder} v\emph{[fill in]}. Counting one entry per model definition file, it defines 556 systems and subtypes, supported by 1{,}198 HMM profiles with curated gathering thresholds. Specifically, for retrons the database defines 16 subtypes (I\_A, I\_B, I\_C, II,
+III, IV, V, VI, VII\_1, VII\_2, VIII, IX, X, XI, XII, XIII), supported by 15 HMM
+profiles for reverse transcriptase variants (\texttt{Retron\_\_RT\_Tot\_1} through
+\texttt{\_15}) and a further 24 profiles for subtype-specific accessory genes. Each
+subtype is governed by strict co-occurrence rules that dictate the exact combination
+of mandatory genes required --- such as the NDT and RT\_Tot pairing in Retron\_II ---
+while systematically excluding forbidden genetic arrangements, so that system
+boundaries follow the foundational literature: Mestre \emph{et al.} (2020) [Ref.~9]
+and Millman \emph{et al.} [Ref.~1]. The same model set additionally defines
+anti-retron systems (\emph{rad}, \emph{racc}), which are distinct from retrons and
+were not counted as such.
+
+\begin{wrapfigure}{l}{0.25\textwidth}
+  \includegraphics[width=\linewidth]{padloc-logo.png}
+\end{wrapfigure}
+
+
+The database used here (PADLOC-DB v2.0.0) contains 5{,}027 HMM profiles, 21 covariance models and 385 classifications. For retrons it defines 18 system models (Types I-A, I-B, I-C, II-A,
+III-A, IV, V, VI, VII-A1, VII-A2, VIII, IX, X, XI, XII, XIII, Ec107-like and an
+outgroup), supported by 64 HMM profiles targeting reverse transcriptases and effector
+proteins, alongside 21 Infernal covariance models (CMs) for non-coding RNA detection
+and phylogenetic classification across RT clades. The retron models are strict: they
+set \texttt{maximum\_separation:\ 1}, meaning core genes must be immediate neighbours,
+and they require all core genes to be present --- for example \texttt{retron\_II-A}
+requires the RT together with the NDT effector, and \texttt{retron\_I-A} requires the
+RT together with an ATPase and an HNH nuclease. The msr--msd non-coding RNA is
+declared a \emph{secondary} gene throughout, so it strengthens a call but is never
+required for one.
+
+The command-line version of PADLOC does not run Infernal itself; pre-computed ncRNA data must be supplied through \texttt{--ncrna}, and how this was done is described in Section~\ref{sec:ncrna-search}.
+\\
+
+While each tool employs unique synteny criteria and profile-building strategies,
+their content is not independent. MyRT's non-DGR, non-CRISPR profiles, retrons included, were built from RT collections assembled by Toro and colleagues; DefenseFinder's retron subtypes follow Mestre \emph{et al.} (2020) and Millman \emph{et al.} (2020); and PADLOC-DB v2.0.0 imports HMMs directly from DefenseFinder for several system families, while the PADLOC retron models were developed with Mestre and Toro as co-authors. This shared
+foundation is both a strength and a limitation: it ensures consistency where the
+tools agree, but offers no independent arbiter when they disagree. Distinguishing
+true positives from algorithmic artefacts therefore remains an open challenge that
+ultimately demands orthogonal experimental confirmation.
+
+Calls from the three tools were reconciled into a single analytical unit. Reverse
+transcriptase predictions falling within 100\,bp of one another on the same contig
+were merged into one \emph{RT system}, retaining every tool's family and subtype
+label rather than overwriting them, and a $\pm$10\,kb window was extracted around
+each system so that coding genes, intergenic regions and detected non-coding RNAs
+could be examined together. 
+\todo{create table summary of parameters used}
+Table~\ref{tab:reproducibility} records the parameters
+and decision rules that are not recoverable from the tools' own defaults and that
+would therefore have to be specified to reproduce this analysis.
+

@@ -1,0 +1,157 @@
+% Condensed main section with methodology and system-type tables in main text.
+% Maintains source table content, labels, and classification assignments.
+% Uses \cite exclusively, no \citet or \citep.
+% The unfinished tab:clade-coverage is not included; retain in draft only until filled.
+% Requires booktabs, tabularx, threeparttable, and float for [H].
+
+\section{Current Retron Classification}
+\label{sec:current-classification}
+
+The sequence resources underlying the widely used retron classification originated in broader surveys of prokaryotic reverse transcriptases (RTs), rather than in a dedicated catalogue of complete retron systems. Following an earlier survey of bacterial RT diversity \cite{toro2014}, Toro et al. \cite{toro2019} assembled 198{,}760 candidate RT sequences from public genomic resources and previous collections. Analysis of the conserved RT0--RT7 region, followed by clustering at 85\,\% sequence identity, yielded 9{,}141 representative RT sequences encompassing group II introns, retrons, diversity-generating retroelements and other RT lineages. Importantly, these counts refer to representative \emph{protein sequences}, not independently validated retron loci or complete systems. Of this collection, 1{,}912 sequences were assigned to the retron/retron-like group and subsequently formed the basis of the classification developed by Mestre et al. \cite{mestre2020}.
+
+To establish a systematic framework for retron diversity, Mestre et al. \cite{mestre2020} supplemented these 1{,}912 sequences with 16 RTs from experimentally characterised retrons, producing a dataset of 1{,}928 RT sequences. A maximum-likelihood phylogeny of the conserved RT0--RT7 region resolved \textbf{11 well-supported retron RT clades}, of which only six contained a previously experimentally characterised representative. The resulting phylogeny provided a common evolutionary framework for investigating the other components found at retron loci (Figure~\ref{fig:mestre-tree}A).
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{MESTRE_tree_and_retron_operons.png}
+    \caption[Evolutionary and structural diversity of retron systems]{Evolutionary and structural diversity of retron systems. (A) Phylogeny of retron/retron-like RTs organised into eleven clades, with experimentally characterised representatives indicated. (B) Genomic architectures of the thirteen retron system types and their variants, defined by associated proteins or RT-fused domains. The comparison illustrates that RT phylogenetic clades and system types represent distinct classification levels. Composite adapted from Figures 2A and 5 in \cite{mestre2020}, licensed under CC BY-NC 4.0.}
+    \label{fig:mestre-tree}
+\end{figure}
+
+The authors first examined the non-coding RNA (ncRNA) component, whose \textit{msr} and \textit{msd} regions encode the RNA template and primer involved in multicopy single-stranded DNA (msDNA) synthesis. By searching RT genomic neighbourhoods with covariance models and comparative RNA secondary-structure analyses, they recovered characteristic \textit{msr}--\textit{msd} consensus structures in eight of the eleven RT clades. Several clades contained more than one RNA structural family, whereas no significant canonical consensus was recovered for clades 4--6 \cite{mestre2020}. As noted by the authors, failure to recover a recognisable structure does not establish that an ncRNA component is absent. This analysis therefore expanded the RNA evidence associated with retron-like RTs without resolving every predicted locus.
+
+To identify proteins associated with retron RTs, Mestre et al. \cite{mestre2020} analysed open reading frames within $\pm$30\,kb of the 9{,}141 representative RTs, testing for non-random phylogenetic associations while controlling for relationships attributable to closely related RTs. Filtering reduced 131 candidate protein subclusters to 71 for subsequent annotation. Together with domains fused to RTs, these findings supported a tripartite retron architecture: an \textit{msr}--\textit{msd} ncRNA, an RT, and an associated protein or RT-fused domain. The methods and criteria are summarised in Table~\ref{tab:mestre-methodology}.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{threeparttable}
+\caption[Methodological framework of Rodríguez Mestre et al.]{Methodological framework used by Mestre et al.
+\cite{mestre2020} to establish the current retron classification. Tool versions and parameters
+are reported only where explicitly stated by the authors, and are \textit{n.s.}\ (``not stated''
+in the source) unless given. Methodological details are retained here for reference.}
+\label{tab:mestre-methodology}
+\begin{tabularx}{\textwidth}{
+    >{\raggedright\arraybackslash}p{0.13\textwidth}
+    >{\raggedright\arraybackslash}p{0.27\textwidth}
+    >{\raggedright\arraybackslash}p{0.27\textwidth}
+    >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Analysis} & \textbf{Methods and tools} & \textbf{Key parameters and criteria} &
+\textbf{Main result} \\
+\midrule
+ 
+\textbf{(a) RT phylogeny} &
+Alignment of the conserved RT0--RT7 regions (MAFFT, mode \textit{n.s.}\ for this analysis), model
+selection with ModelFinder, maximum-likelihood inference with IQ-TREE v1.6.12.\tnote{a} &
+1{,}912 retron/retron-like RTs plus 16 experimentally validated retrons (1{,}928 tips). LG+F+R10
+(lowest BIC of 546 models). Support from 1{,}000 UFBoot and 1{,}000 SH-aLRT replicates; nodes
+deemed well supported when both exceed 85\,\%. No alignment trimming reported. &
+\textbf{11 well-supported clades}, with the 16 validated retrons distributed across 6 of them.
+Clade delimitation followed from node support rather than an explicit algorithmic rule. \\
+\addlinespace
+ 
+\textbf{(b) ncRNA (\textit{msr}--\textit{msd})} &
+A seeded route used CMfinder v0.4.1 on validated transcripts to build covariance models
+(Infernal), searched around the RT loci. Where seeds were unavailable, candidates were identified
+by manual secondary-structure inspection (RNAfold), aligned with MAFFT Q-INS-i, and iteratively
+refined. Structural signal was tested with R-scape. &
+Search radius around the RT \textit{n.s.} In the unseeded route, the stopping criterion for
+iterative refinement was \textit{n.s.}, and R-scape statistical power was not reported. The a1/a2
+hybridisation region was trimmed during alignment. &
+Confident consensus structures for \textbf{8 of the 11 RT clades}; none for clades 4--6; types
+VIII and XI lack a recognisable canonical ncRNA module. Per-clade detail in
+Table~\ref{tab:clade-coverage}. \\
+\addlinespace
+ 
+\textbf{(c) Third component} &
+ORFs flanking each RT were clustered with MMseqs2 (connected-component clustering followed by
+iterative cascaded profile searches to convergence) and tested for non-random association across
+the RT phylogeny using the custom \textit{phyvalue} statistic. Surviving associations were
+manually curated and reannotated with MAFFT and HMMER, then functionally characterised by
+remote-homology and structure-based prediction.\tnote{b} &
+ORFs of 30--3{,}000\,aa within $\pm$30\,kb of each RT; 62{,}277 clusters (5{,}413 with $>$5
+members). \textit{phyvalue}: bandwidth 50, step 1, cutoff $=$ mean $+$ 4\,SD over 10{,}000
+permutations, ratio $\geq$\,2; clusters split at runs of $>$10 sub-threshold positions. A further
+filter required $<$60\,\% RT identity between associated systems. Positive controls: Cas2 at
+CRISPR-associated RTs, Avd at DGRs. Negative control: group II introns, which passed the
+\textit{phyvalue} filter at 94.56\,\% and were then eliminated by the identity filter. Number of
+subclusters removed during manual curation \textit{n.s.} &
+Candidates reduced from \textbf{131} to \textbf{71 associated protein subclusters}, supporting the
+definition of \textbf{13 retron system types} (with subtypes and variants). Associated components
+are not confined to single RT clades, indicating substantial modularity. \\
+\addlinespace
+ 
+\textbf{(d) Co-evolution} &
+Independent phylogenies for the RT, ncRNA and associated protein (MAFFT FFT-NS-i or Q-INS-i;
+IQ-TREE) compared by cophenetic-distance correlation (R 3.6, \texttt{dendextend}). Host
+evolutionary history represented by a 16S rRNA phylogeny (SILVA). &
+Restricted to types with $\geq$\,20 representatives; IQ-TREE under default settings with 1{,}000
+bootstrap replicates. No null model, confidence interval or significance estimate reported for the
+correlations. &
+RT--protein correlations generally strong, RT--ncRNA strong but somewhat weaker, correlation with
+the host 16S phylogeny generally weak or absent --- type XIII the exception
+($\approx$\,0.78). The authors interpret this as \textit{suggesting} coordinated evolution of the
+components beyond shared host ancestry. \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[a] FastTree (WAG, 20 rate categories) was the default for the study's exploratory trees; the
+RT phylogeny of (a) and the co-evolution trees of (d) were built with IQ-TREE.
+\item[b] HHpred and HHblits with InterPro, Pfam and SMART for remote homology and domains;
+RaptorX, Phyre2, I-TASSER and trRosetta for structure modelling; DALI and PDBeFold for fold
+matching.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+On the basis of the identity of this third component, Mestre et al. \cite{mestre2020} organised retron systems into \textbf{13 types}, several with subtypes or variants (Figure~\ref{fig:mestre-tree}B; Table~\ref{tab:retron-types}). This system-level classification is distinct from the eleven RT clades: the clades are defined by RT sequence relationships, whereas system types reflect the associated protein or fused effector domain. Consequently, a single RT clade may contain different system types. For example, the related \textit{msr}--\textit{msd}--RT cassettes of types I-A and II-A1 are associated with ATPase- and nucleoside deoxyribosyltransferase-like proteins, respectively. Conversely, predicted phosphoribosyltransferase-like components occur with RTs from several distinct clades. These patterns led the authors to propose a modular organisation in which an ncRNA--RT core can be paired with different associated proteins \cite{mestre2020}.
+
+\begin{table}[H]
+\centering
+\caption[Classification of retron systems]{Classification of retron systems after
+\cite{mestre2020}. Types are defined by the identity of the third component, which is either a
+separate open reading frame or a domain fused to the RT C-terminus. The fifteen rows correspond to
+thirteen types, since I-B, I-C, II-A, III-A and VII-A comprise subtypes of a single type. Clade
+numbers refer to the eleven-clade RT phylogeny. A dash indicates a type with no experimentally
+characterised representative at the time of publication.}
+\label{tab:retron-types}
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.09\textwidth}
+                  >{\raggedright\arraybackslash}p{0.08\textwidth}
+                  >{\raggedright\arraybackslash}p{0.44\textwidth}
+                  >{\raggedright\arraybackslash}p{0.29\textwidth}@{}}
+\toprule
+Type & RT clade & Third component & Validated representatives \\
+\midrule
+I-A & 1 & ABC ATPase (Walker A/B, P-loop NTPase) with HNH endonuclease & Eco7 (Ec78), Eco4 (Ec83),
+Vpa1 (Vp96), Vch1 (Vc95) \\
+I-B1, I-B2 & 1, 3 & ABC ATPase with TOPRIM domain & --- \\
+I-C1--C3 & 8 & TOPRIM domain fused to the RT C-terminus & Eco2 (Ec67) \\
+II-A1--A3 & 1, 1, 9 & Nucleoside deoxyribosyltransferase-like (NDT) with C-terminal DNA-binding
+domain & Sen2 (St85), Vch2 (Vc81), Eco3 (Ec73), Eco1 (Ec86), Vch3 (Vc137) \\
+III-A1--A5 & 2, 5, 6, 9 & Phosphoribosyltransferase-like (PRTase), alone or with a winged-helix
+auxiliary protein & --- \\
+IV & 3 & Integral membrane protein (signal peptide, two TM helices) & Eco6 (Ec48) \\
+V & 3 & Cold-shock DNA-binding domain protein & Sen1 (Se72) \\
+VI & 3 & Cro/C1-type HTH protein with accessory proteins of epsilon-antitoxin-like fold & --- \\
+VII-A1, VII-A2 & 4 & DUF3800, fused or free; structurally RNase H2-like & --- \\
+VIII & 4 & Putative serine esterase (DUF626) & --- \\
+IX & 7 & HEPN domain protein with winged-helix DNA-binding partner & --- \\
+X & 7 & IHF-like DNA-binding domain with C-terminal VHL-like domain & --- \\
+XI & 8 & Trypsin-like serine protease fused to the RT C-terminus & --- \\
+XII & 8 & TIR-2 domain fused to the RT C-terminus & --- \\
+XIII & 10 & SWIM Zn-finger protein with transposase-like DEDE motif, preceded by HEAT/ARM-repeat
+proteins & Nex2 (Ne144), Mxa1 (Mx162), Mxa2 (Mx65), Sau1 (Sa163) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To evaluate whether these components share an evolutionary history, the authors compared phylogenetic distance patterns for RTs, ncRNAs and associated proteins, using host 16S rRNA phylogenies as a reference. The correlations among retron components, generally stronger than those with host phylogeny, were interpreted as evidence consistent with their coordinated evolution \cite{mestre2020}. Experimental studies published in the same period further established anti-phage defence activity for selected retron systems and the importance of their additional protein components \cite{gao2020,millman2020}.
+
+
+The eleven-clade phylogeny and thirteen-type system classification established by Mestre et al. \cite{mestre2020} provide the reference annotations used in the retron discovery and curation work presented in this thesis. The procedures used to identify candidate systems at scale, and the assessment of their resulting coverage and reliability, are addressed in the following sections.

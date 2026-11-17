@@ -1,0 +1,804 @@
+\chapter{MINERVA}
+\label{chapter7}
+\thispagestyle{empty}
+
+% MINERVA_CHAPTER.tex
+% Scientific integration draft, 2026-11-15.
+% Intended for \input{MINERVA_CHAPTER} within an existing thesis.
+% No \documentclass, \begin{document}, or package loading is included.
+% Requires graphicx for optional staged figures and array for ragged-right table columns.
+% The three figure slots compile as explanatory placeholders until their
+% original image files are placed under minerva_figures/ beside the main .tex file
+% (or the paths are edited to match the thesis graphics directory).
+% Replace the marked database-section cross-reference and provisional
+% author-year citations with the actual thesis labels and bibliography keys.
+% Underlying evidence: MINERVA_CHAPTER_ASSEMBLY_v0.md, with R1--R3 v2 and R4--R10 rev3;
+% R1_R3_REVISION_NOTE_v2.md and THESIS_ERRATA_NOTE_REV3.md govern corrections.
+%
+% The following helper only handles absent image assets; it does not claim
+% that a figure was generated or that an original SVG was attached.
+\providecommand{\minervafigure}[3]{%
+  \begin{figure}[tbp]
+  \centering
+  \IfFileExists{#1}{\includegraphics[width=0.94\linewidth]{#1}}{%
+    \fbox{\begin{minipage}{0.84\linewidth}\small
+    \textbf{Original scientific figure to be staged for final integration.}\\[0.3em]
+    \texttt{\detokenize{#1}}\\[0.3em]
+    The source SVG is identified in the companion figure inventory.
+    No substitute illustration has been generated.
+    \end{minipage}}%
+  }
+  \caption{#2}\label{#3}
+  \end{figure}
+}
+
+\section{Minerva-assisted discovery and characterization of candidate retron-associated ncRNAs}
+\label{sec:minerva}
+
+\subsection{Motivation and objectives}
+\label{subsec:minerva-introduction}
+
+As described in the preceding chapter on the retron database
+% TODO: replace the printed cross-reference with the established thesis label:
+(Section~X), a substantial fraction of identified retron reverse transcriptases (RTs)
+lack an annotated associated noncoding RNA (ncRNA). This may reflect the divergence
+of retron-associated RNA sequences, incomplete representation of their diversity
+in available covariance models (CMs), or limitations of how those models were
+applied to the genomic data. The absence of an annotation is therefore not
+necessarily evidence that an RT lacks an associated RNA. Rather than repeating
+the database construction or retron biology here, this section examines whether
+additional potential RNA elements can be recovered in the genomic neighbourhoods
+of these RTs and what supporting evidence can be obtained for them.
+
+We investigated \emph{Minerva}, a pretrained prokaryotic genome language model
+that permits RNA base-pairing signals to be extracted from genomic sequence
+(Li, Brixi et al., 2026).
+% Citation to integrate: DOI 10.64898/2026.09.22.753630; key unresolved in source files. Unlike a
+family-specific CM search, this signal does not require a known RNA family or a
+multiple alignment of homologues of the region being examined. This suggested a
+possible use as a \emph{localization and prioritization method}: identify portions
+of RT-adjacent genomic sequence that may contain structured RNA and then examine
+them using established RNA analysis tools. The goal was to test a complementary
+approach, not to assume that a model-based structural prediction establishes an
+ncRNA annotation.
+
+The investigation addressed three related questions. First, can Minerva
+prioritize regions containing previously annotated or independently detectable
+retron-associated ncRNAs, and does it provide useful information beyond
+simple positional and folding-based approaches? Second, do the candidate regions
+contain homologous sequences that recur at conserved positions near related RTs,
+particularly when the available retron CMs do not detect them? Third, does
+comparative sequence analysis support the secondary structures proposed for
+these candidates? A separate, limited analysis asked whether Minerva improves
+recovery of nucleotide-level pairing in known retron RNA annotations. These
+questions concern localization, genomic association, and RNA structural evidence;
+none by itself measures RT--RNA recognition or RT-dependent DNA synthesis.
+
+\section{Computational approach}
+\label{sec:minerva-methods}
+
+\subsection{RT-centred genomic sequences and Minerva-based nomination}
+\label{subsec:minerva-method-nomination}
+
+We used the frozen, released \texttt{gbrixi/minerva-mlm} checkpoint with
+\texttt{minerva-dna} version 0.2.2 and no retron-specific fine-tuning. The model
+is a bidirectional masked-language model trained on prokaryotic sequence with a
+mixed nucleotide and amino-acid representation. Its published interaction-head
+approach uses a lightweight regression over symmetrized attention maps to
+estimate nucleotide--nucleotide base-pairing signals. For this study, we used
+the two-layer base-pairing interaction head, with symmetrization enabled and
+average product correction disabled. The latter settings were fixed across the
+primary analyses rather than selected per locus. The model's output is a
+prediction about possible pairs of nucleotide positions in the supplied input;
+it is not an RNA transcript call or an RT--RNA interaction score.
+
+For each locus, the analysed interval comprised 2,000 base pairs upstream of
+the annotated RT start plus 50 nucleotides into the RT coding region, oriented
+relative to the RT. Minus-strand loci were reverse-complemented. The 50-nt
+extension was introduced because independent CM alignments were found to cross
+the RT start boundary (Section~\ref{subsec:minerva-result-cm}); it was then
+applied uniformly. A minimum of 200 upstream bases was required. The input
+construction retained nucleotide tokens in the search region, rather than
+translating potentially overlapping RNA sequence as protein, and used verified
+token-to-genome maps to recover genomic coordinates. Inputs that could not be
+processed under the fixed context and sequence-quality rules were excluded and
+recorded, rather than truncated or silently modified.
+
+Each eligible interval was tiled into 150-nt windows at a 25-nt step. For each
+window, the base-pairing head was converted to called pairs with a pairing
+threshold of 0.6 and a minimum separation of three positions. We scored a
+window by the number of called base-paired positions per nucleotide. The
+highest-scoring 10\% of windows at each locus, with a minimum of three, were
+merged where overlapping and rescored as candidate intervals. No absolute
+score threshold was imposed: every locus with a successful inference therefore
+produced at least one candidate. An interval boundary is a consequence of this
+windowing and merge rule, \emph{not} a measured RNA end. All candidates and
+continuous scores were retained for later analysis.
+
+The early evaluation used annotated loci and a 90-locus discovery arm. Further
+screens included a broad 500-locus cohort selected for RT diversity and
+family-aware cohorts of 64, 672, and 1,273 successfully processed loci.
+The cohorts were successive and partly overlapping, and their results are not
+treated as independent replicates. In the largest screen, 1,275 genomic
+contexts were verified and searched with CMs, whereas 1,273 completed Minerva
+inference. Those two denominators are maintained throughout.
+
+\subsection{Independent RNA searches and controls}
+\label{subsec:minerva-method-controls}
+
+To evaluate nominated regions without using Minerva's scores as the reference,
+we searched the underlying genomic sequences with Infernal and the project's
+21 curated retron ncRNA CMs. These searches were independent of candidate
+ranking. They also differed from the original local annotation procedure:
+that procedure searched previously extracted ncRNA sequences rather than the
+complete RT-adjacent genomic intervals. CM hits were evaluated using their
+alignment positions and E-values normalized to a common 5.7-Mb search space.
+A candidate was considered CM-supported only if a CM alignment overlapped its
+interval, with E-value $\leq 0.01$; a stringent threshold of $10^{-5}$ was
+tracked separately. A CM match identifies similarity to a modelled RNA family;
+its endpoints do not establish the ends of a transcript.
+
+The localization tests included annotated RNA regions compared against
+length-matched intergenic windows from the same locus, a uniform-placement
+comparison for the capture of CM hits, and a small positional-baseline series
+in which windows were ranked by their proximity to the RT. The same-locus
+controls were not nucleotide-composition matched. A broader background
+comparison used 1,500 non-retron coding-sequence anchors sampled from the same
+500 genomic records as the retron comparison cohort. They were matched on
+strand, GC-content band, coding-density band, anchor-length band and upstream
+sequence availability. All 1,500 underwent CM search and 1,498 completed
+Minerva inference. Background candidate frequencies are not interpreted as
+false-positive rates because unannotated structured RNAs may occur at the
+background loci.
+
+Candidate folding was assessed independently with ViennaRNA RNAfold and
+minimum-free-energy (MFE) z-scores against dinucleotide-preserving sequence
+shuffles. An exploratory structure-first nomination method scored the same
+150-nt windows by folding z-score and used the same top-decile merging rule.
+One comparison measured recovery of 20 CM-selected references at a candidate
+budget fixed to Minerva's output at each locus; a separate comparison measured
+nomination volume on 40 background loci at each generator's own operating
+point. These two experiments were not pooled.
+
+\subsection{RT-homology-guided genomic and RNA sequence comparisons}
+\label{subsec:minerva-method-families}
+
+To test whether nominated intervals were conserved in the genomic context of
+related RTs, we sampled loci by RT protein sequence relatedness rather than by
+the original subtype labels alone. The primary family-aware strategy recruited
+homologues spanning approximately 40--70\% RT amino-acid identity, with
+stratification by identity band and genus so that repeated identical genomes
+did not dominate the sample. Unique upstream sequences and distinct genomic
+contexts were tracked explicitly. RT sequence neighbourhoods may cross
+DefenseFinder subtype assignments and were not equated with those labels.
+
+For each nominated sequence, we used nucleotide homology searches against the
+RT-oriented upstream intervals of recruited loci. A member was accepted at
+at least 70\% nucleotide identity over at least 50\% of the candidate length,
+and was classified as \emph{in position} if it also occurred within the
+declared positional envelope relative to the RT. A same-length region mirrored
+to the downstream side of the RT in the same genomic record was searched as a
+position control. This control provides a comparison within the genomic
+context, but does not exactly match the local sequence composition or exclude
+all possible repeated elements. Detection anywhere and detection at a
+conserved position were recorded separately.
+
+Because candidates from the same set of RT loci may represent different RNA
+sequences, recurrence-defined groups were not accepted as RNA families without
+a direct homology comparison. Candidate RNA intervals were clustered with
+all-against-all \texttt{blastn} at $\geq 70\%$ identity across $\geq 50\%$ of
+the shorter sequence; families from different cohorts were subsequently
+reconciled using member sequences, not only representatives. The resulting
+catalogue uses versioned entity identifiers, \texttt{RCF-v1.0-NNN}, and
+retains alternative labels and uncertain merge links. These are
+\emph{threshold-defined sequence-family entities}: the clustering threshold
+does not establish that every entity is evolutionarily unrelated to every
+other one.
+
+\subsection{Comparative RNA structures and a bounded architecture test}
+\label{subsec:minerva-method-structure}
+
+Representative candidate RNA families were assessed through two comparative
+alignment strategies: a sequence-only alignment with MAFFT followed by
+RNAalifold, and a structure-aware alignment with mLocARNA using the
+corresponding workflow parameters adopted from the published SPIRE
+comparative-RNA analysis (Toro, 2026).
+% Citation to integrate: Toro 2026, SPIRE; bibliography key unresolved in sources.
+Covariation was evaluated with R-scape 2.0.4.a. We distinguished evidence for
+an entire proposed consensus structure, significance of individual nucleotide
+pairs, and significance obtained by aggregating evidence across a proposed
+helix. These are different inferential targets and can give different answers
+for the same alignment.
+
+The original whole-structure corroboration rule required approximately
+2--3 expected covarying pairs together with an observed-to-expected ratio
+above 1.1. We report that pre-existing rule without recalibrating it, while
+noting that it can reject known RNA folds. For local structure, native R-scape
+helix aggregation was evaluated with its default helix-level threshold
+($E_{\mathrm{helix}}\leq 0.05$), with Lancaster as the primary aggregate and
+other implemented aggregations as sensitivities. Agreement between two
+aligners was required over the \emph{same representative-sequence region} for
+our most conservative helix-level interpretation. R-scape's phylogeny-aware
+null alignments were used to measure the frequency of helix-level calls under
+a null with no genuine structural covariation. A missing or low-power result
+was not classified as evidence for the absence of RNA structure.
+
+Finally, a separate reference-based test compared Minerva, RNAfold, a
+fixed-register complementarity procedure and a geometry-only constant on
+13 hash-verified, annotated retron RNA loci. The target was the projected
+CM-consensus terminal helix, with supporting covariation statistics, rather
+than an experimentally determined RNA structure. Complete helix recovery
+and fractional helix recall were evaluated separately. We also produced
+per-nucleotide structural-element annotations, preserving the source of each
+predicted or alignment-derived label rather than treating those labels as
+experimental observations.
+
+\section{Localization of candidate ncRNA regions}
+\label{sec:minerva-localization}
+
+\subsection{The model prioritizes annotated RNA regions but does not identify individual RNAs}
+\label{subsec:minerva-result-localization}
+
+We first asked whether the base-pairing signal from genomic sequence was
+positionally associated with ncRNAs whose genomic coordinates had already been
+annotated. In the technical reference set, the annotated element contained a
+median 0.252 called paired positions per nucleotide, compared with 0.070 for
+length-matched intergenic controls. Nineteen of 21 assessable loci placed the
+annotated element above their own control median (aggregate sign test,
+$P=1.1\times10^{-4}$). The median within-locus ratio was 2.93 among the
+18 loci with non-zero control values. Three reference loci did not show the
+expected enrichment or were not evaluable in the primary token representation,
+including cases with substantial overlap with coding sequence. Thus, the
+signal frequently coincided with annotated ncRNAs, but the result is an
+aggregate localization observation, not confirmation of every element or a
+test against local nucleotide-composition-matched controls.
+
+The main test of search-space prioritization used 90 loci chosen for absent,
+weak or ambiguous original CM annotations. Independent CM searches returned
+34 hits with $E\leq1$ across 25 loci. Candidate intervals collectively covered
+35,350 of 177,781 searched base pairs (19.9\%), yet overlapped 33 of the
+34 hits (97.1\%). The expected overlap under uniform placement was 19.3\%,
+calculated by weighting each locus by its fraction of candidate-covered
+sequence at the observed hit locations. The resulting concentration was
+5.04-fold. This is evidence that the \emph{set} of model-prioritized regions
+concentrates independent CM evidence into a smaller search space. It does not
+demonstrate that an individual nominated interval is a genuine RNA, or that
+the model is better than every alternative localization strategy. The hits
+are distributed over 25 loci and are not statistically independent, so the
+original hit-level binomial $P=6.8\times10^{-23}$ is not interpreted as a
+phylogeny-adjusted significance level.
+
+\begin{table}[tbp]
+\centering
+\caption{Key outcomes for genomic ncRNA localization. The measurements
+come from separate evaluations and are not pooled. AUC describes relative
+ranking, not a calibrated RNA-detection probability.}
+\label{tab:minerva-localization}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.48\linewidth}}
+\hline
+\textbf{Comparison} & \textbf{Result and scope} \\
+\hline
+Annotated elements versus length-matched controls & Signal above within-locus control median at 19/21 assessable loci; median ratio 2.93 \\
+Independent CM hits in nominated intervals & 33/34 hits (97.1\%) in 19.9\% of genomic sequence; 5.04-fold relative to hit-weighted uniform placement \\
+At least one interval nominated per anchor & 500/500 retron loci; 1,498/1,498 matched background anchors; guaranteed by the selection rule \\
+Interval score against matched background & AUC 0.792 across all intervals; AUC 0.740 when restricted to the structure-only subset \\
+Exploratory reference recovery at matched candidate budget & 19/20 for Minerva and 14/20 for RNAfold-first; not a general benchmark \\
+\hline
+\end{tabular}
+\end{table}
+
+The distinction between ranking and annotation became especially important in
+the matched genomic background analysis. The procedure proposed at least one
+interval at every retron locus and every successfully processed non-retron
+anchor. This is inherent in selecting the highest-ranking windows without an
+absolute score cutoff. The mean number of merged intervals per anchor was
+1.686 at retron loci and 1.844 in background, indicating some difference in
+how high-scoring windows are distributed but no useful evidence in candidate
+occurrence itself. The interval score distinguished foreground from matched
+background (AUC 0.792), and retained a weaker but measurable separation among
+candidates without CM support (AUC 0.740). Agreement between the model and
+RNAfold also differed between these populations (AUC 0.700 in the structure-only
+subset). These measures suggest prioritization value, not a calibrated
+probability that a region is an ncRNA.
+
+A small positional-baseline experiment provided a useful qualification. Where
+annotated RNAs were very close to the RT, ranking windows by proximity to the
+RT was competitive with Minerva; at two more distant examples, Minerva ranked
+the annotated region much higher than proximity alone. The six loci were
+selected to explore distance diversity, so they cannot define a population
+advantage. In the separate exploratory structure-first comparison, Minerva
+recovered 19 of 20 CM-selected references and RNAfold-first nominated 14 of 20
+at the \emph{same fixed per-locus candidate budget}. At each method's
+unconstrained operating point on a \emph{different} set of 40 background
+anchors, RNAfold-first produced 3.18 intervals per anchor versus Minerva's
+1.90. These two comparisons answer different questions; neither establishes
+that Minerva is required for identifying CM-undetected RNAs.
+
+An initially considered filter based on extreme thermodynamic stability would
+have lost substantial evidence. In the 672-locus family-aware cohort, 345
+candidates showed positional recurrence despite failing an RNAfold z-score
+threshold of $-7$, and 84 of 100 discovery-priority candidates failed it.
+The composite exploratory score rule enriched only 1.5-fold against matched
+background. Thus, MFE extremity was retained as descriptive ranking information,
+not used to exclude recurrent genomic elements.
+
+\subsection{Searching genomic sequence reveals missed CM annotations and a boundary limitation}
+\label{subsec:minerva-result-cm}
+
+The independent genomic CM search was itself informative, irrespective of
+Minerva. Reconstruction of the original annotation procedure showed that it
+had interrogated a collection of 17,325 previously extracted ncRNA sequences
+(2,868,497 nucleotides), rather than searching all upstream genomic sequence.
+Only 28.6\% of the 2-kb upstream region in the discovery arm had been eligible
+for that original route. In addition, the available retron CM library comprised
+21 models and was unevenly represented among retron RT lineages; for example,
+99.86\% of Retron\_XI loci in the census had no stored ncRNA annotation.
+These observations identify limitations of the local search space and the
+available model repertoire, not general limitations of CM methodology.
+
+The direct genomic search recovered 131 of 140 stored RNAs lying inside the
+upstream interval at $E\leq10^{-5}$, and 138 of 140 at $E\leq1$. Within the
+largest cohort of 1,275 CM-screened contexts, 323 loci had a CM hit. Of these,
+268 reproduced a strong stored annotation, 21 strengthened a previously weak
+annotation, and \textbf{34 supplied a new annotation record} at loci without a
+stored ncRNA annotation in the searched region. The 34 new records and 21
+strengthened calls constitute 55 additional CM-detectable annotations, not
+55 previously unknown RNA families. The recovery demonstrates that changing
+where conventional models are applied can itself address part of the observed
+annotation gap.
+
+A second limitation concerned the assumption that an upstream RNA alignment
+must end before the RT coding sequence begins. Eleven complete
+\texttt{TypeIIIA3} CM alignments extended 20--22 nucleotides into the annotated
+RT open reading frame, while five \texttt{TypeIIA3\_firmi} alignments extended
+1--2 nucleotides inside it. At one representative locus, extending the search
+by 50 nt changed a 3'-truncated match over 231 of 253 model columns
+($E=0.0228$) into a complete alignment over all 253 columns
+($E=5.77\times10^{-13}$). This is a concrete example of a search boundary
+hiding otherwise detectable sequence similarity. It does \emph{not} determine
+whether the overlapping region is transcribed as part of an ncRNA, whether an
+RNA overlaps the coding sequence in vivo, or where a mature RNA ends.
+
+Taken together, the model and the independent genomic searches contributed in
+different ways. Minerva concentrated RNA-model evidence within a smaller
+search area. The direct CM search recovered existing-model annotations that
+the original local pipeline had not attempted on genomic intervals. Neither
+result alone justifies assigning retron ncRNA identity to a CM-undetected
+candidate, which motivated the comparative-genomic analyses below.
+
+\section{Comparative genomic characterization of candidate RNA families}
+\label{sec:minerva-genomic}
+
+\subsection{Family-aware sampling and positional recurrence}
+\label{subsec:minerva-result-recurrence}
+
+A candidate region that appears structured at a single locus is difficult to
+interpret, especially if no RNA family model detects it. We therefore asked
+whether its sequence was conserved near homologous RTs in independent genomic
+contexts. The sampling design mattered: the initial broad cohort of 500 loci
+contained 499 distinct RT protein hashes and was well suited to surveying RT
+diversity, but not to measuring recurrence within RT sequence families. The
+subsequent family-aware cohorts deliberately included homologues from multiple
+genera and RT identity bands, while deduplicating repeated upstream sequences.
+
+In the 672-locus cohort, 388 of 1,039 nominated candidate intervals (37.3\%)
+showed position-specific recurrence, with 161 occurring in at least eight
+genomes and five genera. Three of 1,039 candidates produced mirrored-control
+hits. In the extended 1,273-locus cohort, the 2,012 nominated intervals gave
+834 recurrence groups, of which 382 met the same eight-genome/five-genus floor;
+13 candidates (0.65\%) produced a control hit. The low but non-zero control
+rate is essential: the analysis supports \emph{enrichment of conserved sequence
+at RT-associated positions}, not an absolute absence of background positional
+conservation.
+
+The strongest individual example, later reconciled as catalogue entity
+\texttt{RCF-v1.0-007}, was evaluated in loci not used in either of its original
+sampling cohorts. Of 75 independently drawn and verified RT-homologue loci,
+22 contained a matching sequence at the expected position across ten genera;
+none of the 57 available downstream controls had a corresponding hit, and
+none of the 22 positive loci carried a stored RNA annotation. Reconciliation
+of independent candidate labels ultimately identified this as the same RNA
+sequence family represented across 74 genomes and 24 genera. This supports
+a persistent genomic relationship between a conserved element and homologous
+RTs. The independent aspect of the additional test is the fresh locus
+\emph{sampling}; candidate identification and homologue recruitment still
+share the original RT-sequence and RNA-homology assumptions.
+
+% Original: family_aware_expansion/family_adjudication/figures/XII02_c0_reference_case/XII02_c0_reference_case_neighbourhood.svg
+\minervafigure{minerva_figures/XII02_neighbourhood.pdf}{%
+Representative conserved RT-associated candidate sequence at multiple
+homologous RT loci (XII02; catalogue entity \texttt{RCF-v1.0-007}).
+The original analysis found the candidate in 22 of 75 independently sampled
+RT-homologue loci spanning ten genera, with no hit among 57 available
+mirrored-position controls. Genomic proximity and repeatable position are
+evidence of organization, not of measured transcription or RT--RNA binding.
+}{fig:minerva-neighbourhood}
+
+Targeted recruitment of more divergent RTs did not reliably yield equally
+informative RNA alignments. Among 510 verified divergent-RT loci, only 49
+contained a nucleotide homolog at the corresponding position. This could mean
+that some RNAs are missing from those loci, or that their sequences have
+diverged beyond the nucleotide search's detection limit. The analysis does not
+distinguish those explanations. Although the additional recruitment increased
+member counts for several families, median expected covarying pairs increased
+only from 1.15 to 1.40 in the 14 reassessed families. RT sequence divergence
+alone was therefore an inefficient route to the nucleotide substitutions
+needed for strong comparative RNA structure tests.
+
+\subsection{From recurring intervals to a versioned candidate-family catalogue}
+\label{subsec:minerva-result-catalogue}
+
+Conserved position beside homologous RTs does not by itself define an RNA
+sequence family. A single set of related RT loci can carry multiple distinct
+candidate regions. This was observed directly: adjudication of 14
+recurrence-defined groups produced 20 RNA-homology clusters, including groups
+that split into two distinguishable elements and an element shared between
+groups. A later all-cohort reconciliation compared 1,016 family-defining
+sequences and reduced 187 independently assigned labels to \textbf{168
+threshold-defined candidate-family entities}. Some merges were supported only
+by a small number of member-sequence links and remain flagged, rather than
+being silently treated as certain. The number 168 is a property of the
+chosen homology and clustering thresholds, not a measured count of biological
+RNA families or experimentally validated retrons.
+
+\begin{table}[tbp]
+\centering
+\caption{Scope of the reconciled candidate RNA-family catalogue. A
+``not CM-detected'' entry is undetected by the \emph{21 retron models used
+here}; it is not necessarily novel relative to all known RNA families.
+Confidence classes refer to genomic-association evidence and are not
+experimental validation classes.}
+\label{tab:minerva-catalogue}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.73\linewidth}r}
+\hline
+\textbf{Catalogue property} & \textbf{Count} \\
+\hline
+Versioned, nonredundant candidate-family entities & 168 \\
+Not detected by the available 21 retron RNA CMs & 146 \\
+CM-detectable and recovering an existing annotation & 20 \\
+CM-detectable without a stored annotation at the relevant loci & 2 \\
+Genomic-association confidence: high / moderate / low & 41 / 46 / 81 \\
+High-confidence genomic associations not detected by the 21 CMs & 35 \\
+Entities with a comparative structural assessment & 32 \\
+Entities without a comparative structural assessment & 136 \\
+Entities with RNA-family novelty established against a general RNA library & 0 \\
+Entities with measured transcription, RT binding or RT-DNA production in this study & 0 \\
+\hline
+\end{tabular}
+\end{table}
+
+The 41 high-confidence genomic-association entities include sequences with
+recurrence across at least ten genomes and ten genera and no mirrored-position
+control hit under the catalogue rule. Thirty-five of these 41 are undetected
+by the project's retron CM library. These entities are therefore promising
+\emph{unannotated RT-associated sequence families}, in the specific sense that
+homologous sequences recur in a conserved genomic context without a matching
+model among those searched. They cannot yet be called previously unknown
+retron ncRNA families: no general Rfam or non-retron RNA-family search was
+available in the reported analysis, and neither expression nor RT-dependent
+activity was measured.
+
+The catalogue provides a tractable way to investigate the annotation gap.
+For example, the strongest independent recurrence case is not necessarily
+the candidate with the strongest predicted secondary structure; another
+family extends across 51 member loci and 28 genera at a position immediately
+adjacent to the RT start, but its secondary-structure evidence remains
+incomplete. Such contrasts are useful because they keep the genomic and
+structural questions separate and help select representative cases for
+follow-up. The family and entity identifiers, representative sequences,
+genomic positions, CM results, homology thresholds, structural assessment
+status and control counts are retained in the complete supplementary
+catalogue.
+
+\section{Evolutionary evidence for predicted RNA secondary structure}
+\label{sec:minerva-structure}
+
+\subsection{Why sequence recurrence does not establish a complete RNA fold}
+\label{subsec:minerva-result-structure}
+
+A conserved genomic element can be a credible RT-associated \emph{sequence}
+without having a validated RNA secondary structure. To examine this
+distinction, we constructed multiple alignments of homologous candidate
+sequences, inferred proposed consensus folds, and tested whether aligned
+nucleotide substitutions were consistent with the proposed base pairs. RNA
+covariation is especially informative when compensatory substitutions are
+observed, but it requires enough sequence variation and correctly aligned
+homologous positions. A lack of significant covariation can therefore reflect
+insufficient statistical power or incorrect alignment as well as an incorrect
+proposed structure.
+
+Under the originally adopted whole-structure criterion, none of 16
+adjudicated high-recurrence candidate families had a corroborated complete
+consensus fold. Five had sufficient expected signal to yield a negative
+against the \emph{tested whole-fold hypothesis}; one was suggestive but below
+the required power floor; and ten were not testable at that granularity.
+This does not imply that those 16 sequences lack RNA structure. The control
+analysis underlined why the interpretation must be limited: the same frozen
+rule was passed by only one of five families with existing retron ncRNA
+annotations. Known and candidate sets also differed in sequence length,
+alignment quality and phylogenetic sampling, and three of the five known
+families belonged to subtype Retron XIII. The whole-structure result is therefore
+best interpreted as a finding about the particular proposed folds and the
+conservativeness of the predefined criterion, not an exclusion of candidate
+RNAs.
+
+The biological question can instead be localized: even if the proposed
+complete fold is not supported, do particular stems exhibit evolutionary
+constraint? Tests of individual base pairs are stringent because they correct
+for the large number of pairs that could occur in an alignment. We therefore
+also assessed aggregated evidence across predicted helices using the native
+R-scape implementation. In one known retron RNA, a 41-base-pair helix whose
+individual pairs did not pass the per-pair threshold reached an aggregated
+$E$-value of $3.0\times10^{-42}$. That example shows why the absence of
+individually significant pairs does not necessarily imply the absence of a
+local covariation signal.
+
+\subsection{Helix-level evidence and sensitivity to alignment}
+\label{subsec:minerva-result-helix}
+
+Helix-level aggregation found support not apparent under the individual-pair
+criterion. However, a structure-aware aligner can place nucleotides so that
+the alignment better fits a common fold; subsequent covariation significance
+may then partly reflect the alignment procedure. We therefore examined both
+a sequence-only and a structure-aware alignment and required their significant
+helices to overlap the same region of the representative sequence for the
+most conservative comparative interpretation.
+
+Among 16 adjudicated candidate families with both alignment arms, nine had
+at least one helix satisfying this same-region, two-alignment criterion.
+Four of four known-family controls with both arms satisfied it, as did the
+separately recruited reference case. In contrast, none of the eight newly
+selected candidate families for which both arms were available satisfied the
+criterion. Four additional newly selected families had only one alignment
+arm, and are \emph{not evaluable} under this two-arm criterion rather than
+negative. One of the latter (\texttt{EFD004}) had significant helices in its
+sequence-only alignment, but no second arm with which to test reproducibility.
+These groups represent different stages of the study and are not pooled into
+a single candidate-family prevalence estimate.
+
+\begin{table}[tbp]
+\centering
+\caption{Comparative structural evidence under different scopes of inference.
+The first row describes the whole-fold criterion for the original adjudicated
+candidate set. Remaining rows give the proportion of families meeting the
+conservative \emph{same-region helix support in both alignment arms} criterion.
+Results from different cohort designs are presented separately.}
+\label{tab:minerva-structure}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.54\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}}
+\hline
+\textbf{Group and inference target} & \textbf{Supported} & \textbf{Interpretation} \\
+\hline
+Adjudicated candidate families, complete proposed fold & 0/16 & Frozen whole-fold criterion \\
+Adjudicated candidate families, same-region helix & 9/16 & Local structural evidence \\
+Known retron RNA families with both arms, same-region helix & 4/4 & Positive comparison set \\
+Separate reference case, same-region helix & 1/1 & Locally supported despite whole-fold negative \\
+Newly selected candidate families with both arms, same-region helix & 0/8 & No two-arm evidence in this subset \\
+Newly selected candidates with one arm only & 4 families & Criterion not evaluable \\
+\hline
+\end{tabular}
+\end{table}
+
+The dependence on alignment method was large. Across 40 families with both
+alignments, Lancaster aggregation called 46 of 339 helices significant under
+sequence-only alignment and 137 of 354 under structure-aware alignment. At the
+family level, 13 had significance only in the structure-aware arm, none had it
+only in the sequence-only arm, and 21 had significant helices in both. These
+results show a strong alignment-dependent asymmetry, but do not determine
+which additional structure-aware-only signals are true. In R-scape's own
+phylogeny-aware null alignments, the Lancaster helix-level call frequency was
+90 of 7,380 null helices (1.22\%), versus 199 of 738 real-alignment helices
+(26.96\%). The null supports the presence of non-random covariation in the
+analysed alignments; because nulls retain the columns chosen by the aligner,
+it cannot independently resolve alignment-induced structural bias.
+
+The most useful interpretation is consequently local. An individual candidate
+may have strong genomic recurrence and yet lack support for its proposed
+complete structure. It can nonetheless contain a helix supported by
+comparative substitutions in two alignments. For example,
+\texttt{ADJ02} has a powered negative reading under the whole-structure
+analysis (6.3 expected significant pairs, one observed), but a corresponding
+31-nt region has helix-level support under both aligners. This is not a
+contradiction: the two analyses test different questions about the same
+molecule. It suggests investigating a conserved structural subregion rather
+than assuming that an entire predicted fold has been established.
+
+% Original: extended_family_discovery/interpretation_audit/figures/ADJ02_2d_mfe_covariation.svg
+\minervafigure{minerva_figures/ADJ02_2d_mfe_covariation.pdf}{%
+Representative two-dimensional predicted RNA structure for the recurrent
+candidate family \texttt{ADJ02}. Pairings in the original evidence display
+must be read according to whether they derive from thermodynamic prediction,
+individual-pair covariation or a separately reported aggregated helix test.
+The whole-fold hypothesis was not corroborated (one of 6.3 expected
+individually significant pairs), whereas a helix covering the same 31-nt
+representative region was significant in both alignment arms. The helix-level
+result is stated in the text and should not be inferred from an individual-pair
+colour track alone.}{fig:minerva-adj02}
+
+Most entities in the catalogue do not yet carry this degree of structural
+analysis: 136 of 168 had not been assessed comparatively. Moreover, the
+sequence intervals are computational nominations rather than experimentally
+mapped mature transcripts. An incorrectly extended or truncated candidate
+region may yield a misleading complete-fold prediction, and even high RNA
+sequence conservation need not provide the substitutions required for a
+powerful covariation test. We therefore retain sequence conservation, genomic
+position, predicted folding and evolutionary support as distinct catalogue
+fields, without converting them into one composite validation label.
+
+\section{Exploratory nucleotide-level annotation of retron RNA architecture}
+\label{sec:minerva-architecture}
+
+The discovery experiments asked \emph{where} a possible RNA lies. We also
+conducted a bounded reference-based evaluation of the harder task of predicting
+\emph{which nucleotides pair}, focusing on the proposed terminal a1/a2 helix
+of annotated retron ncRNAs. This analysis used 13 genomic loci that passed
+sequence-hash and coordinate checks, representing five annotated RNA
+families. Its reference was the corresponding family's projected CM-consensus
+helix, accompanied by per-pair covariation statistics. It was not an
+experimentally mapped structure; the measured endpoint was recovery of that
+reference hypothesis, not structural prediction accuracy.
+
+Minerva recovered the proposed terminal helix completely at 7 of 13 loci,
+compared with 11 of 13 for RNAfold, nine of 13 for fixed-register sequence
+complementarity and 12 of 13 for a simple geometric constant that reads no
+nucleotide identity. The geometry baseline performed well because 12 of 13
+reference helices were terminal and flush by construction, limiting the
+discrimination available from this cohort. Mean fractional recall was 0.9202
+for Minerva versus 0.9823 for RNAfold; neither the binary exact McNemar test
+($P=0.2188$) nor the paired fractional-recall sign test ($P=0.4531$) found
+a significant difference. The small cohort and shared family membership also
+limit generalization. In particular, these data do not establish either a
+superiority or a statistically confirmed inferiority of Minerva.
+
+One representative case shows the difference between identifying a terminal
+stem and predicting its internal pairing. For the 143-nt reference
+\texttt{khan2024\_terminal\_953}, the proposed 13-base-pair helix is
+interrupted by a bulge. RNAfold recovered 13 of 13 reference pairs, whereas
+Minerva recovered eight of 13 and missed all four pairs in the outer segment
+past the interruption. The geometry baseline recovered four of 13. The
+example illustrates how a region-level structural signal can coexist with a
+specific nucleotide-pairing error; it is one case rather than a measured
+population-wide failure mode.
+
+% Original: architecture_annotation_pilot/architecture_closeout_v1/FIGURES/FINAL_EXAMPLE_terminal_953.svg
+\minervafigure{minerva_figures/FINAL_EXAMPLE_terminal_953.pdf}{%
+Nucleotide-level prediction of an interrupted proposed terminal helix in
+\texttt{khan2024\_terminal\_953}. Minerva recovers eight of 13
+CM-consensus pairs, compared with 13 of 13 for RNAfold; the model fails to
+continue the pairing through the bulge. The reference is a projected
+CM-consensus structure with comparative covariation evidence, not an
+experimental secondary-structure determination.}{fig:minerva-terminal-bulge}
+
+The accompanying annotation effort assembled 37 structural representation
+units spanning 6,597 nucleotide positions with sequence, predicted pairing,
+comparative evidence and derived structural-element labels in a common
+coordinate system. Of these positions, 3,416 (51.8\%) had no structural
+annotation and were left missing rather than filled. This representation is
+potentially useful for future RNA characterization or sequence segmentation,
+provided that predicted pairing, CM consensus, comparative covariation and
+experimental information are kept as distinct evidence classes. In particular,
+transcript endpoints, msr/msd boundaries and the branched guanosine were not
+assigned from predicted folds. Experimental RT-DNA-derived msd intervals,
+where available in the broader reference resource, were recorded only as
+lower-bound anchors, not complete RNA boundaries.
+
+\section{Discussion and research directions}
+\label{sec:minerva-discussion}
+
+\subsection{What the investigation establishes}
+\label{subsec:minerva-interpretation}
+
+The original motivation was incomplete annotation of the RNA component of
+retron systems in the genomic database. The results show that this gap has
+more than one computational source. Existing retron CM searches had been
+applied to previously extracted RNA sequences rather than to the full
+RT-neighbourhood sequence, so extending the \emph{search space} already
+recovered additional annotations with established tools. The 50-nt extension
+into the RT coding region further exposed alignments that a strict upstream
+boundary truncated. These findings support improving the application and
+coverage of conventional RNA annotation before interpreting every missing
+RNA call as an unknown family.
+
+Minerva provided useful information at the localization stage. It
+concentrated independent CM hits in a relatively small fraction of the
+searched genomic sequence, and its scoring distinguished nominated regions
+at retron loci from those at matched non-retron anchors at the population
+level. The occurrence of a nominated interval, however, was guaranteed by
+the algorithm and equally common in background. Moreover, downstream
+comparative analyses tested the intervals that Minerva selected; they did not
+systematically compare recurrence for Minerva-selected versus otherwise
+selected intervals at the same loci. The work therefore establishes a
+\emph{useful candidate-prioritization strategy}, but not that Minerva was
+necessary for recovering the CM-undetected sequences or that it is universally
+better than conventional nomination approaches.
+
+The strongest new characterization comes from genomic comparison. Multiple
+candidate RNA sequence families were conserved at characteristic positions
+beside homologous RTs, often across genera, with a low rate of matches at the
+mirrored-position control. This supports a genomic association that can be
+used for selecting targets, examining lineage distribution and planning
+follow-up assays. It does not establish that the elements are transcribed,
+that the associated RT is their molecular partner, or that the sequences
+function as retron RNAs. Subtype labels also did not perfectly track RT
+sequence neighbourhoods, so the observed associations are most directly
+attributed to the protein-defined groups rather than assumed to conform to
+all existing subtype boundaries.
+
+The RNA structural findings are more selective. Complete proposed candidate
+folds were not corroborated under the original whole-structure criterion,
+which was itself stringent enough to reject several known-family controls.
+Helix aggregation and agreement over the same region in two alignments
+nevertheless supplied local evolutionary support for some adjudicated
+candidates. This motivates structure-aware characterization of particular
+conserved regions, but neither conserved sequence nor a locally covarying
+helix proves that an RNA has the complete proposed fold in vivo. The
+separate architecture pilot further indicates that nucleotide-level pairing
+cannot be inferred reliably from successful region localization alone.
+
+\subsection{What should be prioritized next}
+\label{subsec:minerva-future}
+
+A next computational step is to evaluate candidate sequences against a
+broader reference for noncoding RNA families, including general Rfam models
+and other relevant RNA annotations. The present 146 CM-undetected entities are
+undetected by the \emph{local retron} CM library, not established to be novel
+relative to known RNA biology. A second, methodological follow-up is an
+explicit held-out comparison of candidate localization using genomic CM
+searches, thermodynamic scanning and alternative interval generators at
+matched search budgets. Such a comparison would determine more directly
+whether Minerva adds recoveries that simpler methods would miss. Neither step
+requires repeating the complete broad screen without a specific question.
+
+For biological follow-up, the most informative candidates are not necessarily
+those with the most extreme predicted folds. The existing shortlist prioritizes
+five entities on their genomic evidence and the uncertainty that an experiment
+could resolve. The best-supported genomic recurrence case,
+\texttt{RCF-v1.0-007}, is especially informative: it is repeatedly found
+beside homologous RTs and has locally supported helical regions, yet its
+complete proposed consensus fold is contradicted under the original
+power-aware comparison. An experiment on such a case would help distinguish
+between a genuine RT-associated RNA with an incorrect predicted fold and a
+conserved non-RNA or non-retron genomic element. This is a priority for
+\emph{discriminating among explanations}, not a prediction that this family
+is the most likely functional retron.
+
+Experimental questions can be addressed in stages. Detecting transcription
+of the candidate interval, followed by mapping its 5' and 3' ends, would
+establish whether a mature RNA exists and whether the computational interval
+approximates its boundaries. Testing RT dependence or RNA association with
+the RT would address the proposed molecular pairing, while detection of
+RT-dependent retron DNA products would be necessary to establish the
+retron-specific biochemical interpretation. Chemical probing or another
+experimentally grounded structural measurement would help distinguish
+locally supported helices from a complete RNA fold. These are proposed
+experiments; none is reported as completed for the 168 catalogue entities.
+
+The longer-term value of this work is therefore a set of\emph{ prioritized,
+traceable genomic hypotheses}, not an expanded validated retron annotation
+set. The catalogue preserves the candidate sequences, their positions and
+relationships to RTs, the evidence behind each association, and the
+uncertainty of the proposed RNA structures. These data can inform future
+ncRNA annotation, targeted experiments and broader computational work on
+retron RT--ncRNA systems without treating genomic proximity as proof of
+molecular recognition or predicted folds as observed structures.
+
+\subsection{Conclusion}
+\label{subsec:minerva-conclusion}
+
+We investigated whether a pretrained genome language model could assist in
+recovering candidate ncRNA regions at retron RT loci with incomplete RNA
+annotations. Minerva supplied useful localization and ranking information,
+while direct genomic CM searches demonstrated that some missing annotations
+could be recovered using established methods applied to the appropriate
+sequence. Comparative genomics then identified recurrent RT-associated
+sequence families and resolved these into 168 threshold-defined catalogue
+entities, including 41 with strong positional-association evidence. For a
+subset of these candidates, evolutionary analyses supported particular
+helices without establishing complete RNA secondary structures. The work
+therefore provides a characterized set of potential RNA elements and a
+clear basis for deciding which computational comparisons and biological
+measurements are most informative next.
+
+% END MINERVA_CHAPTER.tex

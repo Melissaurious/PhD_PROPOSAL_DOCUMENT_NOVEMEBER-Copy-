@@ -1,0 +1,619 @@
+% =====================================================================
+%  Results - Characterisation of the reverse-transcriptase collection
+%
+%  A LaTeX fragment. No preamble, no documentclass, no package imports.
+%  It relies only on packages the thesis already loads: graphicx, booktabs,
+%  tabularx. It deliberately does NOT use \num{}, because siunitx is not
+%  loaded in Thesis.tex and every \num{} would raise Undefined control
+%  sequence (see proposed_changes/PC01).
+%
+%  Organising principle: the counting unit is the spine. The chapter visits
+%  each unit once, in order, instead of returning to the unit question in
+%  several places.
+%
+%  Every number here is re-derived by a script in ../scripts/ and recorded in
+%  a table in ../tables/. Nothing is carried forward from prose.
+%
+%  Figures: copy the following from ../figures/ into the thesis graphics
+%  directory referenced below (PDF preferred, PNG also present):
+%      F3_genome_sources            F5_unit_ladder_two_track
+%      F2_family_composition        F7_family_redundancy_spread
+%      F8_length_and_completeness   F6_taxonomy_rank_availability
+%      F9_species_recurrence        F10_domain_redundancy
+%      F4_deposition_bias
+% =====================================================================
+
+\section{Characterisation of the reverse-transcriptase collection}
+\label{sec:dbc}
+
+The discovery pipeline described in Section~\ref{sec:discovery-pipeline} wrote 3,358,182
+detected loci. Of these, 3,059,700 are anchored on a predicted reverse transcriptase and are the
+subject of this chapter; the remaining 298,482 are anchored on a non-coding RNA match and carry
+no reverse-transcriptase gene call at all. The second group is not a set of failed detections. In
+a sample of 400 of its records drawn at evenly spaced positions through the collection, every
+record declared the RNA as its anchor, every record had an empty reverse-transcriptase gene
+field, and none carried any coding sequence in its window flagged as the reverse transcriptase.
+Records with no reverse transcriptase cannot be counted in units defined on one, so their
+exclusion from what follows is a definition of scope rather than a quality judgement.
+
+A record is a reported candidate system, not an experimentally established retron. Nothing in
+this chapter identifies a cognate RNA for any reverse transcriptase, and no dataset it describes
+is a set of validated reverse-transcriptase--RNA pairs; what has been measured is co-location.
+
+Because the same biological entity can be counted in several different units, and because the
+conversion between those units is neither constant nor monotonic across families, this chapter
+is organised by unit. Each unit is introduced once, in the order in which one derives from the
+last, and every figure repeats its own population and size along its lower edge.
+
+% =====================================================================
+\subsection{Genomic input}
+\label{sec:dbc:input}
+
+The collection was assembled from eight genome sources of three kinds: a bacterial sequence
+archive, a bacterial reference-taxonomy collection, and a set of environmental and
+metagenome-derived catalogues (Table~\ref{tab:dbc-sources}, Figure~\ref{fig:dbc-sources}). The
+two isolate-derived bacterial collections contribute 93.47\% of records between them, and the
+environmental catalogues 6.16\%; archaeal sources contribute 0.37\%. Any statement in this
+chapter that is sensitive to assembly quality is therefore dominated by isolate genomes, and any
+statement about environmental diversity rests on a small minority of the data.
+
+Only the record column of Table~\ref{tab:dbc-sources} partitions the collection. The genome and
+protein columns are ``observed in'' counts: the reference-taxonomy collection re-publishes
+assemblies obtained from the sequence archive, and one protein sequence may occur in several
+catalogues at once. Summing the protein column over the eight sources gives 749,505 against
+501,561 distinct protein sequences in the collection, an excess of 247,944. That excess is not an
+error in the table; it is a direct measure of how much the catalogues overlap one another at the
+level of sequence, and it is the first of the three forms of redundancy treated in
+Section~\ref{sec:dbc:units}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures_db_characterisation/F3_genome_sources.pdf}
+\caption[Genome sources of the collection]{Where the genomic input came from. Shares are of
+distinct records; the two isolate-derived bacterial collections dominate, and the environmental
+catalogues contribute a small minority.}
+\label{fig:dbc-sources}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption[Genome sources]{Genome sources of the collection. Record shares partition; genome and
+protein counts are ``observed in'' counts and deliberately do not sum to the collection totals,
+because the collections overlap one another.}
+\label{tab:dbc-sources}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Source & Records & \% & Genomes & Proteins observed \\
+\midrule
+Sequence archive, bacteria      & 2,251,359 & 73.79 & 1,237,519 & 409,992 \\
+Reference taxonomy, bacteria    &   600,551 & 19.68 &   299,306 & 220,934 \\
+Environmental, human gut        &   142,185 &  4.66 &    87,226 &  72,910 \\
+Metagenome-derived catalogue    &    22,271 &  0.73 &    13,645 &  15,852 \\
+Environmental, soil             &    15,658 &  0.51 &     5,461 &  14,086 \\
+Environmental, marine           &     7,952 &  0.26 &     4,817 &   6,009 \\
+Sequence archive, archaea       &     7,915 &  0.26 &     4,047 &   6,956 \\
+Reference taxonomy, archaea     &     3,347 &  0.11 &     1,806 &   2,766 \\
+\midrule
+Total (records partition)       & 3,051,238 & 100.00 & & \\
+Sum over sources (does not partition) & & & & 749,505 \\
+Distinct in the collection      & & & 1,542,433 & 501,561 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\subsection{What constitutes one observation}
+\label{sec:dbc:units}
+
+The collection cannot be counted in a single unit, because the same biological entity appears
+repeatedly for several distinct reasons, and distinguishing those reasons is a prerequisite for
+interpreting every number that follows.
+
+A \emph{record} is one reported detection of one reverse transcriptase in one deposited assembly,
+together with its genomic window. A \emph{genomic locus} is the interval containing a reverse
+transcriptase on a named sequence and strand, represented by the sequence identifier together
+with coordinates and strand; two deposits of the same physical position under different
+identifiers are consequently two genomic loci. A \emph{physical locus} collapses the alternative
+identifier spellings under which one assembly is published in the two mirrored bacterial
+catalogues. A \emph{distinct reverse-transcriptase protein} is defined by its exact amino-acid
+sequence. Figure~\ref{fig:dbc-units} gives the collection in each unit, and
+Table~\ref{tab:dbc-units} defines each one with the use it supports and the limitation it
+carries.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures_db_characterisation/F5_unit_ladder_two_track.pdf}
+\caption[The collection in each counting unit]{The collection in each of its units, for the whole
+collection and for the retron-labelled subset on one shared scale. The reduction from records to
+distinct proteins is not a quality filter: it is a change of question, and no unit is the correct
+one in general. The retron subset is 21.74\% of records and 15.61\% of distinct proteins, which
+is the scope of all previously published characterisation of this resource.}
+\label{fig:dbc-units}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption[Counting units]{The counting units used throughout this chapter. Rows are units, not
+quality filters, and the reduction between consecutive rows is a change of question. Sizes are
+recomputed from the primary data rather than recorded by hand.}
+\label{tab:dbc-units}
+\begin{tabularx}{\linewidth}{@{}lrXX@{}}
+\toprule
+Unit & Count & Supports & Does not support \\
+\midrule
+Detected locus, as mined & 3,358,182 & stating the scope of the search &
+  any rate, as it mixes two anchor kinds \\
+Record & 3,059,700 & provenance and per-source composition &
+  any biological rate \\
+Distinct record & 3,051,238 & the denominator for every proportion here &
+  any biological rate \\
+Genomic locus & 2,847,312 & per-locus architecture and genomic context &
+  counting places, as mirrored deposits count twice \\
+Physical locus & 2,475,684 & the conservative count of distinct places &
+  a claim that the whole assemblies are identical \\
+Distinct protein & 501,561 & sequence diversity and family composition &
+  counting distinct retrons; it is an upper bound \\
+Genome & 1,542,433 & sampling breadth &
+  prevalence, as only carrier genomes are present \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Three redundancies, acting at different units.} The collection carries three distinct
+forms of repetition, and treating them as one is what makes a single collection-wide redundancy
+factor appear meaningful.
+
+The first is \emph{redundancy of ingestion}: the same deposited line read into the collection
+more than once. It affects 8,462 records, is removed by collapsing byte-identical repeats, and is
+a property of how the collection was assembled rather than of the data. It is mandatory to remove
+and is removed everywhere below.
+
+The second is \emph{redundancy of publication}: one physical position deposited under two
+identifier spellings, because the reference-taxonomy collection re-publishes assemblies from the
+sequence archive. Consolidating supported alternative representations reduces 2,847,312 genomic
+loci to 2,475,684 physical loci, a reduction comprising 371,628 matched pairs in which the local
+DNA sequence, the protein sequence, the coordinates and the strand are all identical. Matching
+reverse-transcriptase-containing regions supports consolidating the locus representations; it
+does not establish that the corresponding whole genomes are identical, which would require
+assembly-level comparison.
+
+The third is \emph{redundancy of deposition}, and it is much the largest. It is not removed by
+either operation above, because it is not an artefact: it is the fact that a sequence present in
+a heavily sequenced organism is deposited once per assembly. It is removed only by moving to the
+protein unit, where 3,051,238 distinct records reduce to 501,561 distinct proteins, a factor of
+6.1. That factor is a collection-wide average of quantities that differ by more than an order of
+magnitude between families, from 1.8 to 59.0 records per distinct protein across the 41
+single-family labels (Figure~\ref{fig:dbc-redundancy}). Reporting one correction factor for the
+collection would therefore misstate most families in one direction or the other.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figures_db_characterisation/F7_family_redundancy_spread.pdf}
+\caption[Deposition redundancy by family]{Records per distinct protein for each of the 41
+single-family labels, against 6.1 for the collection as a whole. The spread is the reason
+redundancy must be reported per family rather than corrected for globally.}
+\label{fig:dbc-redundancy}
+\end{figure}
+
+\paragraph{What the exact-sequence unit measures.} Exactness here means equality of the stored
+amino-acid sequences: a single changed residue, an ambiguity character, or a length difference
+produced by a truncated gene call is sufficient to produce a separate entry. Counts of distinct
+proteins are consequently \textbf{upper bounds} on biological distinctness, and the fourth form
+of redundancy --- between sequences that are near-identical without being identical --- is not
+removed by any operation in this chapter. Removing it requires similarity-based clustering at a
+stated identity threshold, which has not been performed. Until it is, counts at this grain may be
+reported as counts of distinct sequences and never as counts of distinct retrons, and no
+saturation, rarefaction or richness estimate is available at this resolution, because such an
+estimate would be measuring single-residue variation between strains of one species rather than
+unsampled biology.
+
+% =====================================================================
+\subsection{Composition of the reverse-transcriptase family landscape}
+\label{sec:dbc:families}
+
+The 501,561 distinct proteins divide into 493,956 carrying a single family label, 7,593 whose
+records resolve to the collection's conflict group because the two assignment methods disagreed,
+and 12 that appear under two different single-family labels in different records. The conflict
+group enters no family denominator, since a protein counted in two families at once would inflate
+both; it is reported as its own stratum wherever sequence-level diversity is at issue. Family
+assignment is the output of the discovery procedure and not an independently established
+partition: supporting evidence of assignment confidence exists for the conflict stratum only,
+which is 1.51\% of distinct proteins.
+
+\paragraph{Abundance and diversity are different orderings.} Reporting each family on records and
+on distinct proteins side by side makes the redundancy of Section~\ref{sec:dbc:units} concrete
+and family-specific (Figure~\ref{fig:dbc-families}, Table~\ref{tab:dbc-families}). The largest
+label holds 52.90\% of distinct records and 51.17\% of distinct proteins; the retron label falls
+from 21.74\% to 15.61\% between the two units, while the third label rises from 7.46\% to
+15.17\%. The clearest case is a mid-sized label that is fourth by records and twentieth by
+distinct proteins, at 59.0 records per protein. A family that is abundant at the record level may
+therefore be much less abundant at the level of distinct sequences, simply because the organisms
+carrying it have been sequenced more often; an abundance quoted per record is in part a statement
+about sequencing effort.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures_db_characterisation/F2_family_composition.pdf}
+\caption[Family composition at two units]{Family representation as a share of distinct records
+and as a share of distinct proteins. The distance between the two marks for a family is the
+redundancy of deposition in that family; the reordering between the two units is the reason the
+unit must always be named.}
+\label{fig:dbc-families}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption[Family composition]{The largest family labels at two counting units, with the ratio
+between them. Shares are of 3,051,238 distinct records and of 501,561 distinct proteins
+respectively. Ranks differ between the two units.}
+\label{tab:dbc-families}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Distinct records} & \multicolumn{2}{c}{Distinct proteins} & &  \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Family & n & \% & n & \% & Rec./prot. & Rank shift \\
+\midrule
+RVT-GII   & 1,613,901 & 52.90 & 256,624 & 51.17 &  6.3 & 1 $\rightarrow$ 1 \\
+Retron    &   663,308 & 21.74 &  78,287 & 15.61 &  8.5 & 2 $\rightarrow$ 2 \\
+RVT-DGRs  &   228,165 &  7.46 &  76,111 & 15.17 &  3.0 & 3 $\rightarrow$ 3 \\
+RVT-UG11  &    75,673 &  2.49 &   1,292 &  0.26 & 59.0 & 4 $\rightarrow$ 20 \\
+RVT-UG5   &    52,895 &  1.73 &   6,439 &  1.28 &  8.2 & 5 $\rightarrow$ 7 \\
+RVT-AbiP2 &    47,306 &  1.55 &   6,377 &  1.27 &  7.4 & 6 $\rightarrow$ 8 \\
+RVT-UG2   &    46,286 &  1.52 &   8,423 &  1.68 &  5.5 & 7 $\rightarrow$ 4 \\
+\midrule
+Conflict stratum & 9,012 & 0.29 & 7,593 & 1.51 & 1.2 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Length distribution.} Protein length differs between families but does not separate
+them, and the comparison is only meaningful once two things are controlled. The first is call
+completeness, derived from the gene caller's partial-gene attribute, which records separately
+whether the 5$'$ and 3$'$ ends of the called gene were found or ran off the contig
+\cite{hyatt2010prodigal}. Across distinct records, 88.19\% of reverse-transcriptase genes are
+complete at both ends, 4.79\% are truncated at the 5$'$ end, 4.31\% at the 3$'$ end and 1.68\% at
+both; the remaining 1.03\% carry no reverse-transcriptase coding sequence at all. Partial calls
+are short by construction --- their median lengths are 313, 304 and 217 amino acids for the three
+truncation classes against 425 for complete calls --- and 31.62\% of distinct proteins are partial
+at every occurrence, so a length distribution that pools the classes understates every family.
+
+The second is the counting unit, and it matters more than it might appear
+(Figure~\ref{fig:dbc-lengths}). Over distinct proteins carrying one label, with complete calls
+only, the largest family has a median of 434 amino acids and the retron label 366. Over records,
+the same retron median is 319, because the retron proteins that were deposited most often are not
+of typical length. Several ungrouped families occupy substantially longer regimes, at medians of
+1,003 and 665 amino acids, consistent with domain fusion. Extreme values were retained rather
+than trimmed.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures_db_characterisation/F12_length_by_completeness.pdf}
+\caption[Length by family and call completeness]{Reverse-transcriptase protein length for the
+twelve best-represented families, at the protein unit, separated by call completeness. Bars give
+the interquartile range, whiskers the Tukey extent and the gold tick the median; the table gives
+complete calls only. Proteins that are partial at every call are shorter in every family, so a
+distribution pooling the two classes understates all of them.}
+\label{fig:dbc-lengths}
+\end{figure}
+
+% =====================================================================
+\subsection{Taxonomic representation and the redundancy of deposition}
+\label{sec:dbc:taxonomy}
+
+\paragraph{What can be summarised, and at which rank.} Two taxonomic assignment systems are
+represented in the collection and they share one set of stored fields, which constrains every
+taxonomic statement that can be made (Figure~\ref{fig:dbc-ranks},
+Table~\ref{tab:dbc-taxonomy}). Ranks between domain and genus are populated for 100\% of the
+769,698 reference-taxonomy records and for \emph{none} of the 2,267,726 sequence-archive records,
+which are 74.12\% of the collection. There is therefore \textbf{no collection-wide summary above
+genus}, and any statement at phylum level must be scoped to the reference-taxonomy subset and
+labelled as such. A second caution applies within that subset: its vocabulary mixes naming from
+more than one release, so grouping by phylum name splits single phyla across two rows --- four
+such pairs are present, the largest separating 13,875 records under one name from 285,734 under
+its replacement. Phylum-level grouping therefore requires name reconciliation first.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures_db_characterisation/F6_taxonomy_rank_availability.pdf}
+\caption[Availability of taxonomic ranks]{Taxonomic ranks are populated for one assignment system
+only. This is what determines the rank at which the collection can be summarised; it is a
+property of the stored annotation, not of the organisms.}
+\label{fig:dbc-ranks}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption[Taxonomic assignment systems]{The two taxonomic assignment systems, their coverage of
+the collection and the ranks they populate. The two are not interchangeable and are never pooled.}
+\label{tab:dbc-taxonomy}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+System & Records & \% & Phylum (\%) & Genus (\%) & Distinct species \\
+\midrule
+Sequence archive    & 2,267,726 & 74.12 & 0.00 & 99.76 & 17,037 \\
+Reference taxonomy  &   769,698 & 25.16 & 100.00 & 99.78 & 56,152 \\
+Unassigned          &    22,276 &  0.73 & 0.00 & 0.00 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Deposition is concentrated; diversity is not.} Over the 2,253,802 distinct records
+carrying a sequence-archive species assignment and the 412,555 distinct proteins they contain,
+the ten most frequently deposited species hold 66.21\% of records but only 17.21\% of distinct
+proteins, a concentration ratio of 3.85 (Figure~\ref{fig:dbc-bias}). The effect is not an
+artefact of proteins shared with the rest of the collection: of the 70,988 proteins in the
+top-ten union, 2,926 are also observed outside it, an upper bound of 4.12\%.
+
+The mechanism is visible per species (Figure~\ref{fig:dbc-species}). The most frequently
+deposited species contributes 28,018 distinct proteins from 450,012 records, about six distinct
+proteins per hundred records, whereas an uncultured environmental lineage contributes 46.0 per
+hundred from 27 times fewer records. Rank order by records is therefore not rank order by
+diversity.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figures_db_characterisation/F4_deposition_bias.pdf}
+\caption[Concentration of deposition]{The share of records and the share of distinct proteins
+held by the most frequently deposited species, at four cut-offs. Repeated deposition inflates
+record counts without contributing proportionate sequence diversity.}
+\label{fig:dbc-bias}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures_db_characterisation/F9_species_recurrence.pdf}
+\caption[Deposition and diversity by species]{The twelve most frequently deposited species, with
+the distinct proteins each contributes per hundred records. Species assignments are taken from
+one assignment system only; the two systems are never pooled.}
+\label{fig:dbc-species}
+\end{figure}
+
+\paragraph{The contrast between domains.} The same effect separates the two domains more cleanly
+than any within-bacterial comparison can, because the domains differ in sampling intensity far
+more than in reverse-transcriptase content. Bacterial records carry 6.22 records per distinct
+protein against 1.60 for archaeal records, and in six of the seven families represented in both
+domains the archaeal ratio is the lower of the two (Figure~\ref{fig:dbc-domains}). Archaea are
+0.38\% of domain-assigned records, so this is a contrast and not an archaeal survey; the archaeal
+protein counts are printed on the figure for that reason.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures_db_characterisation/F10_domain_redundancy.pdf}
+\caption[Redundancy of deposition by domain]{Redundancy of deposition is a property of how much
+an organism has been sequenced, not of the reverse transcriptases it carries. Archaeal records
+are close to one distinct protein each. Archaeal sample sizes are printed because they are small.}
+\label{fig:dbc-domains}
+\end{figure}
+
+\paragraph{Consequence for every statistic in this chapter.} Record counts describe deposition
+and sampling intensity; counts of distinct proteins describe sequence-level diversity. Neither is
+intrinsically the more correct unit, and each result above names the one it uses. Where the two
+disagree about an ordering, as they do for family composition, for protein length and for
+taxonomic representation, the disagreement is itself the finding.
+
+% =====================================================================
+\subsection{Dependence on the annotation route}
+\label{sec:dbc:route}
+
+Every result above is conditioned on which tools annotated a locus, and the size of that effect
+is only visible when the two counting units are compared
+(Figure~\ref{fig:dbc-route}, Table~\ref{tab:dbc-route}). Across the 78,287 distinct retron
+proteins, myRT alone accounts for 29,436 --- more than the 20,203 recovered by all three routes
+together. On records the ordering reverses, 126,406 against 352,705, because the three-route
+intersection is dominated by repeatedly deposited organisms. A tool-defined subset of this
+collection is not a random subset of it, and the two axes give opposite answers to the question
+of which route contributes most.
+
+The apparent rate of RNA evidence depends on the same choice. Among proteins detected by myRT
+and PADLOC, 90.40\% have at least one RNA call somewhere in the window; among those detected by
+myRT alone, 21.60\%. Every RNA call in this collection was made by the same search against the
+same model library, for every record alike, and none originated from a detection tool. The
+association between route and RNA evidence is therefore a selection effect --- a tool whose
+retron model requires an RNA-adjacent architecture only fires where such an architecture exists,
+and the search then finds the RNA there --- and not evidence that the tool detected the RNA.
+
+Two limitations follow. The tools share model lineage, so their agreement is not independent
+corroboration; and the absence of a tool from a record cannot be distinguished from that tool
+never having been run on the corresponding genome, so these figures bound tool coverage from
+below.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures_db_characterisation/F11_detection_route.pdf}
+\caption[Detection route]{Agreement between the three annotation routes on distinct retron
+proteins (left) and on records (centre), and the share of each route's loci carrying RNA
+evidence in the window (right). A protein is assigned to a route set by taking the union of
+tools across all of its records, so both axes are partitions. The two axes give opposite
+orderings.}
+\label{fig:dbc-route}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption[Detection-route agreement]{Agreement between the three annotation routes, and its
+relationship to RNA evidence. Regions are exclusive and partition each axis. ``RNA'' means at
+least one included RNA call anywhere in the window; it is not a pairing claim.}
+\label{tab:dbc-route}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Per distinct record} & \multicolumn{3}{c}{Per distinct protein} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Detected by & n & \% & \% RNA & n & \% & \% RNA \\
+\midrule
+myRT $+$ PADLOC $+$ DefenseFinder & 352,705 & 53.17 & 72.32 & 20,203 & 25.81 & 55.40 \\
+myRT only                         & 126,406 & 19.06 & 14.35 & 29,436 & 37.60 & 21.60 \\
+myRT $+$ DefenseFinder            &  74,697 & 11.26 & 19.62 & 13,199 & 16.86 & 26.46 \\
+myRT $+$ PADLOC                   &  61,541 &  9.28 & \textbf{90.80} &  8,994 & 11.49 & \textbf{90.40} \\
+PADLOC only                       &  26,227 &  3.95 & 32.22 &  3,492 &  4.46 & 48.97 \\
+PADLOC $+$ DefenseFinder          &  13,003 &  1.96 & 46.07 &  1,232 &  1.57 & 49.76 \\
+DefenseFinder only                &   8,729 &  1.32 & 18.67 &  1,731 &  2.21 & 23.74 \\
+\midrule
+\textbf{Total}                    & \textbf{663,308} & \textbf{100} & & \textbf{78,287} & \textbf{100} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\subsection{The non-coding RNA evidence, and what bounds it}
+\label{sec:dbc:rna}
+
+Non-coding RNAs were searched for with a library of 21 covariance models
+\cite{nawrocki2013infernal,kalvari2021rfam}, which returned 393,690 candidate detections over
+the retron-labelled records. 54.25\% of those records carry at least one included candidate in
+their window. Three properties of this evidence bound every use of it, and all three are
+properties of the instrument rather than of the biology.
+
+\paragraph{The intervals are model-defined.} Most models return hits of nearly constant length
+(Figure~\ref{fig:dbc-models}): the median interquartile width across the library is a few
+nucleotides, and several models return a single length almost everywhere. These are the
+boundaries the model imposes on its match, not independently determined transcript boundaries,
+and any downstream use of the sequences inherits that.
+
+\paragraph{An inclusion threshold is not neutral across models.} Confidence is reported here on
+the bit score rather than the expectation value, because the two searches that produced this
+evidence scanned differently-sized spaces and their expectation values are therefore not
+comparable (Figure~\ref{fig:dbc-confidence}). On that basis the inclusion decision removes a
+small share of candidates overall but a large share of the hits of a few models: the
+worst-affected model has 70.3\% of its 11,486 candidates below the threshold, against 11.8\% for
+the eighth-worst. A single library-wide rule therefore costs some models far more than others.
+
+\paragraph{Two of the 21 models are outgroups.} They are not a marginal contribution: together
+they account for 22,603 candidates, 5.74\% of the total, and their inclusion rates, 83.67\% and
+80.32\%, are below the library average. Any statement about ``retron RNAs'' must say whether the
+outgroup models are counted.
+
+\paragraph{The search was not pointed at the rest of the collection.} The re-search covered the
+retron-labelled records only. The candidate evidence therefore contains no window from any other
+family, and the near-absence of RNA evidence outside the retron label in earlier work measures
+the scope of the instrument, not the biology of the other families. Establishing absence would
+require searching those windows and, beyond that, a positive control demonstrating that the same
+instrument recovers a known-present case on an appropriate substrate. Neither has been done.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures_db_characterisation/F13_model_landscape.pdf}
+\caption[Covariance-model landscape]{Left: the length of the detected RNA by model, over
+candidates. Right: how many candidates each model returns and what share of them the inclusion
+decision keeps. The near-constant lengths are model-defined hit boundaries.}
+\label{fig:dbc-models}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures_db_characterisation/F14_hit_confidence.pdf}
+\caption[Hit confidence]{Left: the distribution of candidates by the bit score of the model that
+returned them. Right: the share of each model's hits falling below the inclusion threshold, for
+the eight most affected models. The threshold is reported on the bit score because the
+expectation value is not comparable across the two searches.}
+\label{fig:dbc-confidence}
+\end{figure}
+
+% =====================================================================
+\subsection{Comparison with experimentally characterised systems}
+\label{sec:dbc:experimental}
+
+Published systems whose reverse transcriptase and non-coding RNA have both been verified at a
+genomic position were traced into the collection in earlier work; 206 of 232 published systems
+in the reference inventory carry that evidence. Their windows can therefore be set beside the
+collection's own (Figure~\ref{fig:dbc-experimental}). Counted per window, the two groups agree
+closely: a median of 20 annotated coding sequences against 19, one RNA call in both, one
+reverse-transcriptase gene call in both, and a median reverse-transcriptase length of 336.5
+amino acids against 319. The collection's windows are therefore comparable objects to the
+published ones, which supports their use for the descriptive purposes of this chapter.
+
+Two limits are essential to state. First, \textbf{this is not a recovery measurement.} The published
+systems were located in the collection by sequence tracing, not recovered by a classifier
+operating on a labelled set, so no confusion matrix is defined and neither recall nor precision
+is reported. Second, the comparison reaches only part of the reference: 86 distinct records
+carry one of the 232 traced system identifiers, 37.1\% of them, and joining on sequence
+identifier and coordinates instead recovers no more. Until that gap is explained, a recall
+figure against published positives cannot be computed on this collection, and establishing it is
+the natural next step rather than an omission.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures_db_characterisation/F15_collection_vs_published.pdf}
+\caption[Collection windows beside published ones]{Per-window counts for the retron subset and
+for the records carrying a traced published system. The two groups agree at the median on every
+measure. This is a structural contrast, not a recovery measurement.}
+\label{fig:dbc-experimental}
+\end{figure}
+
+% =====================================================================
+\subsection{The resulting datasets}
+\label{sec:dbc:datasets}
+
+The datasets that this characterisation makes available are counting units of the same
+collection, not successive filtrations of it (Table~\ref{tab:dbc-datasets}). Choosing between
+them is choosing a question, and the choice is determined by which of the three redundancies of
+Section~\ref{sec:dbc:units} must be absent for the question to be well posed.
+
+For sequence-level work --- family composition, length, diversity, and any downstream panel of
+proteins --- the appropriate dataset is the set of 501,561 distinct proteins, or the 78,287 of
+them carrying the retron label. These are non-redundant with respect to ingestion, publication
+and deposition. They are \emph{not} non-redundant with respect to sequence similarity, and that
+is the single outstanding dependency: similarity-based clustering has not been applied, so pair
+and partner counts derived from these sets are upper bounds, and the sets are not yet partitioned
+for modelling. Variants of one protein would otherwise fall on both sides of any train and test
+split.
+
+\begin{table}[htbp]
+\centering\small
+\caption[The resulting datasets]{The datasets this characterisation makes available. Rows are
+counting units of one collection, not nested filtrations, and the final column states the
+redundancy each one does not remove.}
+\label{tab:dbc-datasets}
+\begin{tabularx}{\linewidth}{@{}lrXX@{}}
+\toprule
+Dataset & Size & Appropriate use & Redundancy not removed \\
+\midrule
+Distinct records & 3,051,238 & the denominator for every proportion &
+  publication, deposition, similarity \\
+Physical loci & 2,475,684 & counting distinct genomic places &
+  deposition, similarity \\
+Distinct proteins & 501,561 & sequence diversity, family composition &
+  similarity \\
+Single-label proteins & 493,956 & any per-family sequence statement &
+  similarity \\
+Retron proteins & 78,287 & the retron sequence panel &
+  similarity \\
+Genomes & 1,542,433 & sampling breadth &
+  publication \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\subsection{What this characterisation does not establish}
+\label{sec:dbc:open}
+
+Four questions are deliberately outside this chapter. Each is named rather than silently omitted,
+because each bounds how the datasets above may be used.
+
+\begin{enumerate}
+\item \emph{Whether the anchored reverse transcriptase is the correct gene.} The collection is
+reverse-transcriptase-anchored, and where several reverse-transcriptase-like coding sequences lie
+near one another the anchor is chosen by position in the annotation rather than by evidence. No
+assessment of anchor correctness has been made at the scale of the collection. Every statement in
+this chapter is a statement about the anchored gene as annotated, which is sufficient for
+composition and diversity and is \emph{not} sufficient for architecture.
+
+\item \emph{Which RNA belongs to which reverse transcriptase.} No definition of a cognate pair
+has been adopted, and no dataset described here is a set of validated pairs. The non-coding RNA
+evidence available for this collection is at the level of individual detections, and the
+association between a detection and a reverse transcriptase is recorded as unverified. Presenting
+co-located detections as pairs would assert exactly the relationship that has not been tested.
+
+\item \emph{Recovery of experimentally characterised systems.} The collection contains no
+experimentally characterised system that has been traced into it, so neither recall against known
+positives nor any precision-style evaluation can currently be computed. Establishing this
+requires tracing published systems into the collection first, and is the natural next step.
+
+\item \emph{Comparison against external resources of similar scope.} No external database has
+been brought into this work, so the comparison is not yet available.
+\end{enumerate}
+
+Sections~\ref{sec:dbc:route} and~\ref{sec:dbc:rna} bound all four: the annotation routes share
+model lineage so their agreement is not independent corroboration
+\cite{eddy2011hmmer,payne2022padloc,tesson2024}, and the RNA evidence exists only where the
+search was pointed.

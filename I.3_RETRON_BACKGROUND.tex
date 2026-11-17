@@ -1,0 +1,182 @@
+% Revised introductory retron background for Part I (I.3 and I.4).
+% Based on RETRON_BACKGROUND.tex, with the detailed structural/mechanistic material
+% reserved for the later retron characterization chapter.
+% Ec86 figure correctly identified as Fig. 4 of Wang et al. (2022).
+% Citation keys reused from the original file except buffington2026 and zhang2026TypeVI.
+% Those two new entries are provided in RETRON_BACKGROUND_NEW_REFERENCES.bib.
+% Packages for the optional figure: graphicx; if using [H], also float.
+
+\subsection{Retron mechanism and molecular architecture}
+\label{subsec:retron_mechanism}
+
+Retrons were first identified in 1984 through the discovery of ``spontaneous,'' 
+abundant single-stranded DNA molecules in \textit{Myxococcus xanthus}. 
+Subsequent work established that these multicopy single-stranded DNAs 
+(msDNAs) are synthesized by a specialized bacterial reverse transcriptase 
+(RT) using a non-coding RNA (ncRNA) precursor \cite{yee1984,lampson1989,simon2019}. 
+Although the biochemical relationship between the RT and ncRNA was characterized 
+early on, their biological function remained unknown for over 30 years until 
+retrons were recognized as components of bacterial antiphage defense. In 
+characterized defensive systems, the RT--ncRNA module is associated with one 
+or more effector proteins or effector domains, which participate in responses 
+that can arrest growth or kill an infected cell and thereby restrict phage 
+propagation \cite{millman2020,mestre2020,bobonis2022}. The mechanisms of 
+effector activation vary among retrons. Importantly, the synthesis of RT-DNA 
+and the downstream defense response are distinct biological processes.
+
+The RT is an RNA-dependent DNA polymerase. Structurally characterized
+retron RTs adopt the characteristic right-hand-like arrangement of
+fingers, palm, and thumb subdomains, exemplified by the Retron-Eco1
+(Ec86) complex \cite{wang2022}. Their catalytic core includes conserved
+RT sequence motifs, commonly described as RT1--RT7, and a catalytic
+\(\mathrm{YxDD}\)-type signature, although exact residues vary among
+lineages \cite{simon2019}. Additional regions designated X and Y were
+recognized in classical retron RT studies. Experiments in Retron-Eco1
+and Retron-Eco3 implicated region X in productive DNA synthesis and
+the C-terminal region Y in recognition of the \textit{msr} RNA
+\cite{inouye1999,inouye2004,simon2019}. These observations identify
+plausible determinants of RT--RNA function, but do not establish a
+universal recognition mechanism across the full diversity of retron
+RTs. Accordingly, catalytic motifs, lineage-specific regions, and
+experimentally resolved folds provide complementary, rather than
+interchangeable, evidence for annotating predicted RTs.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{retron_architecture.png}
+    \caption{Representative retron genetic organization and ncRNA architecture.
+    The figure illustrates the principal retron components and associated
+    RNA structural organization; genomic arrangement and RNA features
+    vary among systems.}
+    \label{fig:retron_architecture}
+\end{figure}
+
+
+The retron ncRNA acts as both the template and the source of the internal
+primer for reverse transcription. In the canonical organization, the
+precursor contains an \textit{msr} region, which contributes RNA to the
+branched product, and an \textit{msd} region, which serves as the RNA
+template for the DNA portion \cite{lampson1989,simon2019}. Complementary
+sequences commonly termed a1 and a2 can pair to form a stem connecting
+distant portions of the transcript, while additional stem--loops
+organize the internal RNA architecture \cite{simon2019,mestre2020}.
+These features are especially relevant to retron identification because
+ncRNAs can differ markedly in primary sequence. However, consensus
+secondary structures inferred from sequence are hypotheses about RNA
+folding, not necessarily direct observations of the conformations
+adopted during reverse transcription or in the mature complex
+\cite{palka2022,wang2022}. Representative genomic and RNA
+organization is shown in Fig.~\ref{fig:retron_architecture}.
+
+% Reuse the existing figure only after checking that its arrows, gene order,
+% a1/a2 labels, branch linkage, and effector representation agree with the caption.
+% The file retron_architecture.png was not available for inspection here.
+
+In the canonical biosynthetic pathway, reverse transcription initiates
+from the \(2'\)-hydroxyl of an internal guanosine in the ncRNA, producing
+a distinctive \(2'\)--\(5'\) linkage between RNA and nascent DNA. The RT
+then copies the \textit{msd} template to generate RT-DNA; subsequent
+processing can remove portions of the template RNA and yield the
+characteristic branched RNA--DNA product \cite{lampson1989,simon2019}.
+The position of termination, product length, and processing pathway may
+differ between systems. For example, RNA processing and termination
+have been shown to depend on host RNase H1 in Retron-Eco1 but not in
+every tested retron \cite{palka2022}. Thus, the familiar branched msDNA
+structure describes a well-established mechanism, not an invariant
+mature product in every lineage.
+
+The resolved Ec86 RT--msDNA complex illustrates how the structured
+product engages multiple surfaces of the enzyme (Fig.~\ref{fig:Ec86_structure}).
+The RNA stem--loops RSLa and RSLb contact the palm and thumb regions,
+respectively, while the DNA--RNA duplex occupies the palm--thumb
+interface and its DNA terminus lies close to the catalytic YADD motif
+\cite{wang2022}. These observations provide structural evidence for
+specific contacts in a product-bound state; they do not, by themselves,
+identify which contacts determine initial recognition of a free ncRNA
+or the compatibility of noncognate partners.
+
+% The uploaded image corresponds to Wang et al. (2022), FIGURE 4, not Figure 2.
+% The exact local figure (468x414 px) is low resolution: replace with a legible
+% high-resolution original before final thesis submission.
+% Confirm reuse rights and whether to write Reproduced/Adapted from.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{ec86_structures.png}
+    \caption{Molecular contacts in the \textit{Escherichia coli} Ec86
+    reverse transcriptase (RT)--msDNA complex. (a) Schematic of the
+    Ec86 RNA--DNA product (msDNA) and structural overview of its association
+    with the RT. (b) Contacts involving inverted repeats IRa1/IRa2,
+    single-stranded DNA region ssDa, the RT palm, and the branching
+    guanosine rG14. (c,d) RNA stem--loops RSLa and RSLb contact the palm,
+    while RSLb also engages the thumb. (e) The DNA--RNA duplex occupies
+    the palm--thumb interface. (f) The terminal DNA nucleotide dG85 is
+    positioned near the catalytic YADD motif. (g) Stacking of rU72 with
+    DNA nucleotides dA76 and dG77 near the RT. The structure depicts
+    a product-bound complex, not recognition of a free or noncognate ncRNA.
+    Image from Wang \textit{et al.} \cite{wang2022}.}
+    \label{fig:Ec86_structure}
+\end{figure}
+
+
+\subsection{Retrons as a system for studying protein--RNA partner specificity}
+\label{subsec:retrons_partner_specificity}
+
+Retrons offer a useful setting for studying protein--RNA molecular
+relationships because a naturally associated RT and ncRNA can often be
+nominated from genomic context, while productive reverse transcription
+has a measurable biochemical output. Comparisons across retron
+lineages reveal substantial diversity in RT sequences and in the
+sequences and predicted structures of their ncRNAs
+\cite{simon2019,mestre2020}. This diversity provides an opportunity to
+ask which molecular properties are conserved among productive pairs,
+which vary with partner identity, and whether those patterns extend
+beyond shared evolutionary ancestry. Nevertheless, finding an RT and
+ncRNA in the same predicted genomic system establishes a \emph{putative
+cognate association}, not direct evidence that the pair binds or produces
+RT-DNA in a particular assay.
+
+Experimental work supports the idea that RNA recognition can depend on
+specific features of both components. Classical studies of Retron-Eco1
+and Retron-Eco3 identified an important role for the RT C-terminal
+region Y in \textit{msr} discrimination
+\cite{inouye1999,inouye2004}. Yet these findings should not be
+interpreted as proof that all retron RTs are strictly restricted to
+their cognate ncRNAs. More recent engineering experiments directly
+tested noncognate RT--ncRNA combinations and found both relatively
+selective RTs and RTs capable of using multiple alternative ncRNAs
+\cite{buffington2024}. The range and molecular basis of this
+cross-reactivity are therefore questions to investigate, rather than
+properties that can be assumed from natural pairing alone.
+
+RT-DNA production offers a functional readout for these questions.
+In an experimental census, Khan and colleagues assayed previously
+untested retrons and found considerable variation in detectable RT-DNA
+production, including systems with no detectable product under the
+conditions tested \cite{khan2025}. A lack of detectable product does not
+by itself distinguish failed RNA recognition from differences in
+expression, molecular stability, reaction conditions, or downstream
+steps required for synthesis. Moreover, recent work on type VI retrons
+shows that some defense systems can lack readily detectable RT-DNA
+before phage infection yet produce it in an infection-dependent
+mechanism \cite{zhang2026}. Quantitative cross-reactivity
+experiments therefore test \emph{functional compatibility under defined
+conditions}; they do not, on their own, measure binding affinity or
+identify a unique recognition interface.
+
+The capacity of retrons to generate intracellular DNA has also been
+adapted for genome editing and related recording and biosensing
+applications \cite{simon2019,khan2025}. Representative biotechnological applications of retron systems,
+including genome engineering, molecular recording, and biosensing,
+are summarized in Appendix Table~\ref{tab:retron_biotechnological_applications}. Engineering studies demonstrate
+that portions of the ncRNA template can be changed to encode desired
+DNA sequences, whereas changes to other RNA regions can compromise
+production \cite{crawford2025}. Such results motivate a broader aim:
+to understand which features of the RT, ncRNA, and their relationship
+permit productive DNA synthesis. The large number of genomic
+associations provides candidate partnerships for comparative and
+computational analysis, while measurements across cognate and
+noncognate combinations are needed to determine whether predicted
+correspondence transfers to functional specificity. This distinction
+motivates the hypotheses and evaluation strategy developed in the
+following sections.

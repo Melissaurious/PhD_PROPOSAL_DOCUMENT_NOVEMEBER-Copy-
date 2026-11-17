@@ -1,0 +1,398 @@
+% =====================================================================================
+% General characterisation of the reverse-transcriptase collection
+% Draft LaTeX fragment. Belongs in Chapter 2 ("Database Construction: Reverse
+% transcriptases from public databases"), after \section{Our large-scale discovery pipeline}.
+%
+% No preamble, documentclass or \usepackage lines, by instruction.
+%
+% TWO COMPATIBILITY NOTES FOR THE AUTHOR
+%  1. siunitx is NOT loaded in Thesis.tex (checked 2026-11-16), so the \num{} macros used
+%     throughout database_raw/preliminary_db_characterization_section.tex will not compile
+%     against the current preamble. This fragment therefore writes numerals plainly. If you
+%     add \usepackage{siunitx}, the numerals can be wrapped in \num{} mechanically.
+%  2. booktabs IS loaded, so \toprule/\midrule/\bottomrule are available.
+%
+% FIGURE FILES. Paths follow the existing convention figures_db_thesis_section/<name>.png.
+% Copy each from the verified source below (all sha256-registered in
+% REVIEW/FIGURE_REGISTRY.tsv; see REVIEW/general_characterization_2026-11-16/tables/
+% G06_asset_selection_map.tsv for the resolved paths and checksum state):
+%   F1_redundancy_collapse_by_family.png   REVIEW/corpus_characterization_2026-11-16/figures/
+%   F2_deposition_redundancy_ncbi_species.png  REVIEW/corpus_characterization_2026-11-16/figures/
+%   N1v3_tool_contribution_by_counting_unit.png  REVIEW/finalization_2026-11-16/figures/
+%   P1_retron_protein_length_by_completeness.png REVIEW/finalization_2026-11-16/figures/
+%
+% EVERY NUMBER below is re-derived by a script in
+% REVIEW/general_characterization_2026-11-16/scripts/ (g01-g04, 108 invariants, 0 failures).
+% Numbers are NOT carried over from the preliminary section, whose values predate corrections.
+% =====================================================================================
+
+\section{General characterisation of the reverse-transcriptase collection}
+\label{sec:gc}
+
+The mining procedure of Section~\ref{sec:discovery-pipeline} reports candidate
+reverse-transcriptase (RT) systems rather than validated ones, and it reports them repeatedly:
+the same gene in the same organism is recovered once for every assembly in which that organism
+has been deposited. Before any biological question is asked of this collection, it is therefore
+necessary to establish what one entry represents, how many distinct biological objects the
+entries correspond to, and which populations are legitimate denominators. That is the purpose of
+this section. Nothing here selects, grades or validates a system; the operations described are
+changes of counting unit, and they are presented as such.
+
+\subsection{Genomic input and the output of the mining stage}
+\label{sec:gc:input}
+
+The search drew on four kinds of genomic resource: the two large assembly archives, a
+reference-taxonomy genome collection, three environmental metagenome-assembled collections
+(human gut, marine and soil), and a further catalogue of metagenome-derived genomes.
+% TODO-CITATION: add bibliography entries for the reference-taxonomy collection (GTDB), the
+% environmental collections (MGnify) and the metagenome catalogue (GEM). No keys for these
+% exist in References.bib as of 2026-11-16, so they are named but not cited here.
+Protein-coding genes were predicted across whole assembled sequences \cite{hyatt2010prodigal},
+candidate RTs were identified by profile search and by two defence-system annotation tools
+\cite{eddy2011hmmer,payne2022padloc,tesson2024}, and the non-coding RNA component was sought with
+covariance models \cite{nawrocki2013infernal,kalvari2021rfam}.
+
+The mining stage produced 3,358,182 detected loci. These divide into two detection modes that are
+not interchangeable. In the first, which accounts for 3,059,700 detected loci, the detection is
+anchored on a reverse transcriptase: the entry records an RT gene, its predicted protein and the
+genomic window surrounding it. In the second, accounting for the remaining 298,482, the detection
+is anchored on a non-coding RNA match instead, and the entry contains no RT gene call at all. This
+was verified directly rather than inferred from provenance: in a sample of 400 entries drawn at
+evenly spaced positions through the second group, every entry declared the RNA as its anchor,
+every entry had an empty RT gene field, and in none of the 400 was any gene in the window
+flagged as the reverse transcriptase. By contrast, in equivalent samples from the RT-anchored
+material, every entry declared an RT anchor and carried an RT protein.
+
+The distinction matters for how the scope of the remainder of this chapter is described. The
+RT-anchored entries are the subject of everything that follows, and the 298,482 RNA-anchored
+entries are excluded from it. They are excluded because they do not contain the object under
+study, not because they failed any test of quality: an entry with no RT gene cannot be placed on
+a ladder of RT entities. Their internal composition has not been characterised beyond the sample
+described above, and this is recorded as a limitation rather than resolved.
+
+Table~\ref{tab:gc-sources} gives the composition of the RT-anchored collection by genomic source.
+The isolate-derived collections --- the sequence archive and the reference-taxonomy
+collection, bacterial and archaeal --- supply 93.84\,\% of entries between them, and the
+environmental and metagenome-derived collections supply 6.16\,\%. The source
+composition is markedly different when counted in distinct protein sequences rather than entries,
+for reasons developed in the next subsection.
+
+\begin{table}[htbp]
+\centering\small
+\caption[Genomic sources of the collection]{Genomic sources of the RT-anchored collection,
+counted in distinct entries. Only the entry column partitions the collection. The genome and
+protein columns count objects \emph{observed in} each source, and because the reference-taxonomy
+collection re-publishes assemblies obtained from the sequence archive, and because one protein
+sequence may occur in several sources, both column sums exceed the collection totals given in
+the final row. That excess is itself the cross-collection redundancy discussed in
+Section~\ref{sec:gc:units}. Rows are sources of input, not selection criteria.}
+\label{tab:gc-sources}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Genomic source & Entries & \% & Genomes observed & Proteins observed \\
+\midrule
+Sequence archive, bacteria        & 2,251,359 & 73.79 & 1,237,519 & 409,992 \\
+Reference taxonomy, bacteria      &   600,551 & 19.68 &   299,306 & 220,934 \\
+Environmental, human gut          &   142,185 &  4.66 &    87,226 &  72,910 \\
+Metagenome-derived catalogue      &    22,271 &  0.73 &    13,645 &  15,852 \\
+Environmental, soil               &    15,658 &  0.51 &     5,461 &  14,086 \\
+Environmental, marine             &     7,952 &  0.26 &     4,817 &   6,009 \\
+Sequence archive, archaea         &     7,915 &  0.26 &     4,047 &   6,956 \\
+Reference taxonomy, archaea       &     3,347 &  0.11 &     1,806 &   2,766 \\
+\midrule
+Collection total (distinct)       & 3,051,238 & 100.0 & 1,542,433 & 501,561 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What counts as one observation}
+\label{sec:gc:units}
+
+The collection cannot be counted in a single unit, because the same biological object recurs for
+several unrelated reasons, and the conversion between units is not a constant. Four units are
+used throughout this chapter and they are defined once here.
+
+An \emph{entry} is one reported detection of one RT in one deposited assembly, together with its
+genomic window. Entries are the output of the mining stage and the denominator for anything
+measured per detection. A small number of entries are exact repeats, arising when one deposited
+position was read into the collection more than once; removing these repeats leaves 3,051,238
+\emph{distinct entries} from 3,059,700, a difference of 8,462. A \emph{locus} is an interval on a
+named sequence with a strand, identified by that sequence's accession together with its
+coordinates. Because one physical position is deposited under different accessions in the
+mirrored archives, two deposits of the same position count as two loci; a \emph{physical locus}
+normalises those alternative accession representations so that one position counts once. A
+\emph{distinct protein} is an RT amino-acid sequence identical at every residue.
+
+Counted in these units, the collection comprises 3,051,238 distinct entries at 2,847,312 loci,
+which resolve to 2,475,684 physical loci, carrying 501,561 distinct RT protein sequences across
+1,542,433 genomes. The reduction from entries to distinct proteins is a factor of 6.1, and it is
+important to read it correctly: it is not a filtering step and it discards no observation. Each
+unit answers a different question. The entry count answers how much evidence the archives hold;
+the physical-locus count answers how many places in nature were found to carry such a system; the
+distinct-protein count answers how much sequence diversity those places contain. No unit is the
+correct one in general, and the appropriate choice depends on the question, which is why
+Table~\ref{tab:gc-units} records a legitimate use and a limitation for each population rather
+than nominating a preferred one.
+
+\begin{table}[htbp]
+\centering\small
+\caption[Analytical populations and their counting units]{The analytical populations of the
+general characterisation, with the unit in which each is counted. Rows are counting units and
+changes of question, \emph{not} quality filters: no row is a subset selected for reliability.
+Sizes are recomputed from the primary data rather than recorded by hand. The full table, with
+join keys, required predicates and per-population limitations, is given in the supplementary
+material.}
+\label{tab:gc-units}
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Population & Counting unit & Size & What it answers \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Output of the mining stage}} \\
+Detected loci              & detected locus    & 3,358,182 & extent of the raw output \\
+\quad RT-anchored          & detected locus    & 3,059,700 & scope of this chapter \\
+\quad RNA-anchored         & detected locus    &   298,482 & a different detection mode \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{The RT-anchored collection, by unit}} \\
+Entries                    & entry             & 3,059,700 & evidence held by the archives \\
+Distinct entries           & entry             & 3,051,238 & per-detection denominator \\
+Loci                       & locus             & 2,847,312 & accession-defined positions \\
+Physical loci              & physical locus    & 2,475,684 & distinct positions in nature \\
+Distinct proteins          & protein sequence  &   501,561 & sequence diversity \\
+Genomes                    & genome            & 1,542,433 & sampling breadth \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Family assignment, at protein level}} \\
+Single-label proteins      & protein sequence  &   493,956 & per-family statements \\
+Conflict-label proteins    & protein sequence  &     7,593 & extent of ambiguity \\
+Cross-label proteins       & protein sequence  &        12 & genuine cross-family overlap \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{The retron-labelled subset}} \\
+Entries                    & entry             &   665,321 & re-search denominator \\
+Distinct entries           & entry             &   663,308 & reference retron denominator \\
+Loci                       & locus             &   632,688 & accession-defined positions \\
+Physical loci              & physical locus    &   563,701 & distinct positions in nature \\
+Distinct proteins          & protein sequence  &    78,287 & retron sequence diversity \\
+Genomes                    & genome            &   564,641 & sampling breadth \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three distinguishable forms of recurrence contribute to the reduction, and they have different
+standing. The first is repeated deposition of one assembly in more than one collection, which is
+a property of the archives. The second is recovery of the same gene from many separately
+sequenced isolates of the same organism, which is a property of sequencing effort. The third is
+genuine occurrence of an identical protein sequence at unrelated positions in different
+organisms, which is a biological observation. Only the first is removed by accession
+normalisation; the second and third are collapsed together by the move to distinct proteins, and
+the collection as it stands does not separate them. Distinguishing them requires a per-lineage
+denominator -- the number of genomes of each organism in the archives irrespective of RT content
+-- which has not been computed.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures_db_thesis_section/F1_redundancy_collapse_by_family.png}
+\caption[Redundancy collapse by family]{Share of the collection held by each of the twelve
+largest family labels, counted in entries and in distinct protein sequences. The ranking
+reorders between the two units, so a family's apparent abundance depends on which unit is used.
+Denominators are 3,059,700 entries and 501,561 distinct proteins.}
+\label{fig:gc-redundancy}
+\end{figure}
+
+That recurrence is not distributed evenly across organisms. Measured on the distinct entries that
+carry a species assignment from the sequence archive (2,253,802 entries and the 412,555 distinct
+proteins they contain, a single common denominator for both shares), the ten most frequently
+deposited species account for 66.2\,\% of entries but only 17.2\,\% of distinct proteins, a
+concentration ratio of 3.85 (Figure~\ref{fig:gc-bias}). Because one protein sequence may occur in
+more than one species, a share of proteins attributed to a set of species is an upper bound; the
+measured overlap for the top ten is 2,926 of 70,988 proteins, or 4.1\,\%, which is small enough
+that the conclusion is unaffected. The practical consequence is that any quantity expressed per
+entry is in part a statement about which organisms have been sequenced most often, and that
+quantities intended to describe the diversity of these systems must be expressed per distinct
+protein.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures_db_thesis_section/F2_deposition_redundancy_ncbi_species.png}
+\caption[Deposition redundancy by species]{Entries per distinct RT protein sequence for the ten
+most heavily deposited species. A high value means the same sequences were recovered repeatedly
+from separately deposited assemblies of one organism, not that the organism carries more
+distinct systems.}
+\label{fig:gc-bias}
+\end{figure}
+
+\subsection{Composition of the collection}
+\label{sec:gc:composition}
+
+The mining stage assigns each entry to one of 42 family labels. Two properties of that assignment
+should be stated before its results are used. First, the label is the assignment made by the
+discovery procedure itself, not an independent classification of the protein, so family
+composition reported here describes the output of that procedure. Second, the labels are mutually
+exclusive at the level of entries and of loci, but not at the level of protein sequences: 12
+distinct proteins occur under more than one label, and a further 7,593 resolve to a group that
+the procedure writes when its two assignment methods disagree. Evidence quantifying the
+confidence of a family assignment exists only for those 7,593 sequences, that is for 1.5\,\% of
+the 501,561 distinct proteins; for the remainder no such evidence is available. Statements about
+per-family composition are therefore made on the 493,956 single-label proteins.
+
+Table~\ref{tab:gc-families} gives the largest labels at both units. The ordering is stable at the
+top and unstable below it. The largest label holds 52.9\,\% of entries and 51.2\,\% of distinct
+proteins, so its predominance is robust to the choice of unit. The retron label is second at both
+units but falls from 21.7\,\% of entries to 15.6\,\% of proteins. The third label rises from
+7.5\,\% of entries to 15.2\,\% of proteins, making it the most sequence-diverse of the large
+families and one that entry counts understate approximately two-fold. The clearest case is a
+mid-sized label which is fourth by entries and twentieth by distinct proteins, with 59 entries
+per protein: its sequences recur across many separately deposited genomes. Whether that
+reflects strong conservation of a small set of sequences, concentration of those sequences in
+heavily sequenced organisms, or both, is not determined by the present data, and is left as an
+open question.
+
+\begin{table}[htbp]
+\centering\small
+\caption[Family composition at two counting units]{The ten largest family labels, counted in
+entries and in distinct protein sequences, with the rank each label takes under each unit. The
+rank columns show that abundance and diversity are different orderings. Full table for all 42
+labels in the supplementary material.}
+\label{tab:gc-families}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Entries} & \multicolumn{2}{c}{Distinct proteins}
+& \multicolumn{2}{c}{Rank} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Family label & $n$ & \% & $n$ & \% & entries & proteins \\
+\midrule
+RVT-GII     & 1,618,431 & 52.90 & 256,624 & 51.17 &  1 &  1 \\
+Retron      &   665,321 & 21.74 &  78,287 & 15.61 &  2 &  2 \\
+RVT-DGRs    &   228,171 &  7.46 &  76,111 & 15.17 &  3 &  3 \\
+RVT-UG11    &    76,193 &  2.49 &   1,292 &  0.26 &  4 & 20 \\
+RVT-UG5     &    52,945 &  1.73 &   6,439 &  1.28 &  5 &  7 \\
+RVT-AbiP2   &    47,333 &  1.55 &   6,377 &  1.27 &  6 &  8 \\
+RVT-UG2     &    46,470 &  1.52 &   8,423 &  1.68 &  7 &  4 \\
+RVT-UG3     &    40,158 &  1.31 &   5,821 &  1.16 &  8 &  9 \\
+RVT-UG17    &    39,760 &  1.30 &   4,702 &  0.94 &  9 & 11 \\
+RVT-UG8     &    38,888 &  1.27 &   7,261 &  1.45 & 10 &  6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Taxonomic representation can be described only within each taxonomy system separately, and this
+is a constraint on what the collection can be asked rather than a presentational choice. Entries
+carry taxonomic assignments from one of two systems, and the two record different numbers of
+ranks (Table~\ref{tab:gc-taxonomy}). For the 769,698 entries assigned by the reference taxonomy,
+all seven ranks from domain to species are recoverable. For the 2,267,726 entries assigned from
+the sequence archive, only domain, genus and species are present: the phylum field is empty for
+every one of those entries. A phylum-level summary of the whole collection is consequently
+unavailable from these data, and reporting one would require resolving the archive identifiers
+against an external taxonomy, which was not done. Where a phylum-level statement is made in this
+thesis it is made on the reference-taxonomy subset and labelled as such. A second caution applies
+to that subset: its phylum vocabulary mixes naming from more than one release of the reference
+taxonomy, so that several phyla appear under two names simultaneously. Grouping naively by name
+splits one phylum into two rows and understates the largest. The two systems also differ in
+resolution, recording 17,037 and 56,152 distinct species respectively, so the same analysis gives
+different taxonomic granularity depending on which system assigned the entry.
+
+\begin{table}[htbp]
+\centering\small
+\caption[Taxonomic rank availability]{Availability of taxonomic ranks by assignment system,
+measured on entries. The empty phylum field in the sequence-archive assignment is the reason no
+phylum-level summary of the whole collection is reported. Percentages are of entries within each
+system.}
+\label{tab:gc-taxonomy}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Assignment system & Entries & Phylum & Genus & Species & Distinct species \\
+\midrule
+Reference taxonomy & 769,698   & 100.0\,\% & 98.1\,\% & 98.1\,\% & 56,152 \\
+Sequence archive   & 2,267,726 & 0.0\,\%   & 99.8\,\% & 99.8\,\% & 17,037 \\
+Unassigned         & 22,276    & 0.0\,\%   & 0.0\,\%  & 0.0\,\%  & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At the level of the proteins themselves, the retron-labelled subset is characterised in
+Figure~\ref{fig:gc-length}, which gives the length distribution of its 78,287 distinct RT
+protein sequences separated according to whether a sequence was ever observed as a complete gene
+call. The separation matters because the shorter sequences are supplied disproportionately by
+proteins seen only as incomplete calls, so a length distribution drawn without that split
+describes gene-prediction behaviour as much as protein biology.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures_db_thesis_section/P1_retron_protein_length_by_completeness.png}
+\caption[Retron RT protein length]{Length distribution of the 78,287 distinct retron RT protein
+sequences, separated by whether the sequence was ever observed as a complete gene call. The short
+tail is contributed mainly by sequences observed only as incomplete calls.}
+\label{fig:gc-length}
+\end{figure}
+
+\subsection{Contribution of the detection methods}
+\label{sec:gc:methods}
+
+Three detection methods contributed to the collection: a profile-based RT search applied to all
+predicted proteins, and two defence-system annotation tools \cite{payne2022padloc,tesson2024}.
+Their contributions must be counted per distinct entry, giving a denominator of 3,051,238, and
+they must be compared within a family label rather than across the collection. The reason is that
+the two annotation tools search specifically for defence systems and therefore assign almost all
+of their calls to the retron label, whereas the profile search is applied to everything. For the
+41 non-retron labels, a single-method call consequently means that the other two methods did not
+search for that object; it does not mean that they searched and disagreed, and it is not evidence
+about the quality of the call. Method multiplicity is interpretable only within the retron label.
+
+Figure~\ref{fig:gc-tools} shows the retron-label contributions at three counting units
+simultaneously. The proportion of objects supported by all three methods is substantially higher
+when counted in entries than in distinct protein sequences, because sequences found by all three
+methods are also those deposited most often. Counting database entries therefore overstates
+method agreement, and the distinct-protein panel is the appropriate one for any statement about
+how well corroborated these sequences are. A final caution: the three methods are not independent
+evidence. They draw on overlapping model libraries and respond to the same sequence homology
+signal, so their agreement measures consistency of annotation vocabulary rather than confirmation
+that an object is a retron. Independent support would require evidence of a different kind, and
+none of the entries in this collection has experimental characterisation.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures_db_thesis_section/N1v3_tool_contribution_by_counting_unit.png}
+\caption[Detection-method contribution at three counting units]{Contribution of the three
+detection methods to the retron-labelled material, at the entry, locus and distinct-protein
+unit. Apparent agreement between methods falls as the unit moves from database entries to
+distinct sequences, because the most frequently deposited sequences are also the most frequently
+co-detected. Agreement between these methods reflects shared models and a shared homology
+signal, not independent confirmation.}
+\label{fig:gc-tools}
+\end{figure}
+
+\subsection{Analytical datasets for subsequent studies}
+\label{sec:gc:datasets}
+
+The characterisation above defines the datasets on which the remainder of this work is built, and
+fixes the unit and denominator of each (Table~\ref{tab:gc-units}). Four points determine how they
+may be used.
+
+The RT-anchored collection, at each of its units, supports descriptive analysis of RT
+distribution, recurrence, family composition and protein properties. These are the populations
+used in Chapters~\ref{chapter3} and~\ref{chapter4}.
+
+The retron-labelled subset is defined by the family label assigned during discovery, together
+with the removal of exact repeated entries, and by nothing else. No length threshold, no
+completeness requirement, no domain-content criterion and no geometric condition has been applied
+to it. This is stated explicitly because the subset is sometimes described as curated: it is not,
+and the counts in Table~\ref{tab:gc-units} are counts of material as deposited.
+
+Evidence for the non-coding RNA component is held separately from the RT entities and at its own
+unit, the individual RNA match. It is deliberately not summarised here, because combining an RNA
+match with an RT entity into a pair requires establishing that the two belong to the same system,
+and that question is not addressed by the descriptive characterisation in this section.
+% AUTHOR NOTE: insert a forward reference here once the RNA-evidence section exists, e.g.
+% "It is treated in Section~\ref{sec:ncrna-evidence}". No such section exists yet, so no
+% \ref is written: a dangling reference would compile to a "??" in the thesis.
+Accordingly, nothing in this section should be read as identifying which non-coding RNA belongs
+to which reverse transcriptase, and no dataset described here is a set of validated RT--RNA
+pairs.
+
+Finally, three questions are left open by this characterisation and are recorded here rather than
+answered. The composition of the 298,482 RNA-anchored detections is unknown beyond the sample
+reported in Section~\ref{sec:gc:input}; characterising them requires treating them as their own
+population, since the RT entity ladder does not apply to them. The cause of the extreme
+exact-sequence recurrence in certain families is undetermined, and separating conservation from
+sampling effort requires a per-lineage genome denominator that has not been computed. And the
+confidence of family assignment is quantified for only 1.5\,\% of distinct proteins, so the
+family composition in Table~\ref{tab:gc-families} should be read as the output of the discovery
+procedure rather than as an independently established partition of RT diversity.

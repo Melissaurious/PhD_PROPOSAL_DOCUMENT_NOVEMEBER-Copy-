@@ -1,0 +1,76 @@
+\section{Traditional methods for discovery and annotation or retrons} 
+
+
+Detection and classification of homologous proteins in large-scale genomic and metagenomic data relies heavily on profile hidden Markov models (HMMs), which act as statistical templates of a protein family. Built from a multiple sequence alignment of known family members, a profile HMM encodes position-specific emission and transition probabilities across match, insert, and delete states for each alignment column. This structure allows the model to capture exactly which residues are conserved, which positions tolerate substitution, and where insertions or deletions are evolutionarily permitted. Because this framework is generative and probabilistic, query sequences are evaluated against the model using likelihood-based scoring schemes rather than simple pairwise identity. This enables the highly sensitive detection of remote homologs that share a conserved domain architecture, even when overall sequence identity is exceptionally low—a property that has made profile HMM methods, such as those implemented in the HMMER software suite \cite{krogh1994hmm, eddy2011hmmer}, central to modern homology search and reference database curation \cite{mistry2021pfam}.
+
+Covariance models (CMs) extend this probabilistic concept by incorporating information about conserved secondary structure and correlated nucleotide substitutions, making them particularly powerful for the identification of structured non-coding RNAs \cite{eddy1994covariance, durbin1998biological}. This formalism is implemented in the Infernal package \cite{nawrocki2013infernal}, which is used among others to build and search the Rfam database of structured RNA families \cite{kalvari2021rfam}. In genome-scale analyses, coding sequences are first predicted from assembled contigs using gene-calling tools such as Prodigal \cite{hyatt2010prodigal} or FragGeneScan \cite{rho2010fraggenescan}, which identify putative open reading frames and translate them into protein sequences. These predicted proteins can then be screened against curated HMM databases using software such as HMMER, while structural RNA elements are identified using Infernal. 
+
+These approaches are nonetheless constrained by the knowledge used to build them.
+A profile can only be constructed from an alignment of already-characterised
+family members, so genuinely novel or highly divergent families remain invisible
+until a first representative is identified by other means; iterative and
+profile--profile strategies extend sensitivity but do not remove this dependency
+\cite{remmert2012hhblits}. Detection is also bounded by the upstream gene call,
+as short, overlapping or non-canonically initiated open reading frames are
+routinely missed by \textit{ab initio} predictors, particularly on fragmented
+metagenomic contigs \cite{sberro2019small}. Finally, a significant hit reports
+membership of a profile rather than a specific biological function, so
+domain-level homology alone is often insufficient to assign a system to a
+particular pathway. The combination of accurate gene prediction and profile-based homology detection forms the basis of numerous annotation pipelines and specialized tools for identifying complex biological systems, including prokaryotic antiviral defense mechanisms. 
+
+
+\todo{add a schematic of HHM/CMs?}
+
+The general workflow for the discovery and annotation of novel retron systems is
+depicted in Figure~\ref{fig:retron-workflow}. The foundational survey of
+\cite{mestre2020}, discussed in Section~\ref{sec:current-classification}, established both the
+framing of the task and much of the methodological toolkits still in use ---
+profile HMMs for the reverse transcriptase, covariance models for the
+\textit{msr--msd}, and the phylogenetic scaffold onto, with 11 well-supported clades and 13 functional types based on their accessory modules, which subsequent candidates
+are mapped.
+
+
+It also established something that later work has repeatedly borne
+out: that these tools do not run to completion unattended when no ncRNA molecule is found by the CM profiles. Their own definition
+of the \textit{msr--msd} boundaries in clades without an experimentally validated
+transcript rested on manual inspection of candidate folds and on iterative
+refinement of the alignments, with trimming of the a1 and a2 arms and re-extraction
+of the flanking sequence repeated until a consensus structure emerged. Manual
+curation is not a fallback in this workflow but a constituent step.
+
+The same pattern is visible in a study combining environmental sampling, computational analysis and functional testing of retrons \cite{nakamura2025}. Because candidate systems were first identified through the physical detection of RT-DNA, the authors could recognise active retrons even where computational annotation was incomplete. PADLOC predicted complete retron operons in five of the seven identified hosts and recovered a lone retron RT in a sixth. Where it failed to identify the remaining system, Retron-Bth1, the candidate RT was instead recovered through manual inspection of DefenseFinder HMMER hits and a broader search for RTs using MyRT \todo{this comes from the final uploaded paper! we basically thought of the same --nakamura2025}. Experimental evidence also exposed limitations at the ncRNA level, with RT-DNA sequencing used to refine the boundaries and predicted structures of the reverse-transcribed regions. Retron-Bth1 provides the clearest example of the underlying problem: its RT is interrupted by a group II intron and the system lacks an obvious canonical effector, features that make it poorly represented by the architectures assumed by existing annotation models. Together with Retron-Sda1, it could not be assigned to the established retron types. Thus, the study illustrates how divergent retrons can escape or remain incomplete under automated annotation, requiring broader RT-centred searches, inspection of genomic context and, where available, experimental evidence to reconstruct the system.
+
+A third study reaches a comparable conclusion from a large-scale survey of retron diversity, approaching the problem from the opposite direction \cite{buffington2025}. Using non-redundant bacterial and archaeal genomes together with more than two million partially assembled bacterial genomes from the human microbiome, the authors systematically searched for retron systems by identifying RTs and their nearby \textit{msr--msd} regions. This yielded 22,321 candidate \textit{msr--msd} regions near RTs, which were reduced to 568 non-redundant candidate systems following 95\% protein-level deduplication. The candidates were placed onto the RT phylogeny of \cite{mestre2020} and distributed across its eleven clades, allowing functionally diverse systems to be selected for experimental characterization in mammalian cells. Based on confidence in the predicted \textit{msr--msd} regions, 98 retron RTs were ultimately screened, of which ten showed more than two-fold higher repair activity than the reference Eco1-RT; Mva1-RT, derived from \textit{Myxococcus vastator}, achieved approximately six-fold higher editing efficiency. Notably, the best-performing RTs all belonged to a single phylogenetic clade, which the authors interpreted either as evidence of genuine clade-specific activity in mammalian cells or as a consequence of greater accuracy in predicting \textit{msr--msd} sequences within that clade.
+\\
+Together, these results demonstrate the value of large-scale retron discovery for expanding the experimentally accessible repertoire, while also highlighting that accurate identification of the cognate \textit{msr--msd} remains a major challenge: candidate prioritisation depended on confidence in computational predictions and manual structural inspection, leaving iterative refinement and experimental validation integral to current retron annotation workflows.
+
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{\input{general_workflow2}}
+  \caption{General workflow for retron system annotation.}
+  \label{fig:retron-workflow}
+\end{figure}
+
+
+The same pattern is visible in a study combining environmental sampling, computational analysis and functional testing of retrons \cite{nakamura2025}. Because candidate systems were first identified through the physical detection of RT-DNA, the authors could recognise active retrons even where computational annotation was incomplete. PADLOC predicted complete retron operons in five of the seven identified hosts and recovered a lone retron RT in a sixth. Where it failed to identify the remaining system, Retron-Bth1, the candidate RT was instead recovered through manual inspection of DefenseFinder HMMER hits and a broader search for RTs using MyRT \todo{this comes from the final uploaded paper! we basically thought of the same}. Experimental evidence also exposed limitations at the ncRNA level, with RT-DNA sequencing used to refine the boundaries and predicted structures of the reverse-transcribed regions. Retron-Bth1 provides the clearest example of the underlying problem: its RT is interrupted by a group II intron and the system lacks an obvious canonical effector, features that make it poorly represented by the architectures assumed by existing annotation models. Together with Retron-Sda1, it could not be assigned to the established retron types. Thus, the study illustrates how divergent retrons can escape or remain incomplete under automated annotation, requiring broader RT-centred searches, inspection of genomic context and, where available, experimental evidence to reconstruct the system.
+
+A third study reaches a comparable conclusion from a large-scale survey of retron diversity, approaching the problem from the opposite direction \cite{buffington2025}. Using non-redundant bacterial and archaeal genomes together with more than two million partially assembled bacterial genomes from the human microbiome, the authors systematically searched for retron systems by identifying RTs and their nearby \textit{msr--msd} regions. This yielded 22,321 candidate \textit{msr--msd} regions near RTs, which were reduced to 568 non-redundant candidate systems following 95\% protein-level deduplication. The candidates were placed onto the RT phylogeny of \cite{mestre2020} and distributed across its eleven clades, allowing functionally diverse systems to be selected for experimental characterization in mammalian cells. Based on confidence in the predicted \textit{msr--msd} regions, 98 retron RTs were ultimately screened, of which ten showed more than two-fold higher repair activity than the reference Eco1-RT; Mva1-RT, derived from \textit{Myxococcus vastator}, achieved approximately six-fold higher editing efficiency. Notably, the best-performing RTs all belonged to a single phylogenetic clade, which the authors interpreted either as evidence of genuine clade-specific activity in mammalian cells or as a consequence of greater accuracy in predicting \textit{msr--msd} sequences within that clade.
+\\
+Together, these results demonstrate the value of large-scale retron discovery for expanding the experimentally accessible repertoire, while also highlighting that accurate identification of the cognate \textit{msr--msd} remains a major challenge: candidate prioritisation depended on confidence in computational predictions and manual structural inspection, leaving iterative refinement and experimental validation integral to current retron annotation workflows.
+
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{\input{general_workflow2}}
+  \caption{General workflow for retron system annotation.}
+  \label{fig:retron-workflow}
+\end{figure}
+
+
+Complementary limitations inherent to automated profile-based discovery are highlighted by a planetary-scale metagenomic survey of over 100,000 prokaryotic genomes from the SPIRE database \cite{toro2026}. While general Hidden Markov Model (HMM) profiles enable broad screening, rigid score thresholds enforce a strict trade-off between sensitivity and specificity that systematically excludes divergent lineages. For example, a standard general RT profile missed over 10\% of its own reference training set, with severe under-detection across Types IV, VI, I-B1, and I-B2. Extreme sequence divergence similarly degraded classification confidence in the newly expanded Type XI-like group, where 72\% of identified candidates fell into low-confidence score tiers \cite{toro2026}.
+
+Beyond protein-level divergence, profile-based pipelines suffer from significant blind spots at the non-coding RNA (msr/msd) level. Because covariance model (CM) panels rely on established structural templates, uncharacterized or non-canonical retron types (including Types VI through XII) lack representation in standard search databases; consequently, the absence of a CM hit cannot be interpreted as a true absence of the cognate ncRNA element . Even among high-confidence RT candidates identified across the SPIRE dataset, standard CM searches failed to recover an msr/msd element in over 42\% of cases. Uncovering candidate ncRNA structures in Type XI systems ultimately required abandoning pre-built profiles entirely in favor of computationally intensive de novo motif discovery and structural alignment \cite{toro2026}.
+
+Furthermore, because contemporary HMM profiles, CM panels, and reference trees are frequently trained on the same curated sequence repositories, apparent consensus across different computational tools often reflects a shared reference pedigree rather than independent validation . Together with the assembly fragmentation inherent to metagenome-assembled genomes (MAGs), these constraints demonstrate that automated profile searches frequently fail to capture highly divergent, non-canonical, or novel retron architectures without supplementary de novo computational modeling, multi-criteria heuristic scoring, or direct experimental physical detection \cite{nakamura2025, toro2026}.
+\todo{shall i move this part into another section?}

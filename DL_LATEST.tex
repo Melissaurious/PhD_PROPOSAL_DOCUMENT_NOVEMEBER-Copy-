@@ -1,0 +1,506 @@
+% ============================================================================
+% DRAFT THESIS CHAPTER: PUBLISHED PROTEIN--RNA METHODS ON A RETRON PANEL
+% Prepared from CHAPTER_DRAFT.md (2026-11-16), critically condensed.
+% Intended for \input{...} in a thesis master. No documentclass, packages, or
+% document environment are included.
+%
+% All [CHECK: ...] blocks are deliberately VISIBLE in the compiled draft.
+% Remove or resolve them before submission. Search for "DLCheck" to locate all.
+% Citation keys below are PROVISIONAL; replace with your thesis .bib keys.
+% Figure boxes are placeholders, not the actual saved artwork.
+% ============================================================================
+\providecommand{\DLCheck}[1]{\par\smallskip\noindent{\small\bfseries [CHECK: #1]}\par\smallskip}
+
+\chapter{Evaluating published protein--RNA prediction methods for retron RT--ncRNA correspondence}
+\label{chap:dl_rpi_retron}
+
+\section{Introduction and study objective}
+\label{sec:dl_intro}
+
+Retron systems combine a reverse transcriptase (RT) with a non-coding RNA (ncRNA) that serves as a template and primer for the production of reverse-transcribed DNA (RT-DNA). A longer-term objective of this thesis is to develop computational approaches for evaluating and ultimately designing RT--ncRNA combinations with suitable activity and limited undesired cross-reactivity. Before developing a retron-specific approach, it is useful to ask whether published protein--RNA prediction methods already provide evidence of recognizing the relationship between an RT and its cognate ncRNA. This chapter examines that question using a common panel of retron systems and a set of released computational implementations.
+
+The distinction between \emph{genomic association} and \emph{functional compatibility} is essential. The six systems in the panel provide six nominated genomic RT--ncRNA associations. These identify the diagonal of a complete $6\times6$ combination matrix. The remaining 30 combinations are non-cognate in the genomic sense, but their ability to bind, support RT-DNA synthesis, or produce the intended phenotype has not been measured in this study. Consequently, the diagonal can be used to examine \emph{recovery of genomic cognates}; it is not a complete ground truth for functional compatibility. A high score assigned to a non-cognate pair cannot, without further evidence, be interpreted as a biological false positive.
+
+
+\decide{introduce here how we grouped them?}
+
+
+The evaluated methods also differ in what their outputs mean. Some produce interaction-classification scores, one produces a predicted binding free energy, and others report contacts or interface-associated positions rather than a single pair score. These outputs are not interchangeable measures of retron activity. This study therefore assesses the \emph{behaviour of published model implementations on a common panel}, not their relative accuracy on an experimentally established retron-compatibility benchmark.
+
+Three questions organize the study. First, does a predicted score depend primarily on the identity of the RT, the identity of the ncRNA, or their particular combination? Second, do the computed scores preferentially rank the nominated genomic cognates over other panel combinations? Third, which architectural or implementation-level properties limit the interpretation and stability of those predictions? The final analysis examines the sensitivity of the chosen statistical summaries so that negative observations are not mistaken for evidence of absence.
+
+
+
+\section{Background: representations, fusion and prediction endpoints}
+\label{sec:dl_background}
+
+\subsection{Distinct protein--RNA prediction tasks}
+\label{subsec:dl_tasks}
+
+
+\decide{add equations?}
+
+Methods described as protein--RNA predictors may have different learning objectives. Binary interaction classifiers discriminate annotated interacting pairs from constructed non-interacting pairs. Affinity regressors estimate a continuous property, such as binding free energy, often using examples of complexes known to form. Contact predictors output a residue--nucleotide matrix, whereas interface predictors assign position-level scores to one or both molecules. These differences determine whether an output can reasonably be interpreted as a pair-level interaction score, a thermodynamic estimate, or a spatial hypothesis. They also determine which evaluations are possible with a dataset containing genomic RT--ncRNA associations but no comprehensive binding or functional assays.
+
+The construction of negative examples is particularly important. Randomly re-pairing known interactors creates a classification task that may be solved partly by recognizing familiar sequences, molecular composition, or training-set-specific associations. In contrast, supervision over contacting versus non-contacting residues within a known complex does not create a negative class of \emph{nonbinding molecular pairs}. Thus, a low contact score or an unfavourable affinity estimate need not mean the same thing as a low binary interaction probability. The chapter treats these endpoints separately throughout.
+
+\DLCheck{Audit the original papers and the exact released implementations for each method's objective, training population, construction of negatives, and output semantics. In particular, distinguish an objective reported by the publication from one inferred only from later code. Several objectives and decision thresholds are incompletely documented in the source inventory.}
+
+\subsection{Sequence representations and the role of RNA structure}
+\label{subsec:dl_representations}
+
+Protein input representations range from amino-acid composition and reduced-alphabet $k$-mer descriptors to contextual embeddings learned by protein language models. The latter can retain a representation for each residue or be pooled into a fixed-length vector. This distinction is central to interpreting downstream partner dependence: pooling removes the explicit residue axis, whereas retaining per-residue features allows position-specific fusion with RNA features.
+
+RNA inputs are similarly diverse. One-hot representations and nucleotide or $k$-mer frequencies encode sequence at different levels of resolution. RNA language models provide contextual token representations, while predicted secondary structure can enter as an additional feature, an operator guiding the combination of positions, or an annotation signal during pretraining. A method using predicted rather than experimentally determined RNA structures inherits the assumptions, coverage and length constraints of the structure predictor. In this chapter, the principal question is not which representation is intrinsically superior, but what information survives into the part of the network that combines the two molecules.
+
+\DLCheck{Retain only the encoder and RNA-structure details actually needed to interpret the evaluated implementations. Confirm bibliographic support for ProteinBERT pretraining, ProtT5 training objective, ESM-C, and any structure-prediction or structure-annotation method before expanding this subsection.}
+
+\subsection{Fusion mechanisms and eligible outputs}
+\label{subsec:dl_fusion}
+
+In late-fusion architectures, protein and RNA branches are encoded separately, often pooled, and combined only near the prediction head. At an earlier per-molecule stage, a protein representation calculated without access to an RNA cannot change when that RNA is replaced. A downstream fusion function can nevertheless compute non-additive functions of the two branch summaries: late fusion restricts \emph{where} partner dependence can enter, but does not prove that meaningful pair recognition is impossible. Cross-attention architectures allow features of one molecule to depend on positions in the other. Their use of cross-attention does not itself establish that the resulting attention weights identify physical molecular contacts or causal determinants of binding.
+
+Table~\ref{tab:dl_methods} summarizes the nine evaluated implementations with substantive results in this chapter: seven methods with a scalar score at the pair level, and two additional methods with positional outputs. The broader literature survey is discussed elsewhere in the thesis; methods only reviewed in the literature were not silently included in the panel comparison.
+
+\begin{table}[tb]
+\centering
+\small
+\caption{Evaluated protein--RNA implementations and the outputs considered in this chapter. Representations and fusion mechanisms are summarized at the level needed to interpret the analyses; released arms and independently retrained variants are distinguished in the Methods.}
+\label{tab:dl_methods}
+\begin{tabular}{p{0.20\linewidth}p{0.27\linewidth}p{0.25\linewidth}p{0.13\linewidth}}
+\hline
+Method & Main representation strategy & Combination of molecule information & Output used \\
+\hline
+CORAL & Contextual protein and RNA token embeddings & Bidirectional cross-attention & Pair score \\
+ZHMolGraph & Pooled protein and RNA language-model embeddings & Late concatenation & Pair probability \\
+IPMiner & Protein triad and RNA $k$-mer features & Independent autoencoders and late fusion & Pair probability \\
+RPIPred & One-hot or protein-language-model features; one-hot RNA & Directional cross-attention & Pair probability \\
+lncrnaPI & Composition descriptors or pretrained embeddings, depending on arm & Late fusion/tree ensembles & Pair score \\
+SeqMG-RPI & Protein sequence/graph features; three RNA views & Late combination of fixed-length features & Pair score \\
+ProRB & Per-residue protein and per-nucleotide RNA features & Cross-modal operators and affinity head & Binding free energy \\
+RPcontact & Residue and nucleotide embeddings & Cross-attention/pairwise representations & Contact map \\
+RPFace & Multiple feature views for both molecules & Bidirectional fusion & Interface profiles \\
+\hline
+\end{tabular}
+\end{table}
+
+\DLCheck{Verify the inventory denominator against the canonical eligibility and architecture tables. The source draft variously describes 17 investigated methods, 15 literature-only methods, 22 workflows, seven scalar-scored methods and two positional-output implementations. These count different units; reconcile and define each count before including any broader total. Replace this compact table with the final verified method descriptions if necessary.}
+
+\section{Materials and methods}
+\label{sec:dl_methods}
+
+\subsection{Panel construction and evaluated implementations}
+\label{subsec:dl_panel_methods}
+
+The analysis uses six nominated retron systems, labelled Cxx1, Eas1, Ebu1, Kva1, Kva2 and Tsp1, each represented by one RT amino-acid sequence and one ncRNA sequence. Their complete Cartesian product yields 36 RT--ncRNA combinations. The RTs belong to six retron subtypes, five RT clades and three phyla. In the source analysis, pairwise RT sequence identities range from 27.6\% to 35.9\%; the protein sequences are 318--544 residues long. The ncRNAs range from 122 to 266 nucleotides. The panel was selected to examine predictions across heterogeneous retron systems; six sequences alone do not establish that the panel represents the full range of retron diversity.
+
+The six genomic associations were treated as the nominated cognate diagonal. The analysis did not construct independent functional labels for the 30 off-diagonal pairs. Sequence discovery, genomic annotation and selection of these systems are covered in the database-construction part of the thesis and are not repeated here.
+
+\DLCheck{Insert the cross-reference to the canonical panel-selection and annotation section. Confirm all six sequence identifiers, accession/version information and panel sequence hashes. Verify the reported diversity numbers from the authoritative 15-pair identity receipt and avoid the unquantified phrase ``maximally diverse.''}
+
+Seven methods contributed scalar pair-level outputs: CORAL, ZHMolGraph, IPMiner, RPIPred, lncrnaPI, SeqMG-RPI and ProRB. The first six generated interaction-type scores; ProRB generated a predicted free energy on its own scale. RPcontact and RPFace were included only in analyses of positional outputs and internal representations and were not assigned artificial scalar interaction scores. Multiple released or retrained arms produced 18 native score matrices, representing 13 distinct rank-equivalent views after alternative monotonic readings of the same matrix were grouped. A \emph{view} therefore denotes a particular model arm or scored configuration, not an independent biological sample or an independent method.
+
+Published checkpoints were used where available. The IPMiner results come from five project retrainings on RPI488 (seeds 11--15), while SeqMG-RPI was evaluated using a single independently trained ATH948 fold. Neither should be presented as the performance of an author-supplied checkpoint. ZHMolGraph results use the mean matrix from five author-supplied fold checkpoints for each of four arms, whose training family and normalization convention are tracked separately.
+
+\DLCheck{Verify the precise provenance, software versions, checkpoint identifiers and training datasets for each arm. For IPMiner, record that the reported panel uses the Keras 0.1.3 source-tree scoring path; the Keras 0.1.2 instability test was diagnostic and was not used to produce the reported matrices. For SeqMG-RPI, state its single-fold status prominently.}
+
+All score matrices use RT rows and ncRNA columns in the order Cxx1, Eas1, Ebu1, Kva1, Kva2, Tsp1. Larger values were interpreted as more favourable for the interaction-type scores. For ProRB only, the direction of favourability was reversed because more negative predicted binding free energy indicates a stronger predicted association. Scores and variance components were never pooled across different methods or across different readings of a method's output.
+
+\subsection{Molecular characterization of the panel}
+\label{subsec:dl_molecular_methods}
+
+Protein and ncRNA sequence differences were summarized using the pairwise comparisons retained in the analysis receipts. RNA secondary-structure summaries were computed previously, and were used here to describe the panel rather than to assign functional labels. The source analysis reports 45--55\% pairwise ncRNA identity and additionally compares predicted structural similarity against composition-matched shuffle references. These are distinct comparisons: the shuffle-based structural $z$-scores must not be interpreted as raw nucleotide-identity percentages. RNA folding free energies ranged from $-30.8$ to $-126.5$ kcal mol$^{-1}$, with predicted paired fractions between 0.67 and 0.75. Such predictions summarize sequence and structural characteristics; they do not demonstrate interchangeability or lack of interchangeability of RT substrates.
+
+\DLCheck{Recheck the nucleotide-identity alignment convention, the construction and number of composition-matched shuffles, the $z$-score direction, RNA folding parameters and the structural-comparison statistic before including the proposed molecular-diversity figure. Reconcile its caption with the corrected C-11 analysis.}
+
+% FIGURE PLACEHOLDER: CH1/CH2 panel molecular diversity revised plate
+\begin{figure}[tb]
+\centering
+\fbox{\parbox{0.86\linewidth}{\centering\emph{[Insert verified molecular-diversity plate: RT identity, ncRNA identity and RNA structure comparison against composition-matched null.]}}}
+\caption{Molecular diversity of the six-system retron panel. The final figure should show the 15 pairwise RT and ncRNA comparisons and distinguish raw sequence similarity from structure similarity relative to each pair's shuffle-based reference.}
+\label{fig:dl_panel_diversity}
+\end{figure}
+
+\subsection{Additive decomposition of score matrices}
+\label{subsec:dl_additive_methods}
+
+For each $6\times6$ score matrix $M$, we decomposed every entry into a grand mean, an RT main effect, an ncRNA main effect and a residual:
+\[
+M_{ij}=\mu+r_i+c_j+e_{ij},
+\qquad \sum_i r_i=\sum_j c_j=0,\qquad
+\sum_i e_{ij}=\sum_j e_{ij}=0.
+\]
+The terms are orthogonal under the balanced design. Their sums of squares are
+\[
+\mathrm{SS}_{\mathrm{RT}}=6\sum_i r_i^2,\quad
+\mathrm{SS}_{\mathrm{RNA}}=6\sum_j c_j^2,\quad
+\mathrm{SS}_{\mathrm{pair}}=\sum_{ij}e_{ij}^{2}.
+\]
+Each was expressed as a fraction of the total sum of squares, without dividing by its degrees of freedom (5, 5 and 25, respectively). These fractions describe variation of the \emph{model output over this panel}; they are not learned feature weights, causal attributions, or direct measurements of biological specificity. With one observation per cell, the residual includes both any interaction-like structure and unmeasured cell-level error.
+
+For comparison, under a synthetic reference in which the 36 scores are independent and identically distributed Gaussian values, the residual fraction follows $\mathrm{Beta}(12.5,5)$, with mean 71.43\% and standard deviation approximately 10.50 percentage points. This is a reference for \emph{unstructured scores}; it is not a biological null hypothesis of no binding specificity.
+
+For matrices admitting both an unbounded score $z$ and a probability $p=\sigma(z)$, we repeated the decomposition after applying the appropriate logit or sigmoid transformation. Because a nonlinear monotonic transformation need not preserve additivity, a synthetic exactly additive matrix was passed through the same transformation to quantify an apparent residual produced by the output link alone. The transformed and untransformed decompositions were reported separately rather than treated as different measurements of one scale-independent quantity.
+
+For an aggregate of several checkpoints or seeds, the reported default is the \emph{decomposition of the mean score matrix}; this is different from the mean of the per-replicate variance shares. Where per-replicate statistics are discussed, the estimator is named explicitly.
+
+\DLCheck{Confirm the estimator used for every aggregate in each result and caption. IPMiner illustrates why this matters: the ncRNA share is approximately 97.85\% for decomposition of the five-seed mean, but 95.20\% for the mean of five seed-wise decompositions. Verify the value and definition of every reference share in the final tables.}
+
+\subsection{Rank-based measures and genomic cognate retrieval}
+\label{subsec:dl_rank_methods}
+
+To assess whether score preferences change with the RT, we compared the relative ordering of every pair of ncRNAs between every pair of RT rows. A preference reversal occurs when two RTs order the same two candidate ncRNAs differently. The $6\times6$ matrix offers 15 ncRNA comparisons across 15 RT-row pairs, or 225 comparison opportunities. The achievable maximum is 135: for a given ncRNA pair, if $k$ RTs prefer the first ncRNA, the number of disagreeing RT-row pairs is $k(6-k)$, at most nine. Under six independently and uniformly ordered rows, the expected number of reversals is 112.5. This synthetic reference measures disagreement among orderings, not biological recognition.
+
+Genomic cognate retrieval treated each RT row as a query and ranked its six candidate ncRNAs. Recall@1 is the fraction of RT queries for which the nominated genomic cognate is top-ranked. Mean reciprocal rank (MRR) averages the reciprocal cognate position. In a perfectly additive matrix $M_{ij}=\mu+r_i+c_j$, every RT row has the same ncRNA ordering, and the six nominated cognates occupy ranks 1 through 6 exactly once. Hence
+\[
+\mathrm{Recall@1}=\frac{1}{6},\qquad
+\mathrm{MRR}=\frac{1}{6}\sum_{k=1}^{6}\frac{1}{k}
+=\frac{H_6}{6}\simeq 0.40833.
+\]
+This is an exact algebraic baseline for the complete balanced panel, not an empirical chance interval. Under restriction to fewer RT queries it ceases to be a universal constant and must be recomputed for the retained query identities and each view's additive ordering.
+
+We also enumerated all $6!=720$ one-to-one assignments $\pi$ and computed
+\[
+T(\pi)=\sum_{i=1}^{6}M_{i,\pi(i)}.
+\]
+Each assignment uses every RT and ncRNA exactly once, so the RT and RNA main-effect contributions are constant over assignments. Their differences depend entirely on the residual matrix $e$. The rank of the nominated genomic assignment was recorded among the 720 totals. A one-to-one assignment is a \emph{computational comparison consistent with the panel's nominated labels}; it is not an assumption that biological RT--ncRNA compatibility is exclusively one-to-one. An assignment rank is an ordinal position, not a $P$ value. Unlike within-row retrieval ranks, assignment ranks can change under nonlinear monotone transformation because assignment totals sum multiple scores.
+
+All rank and assignment statistics were computed from stored full-precision matrices, with a specified tolerance for score ties. Rounded values published in a figure or table are unsuitable for reproducing reversals or close assignment ranks.
+
+\DLCheck{Reconfirm the full-precision score matrices, tie tolerance $\max(10^{-12},10^{-9}\times\mathrm{spread})$, favourability direction, and rank-equivalence groups. Do not reconstruct rank statistics from rounded manuscript tables.}
+
+\subsection{Partner-swap tests and implementation audits}
+\label{subsec:dl_partner_methods}
+
+Where internal representations were accessible, we held one molecule fixed, replaced its partner with each of the other five molecules, and compared the resulting tensors. We distinguished a pair-associated component of representation variance from partner-dependent changes in position-resolved profiles. These quantities have different denominators and were not interpreted as equivalent. A representation that is independent of its partner by architectural construction cannot contain partner-conditioned information at that stage; however, a later fusion operation may still express a non-additive pair function. Numerical near-zero differences were distinguished from experimentally or computationally verified exact invariance.
+
+For attention-based implementations, we measured the fraction of attention weight assigned to padding rather than sequence positions, using both all stored query rows and only rows corresponding to real residues where possible. Attention mass is a normalized softmax weight and is not a variance share, a contact probability or a validated causal attribution. The tests concern the specific released code and model configurations that were evaluated.
+
+\DLCheck{Verify the distinction among exactly invariant, algebraically invariant to floating-point precision, and numerically near-invariant tensors. Record the relevant tensor shape, padding convention, mask status and estimator in each final figure caption. Avoid causal claims without a controlled ablation.}
+
+\subsection{Checkpoint variation and sensitivity analysis}
+\label{subsec:dl_sensitivity_methods}
+
+Variation among released ZHMolGraph fold checkpoints, independent IPMiner retrainings and score instability under different ProRB batching conditions was considered separately. Between-fold and between-seed differences describe the variability of trained predictions; changes caused by batching within the same model describe numerical or execution-context instability. They should not all be labelled \emph{noise}, nor should they be interpreted as calibrated uncertainty intervals.
+
+The original study also used synthetic $6\times6$ panels to assess the sensitivity of several statistics to a positive effect aligned with the genomic diagonal. The injected interaction component was defined in the double-centred diagonal direction, while RT and ncRNA main effects were resampled from observed views and an unstructured interaction component was added. Effect sizes were expressed relative to each view's main-effect standard deviation. For each setting, the stored analysis used 1,000 simulated panels and thresholds from the corresponding zero-injection reference. These procedures estimate operating characteristics \emph{under the stated synthetic data-generating model}; they do not by themselves constitute statistical significance tests on the observed model outputs.
+
+\DLCheck{Before interpreting the observed lncrnaPI W3 effect as a detection, verify the null statistic, observed threshold crossing, treatment of selecting the strongest result across related views, dependence between the views and sensitivity to the score scale. The fact that an estimated effect exceeds the effect size associated with 80\% simulated power does not itself establish a significant observed signal.}
+
+\section{Results}
+\label{sec:dl_results}
+
+\subsection{Molecule-specific contributions dominate many pair-level predictions}
+\label{subsec:dl_results_variance}
+
+The additive decomposition provides a descriptive answer to a basic question: when the predicted partner changes, does a model change its score mainly because one RT or one ncRNA receives generally higher scores, or because that particular combination is exceptional? A large RT main effect implies consistently high or low scores for a given RT across all six ncRNAs. A large RNA main effect similarly reflects a tendency shared across the RT rows. Only the residual can represent a departure from the additive combination of those tendencies, although that departure need not be biologically meaningful.
+
+Across the 18 native score readings, 14 assigned a majority of their panel variance to one of the two molecule-specific main effects. In the subset of 13 rank-equivalent views, the corresponding majority count depended on which score reading was selected, illustrating why such counts cannot be interpreted independently of the scale. The reported additive-model $R^2$ values spanned approximately 0.386--0.999. The dominant axis also varied between implementations: CORAL's native logit scores were strongly RNA-dominated (83.3\%); the decomposition of IPMiner's five-seed mean matrix had an RNA contribution of 97.9\% on the derived logit scale; RPIPred W1 was predominantly RT-dependent (68.7\% on its probability scale). By comparison, RPIPred W2 showed a majority residual contribution on both its probability and logit readings (61.4\% and 51.7\%, respectively).
+
+The result is not a universal property of protein--RNA predictors. Even within ZHMolGraph, the four released arms differed markedly. On the probability scale, the two NPInter2 arms were predominantly RNA-dependent, the RPI7317 recovered-normalization arm had a 59.6\% pair residual, and the RPI7317 shipped-normalization arm was predominantly RT-dependent. Such differences preclude assigning a single molecule-dominance pattern to the ZHMolGraph method independently of its checkpoint family and normalization.
+
+The unstructured Gaussian reference gives these fractions context. Under that reference, approximately 71.4\% of the variance is expected in the residual term purely because it has 25 of the 35 available degrees of freedom. Sixteen of the 18 native readings lay between 4.88 and 6.79 reference standard deviations below its mean; the remaining two, ZHMolGraph RPI7317-recovered and RPIPred W2, were much closer to the unstructured reference. Accordingly, the principal finding is \emph{pronounced additive structure in most score matrices}, rather than a claim that every implementation has a negligible residual.
+
+This result should also be read alongside the available repeatability data. Of the 18 native readings, only six have a measured source of output variation: the four ZHMolGraph arms, the retrained IPMiner ensemble and ProRB. The four ZHMolGraph arms exhibit substantial between-fold variation, so their measured residual fractions cannot be turned into narrow bounds on a stable pair-specific contribution. For the other 12 readings, analogous variation was not measured. The IPMiner retrainings and the ProRB batching control provide more informative comparisons, but quantify different sources of variability and require different wording. Thus, a low observed residual share should not automatically be described as a residual lying below \emph{model noise}.
+
+\begin{figure}[tb]
+\centering
+\fbox{\parbox{0.86\linewidth}{\centering\emph{[Insert CH2 variance-components plate, with clearly identified scale and estimator for each bar. Confirm whether all ZHMolGraph arms should appear.]}}}
+\caption{RT, ncRNA and pair-residual contributions to score variation on the six-system panel. Fractions describe variance of the reported outputs over the panel, not learned molecular feature importance. All bars must identify the score scale and, for aggregates, whether the matrix was averaged before decomposition.}
+\label{fig:dl_variance}
+\end{figure}
+
+\DLCheck{The currently registered variance-components plate covers only a subset of the 18 native readings and omits the ZHMolGraph rows needed for the within-method comparison. Regenerate, split, or narrow the figure's stated scope. Verify native-versus-derived terminology for CORAL, IPMiner, RPIPred and the three lncrnaPI arms.}
+
+\subsubsection{Nonlinear output scales change variance attribution}
+\label{subsubsec:dl_results_scale}
+
+The sigmoid $p=\sigma(z)$ is strictly increasing, so a change between $z$ and $p$ cannot reverse the order of scores. However, the transformation is nonlinear and does not preserve sums. Consequently, a matrix that is additive on the logit scale need not be additive on the probability scale, and the converse is also true. These are alternative numerical representations of an output, not merely an affine change of measurement units.
+
+The source analysis compared 12 score-reading pairs where both scales could be obtained. Within each RT row, the ranking of ncRNAs was identical across readings. In contrast, the pair-residual variance fraction differed by as much as 52.9 percentage points for one ZHMolGraph arm. For ZHMolGraph RPI7317-recovered, the probability-scale residual share was 59.6\%, compared with 6.7\% after logit transformation; the RT contribution changed from 26.0\% to 82.7\%. The same underlying predictions were therefore described as pair-dominated on one scale and RT-dominated on the other.
+
+An exactly additive reference matrix, passed through the sigmoid, generated 36.6 percentage points of the 59.6\% observed probability-scale residual for that arm. This comparison demonstrates how much apparent non-additivity a link function can generate in the absence of a non-additive input to the link. It does not uniquely partition the observed residual into a causal \emph{transformation artefact} and a biologically meaningful remainder. For RPIPred W2, the observed 61.4\% probability-scale residual was 15.0 times the 4.10\% generated by its corresponding link-only reference. This identifies a strong departure from that particular mathematical reference, not proof of molecular recognition.
+
+A nearly linear regime provides a useful contrast. SeqMG-RPI probabilities spanned only 0.496--0.549, near the sigmoid's midpoint, and its variance fractions changed by approximately 0.0014 percentage points between readings. This behaviour is consistent with the sigmoid being close to linear over that restricted range. The general conclusion is that \emph{variance attribution is conditional on the score scale and transformation}.
+
+\begin{figure}[tb]
+\centering
+\fbox{\parbox{0.86\linewidth}{\centering\emph{[Insert CH2 scale-sensitivity plate, with measured probability/unbounded shares and the matched link-only reference.]}}}
+\caption{Dependence of the pair-residual fraction on nonlinear score transformations. The figure should distinguish observed fractions from residual fractions generated by transforming an exactly additive reference and identify which direction of transformation is displayed.}
+\label{fig:dl_scale}
+\end{figure}
+
+\DLCheck{The saved scale-sensitivity figure displays the sigmoid direction but not the reverse logit-direction control. Either add the reverse control or limit the caption and text attached to the figure. Confirm the twelve view-pair comparisons from the full-precision source, not the partially empty exported TSV.}
+
+\subsubsection{Preference reversals provide a complementary rank-based perspective}
+\label{subsubsec:dl_results_reversals}
+
+A main-effect-dominated score matrix may still change the ordering of ncRNAs between RTs. A preference reversal captures that possibility without relying on the magnitude or units of the scores. In an exactly additive matrix, each RT row differs only by a constant and therefore places the six ncRNAs in the same order. Any genuine reversal of strict preferences requires a non-additive ordering, although such an ordering may arise from computational confounders rather than a biologically learned pairing rule.
+
+The observed reversal counts differed substantially between views. CORAL and ProRB showed no reversals; IPMiner showed ten; the lncrnaPI arms showed 31, 28 and 50; and RPIPred W1 and W2 showed 86 and 119, respectively. Most views remained far below the 112.5 reversals expected under independently and uniformly ordered rows. RPIPred W2 was an exception in magnitude, with 119 reversals, but this count falls within the range of independently ordered rows and therefore supplies no evidence of cognate recognition on its own. A preference-reversal analysis describes \emph{whether preferences change}, not \emph{whether they change in the correct biological direction}.
+
+The contrast with variance decomposition is instructive. CORAL had an 11.13\% residual share on its probability scale but zero reversals: its residual changed score magnitudes without changing a single within-RT ordering. ZHMolGraph RPI7317-recovered had a large probability-scale residual share but only 48 reversals, many with very small score margins. In all cases, the ranks were recomputed from full-precision matrices to avoid artificial ties introduced by rounding.
+
+Taken together, the decomposition, matched transformation control and preference reversals show that many score matrices are strongly structured by molecule-specific tendencies. They also demonstrate why no single scalar summary can be treated as a measure of meaningful pair recognition: residual share depends on scale, transformation comparisons depend on their chosen reference, and preference reversals do not indicate whether the genomic cognate is favoured.
+
+\subsection{Genomic cognate retrieval provides limited evidence of correspondence}
+\label{subsec:dl_results_cognate}
+
+\subsubsection{Retrieval relative to the exact additive baseline}
+\label{subsubsec:dl_results_retrieval}
+
+With each RT considered as a query, Recall@1 ranged from zero to three of six cognates retrieved. Eight of the 13 rank-equivalent views achieved exactly one of six, matching the algebraic result for a perfectly additive matrix. Three views exceeded that value: lncrnaPI W3 retrieved three of six cognates, whereas RPIPred W2 and ZHMolGraph NPInter2-recovered each retrieved two. The two ZHMolGraph RPI7317 arms retrieved none. These observations summarize the nominated genomic diagonal; they are not accuracy estimates against experimentally determined interaction or activity labels.
+
+The structural meaning of the baseline is visible in the score rankings. Seven of the 13 views placed the same ncRNA first for every RT, making it impossible for more than one of the six distinct genomic cognates to occupy the top rank. CORAL and ProRB went further: their ncRNA orderings were identical in every RT row, and their Recall@1 and MRR therefore equalled $1/6$ and $H_6/6$ exactly. This identity describes their ranking geometry, irrespective of their underlying molecular representations.
+
+The fact that a model exceeds this additive baseline is not, by itself, evidence of learned genomic correspondence. A finite panel permits departures from the baseline by chance or because of incidental characteristics of the chosen sequences. Conversely, a view at the baseline may nevertheless have a non-additive residual and preference reversals. The two analyses answer distinct questions: the reversal count asks whether RT-specific rankings vary, while genomic cognate retrieval asks whether those rankings favour the nominated diagonal.
+
+\subsubsection{One-to-one matching across all 720 assignments}
+\label{subsubsec:dl_results_assignment}
+
+Row-wise retrieval allows multiple RTs to select the same ncRNA. To provide a complementary summary that is insensitive to additive RT and ncRNA contributions, we ranked the genomic assignment against all 720 bijective assignments of the six RTs to the six ncRNAs. This is an exact enumeration of the finite assignment space, not Monte Carlo sampling. The resulting rank measures alignment with the genomic diagonal under the selected score scale; it does not establish whether any assignment is functionally active.
+
+On the primary readings reported in the source analysis, the genomic assignment was not the highest-scoring assignment for any of the 13 views. Its rank ranged from 8 for lncrnaPI W3 to 717 for lncrnaPI W1, and the median was 370 of 720. In six views, the best-scoring assignment shared none of its six pairs with the genomic assignment. These observations do not indicate systematic avoidance of cognates: 720-position ranks are descriptive, and the views are correlated through their common sequences, architectures, and sometimes checkpoint families.
+
+Table~\ref{tab:dl_overview} collects three complementary summaries from the primary readings. It deliberately distinguishes preference reversals, row-wise retrieval and one-to-one assignment because they quantify different properties. The reported genomic-assignment ranks are scale-conditional. For the views with alternative readings, the source analysis gives rank changes of 44 to 137 (CORAL), 717 to 582 (lncrnaPI W1), 444 to 612 (W2), 8 to 29 (W3), and 683 to 680 (SeqMG-RPI). In all five cases, within-RT retrieval ranks remain unchanged. A median across views should therefore be treated only as a descriptive summary over a chosen set of score readings, not as a pooled performance estimate.
+
+\begin{table}[tb]
+\centering
+\small
+\caption{Complementary summaries of the 13 rank-equivalent views on the six-system panel. Recall@1 is expressed as the number of nominated cognates ranked first among six RT queries. The final column gives the rank of the genomic one-to-one assignment among all 720 possible assignments using the primary score reading in the source analysis; larger ranks indicate less favourable genomic alignment. The rows are not independent biological replicates.}
+\label{tab:dl_overview}
+\begin{tabular}{p{0.37\linewidth}rrr}
+\hline
+Scored view & Preference reversals & Cognates at rank 1 & Genomic assignment rank \\
+\hline
+CORAL & 0 & 1/6 & 44 \\
+ZHMolGraph, NPInter2 recovered & 18 & 2/6 & 625 \\
+ZHMolGraph, NPInter2 shipped & 21 & 1/6 & 368 \\
+ZHMolGraph, RPI7317 recovered & 48 & 0/6 & 239 \\
+ZHMolGraph, RPI7317 shipped & 49 & 0/6 & 370 \\
+IPMiner, five-seed mean & 10 & 1/6 & 501 \\
+RPIPred W1 & 86 & 1/6 & 154 \\
+RPIPred W2 & 119 & 2/6 & 110 \\
+lncrnaPI W1 & 31 & 1/6 & 717 \\
+lncrnaPI W2 & 28 & 1/6 & 444 \\
+lncrnaPI W3 & 50 & 3/6 & 8 \\
+SeqMG-RPI, one fold & 27 & 1/6 & 683 \\
+ProRB, affinity reading & 0 & 1/6 & 700 \\
+\hline
+\end{tabular}
+\end{table}
+
+\DLCheck{Verify all 13 rows against the canonical score-matrix receipt and the exact orientation/favourability convention. Explicitly name the scale used for each assignment rank in the final supplementary table. For ProRB, the ranking must use the negative of predicted free energy. The table reports 13 views, not 13 independent models or 13 independent experiments.}
+
+\begin{figure}[tb]
+\centering
+\fbox{\parbox{0.86\linewidth}{\centering\emph{[Insert assignment enumeration figure showing 720 score totals and the genomic-assignment position for representative views.]}}}
+\caption{One-to-one assignment comparison. All 720 possible assignments are enumerated, and the genomic assignment is marked within the resulting totals. The position of the genomic assignment is an ordinal rank, not a probability of genomic correctness or a significance level. Each distribution must identify its score scale.}
+\label{fig:dl_assignment}
+\end{figure}
+
+\subsubsection{Sensitivity to annotation support and missing functional labels}
+\label{subsubsec:dl_results_labels}
+
+The original analysis also restricted evaluation to the four genomic associations designated as better supported by the source annotation, retaining all six candidate ncRNAs for each selected RT. No predictions were recalculated. The restriction changes the set of queries, and hence changes the additive reference: the six-query MRR identity does not remain the correct baseline for each four-query subset. Using each view's restricted additive reference, the number of native readings exceeding that reference decreased from six of 18 to three of 18. Comparing the restricted results with the original unrestricted reference would instead give a misleading increase to 12 of 18. This example illustrates why the reference must follow the query design rather than remain fixed for convenience.
+
+The restricted result did not offer a general improvement in genomic cognate retrieval. However, it did not independently validate the designation of the four associations as better supported, and the comparison is coarse because it contains only four RT queries. Results also differed when the query direction was reversed. Such directional differences may reflect asymmetries in RT and ncRNA marginal score contributions; they do not, without further analysis, identify a causal source of the differences.
+
+The more fundamental limitation cannot be addressed by this restriction. The assignment and retrieval analyses ask whether the scores favour a nominated set of \emph{genomic} pairings. They cannot decide whether any of the 30 non-cognate combinations would support productive RT-DNA synthesis. Independent experimental work on other retron systems reports functional cross-system use of non-cognate RNA components, making this limitation biologically pertinent without establishing activity for any unmeasured combination in our panel \cite{Buffington2025}. The panel is also too sparse in close relatives to test systematic confusion between closely related retron systems. The single genus-sharing pair, Kva1 and Kva2, supplies only two distinct directed cross-pair comparisons, not a sufficiently replicated biological test of sibling confusion.
+
+\DLCheck{Verify the four high-confidence associations and their evidence criteria; place their identities and the 4-query/6-candidate results in Supplementary Information. Independently check the published Buffington et al. experiment, assay endpoint, system identities and whether any of the six panel retrons overlap with the published systems. Replace provisional citation key. Do not interpret a non-cognate genomic combination as experimentally inactive.}
+
+\subsection{Where partner dependence enters the computational representations}
+\label{subsec:dl_results_internal}
+
+Output-level variance shares cannot reveal whether an implementation reads the molecules jointly or whether the apparent pair residual first appears only after two independently computed summaries have been fused. The partner-swap analysis addresses this more narrowly by examining saved representations at successive computational stages. It asks where information about the chosen partner first becomes available to the representation, not whether this information corresponds to a physical binding interface.
+
+For SeqMG-RPI, IPMiner, RPIPred and ZHMolGraph, the inspected molecular encoders are independent of the partner by design: a protein branch can be computed without RNA input, and the corresponding RNA branch without protein input. In the saved tensors, multiple early representations were exactly invariant under partner substitution. SeqMG-RPI provides a particularly clear analytic example. Its first fusion map is affine in a concatenation of partner-independent branch outputs, so it cannot introduce a non-additive contribution at that stage. A small numerical discrepancy remains at floating-point precision, while a measurable pair-residual contribution appears at a subsequent nonlinear stage (approximately 0.44\% in the saved intermediate representation, and 0.87\% in the final logit).
+
+The architecture-level conclusion is limited but precise: these early branch representations cannot themselves be partner-conditioned. It does not follow that later functions of those branches cannot learn useful pair interactions. In fact, the downstream magnitude varies considerably. RPIPred's two released configurations had similar pair-residual proportions at a recorded joint-vector stage (19.59\% and 20.21\%), but final output shares of 13.69\% and 61.40\%, respectively. Because their separately trained branches and classifier weights differ, this comparison does not isolate the classifier head as the source of the difference. A similar \emph{fraction} of representation variance is not evidence of equivalent representations.
+
+Cross-modal implementations provide a useful contrast. CORAL carries nonzero partner-dependent variation in saved post-attention protein and RNA features; ProRB also carries a nonzero contribution in its cross-modal representations. Nonetheless, ProRB's final pair-residual share is small (approximately 0.10\%) on its reported energy reading. These results illustrate that architecture constrains the stage at which partner conditioning can occur, but is not alone sufficient to predict the final fraction of pair-residual variance.
+
+Position-resolved outputs require a separate interpretation. RPcontact and RPFace showed the largest changes of the evaluated positional profiles under partner substitution (19.25\% and 13.53\% in the respective reported profiles). CORAL, ProRB and RPIPred also showed measurable, generally smaller position-level changes. These percentages are not comparable to the output-level variance fractions above: the analyses use different tensors and denominators. Moreover, changes in a profile across partner substitutions are not proof that the affected positions correspond to experimentally determined protein--RNA contacts. No such interface validation was available for these six systems.
+
+\begin{figure}[tb]
+\centering
+\fbox{\parbox{0.86\linewidth}{\centering\emph{[Insert CH2 architecture-to-output cascade plate. Use a legible page layout and retain only the appropriate representation-level pair-share quantity.]}}}
+\caption{Changes in the pair-associated representation component along successive model stages. Per-molecule invariance in independently encoded branches is a property of computation, whereas the magnitude of output-level residual variance depends on subsequent operations and the trained parameters. Numerical near-zeros must not be presented as bit-identical zeros.}
+\label{fig:dl_internal}
+\end{figure}
+
+\DLCheck{The source draft proposes separate architecture-to-output and partner-by-position plates because their quantities are not interchangeable. Keep them separate. Verify which early tensors are bit-identical, which are only algebraically additive to numerical precision, and which have small but nonzero absolute changes; specifically recheck the SeqMG-RPI protein branch and its measured reconstruction error.}
+
+\subsection{Prediction stability and implementation effects}
+\label{subsec:dl_results_stability}
+
+The preceding results describe particular released implementations and model variants. Their stability cannot be presumed from the method name alone. ZHMolGraph's five author-supplied fold checkpoints per arm allowed within-arm comparisons of the RT main effects, RNA main effects, the ordering of all 36 scores and the residual matrix. Median pairwise Kendall correlations showed greater consistency for the RT main effects than for the pair residuals. Across the four arms, the residual correlations were approximately 0.02--0.22, compared with 0.60--0.87 for RT main effects (Table~\ref{tab:dl_checkpoint_tau}). Thus, for these fold checkpoints, the part of the output most relevant to pairing-specific questions was among the least stable summaries.
+
+\begin{table}[tb]
+\centering
+\small
+\caption{Median pairwise Kendall rank correlation among five ZHMolGraph fold checkpoints per arm, calculated separately for RT main effects, ncRNA main effects, all 36 scores and pair residuals. Each median summarizes the ten fold-pair comparisons; the folds share a training population and are not independent experimental replicates.}
+\label{tab:dl_checkpoint_tau}
+\begin{tabular}{p{0.36\linewidth}rrrr}
+\hline
+ZHMolGraph arm & RT & ncRNA & All 36 & Residual \\
+\hline
+NPInter2 recovered & 0.60 & 0.47 & 0.53 & 0.17 \\
+NPInter2 shipped & 0.73 & 0.60 & 0.61 & 0.06 \\
+RPI7317 recovered & 0.73 & 0.20 & 0.63 & 0.22 \\
+RPI7317 shipped & 0.87 & 0.07 & 0.29 & 0.02 \\
+\hline
+\end{tabular}
+\end{table}
+
+The disagreement also matters for the representation of an ensemble. For three of the four ZHMolGraph arms, Recall@1 calculated from the five-fold mean score matrix differed from Recall@1 for every individual fold. This is not a numerical inconsistency: ranking an average is generally different from averaging the ranks of individual models. The mean score matrix characterizes the chosen aggregate and should not be described as a representative individual checkpoint. Similarly, a small absolute score spread does not guarantee stable preferences when an arm's complete score range is compressed close to zero.
+
+The three lncrnaPI arms provide a different comparison. On the primary probability readings, their genomic-assignment ranks were 717, 444 and 8, and the third arm retrieved three of six nominated cognates. Importantly, the arms also differ in feature construction, so the contrast cannot be attributed specifically to random initialization or checkpoint weights while holding the model specification fixed. It establishes \emph{variant dependence of the observed results}, not an isolated estimate of checkpoint uncertainty. The relatively favourable W3 alignment is consequently worth examining, but it is not sufficient to endorse the method family or to infer a retron-recognition mechanism.
+
+\DLCheck{Confirm the feature definitions and training differences across lncrnaPI W1/W2/W3. Do not call these three arms repeated checkpoints of a fixed architecture. For ZHMolGraph, verify all Kendall coefficients, the aggregation convention, per-cell spread definition and normalization-arm labels before retaining the quantitative figure.}
+
+\subsubsection{Attention paid to padding rather than sequence}
+\label{subsubsec:dl_results_padding}
+
+Two evaluated implementations exposed attention weights suitable for a padding audit. Both use fixed-length representations in which many padded positions do not correspond to the actual ncRNA or protein sequence. Without an effective key-padding mask, a softmax distribution can place appreciable mass on those non-molecular positions. This does not in itself determine the final prediction, but it constrains how attention maps can be interpreted.
+
+For the RPIPred W1 implementation, RNA-padding positions received approximately 70.3--86.2\% of the stored attention mass when averaged over all 2,804 protein query rows. Restricting the averaging to rows corresponding to actual protein residues gave 60.3--78.6\% across the 36 panel combinations. The latter is the conservative estimate of attention directed to padding from real protein positions. RPIPred's attention-row entropy was also very close to that of a uniform distribution over the 1,024-token RNA axis, while real-nucleotide positions received modest enrichment over a uniform allocation. These observations suggest broadly distributed attention rather than a sharply localized molecular signal.
+
+For ProRB, the reported cross-attention mass on padded keys ranged from 44.0--61.5\% in the protein-to-RNA direction and 37.5--52.2\% in the reverse direction. The source analysis does not support the same normalized entropy and enrichment reference used for RPIPred, so those additional comparisons are not transferred to ProRB. The results concern the observed attention distributions and masking implementations; no causal test was performed to determine whether removing padding attention would improve pair-level prediction.
+
+The practical lesson is therefore methodological: before interpreting a sequence-cropped attention map as molecular evidence, the analyst should establish which positions entered the softmax and measure how much attention they received. Even properly masked attention would remain an internal model weight rather than a validated contact map.
+
+\begin{figure}[tb]
+\centering
+\fbox{\parbox{0.86\linewidth}{\centering\emph{[Insert CH2 padding-and-attention audit plate, showing both RPIPred estimators and ProRB padding directions without an unsupported ProRB uniform reference.]}}}
+\caption{Attention assigned to padding tokens in two evaluated implementations. RPIPred estimates are reported separately for all stored protein query rows and for rows corresponding to real residues. No common uniform-reference enrichment is inferred for ProRB. Attention mass is not a measure of molecular contact or causal importance.}
+\label{fig:dl_padding}
+\end{figure}
+
+\DLCheck{Recheck the exact tensor dimensions and orientation of each reported attention statistic, the real-residue-row estimator and the presence or absence of key-padding masks in the named released versions. Do not generalize implementation-specific behaviour to every possible implementation of the methods.}
+
+\subsection{Sensitivity of the evaluation to cognate-aligned effects}
+\label{subsec:dl_results_sensitivity}
+
+The negative or weak genomic-alignment results require a sensitivity qualification. A statistic that does not distinguish an observed score matrix from a chosen baseline may simply lack the resolution to detect an effect of realistic size. The original study addressed this problem by adding an artificial genomic-diagonal component to synthetic matrices with observed-style RT and ncRNA main effects, then measuring how frequently each statistic crossed its zero-injection threshold.
+
+Under the median-background scenario used in that analysis, the estimated effect size required for 80\% power was 0.361 main-effect standard deviations for the genomic-assignment rank, compared with 0.705 for MRR and 1.407 for Recall@1 (Table~\ref{tab:dl_power}). The pair-residual variance fraction had an estimated 80\%-power threshold of 0.673. Preference-reversal count did not attain 80\% power over the evaluated injection range for a \emph{diagonal-alignment} question; it measures variation in preferences but is not targeted to the genomic diagonal. Thus, the exact 720-assignment comparison was more sensitive than Recall@1 in this particular simulation design. That result motivates using assignment rank as an important complementary alignment statistic, provided its scale dependence is acknowledged.
+
+\begin{table}[tb]
+\centering
+\small
+\caption{Simulated 80\%-power effect-size thresholds in the median-background injection scenario. Effect sizes are expressed relative to the main-effect standard deviation, not as physical binding or synthesis measurements. These thresholds describe the synthetic design and do not constitute statistical significance tests on observed models.}
+\label{tab:dl_power}
+\begin{tabular}{p{0.58\linewidth}r}
+\hline
+Statistic & 80\%-power threshold \\
+\hline
+Rank of genomic assignment among 720 & 0.361 \\
+Pair-residual variance fraction & 0.673 \\
+Genomic assignment ranked first & 0.691 \\
+MRR, RT query & 0.705 \\
+Recall@1, RT query & 1.407 \\
+All six cognates top-ranked & 2.799 \\
+Preference reversals & Not reached in sweep \\
+\hline
+\end{tabular}
+\end{table}
+
+View-specific calculations were also performed using each matrix's own background and main effects. The lncrnaPI W3 probability-scale score matrix had a fitted diagonal-aligned effect of approximately $+0.675$ main-effect standard deviations, whereas its simulated 80\%-power effect-size threshold for the assignment-rank statistic was approximately 0.632. This is the most favourable alignment among the evaluated views and agrees with its assignment rank of 8 among 720 on the probability reading. On the alternative raw-score reading, the genomic assignment moved to rank 29, and the fitted effect did not exceed that reading's 80\%-power threshold. The other lncrnaPI variants also did not share W3's favourable placement.
+
+These results should not be presented as establishing a statistically significant W3 effect. In particular, exceeding the \emph{effect size at which a synthetic procedure has 80\% power} is different from demonstrating that the observed statistic crosses a prespecified null cutoff. Selection of W3 as the most favourable among many related readings adds a multiplicity and dependence issue. Until an appropriate observed-data significance or uncertainty analysis is completed, the defensible finding is that W3 produced the strongest \emph{observed} genomic-alignment signal, conditional on its score scale and model variant, while the synthetic analysis showed that assignment ranking can detect smaller injected diagonal effects than Recall@1 in the chosen scenario.
+
+\DLCheck{HIGH PRIORITY. Re-examine the full sensitivity receipt and distinguish (i) the observed diagonal-alignment statistic, (ii) its calibrated zero-effect threshold, (iii) the effect-size threshold for 80\% power, and (iv) selection across variants. If a global test is desired, consider a shared permutation/relabeling analysis that preserves dependencies between views, and justify its exchangeability assumption. Do not report a $P$ value from rank/720. Confirm the one-sided direction, the number of simulated replicates, and the specific W3 probability versus raw-score values.}
+
+The simulated floors are also conditional on their noise assumptions. ZHMolGraph fold-to-fold differences were large enough that the variance-share statistic could not reliably resolve a stable residual contribution within the explored range; for methods without repeated checkpoints, corresponding stability was not measured. Consequently, sensitivity under one synthetic background cannot retrospectively turn all small observed residual shares into bounds on true biological pairing information. At most, the simulations show how the selected statistics respond to an assumed form and magnitude of \emph{genomic-diagonal} signal.
+
+\section{Discussion}
+\label{sec:dl_discussion}
+
+\subsection{Interpreting the predictions in relation to their original learning tasks}
+\label{subsec:dl_discussion_transfer}
+
+The analyses show that many of the evaluated score matrices vary mainly with one molecule at a time, and that the observed genomic cognates are not systematically favoured under the chosen ranking summaries. These statements concern a heterogeneous six-system panel and particular released or retrained implementations. They do not establish that the methods perform poorly on their original prediction tasks. The genomic diagonal does not provide measured binary interaction labels, affinity measurements, contact annotations or RT-DNA synthesis outcomes for every tested pair. Consequently, the study cannot compare the methods' native predictive accuracies against a common, experimentally validated retron endpoint.
+
+One plausible contributor to the observed behaviour is a mismatch between the tasks used for model development and the correspondence question posed here. Many published interaction classifiers are optimized to distinguish annotated interacting pairs from constructed negatives, often formed by recombining partners in existing datasets. That task is different from recognizing which among several structurally diverse ncRNAs is functionally preferred by a particular retron RT. Other methods examined here were optimized for affinity regression, residue--nucleotide contacts or positional interfaces, so the mismatch cannot be expressed as a single universal training objective. For methods whose published training objectives are incomplete or unclear, the mismatch remains an interpretation supported by the architecture and output behaviour rather than a verified description of training.
+
+Related literature has shown that pair-input prediction benchmarks can be sensitive to overlap of molecular components and to sequence similarity between training and test sets \cite{ParkMarcotte2012,Bernett2024}. These observations motivate scrutiny of transfer to a new molecular family. However, the novelty of the six retron RTs and ncRNAs relative to each evaluated model's \emph{actual training examples} has not been established merely by demonstrating low sequence similarity \emph{among the six panel systems}. The relevant training-data audit must consider component identity and sequence similarity to the training collections wherever those collections can be retrieved. Until such an audit is documented, the degree of train--test novelty remains a limitation rather than a settled explanation.
+
+\DLCheck{Read the primary Park--Marcotte and Bernett papers and insert the manuscript's actual BibTeX keys. Bernett et al. concern protein--protein interaction prediction; describe that work as a methodological analogy, not direct experimental evidence for protein--RNA or retron prediction. Verify training-data overlap and sequence similarity for the six-panel molecules against each accessible model training set before claiming a fully novel test panel.}
+
+The analysis also demonstrates how output interpretation can be shaped by implementation and reporting choices. A variance share that changes under a nonlinear transformation cannot be compared directly with a share on a different scale. A pooled prediction may rank candidates differently from every one of its component checkpoints. A released attention mechanism may assign most of its mass to padding positions. None of these observations proves that the underlying model has failed to learn useful molecular features; each identifies a condition that must be checked before interpreting its numerical output as pairing evidence.
+
+\subsection{What can be concluded about retron RT--ncRNA correspondence?}
+\label{subsec:dl_discussion_retron}
+
+The strongest outcome of the chapter is not a ranking of methods but a set of well-defined constraints on what the present evaluation can establish. Additive decomposition identifies how much score variation belongs to molecule-specific main effects and to deviations from them on a named scale. Preference reversals determine whether a model's ranking of ncRNAs changes with the RT. The assignment analysis isolates the residual contribution to a bijective matching total and quantifies the placement of the nominated genomic diagonal among all possible matchings. Internal partner-swap tests locate the stages at which partner-conditioned representations can exist. Each analysis supports a different statement, and none establishes productive RT-DNA synthesis by itself.
+
+The apparently most favourable genomic-alignment result, lncrnaPI W3, deserves particular caution. It is an observation about one released variant and one score reading. Its neighbouring variants use different feature constructions and do not reproduce the same rank placement. The existing power analysis indicates that the 720-assignment statistic can respond to a smaller injected diagonal effect than Recall@1 under the chosen simulation, but that does not establish a statistically significant effect in W3 or attribute it to sequence-specific molecular recognition. A robust positive conclusion would require a calibrated observed-data test and, ultimately, functional information about the non-cognate combinations.
+
+There is also an important asymmetry in the interpretation of genomic cognate retrieval. The six diagonal associations are a defensible annotation-based answer key for \emph{genomic correspondence}. They do not imply that each RT is restricted to its cognate ncRNA. A non-cognate combination can be genomically non-native while still being biochemically functional. Published retron-engineering experiments provide examples of cross-system RNA utilization in other retrons \cite{Buffington2025}, but do not supply missing activity labels for the 30 combinations studied here. Therefore, a model that scores an off-diagonal pair above a genomic cognate has deviated from the genomic annotation key; whether it has made a biologically useful or incorrect functional prediction remains unknown.
+
+The present data are likewise insufficient to test fine-scale discrimination among very close relatives. The panel spans substantially divergent RTs, and contains too few closely related cross-pairs for a robust sibling-confusion analysis. A successful genomic retrieval result here would demonstrate discrimination among the \emph{selected diverse systems}, not necessarily sensitivity to subtle determinants distinguishing highly similar retrons. Conversely, the mostly additive score patterns cannot be dismissed solely by invoking unmeasured cross-reactivity: those patterns are properties of the predictions themselves, although their relation to biological specificity is unresolved.
+
+\subsection{Implications for future retron-specific evaluation and modelling}
+\label{subsec:dl_discussion_future}
+
+A functional assessment of retron specificity requires a different experimental reference from the one available here. The most direct extension would measure RT-DNA formation, or a validated downstream functional endpoint, for both cognate and selected non-cognate RT--ncRNA combinations. A complete $6\times6$ activity matrix would identify active and inactive pairings under defined conditions, including cases in which an RT accepts more than one ncRNA. It would also separate questions of genomic origin from productive synthesis and, where possible, from direct molecular binding. Replicate measurements and explicit uncertainty would be essential for distinguishing weak activity from assay variability.
+
+A larger prospective panel should also contain both close relatives and more distant retrons, with carefully documented train--test sequence similarity. This would make it possible to distinguish coarse family recognition from fine-scale partner discrimination and to assess whether apparent transfer depends on familiarity with the training distribution. For computational comparisons, the present results support reporting a scale-invariant ranking summary alongside a scale-labelled assignment analysis, documenting variation across checkpoints and seeds, and auditing padding and model-output semantics before proposing mechanistic interpretations. The exact additive baseline remains a useful reference for balanced panels with one nominated partner per molecule, but it should not be treated as a universal measure of biological chance performance.
+
+The longer-term development of retron-specific predictive or generative models follows naturally from these requirements. If the desired endpoint is productive RT-DNA synthesis with limited cross-reactivity, training targets and evaluation labels should represent that endpoint as directly as practicable. A representation or architecture capable of conditioning on both molecules is necessary for some kinds of pair-level reasoning, but an expressive architecture alone cannot substitute for appropriate data, negative definitions or prospective validation. Results from subsequent retron-specific modelling efforts should therefore be presented as a separate experimental question rather than inferred from the present method comparison.
+
+\section{Conclusions}
+\label{sec:dl_conclusions}
+
+This chapter characterized the behaviour of released and independently retrained protein--RNA prediction implementations on a common six-RT by six-ncRNA panel. Many score matrices were dominated by RT or ncRNA main effects, while residual variance was strongly dependent on the scale used to read the outputs. Preference reversals and exhaustive assignment enumeration supplied complementary rank-based descriptions of partner dependence and genomic-diagonal alignment. Internal representations showed where partner conditioning first became computationally possible, and checkpoint and padding analyses exposed important constraints on the reproducibility and interpretation of particular implementations.
+
+The results do not identify a validated predictor of retron functional compatibility. They identify what these methods output on the selected panel, which features of those outputs are conditional on numerical or implementation choices, and why genomic cognate labels alone cannot resolve activity in unmeasured non-cognate combinations. Establishing functional RT--ncRNA preference will require measurements of alternative combinations and evaluation methods aligned with the intended biological endpoint.
+
+% ============================================================================
+% AUTHOR'S PRE-SUBMISSION CHECKLIST -- source comments, not thesis narrative
+% The inline \DLCheck{...} blocks mark the relevant manuscript locations.
+%
+% PRIORITY 1 -- INFERENCE / SCIENTIFIC VALIDITY
+% CHECK-01 W3: observed-statistic null cutoff versus 80%-power threshold;
+%          scale, multiple variants, possible joint permutation analysis.
+% CHECK-02 lncrnaPI W1/W2/W3: feature variants != same-architecture seed repeats.
+% CHECK-03 Genomic non-cognate != experimentally inactive; assay evidence for six.
+% CHECK-04 Training component overlap and sequence similarity to training corpora.
+% CHECK-05 Distinguish fold/seed variation from numerical batching instability.
+%
+% PRIORITY 2 -- PROVENANCE / COUNTS
+% CHECK-06 Confirm the 13-view / 18-native-matrix / 7-scored / 2-positional
+%          denominators and exclude literature-only/noneligible workflows.
+% CHECK-07 Confirm primary/native/derived scores, estimator of fold or seed mean.
+% CHECK-08 Recompute ranks from stored full-precision matrices with fixed order.
+% CHECK-09 Confirm four supported labels and restricted 4-query/6-candidate base.
+% CHECK-10 Confirm panel-sequence identity/shuffle and structure calculations.
+%
+% PRIORITY 3 -- LITERATURE / FIGURES / PRESENTATION
+% CHECK-11 Verify original papers and replace ALL provisional cite keys:
+%          Buffington2025, ParkMarcotte2012, Bernett2024.
+% CHECK-12 Recheck exact method loss/objective and masks against release/version.
+% CHECK-13 Replace placeholder plates with actual files; captions must say scale,
+%          numerator/denominator, estimator and valid inferential scope.
+% CHECK-14 Consider moving the full 18-reading, four-query sensitivity, and
+%          per-view simulation floor tables to the thesis Supplementary.
+%
+% SOURCE POINTERS (internal project artefacts; DO NOT cite as literature):
+% CHAPTER_DRAFT.md (2026-11-16); THESIS_MASTER_INDEX.md section 3;
+% scientific_review/13_NUMBER_PRECEDENCE_RULE.md;
+% scientific_review/receipts/sr02_null_reference_corrected.tsv;
+% analysis_pair_specificity_2026-11-09/derived/additive_decomposition.json;
+% analysis_pair_specificity_2026-11-09/ASSIGNMENT_NULL.tsv;
+% scientific_review/receipts/sr08_reversal_reference_and_ties.tsv;
+% benchmark_yara_completion/p2_cross_method_synthesis/TIER_A_SENSITIVITY.tsv;
+% analysis_pair_specificity_2026-11-09/INTERNAL_REPRESENTATIONS_AUDIT.tsv;
+% scientific_review/receipts/CH2_checkpoint_variation_and_rank_stability_values.tsv;
+% scientific_review/receipts/CH2_padding_and_attention_audit_values.tsv;
+% scientific_review/receipts/sr11_pair_term_sensitivity_floor.tsv;
+% figures/CH2_PLATE_MAP.tsv.
+%
+% Figure placeholders in this draft are compilable boxes with intended captions.
+% Replace with \includegraphics once corresponding plates are verified.
+% ============================================================================
