@@ -1,13 +1,18 @@
-\section{Large Scale Mining of bacterial Reverse Transcriptases}
+\section{Large-scale mining and exploratory characterization of prokaryotic reverse transcriptases}
+\label{sec:rt-mining-characterization}
+% WORKING MANUSCRIPT: scientific interpretation and figure designs are reviewed section by section.
+% Counting units are not interchangeable. The canonical Retron population is the default.
+% Dataset B / multiplicity counts must be reconciled with an independently accepted RTRNA release.
+% Legacy author notes are preserved verbatim in writing_notes/archive/.
 
 \subsection{Composition of the RT mining corpus}
 \label{subsec:rt-corpus-composition}
 
-The genomic input comprised \num{4043557} bacterial and archaeal genome
+The genomic input comprised 4,043,557 bacterial and archaeal genome
 entries drawn from six source collections: NCBI, GTDB, the GEM catalogue of
 metagenome-assembled genomes, and the MGnify marine, soil and human-gut (UHGG)
 catalogues (Table~\ref{table:genome_comparison}). Bacterial entries accounted
-for \num{3983326} of the total and archaeal entries for \num{60231}. 
+for 3,983,326 of the total and archaeal entries for 60,231. 
 
 \begin{table}[H]
 \centering
@@ -27,14 +32,18 @@ MGnify human gut (UHGG)    &   288{,}062 &  1{,}170 \\
 \end{tabular}
 \caption[Genomes screened for reverse transcriptases]{Bacterial and archaeal
 genome entries screened for reverse transcriptases, grouped by source
-collection (\num{4043557} entries in total). }
+collection (4,043,557 entries in total). }
 
 
 \label{table:genome_comparison}
 \end{table}
 
 
-The discovery output yielded \num{3358182} retained detection entries with exported genomic windows, capturing candidate systems where either a reverse transcriptase (RT) was identified (\textbf{RT-anchored records}; \num{3059700} entries distributed across 42 family-labelled output shards) or no RT was detected but a retron ncRNA was found (\textbf{ncRNA-anchored records}; \num{298482} entries from a separate detection mode). From this point onward, all downstream analyses proceed exclusively on the RT-anchored systems. Accordingly, the reported family composition and redundancy should not be extrapolated to the ncRNA-anchored entries, whose composition was not characterised in this analysis.
+The RT-anchored discovery output comprised 3,059,700 detection records
+distributed across 42 RT-family-labelled outputs. These records form the
+analytical population considered in the following sections. The source
+collection counts in Table~\ref{table:genome_comparison} describe genome
+entries screened, rather than a set of distinct, non-overlapping genomes.
 
 
 
@@ -50,11 +59,13 @@ of duplicate ingest records, the inclusion of the same genome assembly in more
 than one database, or the occurrence of identical RT protein sequences at
 different genomic loci. To separate these forms of redundancy, the collection
 was described using five counting units (Table~\ref{tab:rt-counting-units}),
-each of which removes one specified form of duplication. No minimum similarity,
+which represent successive levels of deduplication or sequence identity. No minimum similarity,
 sequence-completeness or other quality filter was imposed in this reduction.
 
-% FIGURE SLOT F2: counting-unit funnel for all RTs and retron-labelled subset
-% (fig02_counting_units). The five rungs must match Table~\ref{tab:rt-counting-units}.
+% FIGURE TODO F2 (label planned: fig:rt-unit-ladder):
+% Five counting units, whole RT collection and retron-labelled subset.
+% Show transitions as deduplication or a change to exact-sequence identity;
+% never imply biological quality filtering. Compare vertical / horizontal layouts.
 
 \begin{table}[htbp]
 \centering
@@ -66,7 +77,7 @@ sequence-completeness or other quality filter was imposed in this reduction.
 \textbf{All RTs} & \textbf{Retron} & \textbf{Purpose in this chapter} \\
 \midrule
 Detection records & One RT detection with its genomic window; no deduplication &
-3,059,700 & 665,321 & Initial Pipeline output  \\
+3,059,700 & 665,321 & Original RT detections  \\
 Distinct records & Collapse repeated ingest lines &
 3,051,238 & 663,308 & Deposited-record and source summaries \\
 Genomic loci & Collapse the same assembly and RT position repeated across catalogues under the same accession &
@@ -87,7 +98,7 @@ none of these steps is a biological quality filter.}
 \label{tab:rt-counting-units}
 \end{table}
 
-Identical ingest lines were first collapsed to give distinct records. Entries
+Repeated copies of the same detection record were first collapsed to give distinct records. Entries
 for the same assembly and RT position that were repeated across catalogues
 under one accession were then merged to give genomic loci, and mirrored
 RefSeq/GenBank accession spellings for the same assembly and position were
@@ -116,8 +127,10 @@ particular taxa have been sequenced and deposited, and exact protein sequences
 are a more appropriate unit for describing the protein composition of the
 collection.
 
-% FIGURE SLOT F3: species deposition versus exact-sequence representation
-% (fig03_species_deposition); keep or replace after figure review.
+% FIGURE TODO F3 (label planned: fig:rt-deposition-bias):
+% Compare heavily deposited species (e.g. E. coli, S. enterica)
+% in record frequency versus exact-protein representation.
+% Do not call one taxon "less diverse" from proteins/100 records alone.
 
 The appropriate unit nevertheless depends on the question. Family composition
 and protein length are properties of the amino-acid sequence and are therefore
@@ -133,79 +146,245 @@ associated with different candidate ncRNAs. The locus-level data preserve that
 possibility, but the recurrence counts alone do not establish it.
 
 
-
-
-
-\subsection{Notes}
-
-
-
-
-
-\decide{In this section i need a table/figure explaining the analytical units found, showing per unit the amount data, explaining. Explain redundancy in the databases, due deposition of the same genome, under slighly different identifier, maybe we also found the same sequence under a completely different identifier and explain for instance that some bacteria are overrepresented/highly deposited due to their relevance (e.g. disease born, used in studies e.g E.coli) and so on, and why is important to account for this, e.g. skew any distribution of the data and so on, avoid adding in tables whatever definitions/identifiers not explained in the paragraph or not very useful relevant for us. Completely ignore/avoid adding the ncRNA anchored units. Funnel of the data, without removing by any other means than deduplication. At much showing the funnel, needed tables and sample overrepresentation, not detailed analyses on per domain, and discuss the relevant final numbers/datasets for which the next sessions will use for futher analyses. Why is it relevant to keep non-redundant data for the different units? shall i maybe only continue with unique RTs? would that filter out for instance potential retron systems with the same RT but different ncRNAs? this introdcutroy section shall be sharp/complete and have only the explanations needed to understand the units/datasets used in the next sections. How did i retained unique RT sequences?}
-
-
+% ======================================================================
+% SECTION 3: RT family composition and protein characteristics
+% ======================================================================
 \subsection{Composition and characteristics of the RT collection}
 \label{sec:gc:composition}
 
-\decide{Do not repeat how the labels were asssgined, the pipeline described in previous sections already introduced, here we shall focus on numbers, 42 different family labels, the most abundant (until reaching retron family) families from the correct unit (here i guess it makes sense to focus only on unique proteins); aknowledge here or in the corresponding section the relevance of choosing the analytical unit?; Here i want to mention that MULTI label family were excluded from the analysis since their label was not resolved; explain the only needed thing, we do not need to go into very deep detail of what happened. Avoid comparing the percentages of the raw data vs the unique one, not so relevant i guess. Here i expect to see the barplots of this dataset composition per family with Retron label highlighted, dont care about redundancy; here, i want to see a nice plot about protein lenght distribution, but also we want to show the readers that we aknowledge and know this is exploratory, since we have to account for a different problem [maybe we have to add it in early sections, but problems besides redundancy, is that we may encounter annotation artifacts]. Avoid mention problems encountered, but the final things we got (e.g. i think some CDS annotations were unresolved, and we fixed). Maybe here and will be the only time we show division between bacteria and archaea see a plot per domain, or have it in the single plot, overlaping bars to show the distribution of the different RTs found in both domains, you may help me to plan this figure)}
+The 501,561 exact RT protein sequences provide the sequence-level population
+for describing the family composition and predicted protein characteristics
+of the RT-anchored collection. Across the original output, 42 family labels
+were reported. Where a sequence carried unresolved or conflicting labels,
+it was retained in the overall protein resource but not assigned to a single
+family for family-specific comparisons.
 
+The Retron-labelled subset comprises 78,287 exact RT protein sequences.
+A family-composition figure will place this subset in the context of the
+other annotated RT families. Protein lengths will be considered alongside
+the completeness of the original coding-sequence predictions, since
+partially predicted genes can produce shortened protein sequences.
+
+% TODO EVIDENCE (section 3): Reconcile the family-specific numerators,
+% ambiguous/multiple labels, and complete/partial-call denominators with
+% the accepted frozen analytical population before adding percentages.
+% FIGURE TODO F4 (planned label fig:rt-family-composition):
+% Sorted horizontal family counts (exact proteins); highlight Retron.
+% Consider side-by-side or faceted Bacteria/Archaea fractions, with explicit
+% denominators, instead of overlapping bars with very different sample sizes.
+% FIGURE TODO F5 (planned label fig:rt-length-completeness):
+% RT protein lengths by major family, displaying complete/partial annotations.
+% Do not describe the plot as "complete calls only" without checking inclusion.
 
 \subsubsection{Taxonomic representation}
 \label{sec:gc:taxonomy}
 
-\decide{To he honest here i do not know how much analysis to do, maybe just mention that not all records have the full taxanomic identitfication, we may probably find that most comes from metagenomes, but either way we do not care about going so much into detail, but explain what we have at hand. Woudl be interesting to see a figure about the spread? for all proteins and also only for retrons? Here would be intersting to show/discuss expansion of more taxa reached by our data compared to Mestre? in regard retrons of course...this table may contain the information: /home/borg/retron-rt-ncrna-compatibility/supplementary_material/mestre_2020/Mestre_supplementary_material.csv}
+The taxonomic annotations provide a complementary view of the collection,
+although their completeness and resolution depend on the originating
+catalogue. We therefore distinguish the availability of taxonomic
+assignments from the number of RT detections attributed to each taxon.
+The uneven deposition of named species has already been described in
+Section~\ref{sec:gc:units}; this subsection focuses on the taxonomic
+information that can be used in subsequent analyses.
+
+% TODO EVIDENCE (taxonomy): Verify domain, genus, and species annotation
+% coverage for each taxonomy source; do not infer MAG/isolates from a label.
+% TABLE/FIGURE OPTION T-taxonomy: compact rank-availability table or plot.
+% OPTIONAL comparison with Mestre (2020) only if matched source units and
+% reproducible taxonomy make the comparison scientifically meaningful.
 
 
-\subsubsection{Retrons}
+% ======================================================================
+% SECTION 4: RETRON RTs AND RNA-CANDIDATE EVIDENCE
+% ======================================================================
+\subsection{Retron-labelled RTs and candidate ncRNAs}
 \label{sec:gc:retron_data}
 
-\decide{Change the subsection name as per needed; here we have to introduce that we are going into deeper detail on exploratory analyses in this population, here i am wondering...do we have to focus on the unique RT unit or loci? or both for different purpose? Again we do not have to introduce the pipeline/nor profiles used. Lets focus on what we have. Introduce the amount of units analyzed per claim and table and so on. Here, I care about having the Venn diagram on the right analytical unit showig the number of entries and in parenthesis on the same figure the percentage that intersection represents, i want a table like the venn_agreement but again with our correct numbers. I want a bar plot showing the frequency/distribution of the different CM families found (and if possible but could be anothert table/figure the rate per family showing bins of confidence and explain why this may be relevant (we can debate on this since i am not sure what may be high confidence --maybe a nice analysis would be if the leghts of the ncRNA changes when we bin them or group them on confidence, this would be a justification to choose confidence as a brute filter), i also want to see the lenght distribution of the ncRNAs; for instance very long ones are suspicious and this reinforce our desire to cross-check annotation artifacts before moving into deeper analyses or are hints of what do we need to cross check. In regard the Venn diagram the discussion shall be that despite the tools having some circulairty, they capture different things and relying on one would had not been good as also shown in a paper i referenced earlier, more than discussing about the why we shall aknowledege that this may show their inherent limitations/circularity, dependance on inner synteny rules and so on, and despite we could move with the 2-3 tool agreement, still special care shall be on analysis before assuming those are real retrons? which has particular characteristics in the molecular sense, genomic organization and prsenwse of the ncRNA.This may be a good contextion to the next analyses. Shall i mention about prodigal flag? what does it mean and why yes or not use it as filter?}
+Retron-labelled RTs were examined both as exact protein sequences and as
+physical genomic loci. The protein unit is appropriate for describing
+sequence-level properties and detection-tool reach; the locus unit retains
+the genomic neighborhood needed to characterize RNA candidate locations.
+These views are complementary and should not be combined into one
+denominator.
 
+\subsubsection{Agreement among retron detection tools}
+\label{subsec:gc:retron-tool-agreement}
+
+Agreement among myRT, PADLOC and DefenseFinder was summarized at the level
+of exact RT protein sequences. Where an identical protein occurred at
+several genomic loci, its detection-tool assignment represents the union
+of the tools recorded across those occurrences. This should be
+distinguished from agreement on a particular locus.
+
+% TODO EVIDENCE T3: Replace the superseded \label{tab:venn_agreement}
+% table with the corrected tool-agreement table from the accepted package.
+% In particular, do NOT reuse the old "% RNA" values or imply that a
+% union-of-occurrences protein Venn describes three tools at one locus.
+% FIGURE TODO F6 (planned label fig:retron-tool-overlap):
+% Three-way Venn, exclusive regions, each with n and % of exact Retron RTs.
+% Assess readability against an UpSet alternative before final selection.
+% INTERPRETATION TODO: Discuss complementary detection and shared assumptions;
+% agreement is not an independent retron-identity validation.
+
+\subsubsection{Covariance-model matches and candidate RNA characteristics}
+\label{subsec:gc:rna-candidates}
+
+The genomic neighborhoods of retron-labelled RTs were searched against
+the retron-associated covariance-model library. For this exploratory
+description, a candidate hit is a model match at a defined genomic
+interval and strand. Multiple hits may occur at the same physical
+locus, and model-defined hit boundaries need not be identical to the
+boundaries of a biological transcript.
+
+Reported Infernal hits are retained with their scores, E-values and
+inclusion status. All 21 models are represented, including the two
+historically categorized as non-defense retron models. The inclusion
+flag distinguishes search significance under the recorded settings;
+it is not a direct measurement of RNA identity or RT activity.
+
+% TODO EVIDENCE (candidate layer): Use the independently accepted
+% RTRNA release. Distinguish original hit lines, locus-normalized hits,
+% exact oriented RNA sequences, and distinct RT--RNA sequence combinations.
+% Report included/borderline calls and the two non-defense retron models,
+% not simply "exclude outgroups." State denominators for every result.
+% FIGURE TODO F7 (planned label fig:rna-cm-distribution):
+% Counts per CM with included/reported distinction; paired hit-length
+% distribution versus model consensus length. Optional score panel only
+% if it contributes scientifically.
+% TABLE TODO T4 (planned label tab:rna-cm-models):
+% CM name/type, normalized hit counts, inclusion and length statistics;
+% keep the same population definition as the figure.
+
+\subsubsection{Genomic organization of RT--RNA candidate detections}
+\label{subsec:gc:retron-genomic-architecture}
+
+Genomic organization was examined by locating each candidate RNA interval
+relative to the annotated RT coding sequence, considering transcriptional
+orientation, upstream or downstream placement, interval overlap and
+nucleotide separation. Overlap between an RNA candidate and the RT CDS
+is distinct from overlap between competing RNA predictions. Both
+relationships should be described separately.
+
+The physical locus, rather than a single representative occurrence per
+exact RT protein, provides the context for these measurements. Annotated
+intervening CDS can be reported alongside nucleotide spacing; the count
+depends on whether a gene must lie entirely between the two intervals
+or may overlap the intervening span.
+
+% TODO HIGH PRIORITY (architecture): Compare figures only after the
+% independent audit confirms the RNA--RT anchor and coordinate rules.
+% TypeIA_IIAI peak at 1,037 bp: producer's latest account supports
+% RNA--NDT--II-A1 RT (not the earlier "wrong RT anchor" hypothesis).
+% Source-assembly, profile, and annotation checks remain for independent audit.
+% Do NOT present either historical interpretation as final prematurely.
+% FIGURE TODO F8 (planned label fig:rna-rt-arrangements):
+% Biological RNA/RT orientation schematics plus positions and strand shares,
+% using the identical canonical candidate population throughout.
+% FIGURE TODO F9 (planned label fig:rna-rt-distance):
+% Distance/overlap distributions stratified by CM and annotated CDS counts;
+% distinguish RT--RNA and RNA--RNA overlap, include model-specific regimes.
+% TABLE TODO T5 (planned label tab:rna-rt-architecture):
+% Position, strand, distance bins, intervening-CDS counts (both conventions);
+% include the observation and locus denominators and missing-annotation status.
+% Optional: publish candidate multiplicity statuses (nested, sibling-model,
+% spatially separate) as data-layer descriptors, not resolved RNA identities.
+
+\subsubsection{Genomic architectures in experimentally studied retrons}
+\label{subsec:gc:reference-architectures}
+
+Published retron systems provide examples for interpreting the diversity
+of genomic arrangements observed in the collection. The reference
+analysis distinguishes the Khan and Buffington panels and records the
+published RT and RNA intervals, their strand orientation, separation,
+and intervening genes where source annotations permit those assignments.
+These panels should be described using their own sampling and
+experimental evidence, rather than merged into the genomic collection.
+
+Among the experimentally studied systems, the reference notes include
+II-A1 architectures in which the ncRNA and RT are separated by an
+intervening gene annotated as NDT, as well as systems with overlapping
+or downstream RNA positions. Such examples provide concrete biological
+context for discussing less common genomic organizations.
+
+% TODO EVIDENCE (reference panels): Recheck the verified placement counts,
+% published nomenclature/organisms, coordinate mappings, NDT function claims,
+% and reported RT-DNA activity against the source papers and final addendum.
+% In the downstream subtype XIII example, describe the organism and the
+% genomic arrangement; do not rely only on "Khan system 1609".
+% Do not quote Khan-vs-Buffington identifier reach as a sensitivity result.
+% FIGURE TODO F10 (planned label fig:published-architectures):
+% Khan and Buffington shown as separate populations and denominators:
+% upstream / overlapping / downstream, spacing, intervening CDS.
+% FIGURE TODO F11 (planned label fig:published-locus-examples):
+% A small selection of verified locus diagrams. Reuse the existing
+% utils/plot_genomic_context.py and its already adapted review version;
+% preserve published RNA interval when it differs from pipeline annotation.
+% TABLE TODO T6 (planned label tab:published-retron-architectures):
+% Reference system, organism, subtype, experimental endpoint,
+% genomic arrangement and interval/CDS support.
+% OPTIONAL SECTION (deferred): CM matches outside Retron-labelled RTs.
+% Add only if a reconciled population and a clear result justify it.
+
+
+% ======================================================================
+% SECTION 5: DATA RESOURCES AVAILABLE FOR DOWNSTREAM WORK
+% ======================================================================
+\subsection{Datasets for subsequent analyses}
+\label{sec:gc:datasets}
+
+The collection is retained at complementary resolutions to support
+subsequent characterization of RT proteins, retron genomic context and
+RT--RNA sequence correspondence. Exact RT protein sequences support
+protein-level comparisons, while physical loci preserve the distinct
+genomic occurrences of those proteins and their neighboring genes.
+RNA candidate detections and oriented sequences form additional linked
+resources in which each candidate remains traceable to the original
+genomic record and the RT used as the local reference.
+
+These resources make it possible to examine whether one exact RT
+sequence occurs alongside several distinct RNA sequences, whether one
+exact RNA sequence is observed alongside different RT proteins, and
+whether the same combination recurs across genomic backgrounds.
+These are descriptions of candidate genomic correspondence, not
+experimental measurements of molecular recognition or RT-DNA synthesis.
 
 \begin{table}[htbp]
-\centering\footnotesize
-\setlength{\tabcolsep}{5pt}
-\caption[Detection-tool agreement on retron reverse transcriptases]{%
-\textbf{Agreement between the three detection tools, and its relationship to non-coding RNA
-co-occurrence.} Regions are exclusive and partition each axis. A protein is assigned to a region
-by aggregating the tools across all of its records, so the two axes have different shapes: myRT
-alone is the largest region by protein and the second smallest by record. RNA co-occurrence varies
-4.7-fold across regions on the protein axis. Every RNA call in this
-corpus was made by Infernal against the covariance-model library, for each record alike; none
-originated from a detection tool, so the association is a property of what each tool's retron
-model requires in order to fire, not evidence that the tool found the RNA.}
-\label{tab:venn_agreement}
-\begin{tabular}{@{}lrrrrrr@{}}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{3.7cm}p{2.5cm}X@{}}
 \toprule
-& \multicolumn{3}{c}{\textbf{Per distinct record}} & \multicolumn{3}{c}{\textbf{Per distinct RT protein}} \\
-\cmidrule(lr){2-4}\cmidrule(l){5-7}
-\textbf{Detected by} & \textbf{n} & \textbf{\%} & \textbf{\% RNA} & \textbf{n} & \textbf{\%} & \textbf{\% RNA} \\
+\textbf{Resource} & \textbf{Unit / size} & \textbf{Purpose} \\
 \midrule
-myRT $+$ PADLOC $+$ DefenseFinder & \num{352705} & 53.17 & 70.39 & \num{20203} & 25.81 & 53.26 \\
-myRT only & \num{126406} & 19.06 & 13.50 & \num{29436} & 37.60 & 18.64 \\
-myRT $+$ DefenseFinder & \num{74697} & 11.26 & 16.97 & \num{13199} & 16.86 & 24.45 \\
-myRT $+$ PADLOC & \num{61541} & 9.28 & \textbf{89.23} & \num{8994} & 11.49 & \textbf{87.58} \\
-PADLOC only & \num{26227} & 3.95 & 18.63 & \num{3492} & 4.46 & 25.09 \\
-PADLOC $+$ DefenseFinder & \num{13003} & 1.96 & 44.23 & \num{1232} & 1.57 & 48.94 \\
-DefenseFinder only & \num{8729} & 1.32 & 14.66 & \num{1731} & 2.21 & 18.83 \\
-\midrule
-\textbf{Total} & \textbf{\num{663308}} & \textbf{100} & 51.99 & \textbf{\num{78287}} & \textbf{100} & 37.24 \\
+RT protein collection & 501,561 exact sequences &
+Protein-level composition and subsequent characterization \\
+Retron-labelled RT subset & 78,287 exact sequences &
+Retron-focused protein analyses \\
+Retron genomic collection & 563,701 physical loci &
+Genomic architecture and source-record retrieval \\
+RNA candidate observations & \emph{Audit pending} &
+All reported CM hits, interval evidence and provenance \\
+Exact oriented RNA sequences & \emph{Audit pending} &
+RNA diversity, model overlap and sequence comparison \\
+Exact RT--RNA combinations & \emph{Audit pending} &
+Descriptive genomic correspondence and recurrence \\
+Published retron references & \emph{Confirm final counts} &
+Reference architectures and experimental evidence \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
+\caption[RT and retron analytical resources]{Linked analytical populations
+carried forward from the mining and exploratory characterization.
+Numbers for RNA candidate and exact-combination resources will be inserted
+after independent audit and acceptance of the frozen release.}
+\label{tab:rt-downstream-resources}
 \end{table}
 
-
-\decide{In another part of the retron subsection, we have to show the genomic organization of the systems where a ncRNA was found --again, on which analytical unit are we working? Here i want to see a bar plot about the ncRNA location, the RT location and any other CDS (without identity) to have a visual way to see where most of the two main elements are located, showing maybe by defining a label for upstream and donwstream assignments, in the paragraph or in a table show the percentages, we may find that most of the data is upstream, with 1 or 0 CDS in between then we link it to the rules from PADLOC potentially it tolerates 1 CDS in between apparenlty, we but we can cross check, and i saw in their realted Mestre paper entities were there were cases of 1CDS in betwee, but most fall exactly upstream, here not sure how into detail i have to say mention the average of basepair separation or overlap when found exactly upstream, also that we aknowledge from biology that finding a ncRNA in a opposite strand may also be a hint of anntoaiton artifact, use supporting numbers/tables/figure or whatever representaion is better to show is an outlier. Finding a ncRNA downstream may also be an outlier, but then we can link it to the next subsubsection; overalp to the CDS should also be reported, or handled with care since again, the next section may help us to not discard entries that show some overlaps, other extreme cases shall be treated as outliers and require special attention. Again what is the correct analytical unit (e.g. using the unique RTs and then pull their ncRNAs may be incorrect, since loci may be more informative and not discarding the ncRNA diversity-- what shall be the dataset for RT-ncRNA pairs and why, add table if possible)? what do we see see? same RT different ncRNAs,the opposite? }
-
-
-\decide{Briefly introduce that we pulled raw genomes for the Mestre sequences (mention how many we recovered, others may had been superceeded or no longer available, it is a sutyd from 2020 and they didnt provide the files) and ran the pipeline/ not sure if here i shall also mention the buffington ones an pool them for the analyses or only discuss the ones experimetnally validated ones, maybe say or highlight that this excersise also strenghten the limitations of using traditional methods for retron discovery e.g. i am not sure if we had to use blast of their reported ncRNA sequences when our pipeline overlooked it, not so much detail but only mention that the RT/ncRNA sequences reported from them (which are the ones used by Khan in their experimental paper) that we managed to locate into the genomic context also/or not show the same distribution of what we found in our data (we may see that downstream position of the ncRNA mayb be possible, specially if Khan provided experimetanl values, we do not care about how they organized their experiments, but that they showed RT-DNA production, nothing else, and downstream placements should be treated as outliers but not to discard given that there is evidence of activity (also if possible see/mention if there is a particular CM family that shows that behavior), not sure of whatever mentioned in the preivous subsubsection can be revisited here (e.g. CDS overlap, distances), in general i want to highlght potential genomic organization. I may show examples of operonic figures, one per case of genomic organizaiton, no more}
-
-\decide{i will introduce a small section saying that ncRNA matches were also found in other RT labels outside of retrons, but given the genomic organization we can tell easlity they are outliers from the real retron distribution? or that may be treated as hard cases for retron label that we can consider to futher investigate but not the priority, i do not carea about which CM families and many details as in the previous sections, this is to show the reader that potentially genomic placement is a reasonable filter, to move forward with potential real retron systems. No more}
-
-
-\decide{These sections are exploratory, no filter decisions so far, but considerations to be taken into account in different sections}
-
-
-\subsection{Datasets for downstream analyses and tasks}
-\decide{ am i in shape to say e.g. Unique RT (all families) for e.g. finding discrminative features across RTs? unique retron RTs, unique RT-ncRNAs? aknowledgint that resolving anotation artifacts, and so on is needed and aknowledeg? but is a starting point, and revisit lessons? shall i for instance compare my scale to what was previously done in other studies? or does not make sense to compare,e.g. Toro looked for approximately 100K bacterial RTs, and then reached 9K reprsentatives for which 1900 approx were retron/retron like, shall i show something like that?}
+% TABLE TODO T7: Replace this provisional inventory with audited
+% RTRNA versions, statuses, counts, canonical/noncanonical definitions,
+% original-source crosswalk and searchable / no-hit distinctions.
+% TABLE/FIGURE OPTION T8 / F12 (RT--RNA multiplicity): Report degree
+% distributions for exact RTs and exact oriented RNAs, distinguishing
+% within-locus alternative hits from across-locus sequence recurrence.
+% Do not assume RNA changes are in msd without validated region annotation.
+% The final raw resources may be accepted even where some RT--RNA
+% biological associations remain unresolved, provided the original
+% observations are preserved and uncertainty is explicit.
