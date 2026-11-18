@@ -1,7 +1,7 @@
 % Expanded draft of Study A from CHAPTER_DRAFT.md (16--17 Nov 2026).
 % Panel selection, characterization and F3 are in YARA_6x6_chatGPT.tex.
 % Numerical results follow the source's corrected interpretations.
-% Study B results and joint conclusions are not yet available.
+% Study B preliminary text is included from STUDY_B.tex; joint conclusions remain for later refinement.
 % Bibliography TODO: map primary method papers to verified References.bib keys.
 % Figures TODO: import approved CH2_* plots, rather than inventing filenames.
 
@@ -32,8 +32,8 @@ This chapter joins two related studies. Study A examines published protein--RNA
 prediction methods, their representations and fusion mechanisms, and the behaviour of
 their released implementations on the retron panel. It asks three linked questions: what
 determines a model's pair scores; whether the scores recover the genomic cognates; and
-where partner dependence appears in the computation. Study B addresses conditional
-modeling and generation, and will be integrated from its own evidence. The purpose of
+where partner dependence appears in the computation. Study B adapts a protein-conditioned RNA generator to retron data and
+examines whether its conditional scores favour genomic RT--ncRNA partners. The purpose of
 Study A is not to name the best retron compatibility predictor, but to establish which
 kinds of evidence existing methods provide and which are still missing.
 
@@ -929,9 +929,10 @@ RT-DNA activities without additional evidence. The representational and evaluati
 distinctions established here supply a framework for examining that study, but do not
 anticipate its results.
 
-% STUDY B INTEGRATION: Insert Study B background, experimental
-% setup, methods, results and discussion after reviewing
-% its accepted evidence. Do not add a joint conclusion yet.
+\input{STUDY_B}
+
+% Study B is a preliminary evidence-grounded section; add approved figures
+% and a joint chapter conclusion during later manuscript refinement.
 %
 % CH2 FIGURE INTEGRATION PLAN (pending files and captions):
 % 1. Native 6x6 score-matrix gallery, each scale labelled.
