@@ -1,0 +1,155 @@
+% DL_STUDY_A_B.tex — first integration from CHAPTER_DRAFT.md (2026-11-16).
+% This is a chapter fragment for Thesis.tex; Study B will follow separately.
+% Numerical values and precise qualifications are retained from the source.
+% Audit and scientific-verification flags are kept as unprinted comments.
+% No Study B results or combined conclusion are included at this stage.
+
+\chapter{Deep-learning approaches to retron RT--ncRNA correspondence and design}
+\label{chap:dl_study_a_b}
+
+\section{Study A: Published protein--RNA prediction methods on a retron panel}
+\label{sec:dl_study_a}
+
+\subsection{Motivation, panel and scope}
+\label{subsec:dl_study_a_opening}
+
+The long-term aim of this work is to predict, filter and eventually generate
+retron reverse-transcriptase and non-coding-RNA systems that produce RT-DNA
+with high intended activity and little cross-reactivity. Before building
+anything retron-specific, the first question is whether the protein--RNA
+prediction methods that already exist are usable for it.
+
+That question has an answerable form. A retron is a two-component system:
+a reverse transcriptase and the non-coding RNA it is encoded beside, from
+which it synthesises a short single-stranded RT-DNA. If a published
+protein--RNA method can tell which ncRNA belongs with which RT, it is a
+candidate filter for designed systems; if it cannot, the programme needs
+something retron-specific, and knowing that before building it is worth
+more than any individual prediction.
+% AUTHOR CHECK: Add cross-reference to the earlier retron-mechanism chapter.
+
+\paragraph{The panel.}
+Six retron systems, each contributing its reverse transcriptase and its
+non-coding RNA, give a complete $6\times6$ grid of thirty-six RT--ncRNA
+combinations. Six of those cells are the genomic pairings---the RT and the
+ncRNA that occur together in a genome---and the remaining thirty have never
+been assayed, by this work or any other. The six are therefore the only
+cells carrying a label of any kind, and what that label records is
+\emph{genomic co-occurrence}, not measured function. How the six systems
+were selected and annotated is settled elsewhere in this thesis and is
+outside Study A's scope.
+% VERIFY: Absolute unassayed-in-any-study claim and Cxx1/Cko1 naming.
+
+\paragraph{Five distinct questions about a pair.}
+Five quantities are involved in the phrase \emph{does this RT go with
+this ncRNA}, and Study A keeps them apart from the first page. The diagonal
+records (i) \emph{genomic cognate association}. (ii) \emph{Physical
+interaction}---whether the two molecules bind---is measured nowhere in
+this work, for any pair. (iii) \emph{Productive RT-DNA synthesis}, the
+endpoint the programme actually wants, is evidenced for cognate pairs
+only and at one observation each. The published methods examined here
+were trained to predict (iv) \emph{general interaction propensity}:
+does this protein bind this RNA at all, against negatives built mostly
+by random re-pairing. And what the panel asks of them is (v)
+\emph{pair-specific preference}: among these six, which. No method
+examined here was trained on labels that separate (iv) from (v), and
+that gap---not a ranking failure---is the subject of Study A.
+% SCIENTIFIC REVIEW: Reconcile the general-propensity sentence with affinity,
+% contact and interface-prediction objectives. Do not conflate output types.
+
+\paragraph{The evaluated methods.}
+Seven methods produce a scalar pair-level score on this panel, giving
+eighteen native score matrices once separately released arms and native
+scales are counted, or thirteen once matrices that are monotone
+re-readings of one another are collapsed. Two further released
+implementations, RPcontact and RPFace, emit no scalar pair score at
+all---a residue--nucleotide contact map and per-position interface
+profiles respectively---and enter only the positional analysis of
+Study A's third Result. They are not interchangeable instruments.
+They differ in the task they were trained on, in the data they were
+trained on, and in what their output means: across the inventory there
+are six distinct native output classes---binary interaction probability,
+pre-sigmoid log-odds, a gradient-boosted raw score, a binding free
+energy in $\mathrm{kcal}\,\mathrm{mol}^{-1}$, residue--nucleotide contact
+maps and per-position interface profiles. Not one of the twenty-two
+candidate workflows is quantitatively evaluable against its own native
+task on this panel, because the panel carries no labels of the kind
+any of them was trained to predict. Scores are therefore never pooled
+across methods in Study A, and never compared across scales within
+a method without the scale being named.
+
+\paragraph{What the panel can and cannot support.}
+The six systems were selected to span distinct retron subtypes and to
+carry substantial sequence divergence. How diverse they are relative
+to retrons as a whole is not established here, and no such claim is
+made: that is a statement about a reference population, it would
+require the thesis's retron RT database, which is outside Study A's
+scope, and six sequences compared only with one another cannot supply
+it. Their reverse transcriptases share 27.6--35.9\,\% pairwise
+amino-acid identity, no pair reaching 40\,\%, across six retron
+subtypes, five RT clades and three phyla, with protein lengths from
+318 to 544 residues. Their ncRNAs are 122--266 nucleotides long and
+share 45--55\,\% nucleotide identity, which sounds like similarity
+and is not: no pair is above a composition-matched shuffle null,
+none reaches $z=+2$, and two fall below at $z=-2.5$ and $-2.0$.
+All six fold stably, from $-30.8$ to
+$-126.5\,\mathrm{kcal}\,\mathrm{mol}^{-1}$
+($-0.25$ to $-0.52$ per nucleotide) with paired fractions of
+0.67--0.75, and they are not structurally interchangeable
+either---Kva1 has no terminal stem at any stem length of four or more.
+The panel contains exactly one genus-sharing pair, Kva1 and Kva2,
+and that pair is not the panel's most similar pair: it sits at
+34.3\,\%, third of the fifteen, below two pairs that share no genus.
+With one such pair, nothing general about relatedness and sequence
+similarity follows and nothing general is claimed---the observation
+is about these two systems. What carries the paragraph is the range
+itself: no pair reaches 40\,\%. The consequence cuts both ways and
+is the frame for everything that follows. With no near-neighbour
+pair in the panel, no method here can be failing through
+near-neighbour confusion---and no method that succeeded would thereby
+have demonstrated fine-grained recognition. Cognate retrieval on
+this panel is six-way discrimination among unrelated systems.
+
+% Caption derived from CHAPTER_DRAFT.md figure description; verify against art.
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=0.97\linewidth]{F3_molecular_diversity_revised_molecule_colours_amber.png}
+  \caption{Molecular diversity within the six-system retron panel.
+    (a) RT pairwise amino-acid identity.
+    (b) ncRNA pairwise nucleotide identity.
+    (c) Predicted ncRNA structural similarity relative to each pair's
+    composition-matched shuffle reference, with $z=0$ marking that
+    reference. None of the RT pairs reaches 40\,\% amino-acid identity.
+    Therefore, the panel cannot test fine-grained recognition between
+    closely related RTs, even if a model retrieves the nominated cognates.}
+  \label{fig:dl_study_a_panel_diversity}
+\end{figure}
+
+\paragraph{Objective and organisation.}
+Study A is not an attempt to identify the best predictor of retron
+functional compatibility, and it does not report one. Its object is to
+investigate published protein--RNA computational methods, understand
+their representations and fusion mechanisms, examine their behaviour
+on a common six-RT $\times$ six-ncRNA panel, and identify methodological
+capabilities, limitations and gaps. Eventual functional evaluation
+against RT-DNA production is relevant context rather than the principal
+aim. Negative and methodological results are findings here, not failures,
+and Study A's most transferable outputs are two instruments and a
+benchmark-design conclusion rather than any ranking.
+
+The first Result asks what determines these models' predictions on
+the panel, using no labels at all, so it stands whatever the true
+functional matrix turns out to be. The second Result asks whether
+the predictions recover the genomic cognate, which needs the six
+labels and is therefore the weaker instrument---it comes second
+deliberately, once the reader knows how much of a score is
+scale-dependent and how little of it changes a ranking. The third
+Result asks where in these networks a partner effect enters at all,
+which for several architectures is a structural fact rather than a
+measurement, and closes with what the design could have detected
+had it been there.
+
+% Next: Study A literature background and Methods, then Results 1.1--1.3,
+% 2.1--2.4, 3.1--3.4, and Discussion, one subsection at a time.
+% Preserve each Results subsection's purpose-opening sentence.
+% Study B follows; do not assert its results or draft a joint conclusion.
