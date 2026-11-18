@@ -227,6 +227,33 @@ pair-level score.}
 \label{tab:dl_methods_overview}
 \end{table}
 
+\begin{table}[tb]
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+Method & Reported learning objective or supervision & Relevant execution / corpus evidence \\
+\midrule
+CORAL & Binary cross-entropy with auxiliary masked-language-model objective & Author checkpoint at epoch 9 \\
+ZHMolGraph & Unsupervised graph loss followed by binary classification & Author five-fold checkpoints, NPInter2 and RPI7317 arms \\
+IPMiner & Autoencoder reconstruction, then pair classification & Project retraining on RPI488, seeds 11--15 \\
+RPIPred & Binary categorical cross-entropy & Author W1 one-hot and W2 ProteinBERT variants \\
+lncrnaPI & CNN binary cross-entropy; tree-ensemble objective incompletely reported in the paper & Three released feature variants; NPInter v5.0 data accessible to the study \\
+SeqMG-RPI & Training loss not specified in the publication reviewed & Single independently trained ATH948 fold \\
+ProRB & Representation alignment and masked-LM stages followed by affinity prediction & Author checkpoint, energy output; released inference encoders frozen \\
+RPcontact & Position-resolved contact supervision; BCE explicitly named for validation early stopping & Released contact predictor, no scalar pair score \\
+RPFace & Graded interface-target cross-entropy & Released per-position profile predictor \\
+\bottomrule
+\end{tabularx}
+\caption{Learning objectives and relevant execution provenance
+for the Study A implementations, based on the investigated
+publications and the recorded code releases. A loss observed
+in a release is not automatically the loss used to produce
+a publication's results. Blank or partially reported training
+details were not inferred from the output score.}
+\label{tab:dl_method_training_overview}
+\end{table}
+
 % SOURCE CHECK: Supply primary-paper citations from verified bibliography.
 % RPIPred is the code-release name, not the name used in its paper.
 % For ProRB, code identifies ESM-C 300M and uses a 64-channel
