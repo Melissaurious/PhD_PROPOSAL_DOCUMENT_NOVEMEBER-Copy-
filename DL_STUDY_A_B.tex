@@ -1,105 +1,260 @@
-% DL_STUDY_A_B.tex — first integration from CHAPTER_DRAFT.md (2026-11-16).
-% This is a chapter fragment for Thesis.tex; Study B will follow separately.
-% Numerical values and precise qualifications are retained from the source.
-% Audit and scientific-verification flags are kept as unprinted comments.
-% No Study B results or combined conclusion are included at this stage.
+% Expanded draft of Study A from CHAPTER_DRAFT.md (16--17 Nov 2026).
+% Panel selection, characterization and F3 are in YARA_6x6_chatGPT.tex.
+% Numerical results follow the source's corrected interpretations.
+% Study B results and joint conclusions are not yet available.
+% Bibliography TODO: map primary method papers to verified References.bib keys.
+% Figures TODO: import approved CH2_* plots, rather than inventing filenames.
 
 \chapter{Deep-learning approaches to retron RT--ncRNA correspondence and design}
 \label{chap:dl_study_a_b}
 
-\section{Study A: Published protein--RNA prediction methods on a retron panel}
-\label{sec:dl_study_a}
+\section{Scientific motivation and chapter aims}
+\label{sec:dl_aims}
 
-\subsection{Motivation, panel and scope}
-\label{subsec:dl_study_a_opening}
+The long-term objective of this research is to identify and eventually design
+retron reverse transcriptases (RTs) and non-coding RNAs (ncRNAs) that produce
+RT-DNA with intended partners while limiting unwanted cross-reactivity.
+A useful computational approach would ultimately need to consider the
+relationship between the two molecules, rather than their properties
+independently. Before developing a retron-specific predictor or generative
+method, it is therefore important to understand what existing protein--RNA
+models have learned to predict and what their outputs can support.
 
-The long-term aim of this work is to predict, filter and eventually generate
-retron reverse-transcriptase and non-coding-RNA systems that produce RT-DNA
-with high intended activity and little cross-reactivity. Before building
-anything retron-specific, the first question is whether the protein--RNA
-prediction methods that already exist are usable for it.
+The six RTs and six ncRNAs described in
+Section~\ref{sec:cell_free_retron_selection} provide a complete $6\times6$
+input panel for this investigation. Its six diagonal combinations are
+nominated genomic cognates; the 30 alternative combinations are not
+measured functional negatives in this analysis. Genomic association,
+physical binding, productive RT-DNA synthesis, generic interaction
+propensity and partner-specific preference are related but distinct
+quantities. A high score for an alternative combination cannot, in the
+absence of functional measurements, be declared a biological error.
 
-That question has an answerable form. A retron is a two-component system:
-a reverse transcriptase and the non-coding RNA it is encoded beside, from
-which it synthesises a short single-stranded RT-DNA. If a published
-protein--RNA method can tell which ncRNA belongs with which RT, it is a
-candidate filter for designed systems; if it cannot, the programme needs
-something retron-specific, and knowing that before building it is worth
-more than any individual prediction.
-% AUTHOR CHECK: Add cross-reference to the earlier retron-mechanism chapter.
+This chapter joins two related studies. Study A examines published
+protein--RNA prediction methods, their representations and fusion
+mechanisms, and the behaviour of their released implementations on
+the retron panel. It asks three linked questions: what determines a
+model's pair scores; whether the scores recover the genomic cognates;
+and where partner dependence appears in the computation. Study B
+addresses conditional modeling and generation, and will be integrated
+from its own evidence. The purpose of Study A is not to name the
+best retron compatibility predictor, but to establish which kinds
+of evidence existing methods provide and which are still missing.
 
-\paragraph{The shared panel and biological endpoints.}
-The six RT--ncRNA systems characterised in
-Section~\ref{sec:cell_free_retron_selection},
-Table~\ref{tab:system_summary} and
-Figure~\ref{fig:6x6_similarity} provide the computational panel.
-Their 36 combinations contain six nominated genomic cognates;
-the functional RT-DNA activities of the 30 alternative combinations
-have not been established by this computational analysis.
-The preceding section distinguishes genomic association,
-physical binding, productive RT-DNA synthesis, generic
-interaction propensity and partner-specific preference. This
-study concerns the behaviour of prediction methods on that
-panel rather than directly measuring those distinct endpoints.
-% An earlier Study A opening stated that every cognate has one
-% RT-DNA observation. Verify that claim from the experiment receipt
-% before reintroducing it: the functional 6x6 matrix is unconfirmed.
+\section{Background: protein--RNA prediction tasks and representations}
+\label{sec:dl_background}
 
-\paragraph{The evaluated methods.}
-Seven methods produce a scalar pair-level score on this panel, giving
-eighteen native score matrices once separately released arms and native
-scales are counted, or thirteen once matrices that are monotone
-re-readings of one another are collapsed. Two further released
-implementations, RPcontact and RPFace, emit no scalar pair score at
-all---a residue--nucleotide contact map and per-position interface
-profiles respectively---and enter only the positional analysis of
-Study A's third Result. They are not interchangeable instruments.
-They differ in the task they were trained on, in the data they were
-trained on, and in what their output means: across the inventory there
-are six distinct native output classes---binary interaction probability,
-pre-sigmoid log-odds, a gradient-boosted raw score, a binding free
-energy in $\mathrm{kcal}\,\mathrm{mol}^{-1}$, residue--nucleotide contact
-maps and per-position interface profiles. Not one of the twenty-two
-candidate workflows is quantitatively evaluable against its own native
-task on this panel, because the panel carries no labels of the kind
-any of them was trained to predict. Scores are therefore never pooled
-across methods in Study A, and never compared across scales within
-a method without the scale being named.
+\subsection{Prediction targets are not interchangeable}
+\label{subsec:dl_tasks}
 
-\paragraph{Scope of the comparison.}
-The selected systems span multiple retron subtypes but have
-no close RT sequence neighbours. As explained in
-Section~\ref{sec:cell_free_retron_selection}, this design
-probes discrimination among the selected systems rather than
-fine-grained recognition of near-identical partners.
-The selection, molecular-diversity statistics and
-sequence/structure figure appear in that section only.
+Protein--RNA interaction modeling is not a single prediction task.
+Binary interaction classification estimates whether a protein--RNA
+pair resembles examples labeled as interacting, often using a
+probability-like output. Binding-affinity regression estimates
+a physical quantity such as binding free energy for a complex
+under the conditions represented in its training data.
+A lower predicted free energy is more favourable and is
+not numerically comparable with a larger classification score.
 
-\paragraph{Objective and organisation.}
-Study A is not an attempt to identify the best predictor of retron
-functional compatibility, and it does not report one. Its object is to
-investigate published protein--RNA computational methods, understand
-their representations and fusion mechanisms, examine their behaviour
-on a common six-RT $\times$ six-ncRNA panel, and identify methodological
-capabilities, limitations and gaps. Eventual functional evaluation
-against RT-DNA production is relevant context rather than the principal
-aim. Negative and methodological results are findings here, not failures,
-and Study A's most transferable outputs are two instruments and a
-benchmark-design conclusion rather than any ranking.
+Contact prediction produces scores for residue--nucleotide pairs,
+and interface prediction assigns positions on one or both molecules
+a propensity to form an interface. Conditional generative models
+instead estimate sequence distributions given some molecular
+context. These objectives provide different forms of evidence.
+In particular, a predicted contact or a high generic
+interaction probability does not by itself establish productive
+reverse transcription. Study A therefore compares the
+\emph{behaviour} of published outputs, not accuracy against
+their original labels, which are unavailable for this panel.
 
-The first Result asks what determines these models' predictions on
-the panel, using no labels at all, so it stands whatever the true
-functional matrix turns out to be. The second Result asks whether
-the predictions recover the genomic cognate, which needs the six
-labels and is therefore the weaker instrument---it comes second
-deliberately, once the reader knows how much of a score is
-scale-dependent and how little of it changes a ranking. The third
-Result asks where in these networks a partner effect enters at all,
-which for several architectures is a structural fact rather than a
-measurement, and closes with what the design could have detected
-had it been there.
+\subsection{How proteins are represented}
+\label{subsec:dl_protein_features}
 
-% Next: Study A literature background and Methods, then Results 1.1--1.3,
-% 2.1--2.4, 3.1--3.4, and Discussion, one subsection at a time.
-% Preserve each Results subsection's purpose-opening sentence.
-% Study B follows; do not assert its results or draft a joint conclusion.
+Early methods encode composition and physicochemical features,
+sometimes by grouping amino acids into reduced alphabets.
+IPMiner, for example, constructs a 343-dimensional conjoint-triad
+representation by grouping amino acids into seven classes and
+counting class triplets. Such features can retain overall
+composition while discarding explicit residue positions.
+
+Methods using pretrained protein language models instead
+obtain learned embeddings from sequences, including ESM-family
+and ProtT5-family representations among the implementations
+examined here. The most consequential downstream distinction
+is whether embeddings remain indexed by residue or are
+pooled to a single vector. Per-residue embeddings can
+support comparisons with nucleotide positions; pooling
+before fusion removes the positional index, so a subsequent
+classifier cannot recover the original residue-wise arrangement
+from the pooled summary alone. A pooled model can still
+produce a pair-dependent scalar score, but cannot
+provide a residue-resolved interpretation from that
+summary alone.
+
+\subsection{How RNA is represented}
+\label{subsec:dl_rna_features}
+
+RNAs may be encoded by nucleotide one-hot vectors,
+k-mer frequencies, engineered descriptors or learned
+nucleotide embeddings such as RNA-FM and ERNIE-RNA.
+Some investigated implementations encode RNA through
+DNABERT-2, whose byte-pair tokens do not necessarily
+correspond to individual nucleotides. Fixed-length
+inputs introduce padded positions, which require
+careful handling by attention operations.
+
+Secondary structure supplies another potential representation.
+A method may include predicted structure explicitly as
+features, use a graph or operator defined by predicted
+pairing, or acquire structural priors during pretraining
+without supplying a fold at inference. These approaches
+should not be conflated, and a predicted RNA secondary
+structure does not equal an experimentally resolved
+conformation. The six panel RNAs and their predicted
+structures were characterized in the preceding
+YARA section; the question here is whether and how
+a model preserves the relevant sequence and
+structural information.
+
+\subsection{Fusion: where protein and RNA information first meets}
+\label{subsec:dl_fusion}
+
+Under \emph{late fusion}, protein and RNA encoders operate
+independently. Their vectors are joined and passed to
+a classifier or regression head. Any partner dependence
+in such an architecture must arise after those
+independent representations meet. Cross-attention
+permits positions of one molecule to attend to
+positions of the other. Directional attention
+retains the query modality's positional axis;
+bidirectional attention retains both directions.
+Dense residue--nucleotide representations can
+support position-resolved output.
+
+Architecture establishes what a model can represent,
+not what it has biologically learned. The presence
+of cross-attention does not prove molecular
+recognition, and attention weights do not
+directly measure physical contacts.
+These distinctions motivate the internal
+representation analysis in Study A.
+
+\subsection{Training labels, negatives and evaluation}
+\label{subsec:dl_background_evaluation}
+
+Many pair classifiers use binary cross-entropy
+with known interacting pairs and negatives
+assembled by random re-pairing or related
+sampling strategies. A model can perform well
+at separating an observed pair from a random
+one through molecule identity, composition or
+dataset-specific features, without learning
+how several alternatives compare for a
+given protein. Affinity regression trained
+only on measured complexes and within-complex
+contact supervision do not necessarily
+include a negative class of non-interacting
+whole-molecule pairs. Their outputs cannot
+therefore be interpreted as equivalent
+tests of non-interaction.
+
+Biological data also contain redundancy
+at several levels. A pair-level random
+split may place the same protein or RNA
+in both training and test partitions;
+homologous molecules may remain shared
+across component-disjoint splits; and
+pretrained encoders may already have
+seen the individual test sequences
+before downstream training. The
+available Study A records cannot exclude
+panel-component exposure through encoder
+pretraining. Internal diversity among
+the six selected retrons does not
+resolve training-set exposure.
+
+A complete functional cross-reactivity
+matrix, in which alternative combinations
+are experimentally assayed, would allow
+general activity to be separated from
+partner preference. By contrast, a
+panel with only genomic cognates labeled
+can test alignment with a nominated
+diagonal, not biochemical selectivity.
+The main effects of individual molecules
+must also be distinguished from
+pair-specific score behaviour before
+any retrieval performance is interpreted.
+
+\section{Study A: published methods and experimental procedures}
+\label{sec:dl_study_a_methods}
+
+\subsection{Method taxonomy and scope of the comparison}
+\label{subsec:dl_method_inventory}
+
+Seven methods generated scalar pair-level outputs over the
+36 RT--ncRNA combinations: CORAL, ZHMolGraph, IPMiner,
+RPIPred, lncrnaPI, SeqMG-RPI and ProRB. Two additional
+executed implementations, RPcontact and RPFace, produced
+position-resolved contact or interface outputs. Their
+roles in this chapter are summarised in
+Table~\ref{tab:dl_methods_overview}.
+
+\begin{table}[tb]
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\textwidth}{@{}lXXX@{}}
+\toprule
+Method & Protein / RNA representation & Fusion & Native output \\
+\midrule
+CORAL & Per-token ESM-2 / DNABERT-2 & Bidirectional cross-attention & Pair logit, probability \\
+ZHMolGraph & Mean-pooled ProtT5 / RNA-FM & Late concatenation & Probability \\
+IPMiner & Conjoint triad / RNA 4-mers & Autoencoders, late fusion, forests & Probability \\
+RPIPred & One-hot or ProteinBERT / padded one-hot RNA & Directional cross-attention & Two-class probability \\
+lncrnaPI & Composition or ESM-2 / descriptors or DNABERT-2 & Late-fusion variants & Probability, CatBoost raw score \\
+SeqMG-RPI & ESM-2 contact graph / three RNA views & Late concatenation & Probability, logit \\
+ProRB & ESM-C / RNA-FM & Joint operators and interface heads & Binding free energy \\
+RPcontact & ESM-2 / ERNIE-RNA & Position-resolved cross-attention & Contact map \\
+RPFace & Multiple gated protein / RNA views & Bidirectional cross-attention & Interface profiles \\
+\bottomrule
+\end{tabularx}
+\caption{The nine executed Study A implementations, grouped by
+their representation and prediction outputs. They were not
+all trained for the same task. ProRB's energy score is
+reported in $\mathrm{kcal\,mol^{-1}}$, not probability;
+RPcontact and RPFace do not contribute a scalar
+pair-level score.}
+\label{tab:dl_methods_overview}
+\end{table}
+
+% SOURCE CHECK: Supply primary-paper citations from verified bibliography.
+% RPIPred is the code-release name, not the name used in its paper.
+% For ProRB, code identifies ESM-C 300M and uses a 64-channel
+% output head, unlike the 960-dimensional representation named
+% in the publication. Preserve this distinction when adding detail.
+
+The numerical counts in the inventory refer to different
+units. Seventeen methods were investigated across the
+broader research programme, with fifteen further methods
+reviewed through literature rather than executed.
+An eligibility inventory contains 22 candidate
+workflows, but not all score this panel or share a
+native prediction target. The seven scalar methods
+yielded 18 native score matrices after accounting
+for separately released arms and scales; collapsing
+monotone rereadings of the same underlying predictions
+gave 13 ranking-equivalent views. These are neither
+18 independent methods nor 13 independent training
+replicates.
+
+The 13 views comprise one CORAL view, four ZHMolGraph
+arms, one IPMiner view, two RPIPred variants, three
+lncrnaPI variants, one SeqMG-RPI view and one
+ProRB view. ProRB was decomposed and retrieval
+analysed on its own energy scale, but was
+excluded from cross-method probability
+rankings. The two positional methods were
+considered in the positional
+representation analysis rather than
+treated as unsuccessful scalar classifiers.
+
