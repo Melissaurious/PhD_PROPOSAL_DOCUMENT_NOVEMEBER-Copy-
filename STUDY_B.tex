@@ -1,0 +1,182 @@
+% Study B -- preliminary manuscript text, 18 November 2026.
+% Evidence: SB_OPENCRISPR_STUDY_B_FINDINGS_REPORT_01.md.
+% This is a concise description of completed work; figures can be added later.
+%
+\section{Study B: protein-conditioned modelling of retron ncRNAs}
+\label{sec:dl_study_b}
+
+\subsection{From conditional generation to retron correspondence}
+\label{subsec:dl_study_b_motivation}
+
+In conditional sequence design, a model generates or scores one molecular
+sequence in the context of another. For retrons, the relevant question is
+whether an RT sequence provides information about its associated ncRNA.
+We investigated this through a protein-conditioned RNA language model,
+which estimates $p_\theta(R\mid P)$ for an ncRNA sequence $R$ given an
+RT protein sequence $P$. Its teacher-forced negative log-likelihood (NLL)
+provides a score for a specified RT--ncRNA combination: a lower NLL means
+that the model assigns the RNA higher conditional likelihood under that
+protein. The experiments described below evaluate this learned conditional
+distribution and the genomic partners it favours; they do not yet constitute
+a demonstration of functional ncRNA design.
+
+\subsection{Model adaptation and experimental setup}
+\label{subsec:dl_study_b_methods}
+
+We adapted the guide-RNA generation component of the protein-conditioned
+CRISPR--Cas framework reported by Ruffolo \emph{et al.}~\cite{ruffolo2025design}.
+That model was originally trained using 112,212 type~II CRISPR--Cas
+effector proteins and their associated guide-RNA sequences. We retained
+the released generative architecture, tokenisation and training loss,
+while changing the conditioning proteins, RNA inputs, training corpus
+and experimental procedures for retrons.
+
+The model encodes RT sequences with a frozen ESM-2 protein encoder
+(\texttt{esm2\_t6\_8M\_UR50D}). Residue-level representations are projected
+to the decoder dimension; the RNA decoder uses cross-attention to condition
+its nucleotide predictions on these protein representations. The adapted
+model contains 705,930 trainable parameters, excluding the frozen protein
+encoder. Its RNA vocabulary consists of the four nucleotide symbols and
+segment-control tokens. Because the retron corpus does not contain
+consistently annotated \emph{msr}/\emph{msd} sub-boundaries, each ncRNA was
+represented as one sequence segment rather than as two annotated components.
+No predicted RNA structure was supplied to the primary model.
+
+The primary dataset, \texttt{pairs\_extended.tsv}, comprised 12,720
+genomically associated RT--ncRNA records. RNA sequences were taken from
+the covariance-model alignment spans, and the pairing label therefore
+represents a genomic association rather than a measured biochemical
+interaction. To reduce closely related examples crossing partitions, we
+constructed 3,521 genomic groups and allocated 10,180, 1,272 and 1,268
+records to training, validation and test, respectively, with no group
+shared across partitions. The primary fine-tuning and from-scratch
+comparisons each used five seeds, trained for 40 epochs and were assessed
+at their final-epoch checkpoints.
+
+Two complementary retrieval directions were distinguished throughout.
+In \emph{RT-choice}, one ncRNA is held fixed and the model chooses between
+candidate RTs; in \emph{RNA-choice}, one RT is held fixed and candidate
+ncRNAs are compared. We measured two-alternative forced-choice (2AFC)
+accuracy: the fraction of comparisons in which the genomically associated
+partner received the lower NLL, with 0.5 as the chance reference.
+We evaluated both different-family and same-family alternatives, since
+distinguishing retron families is easier than discriminating partners
+within the same family. Protein-substitution and ablation controls, as
+well as leave-one-family-out retraining, were used to examine what the
+conditional scores contained.
+
+\subsection{Preliminary results}
+\label{subsec:dl_study_b_results}
+
+\paragraph{Transfer from the CRISPR--Cas checkpoint.}
+Fine-tuning from the released guide-RNA checkpoint gave a mean final-epoch
+validation NLL of $1.1761\pm0.0173$ nats per token, compared with
+$1.2577\pm0.0094$ when training the same architecture from scratch
+(five seeds per arm; standard deviations across seeds). Thus the released
+weights provided a measurable advantage for modelling retron-associated
+RNA sequences under this training setup.
+
+\paragraph{Protein conditioning and genomic partner retrieval.}
+Substituting the conditioning protein changed the RNA likelihood.
+In a control involving 128 held-out ncRNAs, five model checkpoints and
+one draw of control proteins, the mean cognate NLL was 1.2115, compared
+with 1.2727 for a substituted RT from the same retron family and 1.5550
+for an RT from a different family. This indicates that the model uses
+information from the supplied protein, although these likelihood
+differences need not correspond to molecular recognition.
+
+The clearest correspondence result came from a $400\times400$
+matrix of held-out genomic loci (Table~\ref{tab:dl_study_b_retrieval}).
+When the alternative RT belonged to a different family, RT-choice
+accuracy was 0.9839. More importantly, the model still preferred the
+genomically associated RT within the same family at 0.8081.
+Performance was asymmetric: for the same-family alternatives,
+RNA-choice accuracy was only 0.6035.
+
+\begin{table}[tb]
+\centering
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Alternative partner & RT-choice 2AFC & RNA-choice 2AFC \\
+\midrule
+Different retron family & $0.9839\pm0.0013$ & $0.9304\pm0.0069$ \\
+Same retron family      & $0.8081\pm0.0139$ & $0.6035\pm0.0067$ \\
+\bottomrule
+\end{tabular}
+\caption{Genomic cognate retrieval on 400 held-out loci from the
+\texttt{pairs\_extended.tsv} primary arm. Values are the mean and
+standard deviation across five final-epoch checkpoints, computing
+2AFC separately for each seed before averaging. The different-family
+stratum contains 139,172 ordered comparisons; the same-family stratum
+contains 20,336 comparisons after excluding byte-identical ncRNA
+alternatives. Matrix cells share loci and are not independent
+biological replicates.}
+\label{tab:dl_study_b_retrieval}
+\end{table}
+
+The within-family result is the more informative test because a family
+label alone cannot select between members of the same family. It is
+consistent with a learned preference for genomic partners beyond family
+classification. It does not, by itself, separate partner-specific
+molecular information from correlated sequence features or
+within-family evolutionary relatedness.
+
+\paragraph{Generalisation to unseen retron families.}
+We repeated training while withholding each of four retron families
+entirely, using three seeds per family and matched training-removal
+controls. Within-family RT-choice accuracy on the removed families was
+0.5020--0.6474, whereas the corresponding group-matched control arms
+achieved 0.6115--0.7419. The four tested families were TypeIB1,
+TypeIIIA3, TypeIV and TypeXIII\_Mx65. Each comparison used the same
+removed-family evaluation loci in both arms. These experiments show
+that the in-family partner preference observed for familiar retron
+families was substantially weaker when a family had not been observed
+during retron training.
+
+\subsection{Additional training experiments}
+\label{subsec:dl_study_b_exploratory}
+
+We also investigated whether changing the training objective improved
+partner discrimination. An auxiliary RNA secondary-structure task,
+defined using three per-position dot-bracket classes, was learned by
+the model but did not improve RT-choice 2AFC in the evaluated sample:
+the pooled change was $-0.0010$ across six auxiliary-task runs compared
+with five primary-model runs. This tests one auxiliary structure
+representation and readout, rather than the potential contribution
+of RNA structural information more generally.
+
+A contrastive variant with two sampled alternatives increased the
+mean cognate-versus-alternative score separation but reduced RT-choice
+2AFC from 0.9532 to 0.9072 at a matched 40-epoch, final-checkpoint
+comparison. Its validation language-model loss also increased from
+approximately 1.176 to 1.699. This comparison measures the complete
+training recipe at that checkpoint, not the benefit of a converged
+contrastive objective. Together, these experiments illustrate why
+larger score separation does not necessarily improve correct partner
+ranking.
+
+\subsection{Interpretation and current scope}
+\label{subsec:dl_study_b_interpretation}
+
+The preliminary results establish that a protein-conditioned
+generative architecture can be adapted to retron-associated ncRNAs,
+that its likelihoods depend on RT identity, and that it retrieves
+genomic partners above chance within families represented during
+training. The leave-one-family-out experiments indicate that this
+behaviour is not yet robust to the four tested unseen families.
+
+The six-system retron panel discussed earlier in this chapter cannot
+currently serve as an independent validation set for these checkpoints:
+four of the six systems have exact or closely related RT--ncRNA
+training examples, including one exact cognate pair. The results
+reported here therefore come from the grouped corpus evaluations,
+not from a claimed independent test on that panel.
+
+Finally, the training labels are genomic associations, and the RNA
+inputs are covariance-model alignment spans that can omit
+biologically informative flanking sequence. The present model
+provides preliminary evidence for conditional genomic
+correspondence, while independent functional assays and
+better-defined RNA boundaries remain important for assessing
+designed RT--ncRNA combinations.
