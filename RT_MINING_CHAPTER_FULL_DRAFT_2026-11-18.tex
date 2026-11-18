@@ -1,4 +1,5 @@
-% FULL WORKING CHAPTER, 2026-11-18. Replaces the prior 506-line chapter draft.
+% FULL WORKING CHAPTER, version 2 (2026-11-18), with Borg Q2/Q3/Q4/Q5 exports integrated.
+% Revises the complete 2026-11-18 draft; previous file preserved unchanged.
 % Source evidence: FINAL_ACCEPTED_HANDOFF.md; RT_MINING_THESIS_EVIDENCE_MASTER.md;
 % AUTHORITATIVE_DATASET_GUIDE.md; THESIS_FIGURE_TABLE_SOURCE_MAP.md.
 % Counting units and release populations are explicit; bibliography keys remain to be reconciled.
@@ -16,7 +17,7 @@ entries drawn from six source collections: NCBI, GTDB, the GEM catalogue of
 metagenome-assembled genomes, and the MGnify marine, soil and human-gut (UHGG)
 catalogues (Table~\ref{table:genome_comparison}). Bacterial entries accounted
 for 3,983,326 of the total and archaeal entries for 60,231.These numbers describe the material
-submitted to the search, not a count of distinct biological genomes. In
+assembled for screening, not a count of distinct biological genomes. In
 particular, the collections overlap: an assembly represented in NCBI may also
 occur in GTDB or another source. We therefore retain the input collection as
 provenance information and distinguish it from the non-redundant analytical
@@ -364,7 +365,9 @@ The relationship between detection-tool concordance and RNA-candidate
 presence is therefore visible under a stated, consistently applied RNA
 definition. If the outgroup models are also counted, the corresponding overall
 shares are 56.36\% of records and 44.64\% of proteins, changing some of the
-region comparisons. We retain the model-specific definition rather than
+region comparisons. For instance, in the myRT--PADLOC protein region the
+RNA-associated fraction is 46.42\% under D3, but 92.76\% if outgroup
+models are included (D2). We retain the retron-model definition rather than
 interpreting these alternatives as interchangeable estimates of a single
 biological quantity.
 
@@ -374,12 +377,37 @@ agreements are not independent functional tests, especially because the tools
 and their family-specific search rules need not rely on the same evidence.
 The RT-profile and genomic-architecture analyses above provide a more direct
 way to investigate the identity of retron-associated proteins in the mined
-collection.
+collection. Table~\ref{tab:retron-tool-signatures} reports all seven exclusive
+tool signatures under the current RNA-candidate definition.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}
+\toprule
+\textbf{Exclusive tool signature} & \multicolumn{2}{c}{\textbf{Distinct records}} & \multicolumn{2}{c}{\textbf{Exact anchored proteins}} \\
+ & \textbf{$n$} & \textbf{D3 (\%)} & \textbf{$n$} & \textbf{D3 (\%)} \\
+\midrule
+DefenseFinder & 8,729 & 19.51 & 1,731 & 25.77 \\
+PADLOC & 26,227 & 30.60 & 3,492 & 44.59 \\
+PADLOC $+$ DefenseFinder & 13,003 & 48.02 & 1,232 & 56.74 \\
+myRT & 126,406 & 20.20 & 29,436 & 23.55 \\
+myRT $+$ DefenseFinder & 74,697 & 20.65 & 13,199 & 28.42 \\
+myRT $+$ PADLOC & 61,541 & 73.08 & 8,994 & 46.42 \\
+myRT $+$ PADLOC $+$ DefenseFinder & 352,705 & 73.12 & 20,203 & 59.15 \\
+\midrule
+\textbf{Total} & 663,308 & 54.25 & 78,287 & 37.70 \\
+\bottomrule
+\end{tabularx}
+\caption[Retron detection-tool signatures and RNA evidence]{Exclusive myRT, PADLOC and DefenseFinder detection-tool signatures in the canonical retron-labelled inventory. Counts use 663,308 distinct records and 78,287 exact anchored protein sequences, respectively. D3 (\%) is the fraction within each signature with at least one included retron-model RNA candidate (the two outgroup models are excluded). A protein-level signature is the union of its tools across all occurrences, and RNA-positive means at least one occurrence has a D3 candidate. The 78,287 proteins include retron-labelled anchors subsequently identified as PRTases. Source: \texttt{Q2\_E03\_signature\_export.tsv} (E03; producer-verified).}
+\label{tab:retron-tool-signatures}
+\end{table}
 
 % FIGURE/TABLE DESIGN F4/T3: Three-method UpSet or compact eight-region table.
 % Unit-specific panels: records n=663,308, anchored proteins n=78,287.
-% RNA indicator must be D3 (included retron-model candidate); exact 16 cells
-% should be copied from E03_tool_agreement.tsv only after targeted extraction.
+% RNA indicator D3 (included retron-model candidate) is now in Table~\ref{tab:retron-tool-signatures}.
+% Avoid a redundant UpSet plot unless it advances a distinct question.
 % DO NOT restore original 'tab:venn_agreement' %RNA cells or G18 substitutes.
 % SOURCE: EVIDENCE_MASTER §4, E03_tool_agreement.tsv, E03_definition_match.tsv.
 
@@ -431,12 +459,44 @@ candidate from a retron RNA model. At the physical-locus level, 242,242
 searchable loci have no reported hit and 629 loci are recorded as not
 searchable. These states retain the distinction between an observed match,
 a performed search without a reported match, and missing search evidence.
+Table~\ref{tab:retron-rna-model-evidence} summarizes the dominant
+covariance-model results and the main model-confidence contrasts.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}Xrrrc@{}}
+\toprule
+\textbf{Covariance model} & \textbf{Reported $n$} & \textbf{Included $n$} & \textbf{Included (\%)} & \textbf{Length, median [IQR] (nt)} \\
+\midrule
+\texttt{TypeIA\_IIAI} & 142,084 & 141,535 & 99.61 & 158 [158--158] \\
+\texttt{TypeIC1\_IC2} & 55,593 & 54,755 & 98.49 & 131 [129--134] \\
+\texttt{TypeIB2} & 32,048 & 31,954 & 99.71 & 154 [154--154] \\
+\texttt{Ec107\_like} & 31,966 & 31,420 & 98.29 & 184 [184--184] \\
+\texttt{TypeIIIA2} & 8,389 & 2,492 & 29.71 & 131 [129--205] \\
+\texttt{TypeIIIA3} & 6,354 & 6,088 & 95.81 & 280 [248--283] \\
+\texttt{TypeIIIA1} & 2,294 & 1,111 & 48.43 & 138 [132--141] \\
+\texttt{TypeXIII\_Mx65} & 1,625 & 577 & 35.51 & 150 [131--170] \\
+Other 11 retron models & 38,378 & 36,621 & 95.42 & --- \\
+\midrule
+OutgroupA & 10,398 & 8,623 & 82.93 & 127 [122--131] \\
+OutgroupB & 4,400 & 3,483 & 79.16 & 139 [137--147] \\
+\midrule
+\textbf{All 21 models} & 333,529 & 318,659 & 95.54 & 158 [138--167] \\
+\bottomrule
+\end{tabularx}
+\caption[Covariance-model RNA-candidate evidence]{Selected retron-associated covariance models, the other eleven retron models combined, and both outgroup models. The unit is the normalized canonical locus candidate (total $n=333{,}529$), not the raw Infernal hit line or exact RNA sequence. Included refers to the stored Infernal \texttt{!} flag; the remaining hits are reported borderline \texttt{?} candidates. RNA lengths refer to predicted matched intervals and are expressed as median [interquartile range]. The grouped other-model row is a sum of model counts and has no pooled length statistic. Source: \texttt{Q3\_E06\_model\_export.tsv} (E06; producer-verified).}
+\label{tab:retron-rna-model-evidence}
+\end{table}
 
 % FIGURE DESIGN F5: (A) model-specific canonical candidate counts subdivided
 % into included and borderline; outgroups separated; (B) within-model length
 % medians/IQRs; optional score-bin panel only if scientifically informative.
 % Unit: candidate n=333,529; raw hit lines n=393,690 cannot be substituted.
-% SOURCE: E06_model_landscape.tsv and E06_length_by_score_bin.tsv.
+% SOURCE: Q3_E06_model_export.tsv verified against E06.
+% An appendix-ready 21-model version is exported separately; avoid
+% duplicating the entire model table in a future visualization.
 % TODO SCIENTIFIC REFERENCE: Verify original retron CM descriptions and their
 % subtype nomenclature in primary source documentation when citations inserted.
 
@@ -472,7 +532,7 @@ For positions with intervening genes, the local gene context is therefore
 more explanatory than distance alone.
 
 A prominent example is the peak near 1,037 bp in the TypeIA\_IIAI model.
-Its 103,973 candidate observations correspond to 6,777 distinct genomic
+Its 103,973 included candidate observations correspond to 6,777 distinct genomic
 windows with a recurring RNA--NDT--RT organization: an RNA region is followed
 by an intervening nucleoside deoxyribosyltransferase (NDT)-annotated gene
 and a downstream RT. In the assessed windows, the terminal protein anchor
@@ -493,7 +553,26 @@ Thus, an anchor-identity issue that has a modest influence on pooled
 statistics can strongly affect the interpretation of a specific RNA model.
 The original observations are retained, and the system view supplies
 geometry with respect to a supported neighboring RT where an appropriate
-link is established.
+link is established. Table~\ref{tab:retron-typeiii-anchor-sensitivity}
+reports the model-specific candidate counts behind this comparison.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}
+\toprule
+\textbf{RNA model} & \multicolumn{2}{c}{\textbf{All eligible candidates}} & \multicolumn{2}{c}{\textbf{Excluding PRTase anchors}} \\
+ & \textbf{$n$} & \textbf{Downstream $n$ (\%)} & \textbf{$n$} & \textbf{Downstream $n$ (\%)} \\
+\midrule
+TypeIIIA1 & 1,111 & 290 (26.10\%) & 825 & 5 (0.61\%) \\
+TypeIIIA2 & 2,492 & 852 (34.19\%) & 1,643 & 3 (0.18\%) \\
+TypeIIIA3 & 6,088 & 19 (0.31\%) & 4,256 & 3 (0.07\%) \\
+\bottomrule
+\end{tabularx}
+\caption[Effect of PRTase anchoring on type-III RNA positions]{Positions of included canonical type-III retron-model RNA candidates relative to their original annotated protein anchor. Each percentage uses the candidate count shown in the same column group as denominator. Excluding PRTase-anchored loci changes the analyzed population; it is a sensitivity comparison, not a coordinate re-anchoring of every excluded candidate to its neighbouring RT. The original observations remain in the RC2 and system-level resources. Source: \texttt{Q4\_typeIII\_prtase\_sensitivity\_counts.tsv} (E04; 52/52 aggregate validation checks passed).}
+\label{tab:retron-typeiii-anchor-sensitivity}
+\end{table}
 
 Some placements remain uncertain even where both the anchor and a nearby
 alternative protein have RT-like features. In the audited full population,
@@ -557,9 +636,11 @@ architecture comparison. This observation reinforces the value of
 interpreting experimental references through explicit sequence and
 coordinate evidence.
 
-% TODO PRIMARY REFERENCES: Insert correct bibliography keys and check the
-% original source nomenclature, sequences, organisms and assay endpoints for
-% Khan (2024), Buffington (2025), and reference system Khan 1609.
+% TODO PRIMARY REFERENCES: Existing bibliography keys khan2025 and
+% buffington2025 inserted above; compare against the author's newest local
+% LaTeX and deduplicate References.bib before final compilation. Check the
+% original supplements for source locators of Khan 257/290/1609 and for
+% proposed compact-upstream/overlapping example loci (56/376).
 % FIGURE DESIGN F7: 4-6 selected native-locus schematics, source panel,
 % strand/coordinates, verified RT and RNA intervals, intervening CDS,
 % original authors' RT-DNA evidence where available. Keep Khan/Buf panels
@@ -619,13 +700,35 @@ count differs from 43,252 because the construction and biological
 unit differ; it is not a numerical correction to the original
 inventory. Together, these views support studies of the recurrence
 and specificity of genomic correspondence while allowing downstream
-analyses to select explicit association-evidence levels.
+analyses to select explicit association-evidence levels. The principal
+multiplicity and recurrence descriptors are collected in
+Table~\ref{tab:retron-rna-recurrence}.
 
-% TABLE DESIGN T4 or FIGURE F8: RT degree, RNA degree, within-locus
-% versus across-locus multiplicity, and 9,674 recurrent combinations.
-% Show canonical original combinations separately from 39,976 system-RT
-% combinations. Sources M_summary.tsv, B_multiplicity_flags,
-% S_system_combinations. Pre-existing table suffices; histogram optional.
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}XrX@{}}
+\toprule
+\textbf{Observation} & \textbf{Count} & \textbf{Denominator / unit} \\
+\midrule
+Anchored proteins with exactly one RNA sequence & 28,931 & 34,947 exact anchored proteins occurring in combinations \\
+RNA sequences with exactly one anchored protein & 18,305 & 23,133 exact oriented RNA sequences \\
+Canonical loci carrying multiple candidates & 10,655 & 563,701 physical loci \\
+Exact combinations observed at one locus & 30,568 & 43,252 exact combinations \\
+Combinations at $\geq 2$ loci in $\geq 2$ assemblies & 9,674 & 43,252 exact combinations \\
+Combinations in $\geq 2$ genomic-window contexts & 9,170 & 43,252 exact combinations \\
+Combinations in $\geq 2$ genera & 7,050 & 43,252 exact combinations \\
+\bottomrule
+\end{tabularx}
+\caption[Multiplicity and recurrence of exact RNA associations]{Selected properties of the canonical retron-labelled genomic co-location inventory. Categories are not a mutually exclusive partition: recurrence across assemblies, genomic windows and genera describes distinct properties, and not all combinations fall into either the single-locus or the at-least-two-assemblies class. Assemblies used for the recurrence criterion must have non-empty identifiers. Source: accepted RC2 multiplicity evidence (\texttt{M\_summary.tsv}; claim groups M.Q1--M.Q5).}
+\label{tab:retron-rna-recurrence}
+\end{table}
+
+% FIGURE REVIEW F8: A multiplicity histogram may be unnecessary once
+% Table~\ref{tab:retron-rna-recurrence} is retained. If a plot is chosen,
+% distinguish within-locus boundary variants from across-locus recurrence.
+% Source for table: accepted M_summary.tsv, B_multiplicity_flags.
 
 % ======================================================================
 % 6. Final resource and downstream applicability
@@ -647,32 +750,24 @@ identifies the principal analytical populations and their intended uses.
 \begin{table}[htbp]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\textwidth}{@{}p{3.05cm}p{2.0cm}p{1.75cm}X@{}}
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.15cm}rX@{}}
 \toprule
-\textbf{Resource} & \textbf{Unit} & \textbf{Count} & \textbf{Primary use} \\
+\textbf{Resource (analytical unit)} & \textbf{Count} & \textbf{Principal application} \\
 \midrule
-All-family catalogue (V7) & Exact protein & 501,561 & RT-label composition, sequence comparison. \\
-Canonical retron (RC2) & Physical locus & 563,701 & Original genomic context and provenance. \\
-Canonical retron (RC2) & Exact anchored protein & 78,287 & All retron-labelled anchor sequences, including PRTases. \\
-Canonical retron (RC2) & Locus RNA candidate & 333,529 & Model, coordinates, scores, boundaries, and strand. \\
-Canonical retron (RC2) & Exact oriented RNA & 23,133 & RNA-sequence variation and recurrence. \\
-Canonical retron (RC2) & Exact sequence combination & 43,252 & Original anchor--RNA sequence co-location. \\
-System view & System & 545,677 & Integrated RT/PRTase-associated loci. \\
-System view (A+B) & RT-linked candidate & 326,660 & RNA candidates attributed to a supported system RT. \\
-System view (A+B) & System RT--RNA combination & 39,976 & RT-linked candidate correspondence. \\
-Published placements (D4) & Verified reference placement & 237 & Comparative genomic architecture. \\
+All-family catalogue (exact protein) & 501,561 & Family-label composition and sequence comparisons. \\
+RC2 retron genomic collection (physical locus) & 563,701 & Original genomic context and provenance. \\
+RC2 retron-labelled anchors (exact protein) & 78,287 & Complete labelled collection, including PRTase-associated anchors. \\
+RC2 RNA candidates (locus candidate) & 333,529 & Model, score, genomic coordinates and boundaries. \\
+RC2 oriented RNA sequences (exact RNA) & 23,133 & RNA-sequence diversity and recurrence. \\
+RC2 anchor--RNA combinations (exact combination) & 43,252 & Sequence co-location at the original protein anchor. \\
+SYSVIEW (genomic system) & 545,677 & Integrated RT- and PRTase-associated locus representations. \\
+SYSVIEW A+B (RT-linked candidate) & 326,660 & Candidates attributable to a supported system RT. \\
+SYSVIEW A+B (RT--RNA combination) & 39,976 & RT-linked genomic correspondence. \\
+D4 published references (genomic placement) & 237 & Comparative native architecture and published experiments. \\
 \bottomrule
 \end{tabularx}
-\caption[Final analytical resources for retron characterization]{Principal
-analytical resources and counting units. Counts in the RC2 rows refer to the
-canonical retron population; the original raw Infernal layer separately
-contains 393,690 hit lines before normalization. The system view is derived
-from RC2 and retains every original observation. Its A+B category uses an
-explicit RT-link rule, so its RNA and combination totals should not be
-compared as if they were the same units as the original RC2 sequence
-combinations. RT support is computational profile support, not a functional
-assay.}
+\caption[Final analytical resources for retron characterization]{Principal analytical resources and their counting units. RC2 rows refer to the canonical retron population; the separate raw Infernal layer contains 393,690 hit lines before normalization. SYSVIEW is a derived, source-preserving view of RC2; its RT-linked A+B candidate and combination counts describe different units from the RC2 original-anchor combinations. All protein-identity and RT-link classifications are computational annotations.}
 \label{tab:rt-downstream-resources}
 \end{table}
 
@@ -721,14 +816,12 @@ Preserving these distinctions provides a reproducible basis for further
 molecular annotation and predictive modelling of retron-associated
 protein--RNA correspondence.
 
-% TODO BIBLIOGRAPHY: Insert and verify references to the discovery tools,
-% Infernal, published RT classification and retron reference studies using
-% the thesis's actual .bib keys. The evidence package does not provide keys.
-% TODO INPUTS: Locate producer inventory for original six-source genome table
-% before final thesis submission. Current input totals are author-supplied
-% and arithmetic-checked, not source-regenerated.
-% TODO AUDIT PROVENANCE: Obtain a read-only excerpt of the RC2 independent
-% audit if necessary to cite its specific conclusions directly.
-% TODO CAPTIONS: Approve figure content and request exact E03/E04/E06 table
-% rows from Borg before any plotting; do not reconstruct figure numbers
-% from historical plots or superseded RNA populations.
+% TODO BIBLIOGRAPHY: Reconcile duplicate entries in References.bib; confirm
+% citations for myRT, PADLOC, DefenseFinder, Infernal, CM library and
+% published retron experiments. See Borg Q5 reference inventory.
+% TODO REFERENCE FIGURE: Khan 56 and 376 remain rule-based proposed
+% selections, and published source locators are not yet recorded.
+% TODO FIGURES: Approve scientific content and layout before passing
+% validated Q2/Q3/Q4 tabular sources to the Borg plotting session.
+% TODO INPUT INVENTORY: Provisional author input tally retained as supplied;
+% user explicitly deferred further provenance investigation.
