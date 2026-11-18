@@ -764,3 +764,358 @@ observations.
 
 % FIGURE PENDING: CH2_rank_level_pair_dependence,
 % with CORAL's single ncRNA ordering illustrated.
+
+\subsection{Result 2: Do the predictions recover genomic cognates?}
+\label{subsec:dl_result_two}
+
+\subsubsection{Retrieval against the exact additive baseline}
+
+For each RT, the six ncRNAs were ranked by
+predicted favourability and the genomic
+cognate's position recorded. The exact
+additive reference is Recall@1
+$=1/6$ and MRR $=0.40833$;
+an additive predictor reaches these
+values without making any
+RT-dependent RNA choice.
+
+Eight of the 13 views attained
+Recall@1 of exactly $1/6$,
+three exceeded it and two
+fell below it. The views
+above baseline were
+lncrnaPI W3 (0.500),
+RPIPred W2 (0.333)
+and ZHMolGraph
+NPInter2-recovered
+(0.333). The two
+ZHMolGraph RPI7317
+arms retrieved zero
+genomic cognates
+at rank one. A
+zero retrieval score
+does not prove the
+model has learned
+to avoid cognate
+partners: variable
+top-ranked RNAs can
+simply fail to
+coincide with
+the diagonal.
+
+Seven of 13 views
+selected the same
+top ncRNA for all
+six RTs: CORAL,
+ZHMolGraph
+NPInter2-shipped,
+IPMiner, lncrnaPI
+W1 and W2,
+SeqMG-RPI and ProRB.
+For such views,
+exactly one RT's
+cognate can be
+ranked first,
+irrespective of
+any biological
+pairing evidence.
+On MRR, only
+five of 13 views
+exceeded the
+exact additive
+baseline. These
+results do not
+distinguish the
+implementations'
+cognate retrieval
+from what highly
+additive score
+matrices already
+produce.
+
+Recall@1 is also
+a coarse instrument
+with six queries:
+its possible values
+change in steps
+of $1/6$. For
+example, RPIPred
+W1 showed 86
+preference reversals
+while remaining
+at the Recall@1
+additive baseline.
+A model may express
+some pair-dependent
+ordering without
+changing this
+summary metric.
+
+% FIGURE PENDING: CH2_retrieval_vs_additive_baseline.
+% Show exact reference lines, not uncertainty intervals.
+
+\subsubsection{The complete one-to-one assignment}
+
+Each of the 720
+one-to-one matchings
+was scored, and the
+genomic matching's
+position among
+those totals recorded.
+The genomic matching
+was never the
+highest-scoring one
+in any of the
+13 distinct views.
+Its median rank
+was 370 of 720
+on the primary
+readings and
+370 again when
+the alternative
+native reading
+was substituted
+for each of
+the five matrices
+that has one.
+Across all 18
+native readings,
+the median was
+407. In six
+of the 13
+views the optimal
+assignment shared
+none of the
+six genomic pairs.
+
+Unlike raw retrieval,
+the assignment
+statistic is
+insensitive to
+any RT-wide or
+ncRNA-wide additive
+effect, because
+each matching
+uses every RT
+and RNA once.
+It is still
+dependent on the
+score scale,
+since it sums
+the six selected
+cells. The results
+must therefore
+name the scale,
+and a rank among
+720 must not
+be presented
+as a p-value.
+
+The most favourable
+observed case
+was lncrnaPI W3.
+On probability,
+its genomic
+assignment ranked
+8 of 720; on
+native CatBoost
+raw log-odds
+it ranked 29.
+It retrieved
+three of six
+genomic cognates
+at rank one,
+and its optimal
+assignment retained
+three genomic
+pairs. Its two
+sibling arms,
+released as
+different feature
+pipelines under
+the same method
+name, placed
+the genomic
+assignment at
+444 and 717
+on probability
+and at 612
+and 582 on
+raw log-odds.
+This contrast
+is variant
+sensitivity, not
+seed-replicate
+variation.
+
+The W3 view
+therefore offers
+the strongest
+single descriptive
+alignment with
+the genomic
+diagonal in
+the inventory.
+It does not
+establish an
+interaction
+measurement or
+a statistically
+significant
+best-of-inventory
+result. The
+joint relabelling
+test of
+Result 3
+addresses
+that selection
+problem.
+
+% FIGURE PENDING: 720-assignment enumeration, source
+% F4_assignment_null_720; use accepted CH2 file mapping.
+% Indicate the genomic rank and the score scale in the caption.
+
+\subsubsection{Restricting the answer key}
+
+Two of the six
+genomic associations
+were considered
+less strongly
+supported in
+the annotation
+record. The
+sensitivity analysis
+therefore retained
+four RT queries
+while keeping
+all six ncRNAs
+as candidates.
+No prediction
+matrix changed.
+The additive
+reference, however,
+must change
+with the query
+set: under
+four queries,
+the reference
+MRR ranged
+between 0.2375
+and 0.5208
+across the
+stored views,
+rather than
+remaining the
+universal
+six-query
+0.40833.
+
+Keeping the
+wrong fixed
+baseline makes
+the number of
+native readings
+above it appear
+to rise from
+6 of 18 to
+12 of 18.
+Using each
+restricted
+matrix's own
+additive
+reference,
+the count
+instead fell
+from 6 of 18
+to 3 of 18.
+Restriction to
+better-supported
+associations
+thus did not
+support the
+hypothesis that
+the two weaker
+labels explain
+the results.
+It did not
+establish that
+the remaining
+labels are
+biochemically
+correct.
+
+With ncRNA
+rather than RT
+as the query,
+the corresponding
+count moved
+from 6 to 8
+of 18,
+illustrating
+that the two
+query directions
+condition on
+different molecule
+marginals. Neither
+is independent
+validation of
+the genomic
+answer key.
+
+\subsubsection{Why these are not functional prediction errors}
+
+The six positives
+in this analysis
+are nominated
+\emph{genomic}
+associations.
+There are no
+verified RT-DNA
+readouts for
+the 30 alternative
+combinations in
+the Study A
+data. Therefore,
+when a model
+ranks a
+noncognate RNA
+first, the
+result establishes
+a departure
+from genomic
+retrieval,
+not a
+demonstrably
+unproductive
+or non-binding
+molecular pair.
+
+Published
+cross-reactivity
+work motivates
+testing such
+alternatives,
+but cellular
+editing-reporter
+activity is not
+interchangeable
+with isolated
+RT-DNA synthesis
+or binding
+affinity. The
+panel also lacks
+a pair of close
+RT sequence
+neighbours,
+so it cannot
+test discrimination
+of very similar
+RTs and their
+RNAs. These
+limits are
+properties of
+the experimental
+design, not
+model failures
+on their
+native tasks.
