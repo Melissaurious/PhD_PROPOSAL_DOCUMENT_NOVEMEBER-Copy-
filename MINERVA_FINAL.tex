@@ -1,0 +1,70 @@
+% Preliminary progress summary for supervisory review (18 November 2026).
+% This is a concise overview, not the complete MINERVA chapter.
+% Evidence source: MINERVA_CHAPTER_SOURCE_PACK.md (18 November 2026).
+% TODO: add a verified bibliographic entry/key for Li, Brixi et al. (2026).
+% TODO: integrate reviewed figures and a full Methods/Results account later.
+
+\chapter{Minerva-assisted exploration of retron-associated non-coding RNAs}
+\label{chap:minerva-final}
+
+\section{Motivation and objective}
+
+Many retron reverse transcriptase (RT) loci in our genomic collection do not
+have an associated non-coding RNA (ncRNA) annotation from the available
+covariance models (CMs). This may reflect incomplete representation of retron
+RNA diversity in the model library or limitations in the genomic sequences
+originally searched. We therefore investigated whether additional candidate
+RNA elements could be identified in the neighbourhood of these RTs, and what
+sequence, positional and structural evidence could support their association
+with retron systems.
+
+\section{Computational strategy}
+
+We investigated \emph{Minerva} (Li, Brixi et al., 2026), a pretrained
+prokaryotic genome language model that provides nucleotide--nucleotide
+base-pairing predictions in genomic context. We used its released model
+without retron-specific fine-tuning to prioritize regions potentially
+containing structured RNAs. At each locus, a fixed region extending
+2\,kb upstream of the RT and 50\,nt into its coding sequence was assessed.
+Overlapping 150-nt windows were scored using the predicted base-pairing signal,
+and high-ranking windows were combined into candidate intervals.
+
+The nominated intervals were examined through complementary analyses:
+direct Infernal searches of genomic sequence using the available retron CMs;
+comparison with annotated retron ncRNAs, matched non-retron genomic regions
+and an RNAfold-based nomination procedure; and recurrence of homologous RNA
+sequences at conserved positions beside related RTs, assessed against a
+mirrored-downstream positional control. Candidate families were further
+examined using RNA secondary-structure prediction, sequence-only and
+structure-aware alignments, and R-scape covariation analysis.
+
+\section{Preliminary findings and ongoing interpretation}
+
+In a 90-locus discovery set, nominated regions covered 19.9\% of the searched
+sequence but contained 33 of 34 independently identified CM hits, corresponding
+to approximately fivefold concentration relative to a hit-weighted uniform
+placement expectation. Nevertheless, the nomination rule produces candidate
+intervals at every successfully processed locus, including matched background
+regions; nomination alone is therefore insufficient to establish an ncRNA.
+A separate genomic CM search also recovered annotations missed by the
+original annotation procedure: in the largest screened cohort, 34 loci had
+no stored ncRNA annotation and 21 had an existing weak annotation that could
+be strengthened. These recoveries used conventional CMs, independently of
+Minerva.
+
+Across the analysed cohorts, RNA-sequence-based reconciliation produced a
+catalogue of 168 nonredundant candidate entities. Of these, 146 were not
+detectable with the 21 retron CMs available to this study, while 41 showed
+strong, position-specific recurrence across multiple genomes and genera
+without a mirrored-downstream control hit. These are candidate sequence
+families associated with RT genomic neighbourhoods, not newly validated
+retron RNA families. Comparative analyses identified local evolutionary
+support for some predicted helices, but did not establish complete proposed
+RNA folds. There is currently no expression, RT-binding or RT-DNA-synthesis
+evidence for these candidates.
+
+The present work is being consolidated into a full analysis of candidate
+localization, genomic recurrence, structural evidence and method comparisons,
+with the remaining figures, citations and interpretation being refined.
+The resulting catalogue provides candidate elements for subsequent
+experimental investigation of retron RNA identity and function.
