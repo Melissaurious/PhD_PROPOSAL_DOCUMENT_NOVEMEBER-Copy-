@@ -1660,3 +1660,506 @@ physical
 explanation for
 the model
 residuals.
+
+\section{Study A: discussion}
+\label{sec:dl_study_a_discussion}
+
+\subsection{The difference between published prediction tasks and retron partner preference}
+\label{subsec:dl_transfer_discussion}
+
+The examined methods were developed for different
+protein--RNA tasks and data distributions.
+An interaction classifier trained to distinguish
+observed pairs from randomly paired negatives
+can capture useful information about its
+training population without having learned
+which of several alternative RNAs
+a particular protein will prefer.
+A regression model trained on binding
+free energies for known complexes
+and a contact predictor trained
+on residue--nucleotide labels
+also address questions distinct
+from RT-DNA production.
+The present genomic retrieval
+experiment is therefore a
+transfer probe, not a measurement
+of the methods' published
+native-task accuracies.
+
+Several results illuminate this
+distinction. Most score matrices
+were structured by large independent
+RT or ncRNA contributions.
+The relative importance of the
+marginals changed among methods,
+among arms of the same method,
+and sometimes under a monotone
+re-expression of one prediction.
+The common occurrence of
+nearly identical RNA orderings
+across different RT rows
+shows why a pair-input model
+may fail to distinguish
+particular native partners
+even if it provides
+different scalar predictions
+for every combination.
+The result does not show
+that those implementations
+are incapable of
+predicting their
+original interaction
+labels.
+
+The internal-representation
+analysis further shows
+that there is no
+single architectural
+explanation for the
+observed score behaviour.
+Late fusion confines
+the first opportunity
+for partner dependence
+to the downstream
+joint module, but
+does not forbid
+a pair-dependent
+output. Cross-attention
+retains more positional
+information, but does
+not establish that
+a trained checkpoint
+uses it to recognise
+a biochemical interface.
+Training corpora,
+negative-pair construction,
+normalization, released
+weights and implementation
+details differ
+simultaneously across
+these methods.
+Without controlled
+ablations, the
+observational
+comparison cannot
+assign a causal
+contribution to
+any one of them.
+
+\subsection{Interpreting negative and positive evidence}
+\label{subsec:dl_limits_discussion}
+
+The observations support a
+specific, bounded conclusion.
+Most released score views
+showed strong additive
+structure on this panel.
+Genomic cognate retrieval
+was generally close to
+the exact additive
+reference, and the
+single strongest
+assignment rank did not
+survive the exact
+best-of-inventory
+relabelling test
+($p=0.1333$ across
+13 primary views).
+For several
+architectures,
+partner-invariance
+of the separate
+molecule representations
+was established
+by construction
+or direct
+numerical comparison.
+The output and
+representation
+analyses are
+therefore mutually
+informative without
+being equivalent.
+
+These results do
+not establish
+the absence of
+RT--ncRNA binding,
+prove that a
+higher-ranked
+alternative ncRNA
+is nonfunctional,
+or demonstrate
+that no published
+model could
+ever generalize
+to retrons.
+They also do
+not prove that
+the residual
+of any model
+is biological
+pair specificity:
+a residual can
+depend on sequence
+length, composition,
+tokenization,
+padding or learned
+dataset biases.
+Where a model
+showed positional
+reorganisation,
+no experimentally
+validated interface
+was available
+to determine
+whether the
+changed positions
+were molecularly
+meaningful.
+
+The strongest
+observed view,
+lncrnaPI W3,
+is particularly
+useful as a
+methodological
+example. It
+showed better
+genomic assignment
+and retrieval
+than the other
+views, yet the
+assignment was
+scale-dependent,
+the result
+did not reproduce
+across the
+published
+variants of
+the same method,
+and the exact
+joint test
+found no
+inventory-level
+evidence for
+an exceptional
+cognate-aligned
+rank. This is
+not a verdict
+for or against
+lncrnaPI's
+published
+learning task.
+It is a
+demonstration
+of why a
+single
+released
+checkpoint
+should not
+define
+a biological
+claim.
+
+\subsection{What a retron functional benchmark would require}
+\label{subsec:dl_functional_discussion}
+
+The main limitation
+of genomic retrieval
+is the incomplete
+answer key.
+A computational
+matrix contains
+36 scores, but
+only its six
+genomic pairs
+are nominated
+as cognates.
+Without the
+functional
+activities of
+the other
+30 combinations,
+a model that
+identifies a
+productive
+noncognate
+partner and
+a model with
+no useful
+pairing signal
+can receive
+similar
+retrieval
+statistics.
+Additional
+model comparisons
+over the same
+six genomic
+labels cannot
+resolve that
+ambiguity.
+
+A complete
+functional
+RT--ncRNA
+cross-combination
+assay would
+provide a
+different
+evaluation
+object. With
+reproducible
+RT-DNA readouts
+for each cell,
+the activity
+of an RT
+could be
+compared across
+candidate
+ncRNAs, and
+that RNA's
+performance
+could be
+compared across
+RTs. Absolute
+activity and
+relative partner
+selectivity
+could then be
+reported
+separately.
+Measurement
+controls would
+need to
+distinguish
+RT-derived DNA
+from template
+carryover and
+account for
+RT and RNA
+availability,
+background,
+assay
+normalization
+and experimental
+replicates.
+The proposed
+design and
+its biological
+interpretation
+are described
+in the
+preceding
+YARA section.
+
+The resulting
+functional
+matrix would
+evaluate the
+specific outcome
+the retron
+design programme
+wants: productive
+RT-DNA synthesis
+under defined
+conditions.
+It would not
+directly replace
+a physical
+binding assay
+or prove the
+molecular origin
+of a positive
+or negative
+reaction.
+Genomic association,
+binding and function
+should remain
+distinct levels
+of evidence
+even after
+functional
+measurements
+become available.
+
+\subsection{Methodological lessons for subsequent modeling}
+\label{subsec:dl_forward_discussion}
+
+Several aspects
+of the present
+evaluation can
+be transferred
+to later
+protein--RNA
+studies. Native
+scores should
+be preserved
+at full
+precision and
+identified by
+their output
+type and scale.
+The additive
+RT and RNA
+marginals
+should be
+reported
+before
+claiming
+partner-specific
+effects.
+Recall@1 and
+MRR should
+be compared
+with the
+correct algebraic
+reference,
+and the
+one-to-one
+assignment
+statistic can
+probe the
+pair residual
+while explicitly
+acknowledging
+its computational,
+rather than
+biological,
+matching
+constraint.
+
+A study
+that inspects
+several methods,
+folds or
+released
+variants should
+control for
+that selection
+rather than
+present the
+single best
+score as
+proof of
+generalization.
+Between-seed
+spread,
+between-fold
+spread and
+between-variant
+changes are
+different
+evidence
+classes.
+Missing
+replicates
+must not
+be called
+low noise.
+For models
+that expose
+attention or
+other internal
+tensors,
+padding and
+partner-swap
+checks should
+precede any
+claim about
+molecular
+localization.
+
+Finally,
+representation
+choice and
+learning target
+should be
+evaluated
+against the
+intended
+biological
+question.
+A protein
+or RNA
+can be
+plausible
+on its own
+without being
+a productive
+partner of
+a particular
+other molecule.
+This distinction
+motivates the
+development
+and assessment
+of conditional
+RT--ncRNA
+models and
+constrains
+the evidence
+required to
+interpret any
+generated
+sequences.
+
+\subsection{Transition to Study B}
+\label{subsec:dl_study_b_transition}
+
+Study A provides
+an analysis
+of published
+prediction methods
+and their
+limitations for
+the present
+retron panel.
+Study B addresses
+conditional
+generation,
+a different
+learning objective
+whose outputs
+must not be
+interpreted as
+binding
+probabilities
+or measured
+RT-DNA activities
+without
+additional
+evidence.
+The
+representational
+and evaluation
+distinctions
+established here
+supply a
+framework for
+examining that
+study, but do
+not anticipate
+its results.
+
+% STUDY B INTEGRATION: Insert Study B background, experimental
+% setup, methods, results and discussion after reviewing
+% its accepted evidence. Do not add a joint conclusion yet.
+%
+% CH2 FIGURE INTEGRATION PLAN (pending files and captions):
+% 1. Native 6x6 score-matrix gallery, each scale labelled.
+% 2. CH2_variance_components and evidence-class stability.
+% 3. CH2_scale_sensitivity_of_the_pair_term.
+% 4. CH2_rank_level_pair_dependence.
+% 5. CH2_retrieval_vs_additive_baseline.
+% 6. F4_assignment_null_720 / confirmed CH2 plate name.
+% 7. CH2_architecture_to_output (landscape).
+% 8. CH2_positional_partner_dependence (separate estimator).
+% 9. CH2_padding_and_attention_audit.
+% Not all plates need remain in the main text; inspect the
+% actual figures before deciding what is moved to supplementary.
+% The source chapter's selected numerical statements were retained
+% while much of its audit and implementation-detail prose was
+% intentionally not reproduced in the main thesis draft.
