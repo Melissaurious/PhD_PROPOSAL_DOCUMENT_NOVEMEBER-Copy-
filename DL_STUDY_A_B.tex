@@ -1119,3 +1119,544 @@ design, not
 model failures
 on their
 native tasks.
+
+\subsection{Result 3: Where does partner dependence enter?}
+\label{subsec:dl_result_three}
+
+\subsubsection{Partner-swap invariance and downstream fusion}
+
+The internal-representation analysis asks a different
+question from output-level variance decomposition:
+which intermediate tensors change when the partner
+molecule is replaced? For four implementations,
+IPMiner, SeqMG-RPI, RPIPred and ZHMolGraph,
+the per-molecule representations are independent
+of the selected partner and joint dependence
+can enter only after their representations
+are combined. Some measured zeros were
+bit-identical, while others were
+zero by algebra up to numerical
+floating-point precision; an
+unverified near-zero was not
+interpreted as bit-identical.
+
+In SeqMG-RPI, the pair share of
+the concatenated representation
+and first linear fusion stage
+was zero to numerical precision.
+It was 0.44\% at a later
+nonlinear stage and
+0.87\% at the output logit.
+This locates where a
+pair-dependent term becomes
+observable within that
+implementation. It does
+not establish causation
+by the intervening
+nonlinearity without an
+ablation experiment.
+
+Other implementations
+illustrate why the pair
+share of a representation
+cannot be substituted
+for the final output
+share. RPIPred's two
+released variants had
+similar pair shares
+in the saved joint
+representations
+(19.59\% and 20.21\%)
+but very different
+output shares
+(13.69\% and 61.40\%).
+Their encoders, other
+branch weights and
+classifier weights
+also differ, so
+the output difference
+cannot be assigned
+specifically to the
+classifier head.
+In CORAL, cross-attention
+precedes pooling and
+the saved pooled
+protein, RNA and
+fused representations
+already show
+partner dependence.
+ProRB also has
+cross-modal stages,
+although its
+observed output-level
+share is small.
+
+These findings distinguish
+what an architecture
+\emph{permits} from
+what a checkpoint
+actually \emph{produces}.
+Late fusion does
+not prohibit a
+pair-dependent scalar;
+cross-attention does
+not guarantee a
+large or biologically
+correct one.
+No component-wise
+ablation was
+performed, so the
+analysis identifies
+the observable
+entry stage of
+pair dependence,
+not a molecular
+recognition mechanism.
+
+% FIGURE PENDING: CH2_architecture_to_output, full-page landscape.
+% Plot representation-level pair shares; do not compare that
+% estimator directly to output or positional-profile shares.
+
+\subsubsection{Positional reorganisation under partner swapping}
+
+For methods with a positional
+tensor, the study also
+measured the share of
+a saved profile's
+variation that changes
+when the other molecule
+is swapped. This
+partner-by-position
+statistic is distinct
+from the representation-level
+pair share above.
+RPcontact showed
+19.25\% positional
+reorganisation in
+a cross-attention
+tensor; RPFace
+showed 13.53\%
+in its RNA logit
+profile and
+4.62\% in its
+protein logit
+profile. These
+implementations
+do not produce
+scalar pair
+probabilities.
+
+Among scalar-scoring
+implementations with
+position-indexed
+tensors, the
+reported positional
+shares were
+3.71\% for CORAL,
+0.88\% and 0.34\%
+for ProRB,
+and 0.56\%
+and 0.25\%
+for RPIPred W2
+and W1,
+respectively.
+The position-based
+quantity is
+\emph{undefined}
+for IPMiner,
+SeqMG-RPI,
+ZHMolGraph and
+lncrnaPI because
+their audited
+representations
+lack the required
+positional axis.
+
+These percentages
+measure profile
+reorganisation,
+not the extent
+to which a
+model has
+correctly localised
+an interaction
+interface. No
+experimentally
+determined
+protein--RNA
+interface for
+the panel was
+used to validate
+them. The
+largest positional
+values and the
+largest output
+pair shares
+need not belong
+to the same
+methods.
+
+% FIGURE PENDING: CH2_positional_partner_dependence.
+% Keep separate from representation-level variance and
+% attention-softmax mass; all are different denominators.
+
+\subsubsection{Fold, seed and variant stability}
+
+The available ZHMolGraph
+fold checkpoints provided
+a direct comparison
+between distinct trained
+artifacts of one
+configuration. The
+five folds of each
+arm were compared
+on the RT main-effect
+ordering, the ncRNA
+main-effect ordering,
+the full 36-cell
+ordering and the
+pair-residual ordering.
+The four measures
+are different: the
+whole-matrix ordering
+is not a proxy for
+either marginal.
+
+\begin{table}[tb]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ZHMolGraph arm &
+RT & ncRNA & Full matrix & Residual \\
+\midrule
+NPInter2 recovered & 0.60 & 0.47 & 0.53 & 0.17 \\
+NPInter2 shipped & 0.73 & 0.60 & 0.61 & 0.06 \\
+RPI7317 recovered & 0.73 & 0.20 & 0.63 & 0.22 \\
+RPI7317 shipped & 0.87 & 0.07 & 0.29 & 0.02 \\
+\bottomrule
+\end{tabular}
+\caption{Median Kendall rank correlations across
+the ten pairwise comparisons among five
+author folds in each ZHMolGraph arm.
+RT and ncRNA columns describe the
+six marginal effects; the full-matrix
+column covers all 36 scores, while
+the residual column describes the
+double-centred pair-specific matrix.
+These are checkpoint-fold comparisons,
+not independent seed replicates.}
+\label{tab:dl_zhmolgraph_stability}
+\end{table}
+
+Agreement was generally
+greater for the RT
+marginal than for
+the ncRNA marginal,
+and weakest for
+the pair residuals.
+For the NPInter2-shipped
+arm, the five
+author-fold predictions
+differed in every
+panel cell by at
+least 0.865
+probability units.
+For ZHMolGraph
+the pair residual
+and cognate
+assignment could
+therefore vary
+strongly with
+the fold held.
+A five-fold
+mean is a
+well-defined
+aggregate prediction,
+but is not
+necessarily
+representative
+of any one
+checkpoint.
+
+IPMiner's five project
+retrainings gave a
+separate measure
+of between-seed
+variation. The
+comparison among
+lncrnaPI W1/W2/W3
+is instead a
+comparison of
+released feature
+pipelines and
+model variants.
+The stronger
+genomic-alignment
+result of W3
+did not reproduce
+across its siblings;
+it was not
+demonstrated to
+be a stable
+property of
+the named method.
+Variation between
+checkpoints,
+seeds and
+variants should
+not be collapsed
+into a single
+uncertainty
+estimate.
+
+\subsubsection{Attention mass on padded positions}
+
+Two released implementations,
+RPIPred W1 and
+ProRB, exposed
+attention tensors
+that allowed a
+padding audit.
+For RPIPred W1,
+70.3--86.2\%
+of attention-softmax
+mass fell on
+RNA padding when
+averaged over
+all 2,804 protein
+rows, and
+60.3--78.6\%
+when averaged
+only over rows
+corresponding
+to real protein
+residues. The
+second estimator
+is the conservative
+statement: on
+every evaluated
+pair, most of
+this stored
+attention mass
+was assigned to
+positions containing
+no nucleotide.
+
+RPIPred's
+attention-row
+entropy was
+99.65--99.85\%
+of the maximum
+over 1,024
+RNA positions.
+Real nucleotide
+positions were
+favoured by
+1.49--1.89
+times the mass
+of a uniform
+distribution,
+but a much
+larger enrichment
+would be needed
+for attention
+to concentrate
+exclusively on
+the actual
+122--266-nt
+sequences.
+
+ProRB assigned
+44.0--61.5\%
+of recorded
+cross-attention
+mass to padded
+RNA keys in one
+direction, and
+37.5--52.2\%
+to padded protein
+keys in the other.
+No equivalent
+uniform-entropy
+reference was
+constructed for
+that implementation.
+Attention mass
+is a normalized
+softmax proportion,
+not a variance
+share or a
+binding-contact
+probability.
+The audit
+identifies an
+implementation
+and interpretability
+problem; it
+does not
+demonstrate
+that padding
+caused the
+output ranking.
+
+% FIGURE PENDING: CH2_padding_and_attention_audit.
+% RPIPred has two row-averaging estimators; ProRB has
+% no uniform reference in the source receipt.
+
+\subsubsection{Sensitivity floors and exact selection calibration}
+
+The sensitivity analysis
+injected a known
+cognate-aligned
+score effect
+into simulated
+panels that retained
+the scale of
+the observed
+main effects
+and an unstructured
+residual background.
+The minimum injected
+effect giving
+80\% power,
+expressed in
+main-effect
+standard deviations,
+differed markedly
+between instruments:
+0.361 for the
+genomic assignment
+rank among 720,
+0.673 for the
+pair variance share,
+0.705 for MRR
+and 1.407 for
+Recall@1. The
+reversal count
+did not attain
+80\% power
+anywhere in
+the tested range.
+These are
+sensitivity floors
+under a
+specified parametric
+simulation, not
+significance tests
+on the released
+models.
+
+The W3 probability
+reading of lncrnaPI
+had a fitted
+cognate-aligned
+effect of +0.675
+main-effect
+standard deviations,
+slightly above
+its own
+80\%-power
+assignment-rank
+floor of 0.632.
+This identifies
+one view whose
+observed effect
+was large enough
+for the synthetic
+design to detect,
+but it does
+not establish
+an effect
+distinct from
+chance, particularly
+after examining
+13 primary
+views.
+
+The complete
+joint relabelling
+calibration answers
+the latter question.
+The same permutation
+of the six
+ncRNA labels
+was applied to
+all views
+simultaneously,
+and the best
+genomic-assignment
+rank among those
+views was recorded
+for each of
+720 relabellings.
+The exact results
+are given in
+Table~\ref{tab:dl_joint_relabelling}.
+
+\begin{table}[tb]
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+View set & Best rank & Relabellings as good & Exact $p$ \\
+\midrule
+13 primary views & 8 & 96/720 & 0.1333 \\
+18 native readings & 8 & 117/720 & 0.1625 \\
+12 probability readings & 8 & 88/720 & 0.1222 \\
+6 non-probability readings & 29 & 163/720 & 0.2264 \\
+\bottomrule
+\end{tabular}
+\caption{Joint ncRNA-label relabelling test over
+the complete 720-permutation space.
+Each label permutation was applied to
+every view, preserving their dependence
+while accounting for selection of the
+best assignment rank from the inventory.
+The position of one genomic assignment
+among 720 is not itself a p-value.}
+\label{tab:dl_joint_relabelling}
+\end{table}
+
+For the 13 primary views,
+96 of 720 relabellings
+produced a best rank
+of 8 or better:
+the exact joint
+$p$-value was 0.1333.
+Using all 18 native
+readings gave
+$p=0.1625$.
+The best observed
+genomic-alignment
+signal therefore
+did not survive
+selection across
+views. A smaller
+$p$-value obtained
+by selecting only
+lncrnaPI's three
+arms after observing
+W3 is not treated
+as confirmatory.
+
+The relabelling test
+assumes exchangeability
+of the six ncRNA
+labels under its
+reference. It is
+more directly
+calibrated for
+this inventory
+than the
+parametric power
+floor, but does
+not rule out
+unmeasured
+biochemical
+cross-reactivity
+or provide a
+physical
+explanation for
+the model
+residuals.
