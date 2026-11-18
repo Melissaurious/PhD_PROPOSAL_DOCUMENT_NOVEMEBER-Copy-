@@ -535,3 +535,232 @@ least as favourable as the
 best observed one. This is
 the calibrated test of the
 best-in-inventory result.
+
+\section{Study A: results}
+\label{sec:dl_study_a_results}
+
+\subsection{Result 1: What determines the pair scores?}
+\label{subsec:dl_result_one}
+
+\subsubsection{Main-effect dominance}
+
+The three components of Equation~\ref{eq:dl_additive}
+distinguish RT-wide, ncRNA-wide and pair-specific
+variation without consulting the genomic labels.
+Across the 18 native readings, 14 assigned a majority
+of score variation to a main effect. That count
+depends on scale and counting convention: among the
+13 ranking-equivalent views the count is nine
+on probability, 11 on a native unbounded reading,
+and 12 when derived logits are admitted. RPIPred
+W2 was the only view without a main-effect majority
+on either available scale, with pair shares of
+61.4\% on probability and 51.7\% on logit.
+
+The dominant marginal was not the same
+across implementations. On its native
+pre-softmax logit scale, CORAL assigned
+83.3\% of score variance to the ncRNA;
+IPMiner's five-seed \emph{mean matrix},
+decomposed on logit, assigned 97.9\%
+to the ncRNA. RPIPred W1, SeqMG-RPI
+and ProRB were RT-dominated, with
+shares of 68.7\%, 87.7\% and
+77.7\%, respectively, on the
+scales recorded in the analysis.
+These shares are properties
+of score variation over this
+panel, not learned modality
+weights or causal feature
+importance.
+
+\begin{table}[tb]
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ZHMolGraph arm & RT (\%) & ncRNA (\%) & Pair (\%) \\
+\midrule
+NPInter2 recovered normalization & 17.6 & 74.6 & 7.8 \\
+NPInter2 shipped normalization & 4.8 & 92.0 & 3.3 \\
+RPI7317 recovered normalization & 26.0 & 14.4 & 59.6 \\
+RPI7317 shipped normalization & 69.5 & 24.3 & 6.3 \\
+\bottomrule
+\end{tabular}
+\caption{Variance shares for four ZHMolGraph arms,
+each calculated by decomposing that arm's
+five-author-fold \emph{mean matrix} on the
+probability scale. Rounded component
+shares need not sum exactly to 100\%.}
+\label{tab:dl_zhmolgraph_components}
+\end{table}
+
+The unstructured Gaussian reference expects
+71.43\% of score variance in the pair residual:
+25 of the 35 degrees of freedom belong to
+that term. Sixteen of 18 native views lay
+4.88--6.79 null standard deviations below
+that reference, demonstrating substantial
+additive structure relative to unstructured
+scores. ZHMolGraph RPI7317-recovered and
+RPIPred W2, only 1.12 and 0.95
+standard deviations below it, were
+uninformative against this reference;
+their larger residuals are not
+evidence of molecular recognition.
+
+Replicate-based variability was available
+for only five of 18 native matrices:
+four ZHMolGraph arms with five
+author folds each and one retrained
+IPMiner ensemble with five seeds.
+One additional implementation,
+ProRB, had a perturbation-based
+batching bound rather than
+replicates. Only the IPMiner
+between-seed comparison and
+the ProRB batching bound were
+informative at the measured
+resolution. ProRB's largest
+pair residual, 0.0199
+$\mathrm{kcal\,mol^{-1}}$,
+was below a batching artefact
+of 0.0268
+$\mathrm{kcal\,mol^{-1}}$.
+For the four ZHMolGraph arms,
+fold spread made residual
+shares up to 60\%
+indistinguishable on the
+chosen statistic.
+Twelve of 18 matrices
+had no stability measure
+of either kind; 13 had
+no replicate-based one.
+Unknown stability is not
+low variability.
+
+% FIGURES PENDING: CH2_variance_components;
+% CH2_pair_dependence_three_evidence_classes (requires revised plate).
+
+\subsubsection{Score-scale dependence}
+
+Reading a prediction as probability rather than
+logit can alter the decomposition despite
+leaving the prediction and its ranking
+unchanged. In ZHMolGraph RPI7317-recovered,
+the probability-scale pair share was
+59.6\%, versus 6.7\% on logit, a
+52.9-percentage-point change.
+On the latter scale the RT
+effect accounted for 82.7\%.
+Applying a sigmoid to the
+view's own exactly additive
+fit manufactured 36.6
+percentage points of
+the 59.6 observed on
+probability. A reverse
+logit transformation can
+also manufacture apparent
+residual variance from
+an additive probability
+matrix. Thus the scale
+must be explicitly named
+before interpreting any
+variance share.
+
+RPIPred W2 had a larger
+residual than its link
+could explain unaided:
+its 61.4\% observed
+probability-scale share
+was 15.0 times the
+4.10 points generated
+by transforming the
+additive fit. This
+makes it a useful
+case for examining
+partner-dependent
+predictions, not
+evidence of physical
+partner recognition.
+Across all 12 paired
+scale comparisons,
+within-RT rankings,
+Recall@1 and MRR
+were exactly preserved,
+as required by a
+strictly monotonic
+link. Assignment
+rankings could move
+because their totals
+sum six scores;
+for example CORAL
+moved from rank 44
+to 137 and
+lncrnaPI W3 from
+8 to 29 across
+two native readings.
+
+% FIGURE PENDING: CH2_scale_sensitivity_of_the_pair_term.
+% The available plate displays the sigmoid direction,
+% not the reverse-direction logit-manufacture comparison.
+
+\subsubsection{Preference reversals}
+
+A score residual need not change which
+RNA is preferred for a given RT.
+Counting preference reversals
+therefore supplies an order-based
+complement to the decomposition.
+The independent-row reference
+has a mean of 112.5 reversals
+and the maximum attainable
+count is 135, not 225.
+Ten of 13 views lay in the
+extreme low tail of this
+reference: their RT rows
+used much more consistent
+ncRNA orderings than
+independent rows would.
+
+CORAL and ProRB had zero
+reversals across all six RTs.
+CORAL nevertheless had an
+11.13\% probability-scale
+pair residual, showing that
+a score can change without
+changing a preference.
+ZHMolGraph RPI7317-recovered
+had 59.63\% residual variance
+but only 48 reversals,
+many with very small
+numerical margins.
+RPIPred W2 gave the
+largest count, 119,
+but this was at the
+72.35th percentile
+of independent-row
+orderings. Its output
+preferences varied more
+with the RT than those
+of the other views;
+the correctness or
+biochemical cause of
+those preferences was
+not measured.
+
+Together, the decomposition,
+link-transformation control
+and preference reversals
+show strong additive
+structure in many of
+the released outputs,
+while separating score
+magnitudes, rank dependence
+and biological recognition.
+No genomic label was
+needed for these
+observations.
+
+% FIGURE PENDING: CH2_rank_level_pair_dependence,
+% with CORAL's single ncRNA ordering illustrated.
