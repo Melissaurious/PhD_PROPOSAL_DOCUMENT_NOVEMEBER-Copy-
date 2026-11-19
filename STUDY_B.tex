@@ -42,7 +42,7 @@ consistently annotated \emph{msr}/\emph{msd} sub-boundaries, each ncRNA was
 represented as one sequence segment rather than as two annotated components.
 No predicted RNA structure was supplied to the primary model.
 
-The primary dataset, \texttt{pairs\_extended.tsv}, comprised 12,720
+The primary dataset comprised 12,720
 genomically associated RT--ncRNA records. RNA sequences were taken from
 the covariance-model alignment spans, and the pairing label therefore
 represents a genomic association rather than a measured biochemical
@@ -137,24 +137,24 @@ during retron training.
 \subsection{Additional training experiments}
 \label{subsec:dl_study_b_exploratory}
 
-We also investigated whether changing the training objective improved
-partner discrimination. An auxiliary RNA secondary-structure task,
-defined using three per-position dot-bracket classes, was learned by
-the model but did not improve RT-choice 2AFC in the evaluated sample:
-the pooled change was $-0.0010$ across six auxiliary-task runs compared
-with five primary-model runs. This tests one auxiliary structure
-representation and readout, rather than the potential contribution
-of RNA structural information more generally.
+% We also investigated whether changing the training objective improved
+% partner discrimination. An auxiliary RNA secondary-structure task,
+% defined using three per-position dot-bracket classes, was learned by
+% the model but did not improve RT-choice 2AFC in the evaluated sample:
+% the pooled change was $-0.0010$ across six auxiliary-task runs compared
+% with five primary-model runs. This tests one auxiliary structure
+% representation and readout, rather than the potential contribution
+% of RNA structural information more generally.
 
-A contrastive variant with two sampled alternatives increased the
-mean cognate-versus-alternative score separation but reduced RT-choice
-2AFC from 0.9532 to 0.9072 at a matched 40-epoch, final-checkpoint
-comparison. Its validation language-model loss also increased from
-approximately 1.176 to 1.699. This comparison measures the complete
-training recipe at that checkpoint, not the benefit of a converged
-contrastive objective. Together, these experiments illustrate why
-larger score separation does not necessarily improve correct partner
-ranking.
+% A contrastive variant with two sampled alternatives increased the
+% mean cognate-versus-alternative score separation but reduced RT-choice
+% 2AFC from 0.9532 to 0.9072 at a matched 40-epoch, final-checkpoint
+% comparison. Its validation language-model loss also increased from
+% approximately 1.176 to 1.699. This comparison measures the complete
+% training recipe at that checkpoint, not the benefit of a converged
+% contrastive objective. Together, these experiments illustrate why
+% larger score separation does not necessarily improve correct partner
+% ranking.
 
 \subsection{Interpretation and current scope}
 \label{subsec:dl_study_b_interpretation}
