@@ -1,0 +1,119 @@
+\section{Large-scale mining and exploratory characterization of prokaryotic reverse transcriptases}
+\label{sec:rt-mining-characterization}
+
+\subsection{Composition of the RT mining corpus}
+\label{subsec:rt-corpus-composition}
+
+
+The genomic input comprised 4,043,557 bacterial and archaeal genome
+entries drawn from six source collections: NCBI, GTDB, the GEM catalogue of
+metagenome-assembled genomes, and the MGnify marine, soil and human-gut (UHGG)
+catalogues (Table~\ref{table:genome_comparison}). Bacterial entries accounted
+for 3,983,326 of the total and archaeal entries for 60,231.These numbers describe the material
+assembled for screening, not a count of distinct biological genomes. In
+particular, the collections overlap: an assembly represented in NCBI may also
+occur in GTDB or another source. We therefore retain the input collection as
+provenance information and distinguish it from the non-redundant analytical
+populations derived from the mining output.
+
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Database} & \textbf{Bacterial genomes} & \textbf{Archaeal genomes} \\
+\midrule
+NCBI                       & 2{,}864{,}737 & 32{,}837 \\
+GTDB                       &   715{,}230 & 17{,}245 \\
+GEM                        &    49{,}467 &  3{,}038 \\
+MGnify marine              &    45{,}621 &  5{,}242 \\
+MGnify soil                &    20{,}209 &     699 \\
+MGnify human gut (UHGG)    &   288{,}062 &  1{,}170 \\
+\midrule
+\textbf{Total}             & \textbf{3{,}983{,}326} & \textbf{60{,}231} \\
+\bottomrule
+\end{tabular}
+\caption[Genomes screened for reverse transcriptases]{Bacterial and archaeal
+genome entries screened for reverse transcriptases, grouped by source
+collection (\num{4043557} entries in total). }
+\label{table:genome_comparison}
+\end{table}
+
+
+The discovery output contained 3,358,182 detection entries across two search
+routes. Of these, 3,059,700 were RT-anchored records, organised in 42
+family-labelled outputs, and 298,482 were detections initiated from ncRNA
+searches. The RT-anchored route provides the starting point for the protein
+inventory described below. The ncRNA-anchored detections belong to a separate
+search population and are not included in the counts of RT-anchored records,
+protein sequences or genomic RT loci. The 42 family labels describe the
+pipeline's initial assignments; their biological interpretation, including
+the identity of proteins used as genomic anchors, is considered in subsequent
+sections.
+
+The scale of the output also reflects the composition of the source databases.
+NCBI contributed most of the RT-anchored records, while the overlap of GTDB
+with NCBI and the unequal representation of sequenced organisms introduced
+substantial repetition. Consequently, the number of detections is informative
+about the scope of the search but is not, by itself, a measure of distinct RT
+sequence diversity or independent genomic occurrences. This motivates the
+explicit analytical units used throughout the chapter.
+
+
+\subsection{Analytical populations and counting units}
+\label{sec:gc:units}
+
+
+% Explain the different analytical units what to they mean, and why it is important to distinguish them and used for different type of analyses. Add appropiate explanations, figures and tables
+
+\subsection{Redundancy of Public databases}
+\label{sec:data_redundancy}
+
+% Here i want to aknowledge that databases may be redundant for one or another reason (e.g. same genome across databases, same genomic loc different genomes (you will know what to explain), highly depisited bacteria, taxa distribution and potentially taxa overrerpresenation. Tables and appropiate plots to show this are encouraged. 
+
+
+\subsection{Overview of the Mined RT collection}
+\label{sec:data_redundancy}
+
+% Here we should add for instance # of different RT families, mention which is the most frequent family, until retron RT (%), mention that there were cases where the family was not resolved and we exclude them from the per family statistics/analyses. Add tables and appripiate figures. Like RT family composition per domain, add the protein lenght distribution and mention only the relevant.
+
+\subsection{Retron-labelled proteins and their associated ncRNAs}
+\label{sec:retrons}
+
+% Describe overview, add subsubsections as per needed depending on the findings. Here we should add the venn diagrams and reiterate the relevance of keeping the different analytical units (e.g. unique RT may reduce the ncRNAs rate, whereas raw entries/phyical loci may retain for instance unique RTs with different ncRNAS). Add tables, figrues needed and the needed explanations.
+
+%subsubsection, genomic organization, introduce the Khan/Buffington data used, that we ran the same pipeline on the raw genomes they report as per availability, for the RT/ncRNA we managed to place in the genomic context + experimental readout where used to see the different genomic arrangement of retrons (aknowledge potential limitations?) etc. Then add/explain the figure with the different schematics and barplots. Explain the relevant numbers, and mention that other non conventional arrangements should be treated with care since they may be potential annotation artificats. e.g. a opposite strand does not make biologically sense and potential annotstion artifacts (or if we resolved them e.g. we prioritize the ncRNA from the oppostive strand inst4ead of it homolog, that is something i need to check).
+
+%subsubsection: covariate models, explain the essential, describe thats needed, add tables if needed add plot of CM distribution across the data, lenght distribution, add the CM-family RNA geometry
+
+
+\subsection{Final analytica resources}
+\label{sec:datasets}
+
+% Here explain what we have at hand, which datasets, the use of each of them, aknowledge or reiterate the limitations of using traditional methods, the need for quality control and deeper analyses.
+
+
+\section{Sequence and Structural features of Retron systems}
+
+% results and analalyses from Task A
+% Explain why is relevant to keep other bacterial RTs, which can help us to find discriminative features, the different analytical units. Specially for retrons, we can analyse protein features to confirm or furtger characterize/filter the computationally predicted database, anlayse the ncRNA, and the genomic relationship of both elements. our aim is to create a highly curated and biological meaningful dataset with different applications. Then we create the appropiate subsections e.g.:
+
+\subsection{Molecular characterization and comparative analysis of retron reverse transcriptases}
+
+% results and analalyses from Task B
+% Here my intention is to use different experimentally validated data, and analyse what we have in our curated datases, e.g. RT0-RT7 core domain, palm/finger/thumb domains, catalytic motif, X/Y regions, other motifs, protein fusion domains?,etc. sequence and structure methods. Describe rationale, methods, analyses conducted, exeperimental references and so on. Lets propose appropiate figures, tables, plots and so on.  Can we answer is this a real RT sequence, and it is a retron sequence? can it confidently be retained as such? what analytical measures to report? evaluation/annotation uncertainty?
+
+
+\subsection{Molecular characterization of retron ncRNAs}
+
+% results and analalyses from Task C
+% Similar to previous section our goal is to 1) is this a retron ncRNA based on sequence/structural features of the ncRNA 2) try to see if we could annotate the architecture a1/a2, priming guanosine, msr/msd etc. For both sections would be nice to report what can we reuse for annottion of retron system candidates
+
+
+\subsection{The retron RT-ncRNA relationship}
+
+% We need to i supposed start with high confidence RT-ncRNA pairs from the same genomic loci, with biolgically reasonable characteristics as exxplained in the genomic organization of the data, then on high confident RTs (plus their genomic context with ncRNA; we have to aknowledge either in this one or in the previous section the limittion of the CMs models and that is a future or separate task for us--how can we recover unnanotated ncRNAs from pausible genomic regions). Here we need to start i guess again from experimentally validated systems (RT + ncRNA in genomic contexT) and analyze among things, co-evolution, potentially neighbohood of the surrounding CDS e.g. we could for instance find that retrons contrary to other RTs have a constant or particular genomic context compared to other RTs, we could for instance compute MI, CDA, and other things.
+
+
+% section?
+% In theory the delivery of this section is a high confidence RT-ncRNA dataset, wiht ideally annotated arhicture of both elements 1) as a filter, 2) we want to have additional priors/representations of the data for future model training/modeling. Here would to have a table per element of the assets, e.g. for the RTs we produced embeddings, AF3 structure, annotations ideally etc, the same for the ncRNA and so on (e.g. annotations, 2D structure, embeddings). I need to show the reader than rather than just ensambling a pipeline for RTs mining, we developed methods, deliver a high confidence non redundant (or at least suggest potential ways to prep-process before model trianing) dataset and representation. Also say that these may help us to priortize elements to test in the lab, and model training
