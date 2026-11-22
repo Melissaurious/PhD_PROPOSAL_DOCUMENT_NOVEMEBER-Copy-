@@ -2,9 +2,9 @@
 % Draft for review, 22 November 2026. Main authority:
 % TASK_A_THESIS_NUMBER_REGISTER.tsv (157 entries); A1-A5/P1-P3 completion package.
 % This file is an included thesis section, NOT a standalone LaTeX document.
-% Missing from supplied handoff: TASK_A_THESIS_METHODS_EVIDENCE_REGISTER.tsv
-% and TASK_A_MOLECULAR_PRIORS_DATA_DICTIONARY.md. Their exact provenance and
-% field-level prescriptions still require reconciliation before final submission.
+% The Task A molecular priors dictionary (2026-11-22) is now reconciled.
+% TASK_A_THESIS_METHODS_EVIDENCE_REGISTER.tsv is still absent from supplied
+% uploads: provenance of some command parameters needs its final cross-check.
 % Source identifiers N.* and FD* in comments refer to the internal Task A
 % registers and figure/table plan; they are not bibliographic references.
 % Artwork placeholders compile without external figure assets.
@@ -94,7 +94,11 @@ Nucleotide-to-protein agreement was observed for 75,090 of 78,287
 canonical sequences (95.92\%), while 86 (0.11\%) exhibited a true
 back-translation mismatch. In 20,095 (25.67\%), an RT gene call ran
 into a contig or gene-call boundary. Such a boundary is not proof of an
-incorrect translated sequence. The following mutually exclusive quality
+incorrect translated sequence. Indeed, 82.66\% of exact-substring
+fragments but only 6.85\% of V1 proteins were boundary-partial,
+so fragment status is heavily confounded with the extent of the
+available genomic and gene-call record rather than indicating
+biological degradation by itself. The following mutually exclusive quality
 partition gives the underlying resolution of these outcomes.
 % N.P2.2-10; FD16
 
@@ -119,7 +123,9 @@ Total & 78,287 & Canonical exact-protein denominator\\
 population (N.P2.10; FD16\_nt\_quality\_partition.tsv). The separate
 N.P2.9 count of 3,513 proteins with no Prodigal RT CDS in \emph{any}
 record uses a different, non-exclusive predicate and must not replace the
-351 shown here.}
+351 shown here. The six underlying P2 Boolean features
+are not mutually exclusive, and the reported totals for these
+flags must not be summed to recreate the partition.}
 \label{tab:taska-nucleotide-quality}
 \end{table}
 
@@ -181,7 +187,16 @@ was also conserved (0.9990) but is \emph{not} part of the
 catalytic DD. The concordance of the motif evidence with
 the structural core described below provides strong generic RT
 evidence for the assessable majority, without asserting biochemical
-activity of each protein. % N.RT.1-8
+activity of each protein. A further apparently similar field,
+\texttt{catalytic\_states\_all\_addressable}, instead requires
+\emph{three} sites (74, 154 and 155) to be within the profile
+envelope. That addressability condition is distinct from
+\texttt{axis\_B\_catalytic}, which evaluates the two DD
+sites with assessability and residue-outcome criteria. The two
+predicates disagree for 5,362 canonical proteins (6.85\%);
+the evidence-tier and eligibility rules use
+\texttt{axis\_B\_catalytic}. They cannot be exchanged
+in a loader or a chapter denominator. % N.RT.1-8; P2 correction 38
 
 There is a non-negotiable coordinate bound. In the experimentally
 characterised Eco2 structure, Pfam \texttt{RVT\_1} covers
@@ -696,64 +711,198 @@ without flags can confound associations
 between molecular features and partner
 identity. % N.ELIG.1-6
 
-The resource retains exact-sequence
-keys (\texttt{rt\_seq\_hash}),
-30\%-identity cluster representatives
-(\texttt{cluster\_rep\_030}),
-profile-state assessability, protein
-geometry, domain profiles and
-thresholds, nucleotide-quality
-classes, model-level confidence and
-experimental-versus-predicted
-structure provenance. For
-downstream Task C correspondence
-analysis, genomic loci must be
-joined through the original
-record/locus foreign keys rather
-than interpreted as identical to
-exact-protein keys. Exact protein
-identity alone neither establishes
-native ncRNA recognition nor
-functional compatibility.
+The sequence-indexed annotation table contains 83 columns in
+its original v1 release. The accepted P1--P3 pilots add
+a separate, row-aligned v2 evidence derivative with
+33 columns; neither source was relabelled or overwritten.
+Their common key is \texttt{rt\_seq\_hash}, the SHA-256
+digest of the \emph{exact amino-acid sequence}. It is
+not interchangeable with the SHA1-16 key used by
+the earlier ESMFold residual inventory.
+This distinction matters because the previous
+ESMFold join error was methodological, not a
+discovery of thousands of unlinked retron RTs.
 
-A model may use residue-level
-features, explicitly defined
-regional lengths and positions,
-nucleotide quality, and
-confidence-qualified structural
-descriptors as predictors or
-covariates. It must \emph{not}
-use fields such as
+\subsubsection{Molecular measurements, annotations and missingness}
+\label{subsubsec:taska-priors}
+
+For future correspondence analysis, we distinguish features
+measured on an exact protein from summaries assigned by
+reference-dependent annotation. Protein length,
+the five-object partition, profile-state occupancy and residues,
+the position of an explicitly detected motif, nucleotide-record
+quality, and confidence-qualified structural measurements
+are potential explanatory features. They are not equivalent
+to experimental evidence of retron identity. Conversely,
 \texttt{padloc\_best\_role},
-\texttt{evidence\_tier},
-\texttt{architecture\_ga} or
-\texttt{eligibility\_view} as
-ground-truth retron-identity labels:
-this would measure agreement
-with the annotation pipeline.
-Likewise, LWR is unsuitable as
-a family-membership probability
-or a filtering criterion. The
-30\%-identity clusters provide
-a minimum grouping variable for
-leakage-aware splits; stricter
-evolutionary holdout sets remain
-necessary for extrapolation.
-% N.NOT.1-2; N.P1.10-11; completion assessment C.
-% FIELD CHECK: reconcile exact permissible fields against the
-% missing TASK_A_MOLECULAR_PRIORS_DATA_DICTIONARY.md.
+\texttt{family\_identity\_evidence},
+\texttt{supported\_rt\_protein},
+\texttt{axis\_A\_rt\_domain} through
+\texttt{axis\_D\_competing\_family},
+\texttt{architecture\_ga},
+\texttt{evidence\_tier} and
+\texttt{eligibility\_view} are annotation or
+assessability \emph{labels}. Predicting one of those
+as if it were retron ground truth would reproduce the
+labels used in constructing the dataset, not measure
+native biological correspondence. A profile-recovery
+score, however high, does not correct that circularity.
 
-A conservative update proposed
-after P2 excludes 1,291 proteins
-with recorded in-frame stops from
-structure-prediction and evaluation
-sets. This costs no V1 protein but
-affects 553 of the 5,598 canonical
-clusters (9.9\%). Such a filter
-must be reported as a loss of
-breadth rather than an improvement
-in proven biological accuracy.
-% N.V2.1
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{3.15cm}p{2.3cm}X@{}}
+\toprule
+Feature or evidence field & Canonical availability & Interpretation and missingness\\
+\midrule
+\texttt{rt\_aa\_len}, \texttt{five\_object\_*}
+& 78,287 proteins &
+Measured length and region geometry; extensions are not effector calls.\\
+\texttt{rvt1\_coverage\_frac} and \texttt{state*\_outcome}
+& 78,287 proteins &
+Coverage and outcomes in the 205-state Pfam frame; an unaddressable state is not a negative residue observation.\\
+\texttt{egxxd\_first\_offset\_in\_O3}
+& 7,782 positives &
+The motif offset is defined only for positive cases; 63,538 proteins had O3 $\geq30$ residues and were eligible for scanning.\\
+\texttt{cterm\_effector\_domains\_at\_GA}
+& 2,583 positive calls &
+Six-model panel and curated thresholds only; an empty cell does not exclude an untested or divergent effector.\\
+\texttt{NT\_BOUNDARY\_PARTIAL}
+& 78,287 screened; 20,095 flagged &
+A gene-call/record-boundary covariate, not a protein-defect verdict.\\
+\texttt{NT\_RECORD\_EXTENT\_UNTESTABLE}
+& 78,287 screened; 1,820 flagged &
+A missing-not-at-random nucleotide-evidence status, not a tested negative.\\
+\texttt{af3\_model\_available}
+& 30,289 in the dated ledger &
+Historically selected predictions, not population-wide experimental structures; residue-level use requires exact sequence agreement and model confidence.\\
+\texttt{p3\_duf3800\_module\_evidence}
+& 221 VII-A1 proteins &
+Module-cluster-level evidence, including transferred assignments, not 221 independent per-protein remote-homology tests.\\
+\bottomrule
+\end{tabularx}
+\caption{Selected, non-imputed features and evidence fields available
+for downstream modelling. Availability refers to the canonical
+78,287-protein register; positive-call counts do not constitute
+the denominators of negative calls. Fields and conditions are taken
+from the Task A molecular-priors dictionary (v1 Sections 1--10;
+v2 Section 11), and the authoritative number register.
+The AF3 count is the historical release snapshot, not a current
+prediction census.}
+\label{tab:taska-prior-fields}
+\end{table}
+
+Absence of a value requires a reason code, not zero imputation.
+At least eight cases occur: input too short to scan
+(\texttt{NOT\_SCANNED}), no profile match at the curated
+threshold (\texttt{NO\_HIT\_AT\_CURATED\_THRESHOLD}),
+no hit at a stated E-value, an unaddressable state,
+an unalignable profile, no deposited or predicted
+structure, an inapplicable RT feature in an accessory
+protein, or a column that was never populated.
+For example, the source column
+\texttt{cterm\_ext\_len\_scanned} is filled
+\emph{only} for the 7,782 EGxxD-positive cases.
+Its emptiness cannot distinguish an extension too
+short to scan from a sufficiently long extension
+with no motif. The scan denominator must instead
+be reconstructed from \texttt{five\_object\_O3}.
+
+The six landmark \texttt{state*\_residue} columns
+also use inconsistent literal missing-value encodings:
+some contain a period or hyphen for uncovered or
+gapped states, while others have an empty cell.
+Therefore the corresponding \texttt{state*\_outcome}
+values (\texttt{MATCH}, \texttt{VARIANT}, \texttt{GAP},
+\texttt{AMBIGUOUS}, \texttt{UNADDRESSABLE}) must
+define whether a residue can be analysed. The
+\texttt{rvt1\_coverage\_band} should accompany
+any state-level comparison to guard against interpreting
+low coverage as altered molecular function.
+Three columns offer no independent model information:
+\texttt{axis\_D\_competing\_family} has one value
+throughout the release, \texttt{sibling\_diagnostic\_domains}
+is never populated, and
+\texttt{rvt1\_domain\_reading} duplicates
+\texttt{five\_object\_domain\_reading}.
+They should be excluded from variable-importance analysis.
+
+Structural evidence requires the same discipline.
+The AF3 availability ledger held predictions for
+30,289 canonical proteins at the frozen
+18 November 2026 snapshot, and is highly
+non-random across annotated types. The set of
+fully extracted representative models with
+\texttt{af3\_mean\_atom\_plddt} and
+\texttt{af3\_ptm} in the v1 table contains
+only 19 entries; those confidence fields must
+not be presumed to exist for every model in
+the larger availability ledger. A further 931
+models map \texttt{U} or \texttt{X} to
+\texttt{UNK} and are excluded from residue-level
+structural comparisons. For every remaining
+prediction, confidence and provenance must
+accompany any regional contact, fold or
+exposure feature. Predictor agreement alone is
+not independent experimental validation.
+
+\subsubsection{Evaluation groups and joins to native systems}
+\label{subsubsec:taska-integration-joins}
+
+A defensible initial analysis can be developed on V1,
+but the same molecular association should be reported
+on V2 as a sensitivity analysis rather than discarding
+the divergent set. Train/test separation should be
+grouped by \texttt{cluster\_rep\_030}, using
+\texttt{weight\_030} or both weighted and unweighted
+summaries when recurrence causes unequal representation.
+A 30\%-identity cluster remains a redundancy proxy,
+not an independently labelled phylogenetic family:
+evolutionary generalisation requires whole-family or
+whole-sublineage holdouts and their own reference
+controls. Nucleotide boundary status should be
+carried wherever sequence length or
+completeness is a covariate. In particular,
+the 1,820 record-extent-untestable cases
+are non-randomly distributed and cannot be
+coded as a biological negative.
+
+A conservative P2-derived change excludes
+1,291 proteins containing nucleotide-verified
+in-frame stops from structure-prediction and
+structure-evaluation sets. It costs no V1
+protein but affects 553 of the 5,598
+canonical clusters (9.9\%); the loss must
+be reported as reduced molecular breadth,
+not improved classification accuracy.
+The V1/V2 eligibility assignments themselves
+remain unchanged after P1--P3. Similarly,
+the P3 label transferred to 165 VII-A1
+module-cluster members is sequence-family
+evidence and does not supply a retron-identity
+ground-truth target.
+
+Finally, a protein is not a genomic system.
+Task B can join quality and structural
+features on \texttt{rt\_seq\_hash} when
+the exact amino-acid sequence is the unit.
+Task C must use both \texttt{system\_id}
+and the protein hash, retaining the physical-locus
+foreign keys from the original evidence table.
+The same exact protein can occur at multiple
+loci, and a type-III accessory PRTase must
+not be mistaken for the cognate RT when
+associating a nearby RNA. The count of
+physical occurrences is evidence of genomic
+recurrence only, not of biochemical recognition
+or productive RT--DNA synthesis.
+A likelihood weight ratio must likewise
+never be used as a molecular predictor,
+a family-membership confidence, or an
+admission filter; the P1 open-set result
+directly falsified that interpretation.
+% N.V2.1; N.ELIG.1-6; N.P1.10-11; TASK_A_MOLECULAR_PRIORS_DATA_DICTIONARY.md.
+
 
 \subsection{Interpretation, limitations and the transition to RNA analysis}
 \label{subsec:taska-implications}
@@ -832,7 +981,8 @@ individual proteins lacking
 independent evidence.
 
 % Final editorial checks before submission:
-% 1. Supply the missing Task A methods-evidence and priors dictionaries.
+% 1. Supply TASK_A_THESIS_METHODS_EVIDENCE_REGISTER.tsv and reconcile
+%    its exact method/version parameters. The priors dictionary was used.
 % 2. Verify original Ec86 precursor-binding publication, conditions and Kd.
 % 3. Replace the unverified Zimmerly 2001 bibliography entry only after checking.
 % 4. Verify primary structure references for 4INL/8ISZ; check the Eco2
