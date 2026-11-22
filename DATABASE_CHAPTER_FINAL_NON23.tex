@@ -1,0 +1,60 @@
+\section{Large-scale mining and exploratory characterization of prokaryotic reverse transcriptases}
+\label{sec:rt-mining-characterization}
+
+\subsection{Composition of the RT mining corpus}
+\label{subsec:rt-corpus-composition}
+
+
+The genomic input comprised 4,043,557 bacterial and archaeal genome
+entries drawn from six source collections: NCBI, GTDB, the GEM catalogue of
+metagenome-assembled genomes, and the MGnify marine, soil and human-gut (UHGG)
+catalogues (Table~\ref{table:genome_comparison}). Bacterial entries accounted
+for 3,983,326 of the total and archaeal entries for 60,231.These numbers describe the material
+assembled for screening, not a count of distinct biological genomes. In
+particular, the collections overlap: an assembly represented in NCBI may also
+occur in GTDB or another source. We therefore retain the input collection as
+provenance information and distinguish it from the non-redundant analytical
+populations derived from the mining output.
+
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Database} & \textbf{Bacterial genomes} & \textbf{Archaeal genomes} \\
+\midrule
+NCBI                       & 2{,}864{,}737 & 32{,}837 \\
+GTDB                       &   715{,}230 & 17{,}245 \\
+GEM                        &    49{,}467 &  3{,}038 \\
+MGnify marine              &    45{,}621 &  5{,}242 \\
+MGnify soil                &    20{,}209 &     699 \\
+MGnify human gut (UHGG)    &   288{,}062 &  1{,}170 \\
+\midrule
+\textbf{Total}             & \textbf{3{,}983{,}326} & \textbf{60{,}231} \\
+\bottomrule
+\end{tabular}
+\caption[Genomes screened for reverse transcriptases]{Bacterial and archaeal
+genome entries screened for reverse transcriptases, grouped by source
+collection (\num{4043557} entries in total). }
+\label{table:genome_comparison}
+\end{table}
+
+
+The discovery output contained 3,358,182 detection entries across two search
+routes. Of these, 3,059,700 were RT-anchored records, organised in 42
+family-labelled outputs, and 298,482 were detections initiated from ncRNA
+searches. The RT-anchored route provides the starting point for the protein
+inventory described below. The ncRNA-anchored detections belong to a separate
+search population and are not included in the counts of RT-anchored records,
+protein sequences or genomic RT loci. The 42 family labels describe the
+pipeline's initial assignments; their biological interpretation, including
+the identity of proteins used as genomic anchors, is considered in subsequent
+sections.
+
+The scale of the output also reflects the composition of the source databases.
+NCBI contributed most of the RT-anchored records, while the overlap of GTDB
+with NCBI and the unequal representation of sequenced organisms introduced
+substantial repetition. Consequently, the number of detections is informative
+about the scope of the search but is not, by itself, a measure of distinct RT
+sequence diversity or independent genomic occurrences. This motivates the
+explicit analytical units used throughout the chapter.
