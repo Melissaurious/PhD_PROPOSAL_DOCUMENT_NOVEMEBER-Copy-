@@ -67,6 +67,9 @@ about the scope of the search but is not, by itself, a measure of distinct RT
 sequence diversity or independent genomic occurrences. This motivates the
 explicit analytical units used throughout the chapter.
 
+
+
+
 \subsection{Analytical populations and counting units}
 \label{sec:gc:units}
 
@@ -167,6 +170,15 @@ retron system, whereas the accepted physical-locus and anchored-protein counts
 remain the reference for the original mining inventory. The subsequent
 retron-specific section examines the evidence for RT versus PRTase identity
 and its consequences for interpreting RNA positions.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{melissa_figures/population_ladder.png}
+    \caption[Evolutionary and structural diversity of retron systems]{...}
+    \label{fig:ladder}
+\end{figure}
+
 
 % The resulting data hierarchy underlies the remainder of this chapter.
 % Exact protein sequences are used for protein-family and sequence-level
@@ -380,6 +392,27 @@ way to investigate the identity of retron-associated proteins in the mined
 collection. Table~\ref{tab:retron-tool-signatures} reports all seven exclusive
 tool signatures under the current RNA-candidate definition.
 
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{melissa_figures/venn_diagrams.png}
+    \caption[Evolutionary and structural diversity of retron systems]{...}
+    \label{fig:venn_diagrams}
+\end{figure}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures_db_thesis_section/N1_tool_venn.png}
+\caption[Detection route]{Agreement between detection routes on distinct Retron RT proteins (left)
+and on records (centre), and the RNA carriage rate of each combination (right). A protein is
+assigned to a tool set by aggregating across all of its records, so the protein panel is a true
+partition; the protein and record axes give opposite orderings.}
+\label{fig:venn}
+\end{figure}
+
+
 \begin{table}[htbp]
 \centering
 \footnotesize
@@ -461,6 +494,22 @@ searchable. These states retain the distinction between an observed match,
 a performed search without a reported match, and missing search evidence.
 Table~\ref{tab:retron-rna-model-evidence} summarizes the dominant
 covariance-model results and the main model-confidence contrasts.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{melissa_figures/ncRNA_lenght.png}
+    \caption[Evolutionary and structural diversity of retron systems]{...}
+    \label{fig:nrna_lengh}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{melissa_figures/CM_frequency.png}
+    \caption[Evolutionary and structural diversity of retron systems]{...}
+    \label{fig:CM_frequency}
+\end{figure}
+
 
 \begin{table}[htbp]
 \centering
@@ -830,4 +879,76 @@ protein--RNA correspondence.
 
 \subsection{Sequence and Structural features of Retron systems}
 
-\todo{add sections about Structural/sequence and structural algiments to (1) filter potential annotation artifcats (2) Have priors for future model training}
+\subsection{Molecular characterization and comparative analysis of retron reverse transcriptases}
+
+
+The identification of putative retron systems using established computational discovery tools provides a foundation for studying their molecular diversity. However, these annotations depend on reference sequence profiles, predefined classification criteria, and the ability of the respective methods to recognize divergent or incomplete homologs. Consequently, proteins assigned to retron systems may differ in their degree of molecular support, while atypical domain architectures, interrupted coding sequences, and previously uncharacterized homologs may remain incompletely annotated or escape detection. To assess the molecular identity of these proteins beyond their initial computational assignments, we investigated the conservation and organization of reverse-transcriptase catalytic domains, retron-associated sequence features, and structural architectures. Comparisons with experimentally characterized retron RTs and related reverse transcriptase families were used to examine which molecular characteristics support retron-family membership, which are shared across RT families, and where the available evidence remains insufficient for a confident assignment.
+
+% \todo{add sections about Structural/sequence and structural algiments to (1) filter potential annotation artifcats (2) Have priors for future model training}
+
+% TODO: Briefly define the reference evidence and
+% molecular-annotation strategy without repeating
+% the database-construction section.
+
+\subsubsection{Molecular evidence for reverse
+transcriptase identity}
+
+% Existing: generic RT-core profiles, catalytic states,
+% domain coverage, protein-role stratification.
+% Present detection rates and assessability.
+% Explain short proteins, fragments, and PRTases.
+% TABLE: RT-core detection by protein stratum.
+% FIGURE: RT-core coverage or completeness.
+
+\subsubsection{Conserved catalytic motifs and
+retron-associated sequence features}
+
+% Existing: 205-state Pfam alignment, catalytic controls,
+% H64, {S,T}150, S159, motif-null analyses.
+% Reassess historical RT0--RT7, X and Y annotations.
+% Compare experimentally anchored features and
+% non-retron reference sequences.
+% FIGURE: comparative alignment with selected landmarks.
+% TABLE: motif occupancy, conservation and assessability.
+
+\subsubsection{Domain architecture and structural
+organization}
+
+% Existing: Pfam architecture and fusion analysis,
+% deposited structures, AF3 structural confidence,
+% region-Y-equivalent comparisons.
+% Revisit fingers, palm, thumb and terminal regions.
+% Consider atypical cases, including Bth1 and Eco8.
+% FIGURE: representative RT structural comparison.
+% TABLE: architecture classes and structural evidence.
+
+\subsubsection{Molecular comparisons across reverse
+transcriptase families}
+
+% Existing: comparative family MSAs and HMM profiles,
+% sibling RT controls and held-out reference recovery.
+% Evaluate discriminative features and the effects
+% of evolutionary dependence and reference selection.
+% FIGURE: feature comparisons across RT families.
+% TABLE: reference-family evidence and contrasts.
+
+\subsubsection{Reference-based evaluation and
+annotation uncertainty}
+
+% Existing: experimental-reference evidence,
+% detection frequencies, alignment missingness,
+% length/fragment analyses and unresolved assignments.
+% Evaluate recall on defined reference sets.
+% Separate experimental labels from computational ones.
+% TABLE: molecular-evidence and uncertainty categories.
+% FIGURE: assessability and unresolved populations.
+
+\subsubsection{Reusable molecular annotation of
+retron RT candidates}
+
+% Existing: TASKA_RT_ANNOTATION_v1.
+% Describe input/output, sequence identifiers,
+% evidence features, reproducibility and limitations.
+% Explain downstream use for RT-ncRNA research.
+% Finish with a short synthesis of established findings
+% and remaining molecular identity uncertainties.
