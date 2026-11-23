@@ -34,7 +34,7 @@ MGnify human gut (UHGG)    &   288{,}062 &  1{,}170 \\
 \label{table:genome_comparison}
 \end{table}
 
-The discovery workflow combined two complementary search routes. The verified output contained 3,358,182 detection lines: 3,059,700 RT-anchored source prediction records across 42 family-labelled output files, and 298,482 entries detected through a separate ncRNA-anchored search. The RT-anchored route provides the starting point for the protein and genomic-locus inventories described below. The ncRNA-anchored detections belong to a different search population and are not included in the RT-anchored record, locus or protein counts. The 42 family labels describe the pipeline's initial assignments; their biological interpretation, including whether the selected protein anchor is an RT or an associated component, requires further examination.
+The discovery workflow combined two complementary search routes. The verified output contained 3,358,182 detections: 3,059,700 RT-anchored observations across 42 initially assigned family categories, and 298,482 observations originating from a separate ncRNA-anchored search. The RT-anchored route provides the starting point for the protein and genomic-locus inventories described below. The ncRNA-anchored detections belong to a different search population and are not included in the RT-anchored record, locus or protein counts. The 42 family labels describe the pipeline's initial assignments; their biological interpretation, including whether the selected protein anchor is an RT or an associated component, requires further examination.
 
 Predictions were generated through myRT, PADLOC and DefenseFinder, whose distinct reference collections and search requirements are introduced in Section~\ref{sec:traditional-retron-discovery} \cite{sharifi2022,payne2021padloc,tesson2024}. The scale of the detection output reflects both the scope of the search and the representation of the input collections. NCBI contributes the largest share of the recorded genomic input entries (Table~\ref{table:genome_comparison}), while cross-collection overlap and unequal deposition of sequenced organisms can cause extensive repetition. Consequently, the number of detections is informative about search coverage but does not, by itself, measure distinct RT sequence diversity or independent genomic occurrences. This motivates the explicit analytical units used throughout the chapter.
 
@@ -102,7 +102,7 @@ Exact protein sequences & 412,555 & 17.21\%\\
 \end{tabular}
 \end{table}
 
-This concentration differs between taxa. For example, the annotated \textit{Shigella flexneri} and \textit{Enterococcus faecium} populations contain approximately 53.1 and 43.1 distinct observations per exact amino-acid sequence, respectively. Unequal representation may reflect research and surveillance priorities, including repeated sequencing of clinically important organisms, but the present analysis does not establish the causes for individual species. For the comparisons that follow, record counts describe the extent of detection in the available material, whereas exact-protein counts provide a less deposition-weighted view of amino-acid sequence diversity.
+This concentration differs between taxa and may reflect research and surveillance priorities, including repeated sequencing of clinically important organisms. The present analysis does not, however, establish why any individual species is more heavily represented. For the comparisons that follow, record counts describe the extent of detection in the available material, whereas exact-protein counts provide a less deposition-weighted view of amino-acid sequence diversity.
 
 Taxonomic resolution introduces a separate limitation. GTDB and NCBI annotations represented in this collection do not provide equivalent information at every taxonomic rank. In particular, the available NCBI lineage representation does not consistently encode phylum, class, order and family, so these ranks cannot be pooled with GTDB assignments to infer a comprehensive phylum-level composition. The taxonomic findings are therefore interpreted with respect to the annotated populations actually available, rather than as relative abundances across all prokaryotes.
 
@@ -327,11 +327,11 @@ Functional assay & A specific experiment reports an RT-DNA or defence-associated
 \end{tabular}
 \end{table}
 
-The published-reference inventory contains a subset of 237 placements representing 206 published systems in which the reference RT assignment and RNA sequence correspondence satisfy the stated association-evidence rule. That rule deliberately does not require a particular genomic arrangement, and it is not a list of 237 biochemically demonstrated interactions. The reference inventory's validation-coverage table reports no experimentally characterized systems in its own tracked population, even though some originating publications contain functional investigations. Thus published provenance and assay status must be evaluated separately for any individual system.
+The published-reference inventory contains a subset of 237 placements representing 206 published systems in which the reference RT assignment and RNA sequence correspondence satisfy the stated association-evidence rule. That rule deliberately does not require a particular genomic arrangement, and it is not a list of 237 biochemically demonstrated interactions. Although the original publications include functional investigations, experimentally reported RT-DNA production and the extent of biochemical validation must be associated with specific reference systems rather than assumed for every reconstructed genomic placement.
 
-Anchoring uncertainty is the principal limitation when extending reference descriptions to the full mining output. A database-scale profile survey assessed anchor proteins against RT-related HMM libraries and identified both non-RT accessory anchors and alternative RT-like sequences near some predicted RNAs. The separate translate-and-compare screen produced 2,407 unreviewed alternative-RT candidates at 2,194 loci. These are candidates requiring adjudication, not 2,407 confirmed misassignments. Their existence means that a highly confident RNA-family match and accurate genomic coordinates may still be associated with the wrong RT coding sequence. Consequently, corpus-wide separation and strand summaries are explicitly \emph{anchor-relative} and not statements of native molecular correspondence.
+Anchoring uncertainty is the principal limitation when extending reference descriptions to the full mining output. A database-scale profile survey assessed anchor proteins against RT-related HMM libraries and identified both non-RT accessory anchors and alternative RT-like sequences near some predicted RNAs. Some candidate loci also contain alternative RT-like coding sequences that require individual adjudication. These alternatives must not be interpreted as confirmed errors in the selected anchor without further evidence. Their existence means that a highly confident RNA-family match and accurate genomic coordinates may still be associated with the wrong RT coding sequence. Consequently, corpus-wide separation and strand summaries are explicitly \emph{anchor-relative} and not statements of native molecular correspondence.
 
-Further limitations arise from model reference dependence, mixed taxonomic conventions, incomplete per-sequence family-confidence annotation and irreversible loss of some historical candidate calls. A lack of an included ncRNA model hit is not proof that a retron lacks a structured RNA, and failure to recover an association from a sampled genome collection is not a biological negative. In particular, 629 originally considered windows could not be scanned because genomic context was absent or inverted; they must not be relabelled as RNA-negative observations.
+Further limitations arise from reference-model dependence, mixed taxonomic conventions and incomplete molecular characterization of some predicted proteins and RNA intervals. A lack of an included ncRNA model match is not proof that a retron lacks a structured RNA, nor is an unobserved association in a sampled genomic collection evidence of biological absence.
 
 \subsection{Final analytical resources and implications for downstream characterization}
 \label{sec:datasets}
@@ -342,18 +342,17 @@ The mining and annotation work yields several non-interchangeable analytical res
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
-\caption[Analytical resources from the RT mining and RNA annotation work]{Accepted populations and the questions they can support. The numeric column identifies the stated counting unit, not interchangeable counts of functional retron systems. The RT--RNA association release is a separate analytical population from the first-copy mining inventory.}
+\caption[Analytical resources from the RT mining and RNA annotation work]{Accepted populations and the questions they can support. The numeric column identifies the stated counting unit, not interchangeable counts of functional retron systems. The collection of computationally associated RT and RNA candidates is a distinct analytical population from the genomic and exact-sequence inventories.}
 \label{tab:rt-final-resources}
 \begin{tabular}{@{}p{0.28\linewidth}p{0.23\linewidth}p{0.39\linewidth}@{}}
 \toprule
 \textbf{Resource / population} & \textbf{Count and unit} & \textbf{Appropriate interpretation}\\
 \midrule
 All-RT mining protein inventory & 501,561 exact protein sequences & Family-labelled sequence representation and protein features; family assignment requires scrutiny\\
-Retron-labelled mining protein subset & 78,287 exact anchored protein sequences & Retron-oriented sequence characterization under the first-copy predicate\\
+Retron-labelled mining protein subset & 78,287 exact anchored protein sequences & Retron-oriented protein characterization at the exact-sequence unit\\
 Retron-labelled genomic inventory & 563,701 physical loci & Repeated genomic occurrences and locus-level organization; not independent evolutionary samples\\
-Included retron ncRNA model layer & 306,553 locus--CM--RNA placements & Model-relative ncRNA detection and exploratory anchor-relative geometry\\
-Included outgroup RNA model layer & 12,106 locus--CM--RNA placements & Separately designated outgroup comparisons; not retron-model positives\\
-RT--RNA association release & 326,662 linked association rows; 314,588 association systems & Computationally linked observations; distinct from molecularly validated RT--RNA interactions\\
+Included RNA-model candidate inventory & 318,659 genomic RNA placements across 21 models & Model-relative candidate identification and anchor-relative genomic organization; some published figures summarize a 19-model subset\\
+Candidate RT--RNA association population & 326,662 association observations; 314,588 distinct association groups & Genomically associated candidates; not a count of experimentally established molecular interactions\\
 \bottomrule
 \end{tabular}
 \end{table}
