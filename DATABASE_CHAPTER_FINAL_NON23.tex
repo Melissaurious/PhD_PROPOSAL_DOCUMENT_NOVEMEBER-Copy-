@@ -429,22 +429,42 @@ The separation medians are 14 bp for the 155 Khan placements (Q1--Q3: $-13$ to 4
 % by Q16.khan1609_correction and original reference coordinates.
 The reference comparisons also show that a single schematic cannot describe every reported retron arrangement. RNA and RT intervals may be adjacent, overlap one another or be separated by annotated coding sequences. A separation measurement captures the bases between the interval boundaries, regardless of which genes occupy that region. The two conventions used to count intervening coding sequences produce different classifications for 18 of the 240 anchor-supported placements (7.5\%; Table~\ref{tab:rt-reference-cds}). In 13 of these cases the annotated coding sequence reaches the RT boundary, and in five it overlaps the RNA interval; the biological interpretation is therefore more specific than an unqualified intervening-gene count.
 
+% \begin{table}[htbp]
+% \centering
+% \small
+% \begin{tabular}{@{}p{0.48\linewidth}rrr@{}}
+% \toprule
+% \textbf{Counting rule} & \textbf{No intervening CDS} & \textbf{One CDS} & \textbf{Two or more CDS}\\
+% \midrule
+% Any overlap with the RNA--RT interval & 215 & 21 & 4\\
+% CDS lies fully between RNA and RT & 233 & 3 & 4\\
+% \bottomrule
+% \end{tabular}
+% \caption[Intervening coding sequences in published retron architectures]{Numbers of 240 anchor-supported published RNA placements with zero, one or at least two annotated coding sequences between the RNA and RT under alternative boundary conventions. The rules differ for 18 placements; the counts therefore should not be combined into one unqualified estimate of gene separation.}
+% \label{tab:rt-reference-cds}
+% \end{table}
+
+
+% Requires \usepackage{booktabs} and \usepackage{tabularx}
 \begin{table}[htbp]
 \centering
-\small
-\begin{tabular}{@{}p{0.48\linewidth}rrr@{}}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}X >{\raggedleft\arraybackslash}p{0.16\linewidth} >{\raggedleft\arraybackslash}p{0.14\linewidth} >{\raggedleft\arraybackslash}p{0.17\linewidth} @{} }
 \toprule
-\textbf{Counting rule} & \textbf{No intervening CDS} & \textbf{One CDS} & \textbf{Two or more CDS}\\
+\textbf{Counting rule} & \textbf{No intervening CDS} & \textbf{One CDS} & \textbf{Two or more CDS} \\
 \midrule
-Any overlap with the RNA--RT interval & 215 & 21 & 4\\
-CDS lies fully between RNA and RT & 233 & 3 & 4\\
+Any overlap with the RNA--RT interval & 215 & 21 & 4 \\
+CDS lies fully between RNA and RT & 233 & 3 & 4 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \caption[Intervening coding sequences in published retron architectures]{Numbers of 240 anchor-supported published RNA placements with zero, one or at least two annotated coding sequences between the RNA and RT under alternative boundary conventions. The rules differ for 18 placements; the counts therefore should not be combined into one unqualified estimate of gene separation.}
 \label{tab:rt-reference-cds}
 \end{table}
 
-Published systems also demonstrate that less common arrangements are not necessarily functionally inactive. In the Khan reference collection, systems 257 and 290 contain an intervening NDT-annotated coding sequence and have reported RT-DNA production, with RNA--RT separations of 961 and 976 bp, respectively \cite{khan2025}. System 1609 provides a contrasting example: its candidate RNA lies 163 bp downstream of the RT without an intervening annotated coding sequence, and RT-DNA production was reported. These individual observations support the plausibility of different genomic arrangements but do not establish functional activity for other predicted loci with similar organization.
+
+
+Published systems also demonstrate that less common arrangements are not necessarily functionally inactive. In the Khan reference collection, systems 257 and 290 contain an intervening NDT-annotated coding sequence and have reported RT-DNA production, with RNA--RT separations of 961 and 976 bp, respectively \cite{khan2025}. Clostridium chromiireducens (fig|225345.3.peg.1103) provides a contrasting example: its candidate RNA lies 163 bp downstream of the RT without an intervening annotated coding sequence, and RT-DNA production was reported. These individual observations support the plausibility of different genomic arrangements but do not establish functional activity for other predicted loci with similar organization.
 
 \subsubsection{Architectural diversity in the mined collection}
 
