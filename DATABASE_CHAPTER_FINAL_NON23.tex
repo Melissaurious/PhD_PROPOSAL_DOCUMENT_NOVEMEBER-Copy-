@@ -41,7 +41,7 @@ Predictions were generated through myRT, PADLOC and DefenseFinder, whose distinc
 \subsection{Analytical populations and counting units}
 \label{sec:gc:units}
 
-A mined collection has no unique size without an explicit counting unit. We distinguish the original RT-anchored prediction records, distinct records, genomic loci, physical loci and exact anchored amino-acid sequences (Table~\ref{tab:rt-counting-units}). These are different resolutions of the same mining evidence, not successive biological confidence classes. In particular, identical amino-acid sequences are counted once at the exact-protein level irrespective of the number of genomic occurrences, whereas locus-level representations retain genomic context and recurrence.
+The size and composition of the collection depend on the entity being counted. Table~\ref{tab:rt-counting-units} distinguishes original observations, non-redundant observations, genomic loci, physical loci and distinct amino-acid sequences. Each unit addresses a different scientific question: genomic loci retain information about the organization and repeated occurrence of an RT-associated region, whereas exact protein sequences describe sequence diversity independently of how often the same amino-acid sequence was observed. These units do not represent successive levels of biological confidence.
 
 \begin{table}[htbp]
 \centering
@@ -52,74 +52,100 @@ A mined collection has no unique size without an explicit counting unit. We dist
 \textbf{Analytical unit} & \textbf{All family labels} &
 \textbf{Retron label} & \textbf{Definition} \\
 \midrule
-Raw RT-anchored records & 3,059,700 & 665,321 &
-Original RT-anchored output, including repeated ingest entries. \\
+Original RT predictions & 3,059,700 & 665,321 &
+All initial RT-anchored observations, including repeated entries. \\
 \addlinespace
-Distinct records & 3,051,238 & 663,308 &
-Repeated ingest copies of the same observation collapsed. \\
+Distinct observations & 3,051,238 & 663,308 &
+Repeated representations of the same detection counted once. \\
 Genomic loci & 2,847,312 & 632,688 &
-Records for the same accession and genomic position reconciled across collections. \\
+Observations associated with the same accession and genomic position reconciled. \\
 Physical loci & 2,475,684 & 563,701 &
-Equivalent RefSeq/GenBank accession representations of the same position merged. \\
-Exact anchored proteins & 501,561 & 78,287 &
-Identical amino-acid sequences represented once, irrespective of genomic occurrence count. \\
+Equivalent RefSeq and GenBank representations of a genomic position consolidated. \\
+Exact protein sequences & 501,561 & 78,287 &
+Identical amino-acid sequences counted once, regardless of their number of genomic occurrences. \\
 \bottomrule
 \end{tabularx}
-\caption[Analytical units of the RT mining collection]{Counting units in the RT-anchored collection and the retron-labelled subset. The first row describes the unnormalised source output. The rows represent different analytical resolutions, not progressively more confident retron identifications; each subset percentage must use the all-family denominator in the same row. The exact-protein counts use the accepted first-copy population. Not every retron-labelled anchor is necessarily an RT enzyme: some type-III-associated anchors correspond to PRTase proteins and require separate adjudication.}
+\caption[Analytical units of the RT mining collection]{Numbers of observations, genomic locations and exact protein sequences in the RT-anchored collection and its retron-labelled subset. Each row represents a different analytical unit, not a more stringent class of retron identification. The meaning and denominator of a percentage must therefore follow the unit being examined.}
 \label{tab:rt-counting-units}
 \end{table}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.94\linewidth]{OVERLEAF_FIGURES_2026-11-23/figures/F01_melissa_preferred_v01.png}
-\caption[Analytical populations of the mined RTs]{Numbers of distinct source records, genomic loci, physical loci and exact RT-associated amino-acid sequences in the all-RT mining collection and retron-labelled subset. The retron percentage is calculated separately against the all-RT denominator at the \emph{same} counting unit. The rows are alternative descriptions of the collection, not a progressive biological filtering funnel. The separately counted genome population is not a rung.}
+\caption[Analytical populations of the mined RTs]{Numbers of distinct observations, genomic loci, physical loci and exact amino-acid sequences in the full RT collection and the retron-labelled subset. Each retron proportion is calculated against the corresponding all-RT count at the same analytical unit; the rows are not consecutive steps of biological filtering.}
 \label{fig:f01}
 \end{figure}
 
-Figure~\ref{fig:f01} illustrates why counts must be reported with their units. Retron-labelled predictions comprise 663,308 of 3,051,238 distinct source records (21.74\%), whereas 78,287 of the 501,561 exact protein sequences (15.61\%) carry the Retron label. This discrepancy establishes that the contribution of the retron-labelled subset to the collection depends on sequence recurrence and the chosen unit. Neither fraction estimates the prevalence of retrons among prokaryotes.
+As an example of the effect of analytical resolution, the retron label accounts for 663,308 of 3,051,238 distinct observations (21.74\%), but for only 78,287 of 501,561 exact protein sequences (15.61\%) (Figure~\ref{fig:f01}). The relative representation of a family therefore changes when repeated observations of identical proteins are consolidated. This difference is a property of the sampled collection, not an estimate of retron prevalence in nature.
 
-The exact retron-labelled protein total also depends on a documented record predicate. The principal mining population has 78,287 first-copy exact sequences, whereas an all-records association-release comparison identifies 78,292. The five-sequence difference is associated with cross-shard duplicate lines whose first copies fall outside the Retron shard, not with a separate biological population. We use 78,287 for protein-level mining, family and length results and retain the distinct all-records denominator only when explicitly discussing the association release. This definition prevents silent changes of denominator between figures.
+The distinction is especially relevant to the subsequent analysis of non-coding RNAs (ncRNAs). The same RT amino-acid sequence can occur in multiple genomic locations, where its neighbouring genes and candidate ncRNA sequences may differ. Counting that RT only once is appropriate when characterizing protein sequence diversity, but retaining its separate genomic occurrences is essential when examining RNA association and locus organization. A sequence-level analysis must therefore not discard the genomic context required to distinguish potentially different RT--ncRNA combinations.
 
 \subsection{Redundancy and representation in public genomic resources}
 \label{sec:data_redundancy}
 
-Redundancy in public sequence resources has several meanings. The same source prediction line may occur more than once; the same physical genomic region may be represented in multiple submitted records; an exact protein may recur at different genomic coordinates; and unequal sequencing of particular taxa can strongly affect the apparent abundance of sequence families. Removing duplicate lines addresses only the first of these. Repeated, correctly localized instances of an exact protein are genuine genomic occurrences, although they are not independent observations of evolutionary diversity.
+Public genome collections are not uniform samples of evolutionary diversity. Some observations represent the same deposited material more than once, while other identical protein sequences occur at genuinely different genomic locations. A further source of unequal representation is the disproportionate availability of genomes from heavily sequenced organisms. These situations must be distinguished: repeated detection is not necessarily a technical error, but large numbers of deposited genomes also do not constitute independent evolutionary observations.
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.91\linewidth]{OVERLEAF_FIGURES_2026-11-23/figures/N23_retron_only_multiplicity_v01.png}
-\caption[Recurrence of retron-labelled protein sequences]{Multiplicity of exact retron-labelled amino-acid sequences across the 663,308 distinct Retron source records. The left-hand denominator is 78,287 distinct exact protein sequences; the right-hand denominator is 663,308 distinct source records. A sequence's multiplicity is the number of distinct source records in which it appears. Multiple records and genomes are not necessarily evolutionarily independent.}
-\label{fig:n23}
-\end{figure}
-
-The difference is substantial even within the retron-labelled subset (Figure~\ref{fig:n23}). Of 78,287 exact retron-labelled proteins, 35,160 (44.91\%) occur in a single distinct source record, yet those occurrences account for only 5.30\% of the 663,308 distinct retron records. At the opposite extreme, six exact sequences occurring more than 10,000 times together account for 226,671 records (34.17\% of the retron distinct-record population). A record-weighted family summary would thus emphasize a small number of repeatedly deposited sequences, whereas an exact-protein summary emphasizes the diversity of observed amino-acid sequences. Neither measure alone quantifies biological prevalence.
-
-This distinction extends to taxonomy. The two lineage systems in the mining output provide unequal rank resolution. In the accepted taxonomic audit, GTDB lineages encode the seven standard ranks, while the NCBI-derived strings used for this collection encode domain, genus and species but not phylum, class, order or family. We therefore do not produce a corpus-wide phylum composition by pooling these lineage representations. Moreover, an apparent concentration within a named species can arise from deposition intensity rather than from the independent acquisition or expansion of an RT family. Taxonomic summaries are treated as descriptions of sampled material, and species or genus grouping is at most a practical proxy for reduced dependence, not an evolutionary sampling design.
-
-\subsection{Composition and sequence characteristics of the mined RT collection}
-\label{subsec:rt-family-characterization}
-
-At the exact-sequence unit, the all-RT mining collection contains 501,561 distinct RT-associated amino-acid sequences. As shown in Figure~\ref{fig:f02}, the largest mining label is RVT-GII (256,624 exact sequences; 51.17\% of the total), followed by Retron (78,287; 15.61\%) and RVT-DGRs (76,111; 15.17\%). The less represented labels collectively account for a substantial portion of the remaining sequence diversity. These are counts under the pipeline's family-label assignments; they do not independently validate the mechanistic identity of each sequence.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.91\linewidth]{OVERLEAF_FIGURES_2026-11-23/figures/F02_melissa_preferred_v01.png}
-\caption[Exact-protein composition by RT mining label]{Representation of the displayed family labels among 501,561 exact amino-acid sequences in the all-RT mining population. Each bar counts distinct sequences bearing that family label, with its percentage relative to the 501,561-sequence denominator. The figure omits aggregate and MULTI display categories; the denominator is unchanged. A small number of exact sequences carry more than one family membership, so summing displayed family labels is not a valid independent total. Labels are assignments of the mining workflow, not biochemically verified protein functions.}
-\label{fig:f02}
-\end{figure}
-
-Bacterial and archaeal family assignments cannot simply be read as a partition of all exact proteins: 484,917 exact sequences have a bacterial assignment and 7,202 have an archaeal assignment, with 341 sequences observed under both domain labels, while 9,783 have no resolved domain. Accordingly, percentages within the two domains have different denominators and cannot establish differences in organism-level prevalence. This is particularly relevant for smaller families, for which a few deposited sequences can change the apparent proportion markedly.
-
-Protein length provides an additional descriptive feature, but is not sufficient to verify family identity. Table~\ref{tab:rt-lengths} compares the three largest displayed family-labelled exact-protein populations. The retron-labelled protein median is 342 amino acids, compared with 407 for RVT-GII and 359 for RVT-DGRs. Their broad interquartile ranges overlap. The underlying inventory includes short and unusually long protein predictions and has not been restricted to experimentally demonstrated complete enzymes; therefore the length distributions should not be interpreted as direct measurements of intact molecular domains or as a diagnostic classification rule.
+The effect of deposition is apparent when records are compared with exact amino-acid sequences within the same taxonomically annotated population. For the NCBI-associated portion of the RT collection with species assignments, the ten species represented by the greatest numbers of observations account for 66.21\% of 2,253,802 distinct prediction records, but only 17.21\% of a reference repertoire of 412,555 exact RT-associated protein sequences (Table~\ref{tab:rt-deposition}). Their much larger contribution to the record count demonstrates how strongly sampling intensity can influence an apparent family distribution.
 
 \begin{table}[htbp]
 \centering
 \small
-\caption[Exact RT-associated protein lengths]{Amino-acid lengths of exact protein sequences in three mining family-label populations. The unit is one distinct exact amino-acid sequence within the specified family; counts are not numbers of genomes or loci. Quartiles summarize predicted protein length and do not correct for incomplete gene calls.}
+\caption[Record concentration and RT sequence diversity in highly represented species]{Representation of the ten most frequently recorded NCBI-annotated species in an aligned subset of the RT collection. The two percentages have different, explicitly stated denominators. The exact-sequence share is an upper-bound estimate because sequences occurring in several species cannot always be attributed exclusively to one taxon. These percentages do not measure species-level RT prevalence.}
+\label{tab:rt-deposition}
+\begin{tabular}{@{}p{0.51\linewidth}rr@{}}
+\toprule
+\textbf{Analytical unit} & \textbf{Population total} & \textbf{Share in top ten species}\\
+\midrule
+Distinct prediction records & 2,253,802 & 66.21\%\\
+Exact protein sequences & 412,555 & 17.21\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This concentration differs between taxa. For example, the annotated \textit{Shigella flexneri} and \textit{Enterococcus faecium} populations contain approximately 53.1 and 43.1 distinct observations per exact amino-acid sequence, respectively. Unequal representation may reflect research and surveillance priorities, including repeated sequencing of clinically important organisms, but the present analysis does not establish the causes for individual species. For the comparisons that follow, record counts describe the extent of detection in the available material, whereas exact-protein counts provide a less deposition-weighted view of amino-acid sequence diversity.
+
+Taxonomic resolution introduces a separate limitation. GTDB and NCBI annotations represented in this collection do not provide equivalent information at every taxonomic rank. In particular, the available NCBI lineage representation does not consistently encode phylum, class, order and family, so these ranks cannot be pooled with GTDB assignments to infer a comprehensive phylum-level composition. The taxonomic findings are therefore interpreted with respect to the annotated populations actually available, rather than as relative abundances across all prokaryotes.
+
+\subsection{Composition and sequence characteristics of the mined RT collection}
+\label{subsec:rt-family-characterization}
+
+The collection encompasses 501,561 distinct exact RT-associated amino-acid sequences assigned to a range of RT family labels. Group II intron-associated RTs (RVT-GII) account for the largest represented family group, with 256,624 exact sequences (51.17\%), followed by the Retron label (78,287; 15.61\%) and diversity-generating retroelement RTs (RVT-DGRs; 76,111; 15.17\%) (Figure~\ref{fig:f02}). These proportions describe the composition of the mined protein collection and should not be interpreted as the distribution of RT families among organisms.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.91\linewidth]{OVERLEAF_FIGURES_2026-11-23/figures/F02_melissa_preferred_v01.png}
+\caption[Composition of exact RT-associated protein sequences]{Number and share of the displayed RT family labels among 501,561 distinct amino-acid sequences. Aggregate and mixed-label categories are omitted from the figure but remain represented in the total population. Because a small number of proteins have more than one assigned family label, the family counts should not be summed to obtain a unique-protein total.}
+\label{fig:f02}
+\end{figure}
+
+The family assignments are also distributed differently between bacterial and archaeal sequence records (Figure~\ref{fig:f03}). Of the distinct sequences in the collection, 484,917 have been observed with bacterial annotations and 7,202 with archaeal annotations. These groups are not mutually exclusive: 341 exact sequences occur with both domain assignments, while 9,783 exact sequences lack a resolved bacterial or archaeal assignment. The latter are \emph{taxonomically unassigned proteins}, not the mixed-family classification category. Within the archaeal-assigned population, 326 exact sequences carry the Retron label; the corresponding bacterial-assigned count is 76,576. These observations establish the presence of retron-labelled sequences in both annotated domains, but do not determine whether the corresponding loci are functional retrons or imply any particular evolutionary mechanism, including horizontal transfer.
+
+\begin{sidewaysfigure}[p]
+\centering
+\includegraphics[width=0.94\textheight]{OVERLEAF_FIGURES_2026-11-23/figures/F03_melissa_preferred_FINAL_v01.png}
+\caption[RT family representation in Bacteria and Archaea]{Numbers and within-domain proportions of distinct exact protein sequences assigned to the displayed RT family labels in bacterial and archaeal records. The respective denominators are 484,917 and 7,202 exact sequences. These groups overlap by 341 sequences, and 9,783 sequences lack a domain assignment; they are therefore not a partition of the 501,561-sequence collection. The panel percentages describe each annotated domain separately and are not organism-level prevalence estimates.}
+\label{fig:f03}
+\end{sidewaysfigure}
+
+The family-composition analyses retain unresolved and mixed-family classifications in the overall sequence population rather than treating them as confidently assigned biological families. The broad composition plot omits the mixed-label category from display; the domain comparison retains it as a separate annotation category. Comparisons of individual resolved families should therefore be understood as comparisons of \emph{assigned} labels, not proof that all proteins have definitive molecular identities.
+
+Protein length offers a complementary description of this sequence diversity (Figure~\ref{fig:f04d}). Median lengths and their interquartile ranges vary considerably among family groups, including broad and asymmetric distributions that would be obscured by reporting a mean alone. Table~\ref{tab:rt-lengths} summarizes the three largest displayed family-labelled populations. The interquartile range (Q1--Q3) spans the 25th to 75th percentiles, containing the middle half of observed protein lengths; it is less sensitive to very short or unusually long predictions than a range based on the extremes. For retron-labelled sequences the median is 342 amino acids, with Q1--Q3 of 289--442 amino acids, compared with 407 (244--470) amino acids for RVT-GII and 359 (316--404) amino acids for RVT-DGRs. The considerable overlap means that length alone is unsuitable as a definitive family-identification criterion.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{OVERLEAF_FIGURES_2026-11-23/figures/F04D_violin_boxplot_FINAL_v01.png}
+\caption[Protein length distributions across RT family labels]{Distribution of predicted protein lengths for exact amino-acid sequences within the displayed RT family groups. Each family is summarized by its observed sequence count, median and quantiles; unresolved mixed-family annotations are not interpreted as a separate molecular family. Extreme lengths may reflect biological variation or incomplete or atypical gene predictions and are not independently verified protein-domain boundaries.}
+\label{fig:f04d}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption[Protein lengths in three major RT family groups]{Amino-acid lengths of distinct exact sequences for the three largest displayed RT family groups. Q1 and Q3 denote the 25th and 75th percentiles, respectively. Lengths describe predicted proteins; no independent protein-completeness criterion has been applied.}
 \label{tab:rt-lengths}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
-\textbf{Mining label} & \textbf{Exact proteins} & \textbf{Median (aa)} & \textbf{Q1--Q3 (aa)}\\
+\textbf{RT family label} & \textbf{Exact sequences} & \textbf{Median (aa)} & \textbf{Q1--Q3 (aa)}\\
 \midrule
 RVT-GII & 256,624 & 407 & 244--470\\
 Retron & 78,287 & 342 & 289--442\\
