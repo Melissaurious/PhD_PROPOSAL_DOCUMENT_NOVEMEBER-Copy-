@@ -157,74 +157,89 @@ RVT-DGRs & 76,111 & 359 & 316--404\\
 \subsection{Retron-labelled proteins and discovery-tool concordance}
 \label{sec:retrons}
 
-\subsubsection{Tool signatures and their interpretation}
+The mined collection contains 78,287 distinct amino-acid sequences assigned the Retron label and 563,701 physical loci associated with that classification (Table~\ref{tab:rt-counting-units}). These two descriptions are complementary. Exact sequence counts characterize the diversity of the detected proteins, while the genomic loci preserve variation in their neighbouring coding sequences and candidate ncRNAs. A common RT sequence should not be assumed to occur in the same retron arrangement wherever it is found.
 
-The retron-labelled subset was assembled through calls from myRT, PADLOC and DefenseFinder. These tools differ in their intended search scope: myRT was applied across the wider RT-family collection, whereas PADLOC and DefenseFinder contribute predominantly retron-oriented calls to these outputs \cite{sharifi2022,payne2021padloc,tesson2024}. The distinction matters when interpreting both solitary calls and overlap. Across 3,051,238 \emph{distinct tool-call records} in the all-RT collection, 99.9985\% of PADLOC calls and 99.9993\% of DefenseFinder calls carry the Retron label (Figure~\ref{fig:n07}). For most of the other family labels, being detected by only myRT therefore does not demonstrate disagreement between three equivalent family screens.
+\subsubsection{Recurrence of retron-labelled sequences}
+
+The retron-labelled subset provides a particularly clear illustration of the difference between sequence diversity and repeated genomic observations. Of the 78,287 exact amino-acid sequences, 35,160 (44.91\%) appear in only one distinct observation. Together, however, these account for only 5.30\% of the 663,308 distinct retron-labelled observations. Conversely, just six exact amino-acid sequences contribute 226,671 observations (34.17\% of that population) (Figure~\ref{fig:n23}). Such recurrence may reflect biologically real genomic occurrences as well as uneven sampling; its magnitude cannot be taken as a measure of independent retron diversity. Retaining the individual genomic contexts is particularly important when identical RT sequences are accompanied by different RNA candidates.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.97\linewidth]{OVERLEAF_FIGURES_2026-11-23/figures/N07_tool_family_confounding_v01.png}
-\caption[Discovery-tool calls by family scope]{Family destinations of myRT, PADLOC and DefenseFinder predictions across 3,051,238 distinct tool-call records in the all-RT mining collection (rather than 3,059,700 source lines, which include duplicates). PADLOC and DefenseFinder calls are almost entirely directed to the Retron label in these outputs. Hence single-tool detection for other families usually reflects search scope rather than a negative result from the other tools; overlap within the Retron label is not independent experimental corroboration.}
-\label{fig:n07}
+\includegraphics[width=0.91\linewidth]{OVERLEAF_FIGURES_2026-11-23/figures/N23_retron_only_multiplicity_v01.png}
+\caption[Recurrence of retron-labelled amino-acid sequences]{Distribution of the number of genomic observations per distinct retron-labelled amino-acid sequence. The sequence-level denominator is 78,287 exact sequences and the observation-level denominator is 663,308 distinct retron-labelled records. Recurrence describes representation in the sampled material, not evolutionary independence or functional validation.}
+\label{fig:n23}
 \end{figure}
 
-Within the 663,308 distinct retron-labelled source records, 352,705 (53.17\%) bear a joint myRT--PADLOC--DefenseFinder signature. This contrasts with the 78,287 exact anchored proteins, for which 20,203 (25.81\%) belong to that three-tool signature. The change reflects the way recurring protein sequences and records are assigned to analytical units, rather than a change in the underlying predictions. All seven mutually exclusive tool-signature categories are retained in Figure~\ref{fig:f09}.
+\subsubsection{Agreement and differences between retron discovery tools}
 
-\subsubsection{Co-detection of retron-model ncRNA candidates}
+The retron-labelled collection combines detections from myRT, PADLOC and DefenseFinder. Their protein reference profiles, requirements for accessory genes and genomic-neighbourhood rules differ, as detailed in Table~\ref{tab:tool_comparison} in the preceding section \cite{sharifi2022,payne2021padloc,tesson2024}. Consequently, detection of a reverse-transcriptase-like protein by one method does not necessarily satisfy another method's criteria for a complete retron system. The environmental retron investigation of \cite{nakamura2025} provides an experimental example of the value of RT-DNA measurements and manual review alongside automated annotations.
 
-RNA evidence adds a distinct criterion to protein-oriented discovery. Here, the primary RNA-positive predicate, D3, is defined as the presence of at least one Infernal \emph{included} hit to one of the 19 retron covariance models in the relevant genomic window; the two designated outgroup models do not contribute \cite{nawrocki2013infernal,mestre2020}. This is model-based genomic co-detection, not verification of an ncRNA transcript or a molecular interaction.
+The comparison also has an important limitation: in the full RT collection, almost all PADLOC (99.9985\%) and DefenseFinder (99.9993\%) observations belong to the Retron category. Other RT families were not examined by these approaches with equivalent scope. Furthermore, the tools draw on overlapping biological knowledge and related reference classifications. Agreement across all three methods therefore establishes concordance of computational detection, not three independent demonstrations of retron identity or biological activity. Conversely, a single-tool detection may reflect a difference in the definitions of a retron system, rather than evidence that the prediction is incorrect.
 
-Under that definition, 359,812 of 663,308 distinct retron-labelled source records have an included retron-model RNA candidate (approximately 54.2\%). At the exact-protein unit, 29,511 of 78,287 anchored amino-acid sequences are D3-positive (37.70\%). A positive exact protein is an \emph{any-occurrence union}: at least one genomic occurrence of that sequence has a qualifying RNA prediction. It does not mean that every locus carrying that protein has a candidate, nor that the same RNA is present at each occurrence.
+Within the retron-labelled subset, the observed tool-signature frequencies differ when counted as distinct genomic observations or as exact amino-acid sequences (Table~\ref{tab:retron-tool-signatures}; Figure~\ref{fig:f09}). The three methods jointly identify 352,705 of 663,308 distinct observations (53.17\%), compared with 20,203 of 78,287 exact protein sequences (25.81\%). The difference again emphasizes why sequence-level summaries cannot substitute for the genomic occurrences from which they were obtained.
 
-\begin{figure}[htbp]
+\begin{table}[htbp]
 \centering
-\includegraphics[width=0.96\linewidth]{OVERLEAF_FIGURES_2026-11-23/figures/F09_melissa_preferred_v01.png}
-\caption[Discovery signatures and retron-model RNA co-detection]{Seven mutually exclusive combinations of myRT, PADLOC and DefenseFinder calls in the retron-labelled subset, counted separately as 663,308 distinct records and 78,287 distinct exact anchored proteins. Associated bars report the fraction within each tool-signature category with at least one D3 RNA-positive observation, defined as an Infernal included hit to one of 19 retron ncRNA models (excluding both outgroups). The total D3-positive counts are 359,812 records and 29,511 proteins. Protein-level positivity is a union over occurrences and is not directly equivalent to record-level positivity. Co-detection establishes neither RT--RNA binding nor RT-DNA synthesis.}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+\toprule
+\textbf{Exclusive tool combination} & \multicolumn{2}{c}{\textbf{Distinct observations}} &
+\multicolumn{2}{c}{\textbf{Exact protein sequences}}\\
+ & \textbf{$n$} & \textbf{RNA (\%)} & \textbf{$n$} & \textbf{RNA (\%)}\\
+\midrule
+DefenseFinder & 8,729 & 19.51 & 1,731 & 25.77\\
+PADLOC & 26,227 & 30.60 & 3,492 & 44.59\\
+PADLOC + DefenseFinder & 13,003 & 48.02 & 1,232 & 56.74\\
+myRT & 126,406 & 20.20 & 29,436 & 23.55\\
+myRT + DefenseFinder & 74,697 & 20.65 & 13,199 & 28.42\\
+myRT + PADLOC & 61,541 & 73.08 & 8,994 & 46.42\\
+myRT + PADLOC + DefenseFinder & 352,705 & 73.12 & 20,203 & 59.15\\
+\midrule
+\textbf{Total} & \textbf{663,308} & \textbf{54.25} &
+\textbf{78,287} & \textbf{37.70}\\
+\bottomrule
+\end{tabularx}
+\caption[Retron discovery-tool agreement and associated RNA evidence]{Exclusive combinations of myRT, PADLOC and DefenseFinder detections counted as distinct observations or exact amino-acid sequences. RNA (\%) is the within-combination proportion with at least one included candidate match to the 19 RNA covariance models used in the existing co-detection comparison. This is a defined subset of the 21 available RNA models, pending reassessment of the two additional profiles. At protein level, RNA co-detection means that at least one genomic occurrence of the sequence has a qualifying RNA candidate; it does not imply the same candidate at all occurrences or establish functional RT--RNA recognition.}
+\label{tab:retron-tool-signatures}
+\end{table}
+
+\begin{sidewaysfigure}[p]
+\centering
+\includegraphics[width=0.96\textheight]{OVERLEAF_FIGURES_2026-11-23/figures/F09_two_venns_comparative_FINAL_v01.png}
+\caption[Retron detection-tool combinations at two analytical units]{Comparison of exclusive tool combinations among 663,308 distinct retron-labelled observations and 78,287 exact amino-acid sequences. The associated RNA percentages correspond to the currently established 19-model RNA co-detection criterion and are reported numerically in Table~\ref{tab:retron-tool-signatures}. Agreement among tools reflects their annotation rules and shared reference knowledge, not independent experimental confirmation.}
 \label{fig:f09}
-\end{figure}
+\end{sidewaysfigure}
 
-These observations quantify the coverage and overlap of the computational annotation strategies. They cannot be treated as independent sensitivity estimates because their reference databases and rules are related, because the tools differ in search scope, and because an RNA model match is not an experimental functional readout.
+\subsubsection{RNA co-detection and the importance of genomic context}
+
+Candidate ncRNA identification adds sequence and predicted-structure homology information to protein-based detection \cite{nawrocki2013infernal,mestre2020}. In the existing 19-model co-detection comparison, 359,812 of 663,308 retron-labelled observations (54.25\%) have at least one qualifying ncRNA candidate; the corresponding exact-sequence proportion is 29,511 of 78,287 (37.70\%). These percentages address different questions. The first describes genomic observations accompanied by an RNA-model match, while the second asks whether an exact protein sequence is \emph{ever} seen in a qualifying RNA-associated context. Neither establishes which RNA is the native molecular substrate of the protein.
+
+The lower sequence-level percentage is therefore not evidence that consolidating identical proteins has removed RNA molecules. Rather, sequence-level grouping changes how the observation is summarized. Each original genomic context remains necessary to determine whether the same RT sequence co-occurs with one or several candidate RNA sequences, whether an accessory protein is present and whether the genomic arrangement is conserved. This distinction motivates the separate ncRNA and genomic-architecture analyses below.
 
 \subsection{Identification and inventory of candidate retron-associated ncRNAs}
 \label{subsec:rt-rna-inventory}
 
-\subsubsection{Covariance-model search and inclusion}
+\subsubsection{Covariance-model evidence and candidate composition}
 
-To annotate candidate ncRNAs in the retron-labelled genomic windows, sequences were searched with Infernal covariance models representing structured retron-associated RNA families and designated outgroups \cite{nawrocki2013infernal,mestre2020}. The accepted search inventory comprises 21 models: 19 retron-associated models and two outgroup models. Candidate calls are classified as included or borderline according to the supplied search results. Both classes are retained for transparency, whereas the principal retron-model geometry analyses use only included retron-model placements.
+Candidate ncRNAs were identified with Infernal covariance models, which assess sequence and conserved secondary-structure homology to known RNA families \cite{nawrocki2013infernal,mestre2020}. The inventory contains 21 RNA profiles, including the two named Outgroup A and Outgroup B. Their names describe the reference profiles, not an experimentally established absence of retron activity. For this reason, all 21 models are retained in the descriptive inventory and their detected intervals remain available for analysis.
 
-A documented re-scan of the retron record population retained 393,690 reported hits across its two search arms, including candidates not selected under the earlier one-call-per-region rule. The 333,529 observations shown in Figure~\ref{fig:f15} are the reported candidate landscape for the 21-model comparison, including both included and borderline observations. These two totals represent different stages or predicates and must not be substituted for each other. The included and borderline composition of the displayed candidate population is given in Table~\ref{tab:rt-rna-model-status}.
-
-\begin{table}[htbp]
-\centering
-\small
-\caption[Retron and outgroup covariance-model candidate status]{Numbers of reported RNA candidate observations across the 21-model landscape, separated by model group and Infernal inclusion status. Each count is a model-level candidate observation, not a distinct transcript, a distinct genomic locus or a functional RT--RNA association. Outgroups are retained in the descriptive inventory but excluded from the principal retron-model placement analyses.}
-\label{tab:rt-rna-model-status}
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-\textbf{Model group} & \textbf{Included} & \textbf{Borderline} & \textbf{Reported}\\
-\midrule
-19 retron models & 306,553 & 12,178 & 318,731\\
-2 outgroup models & 12,106 & 2,692 & 14,798\\
-\midrule
-All 21 models & 318,659 & 14,870 & 333,529\\
-\bottomrule
-\end{tabular}
-\end{table}
+Across these 21 models, 333,529 RNA candidate observations were reported, of which 318,659 satisfied the model-specific inclusion criterion and 14,870 were classified as borderline (Figure~\ref{fig:f15}). These are candidate matches to reference models, rather than distinct experimentally confirmed transcripts. The distribution across models is strongly uneven: Type I-A/II-A1 accounts for 142,084 candidate observations (42.60\% of all reported observations), while other model families contribute much smaller numbers. The proportion satisfying inclusion also differs: 99.61\% for Type I-A/II-A1, but 29.71\% for Type III-A2. These contrasts may reflect sequence conservation, the amount and composition of the searched material, and differences among the reference models; they do not directly measure the abundance of functional retron RNAs in nature.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.99\linewidth]{OVERLEAF_FIGURES_2026-11-23/figures/F15_melissa_preferred_v01.png}
-\caption[Reported retron-related covariance-model candidates]{Model-wise numbers of included and borderline RNA candidate observations in the 333,529-observation landscape across 21 covariance models. The two outgroup models are displayed for transparency but do not count as retron-model ncRNA evidence. Counts and within-model inclusion fractions are strongly model-dependent; an included match supports homology to the model, not transcription, biochemical RT association or functional RT-DNA synthesis.}
+\caption[Candidate ncRNAs detected across RNA covariance models]{Numbers of included and borderline RNA candidate observations for each of the 21 reference covariance models (333,529 reported observations overall). Model names are retained as supplied, including Outgroup A and B; these labels do not by themselves assign a functional biological class. Included observations reflect homology to the corresponding reference model and are not counts of validated RNA transcripts.}
 \label{fig:f15}
 \end{figure}
 
-The distribution is markedly uneven. Type I-A/II-A1 contributes 142,084 of the 333,529 reported candidate observations (42.60\%), while Type III-A2 contributes 8,389, of which only 2,492 (29.71\%) are included. By contrast, the inclusion fraction of the dominant Type I-A/II-A1 model is 99.61\%. Such differences cannot automatically be attributed to biological RNA abundance: model calibration, alignment span and homology detectability affect the observed candidate landscape. The RNA intervals returned by the model search likewise describe detected alignment spans rather than validated transcript boundaries. Accordingly, candidate interval length should not be called an experimentally established ncRNA length distribution.
+This variation also limits the interpretation of RNA interval lengths. Infernal reports intervals that match each model, so the distribution of predicted intervals is influenced by the reference alignment span and is not necessarily the distribution of mature retron transcript lengths. More importantly, the absence of a match does not establish the absence of an associated ncRNA: divergent RNA sequences or different structural arrangements may be missed by existing models. Identifying such RNAs remains an open molecular-annotation question and motivates complementary comparative and structure-based approaches beyond the present catalogue.
 
-\subsubsection{Multiplicity, strand and candidate-selection limits}
+\subsubsection{Multiple RNA candidates within genomic regions}
 
-A genomic window may contain multiple overlapping or nested covariance-model hits, including candidates on opposite strands. Earlier rules that kept a single call per region could therefore discard independently threshold-passing observations. In the audited discarded-candidate set, 15,194 superseded calls were examined: 63.39\% would have met the inclusion threshold in their own right, 59.61\% belonged to a different model than the retained call, and 41.11\% were on the opposite strand. These measurements show that the candidate-selection rule materially changes the inventory; they do not establish which competing candidate is biologically correct.
+A genomic region can contain more than one plausible RNA-model match. These may represent partially overlapping predictions, closely related model families or intervals on opposite strands. Consequently, the occurrence of multiple models at one genomic location should not automatically be equated with the presence of multiple independently transcribed ncRNAs. Nor does proximity alone identify which candidate, if any, participates in an RT-containing system.
 
-The historical one-call-per-region processing also left 357,070 non-selected original-pipeline observations without recoverable individual call records. Consequently, completeness of the original candidate inventory cannot be reconstructed. The later re-scan provides an auditable contemporary call layer, but it should not be misrepresented as perfect reconstruction of everything the original procedure would have reported. Strand orientation and genomic proximity are useful evidence dimensions, yet neither provides a universal rule for discarding a model hit.
+For the genomic-organization results below, candidate position and strand are retained as observations rather than used as universal acceptance criteria. This is important for model families whose detected intervals frequently overlap an annotated coding sequence or are located on the opposite strand. Whether such arrangements reflect authentic ncRNA genes, unusual retron architecture or incorrect candidate boundaries remains a question for further sequence, structural and comparative evidence.
 
 \subsection{Genomic organization of candidate retron systems}
 \label{subsec:rt-genomic-organization}
