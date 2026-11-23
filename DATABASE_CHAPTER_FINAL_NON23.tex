@@ -244,77 +244,64 @@ For the genomic-organization results below, candidate position and strand are re
 \subsection{Genomic organization of candidate retron systems}
 \label{subsec:rt-genomic-organization}
 
-Genomic organization is evaluated in two complementary populations: published-reference placements whose RNA intervals and RT-anchor evidence can be inspected explicitly, and corpus-wide covariance-model placements measured relative to the RT \emph{chosen by the discovery pipeline}. The first population can inform the organization of documented retron systems after reference adjudication; the second characterizes computational predictions and must not be assumed to represent verified native RT--ncRNA associations.
+The genomic relationship between an RT and a candidate ncRNA provides information that is not captured by either sequence alone. Their orientation, relative position, separation and neighbouring coding sequences can distinguish recurrent arrangements and identify candidates for further molecular study. Such genomic context is evidence of association, however, not proof of direct recognition or reverse-transcription activity. To distinguish reference-supported patterns from broader computational predictions, we first consider the published systems and then examine the larger mined collection.
 
-\subsubsection{Published-reference arrangements and anchor confidence}
+\subsubsection{Genomic arrangements in published retron references}
 
-Reference placements were reconstructed from the Khan and Buffington collections \cite{khan2025,buffington2025}. Their accepted geometry inventory contains 268 published RNA placements. After separating 214 verified RT-anchor placements, 21 placements whose verified RT boundaries differ and five verified substitutions, the interpretable biological-architecture stratum contains 240 placements associated with 208 published systems. The remaining 28 placements comprise 13 misanchored, nine unresolved and six without a corresponding record. These excluded placements are shown for auditing but do not contribute to biological-architecture summaries (Figure~\ref{fig:f06a}).
+The published-reference comparison was assembled from the Khan and Buffington collections \cite{khan2025,buffington2025}. Of 268 reconstructed RNA placements, 240 have RT-anchor assignments sufficiently supported for the present architectural comparison, representing 208 published systems. The remaining 28 could not be interpreted confidently under the same criteria and are not included in the following proportions. These are counts of RNA placements and reference systems, respectively, rather than independent experimental demonstrations of RT--RNA activity.
 
-\begin{figure}[htbp]
+Among the 240 anchor-supported RNA placements, 183 (76.25\%) are upstream of their associated RT, 51 (21.25\%) overlap the annotated RT interval and six (2.50\%) are downstream. All 240 share the same strand orientation as their associated RT, and the median RNA--RT separation is 30.5 bp (Q1--Q3: 3.0--58.2 bp). These results indicate that adjacent, co-oriented arrangements are common in the reconstructed references, although the published set also contains overlapping and more distant RNA intervals.
+
+\begin{table}[htbp]
 \centering
-\includegraphics[width=0.97\linewidth]{OVERLEAF_FIGURES_2026-11-23/figures/F06A_reference_architecture_v01.png}
-\caption[Published-reference RNA--RT arrangements by RT-anchor evidence]{Genomic position and RNA--RT separation for 268 published RNA placements from the Khan and Buffington reference collections. The biologically interpretable strata contain 240 placements (214 verified, 21 verified with boundary differences and five verified substitutions); 28 placements are excluded because the published RT assignment is misanchored, unresolved or without a record. The apparent approximately 1-kb separation of the misanchored stratum is measured to an incorrect published gene assignment and is not a biological separation estimate. These references are not, as a set, experimentally demonstrated functional RT--RNA pairs.}
-\label{fig:f06a}
-\end{figure}
+\small
+\setlength{\tabcolsep}{4pt}
+\caption[Genomic organization of published retron references]{Position of the ncRNA interval relative to the assigned RT among anchor-supported published-reference placements. Each collection is reported separately because its RNA interval was reconstructed using a different boundary definition; the observed differences in overlap and separation may therefore reflect interval definitions rather than underlying biology. Placements and published systems are different counting units.}
+\label{tab:rt-reference-geometry}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Collection} & \textbf{Systems} & \textbf{Placements} &
+\textbf{Upstream} & \textbf{Overlap} & \textbf{Downstream} &
+\textbf{Median gap (bp)}\\
+\midrule
+Khan & 154 & 155 & 101 & 51 & 3 & 14\\
+Buffington & 54 & 85 & 82 & 0 & 3 & 47\\
+\midrule
+\textbf{Combined} & \textbf{208} & \textbf{240} &
+\textbf{183} & \textbf{51} & \textbf{6} & \textbf{30.5}\\
+\bottomrule
+\end{tabular}
+\end{table}
 
-Among the 240 interpretable published-reference placements, 183 (76.25\%) are upstream of the anchored RT, 51 (21.25\%) overlap its interval and six (2.50\%) lie downstream. All 240 are on the same strand, and the median genomic RNA--RT separation is 30.5 bp (interquartile range 3.0--58.2 bp). These are \emph{placement-level} summaries under the reference-geometry definitions, not fractions of independently sampled species or demonstrations of molecular recognition. Importantly, the misanchored exclusions have a median apparent gap of 1,028 bp; retaining them as native placements would create a misleading long-distance tail.
+The separation medians are 14 bp for the 155 Khan placements (Q1--Q3: $-13$ to 45 bp, where negative gaps indicate overlap) and 47 bp for the 85 Buffington placements (Q1--Q3: 32--79 bp). Importantly, the RNA intervals used in the reconstruction are not defined identically between the two source collections. In the current reference evidence, the Khan intervals correspond to located published RNA sequences, whereas the Buffington comparison uses the identified \emph{msr--msd} interval. The numerical difference is consequently descriptive; a biological interpretation requires verifying and harmonizing these RNA boundaries.
 
-The reference collections should also remain separate in the comparison of RNA--RT boundaries. Khan contributes 155 interpretable placements representing 154 published systems, with a median separation of 14 bp and 51 overlapping RNA intervals. Buffington contributes 85 interpretable placements representing 54 published systems, with a median separation of 47 bp and no overlapping RNA intervals under the published \emph{msr--msd} boundary convention (Figure~\ref{fig:f06c}). Khan's RNA coordinates derive from located published RNA sequences, whereas the Buffington coordinates use the reported \emph{msr--msd} interval. The apparent difference cannot therefore be attributed to biological organization without first harmonizing boundary definitions.
+The reference comparisons also show that a single schematic cannot adequately describe all reported retron arrangements. In addition to directly adjacent RNAs, coding sequences can separate the annotated RNA interval from the RT, while other candidates overlap a coding region or lie on its downstream side. The intervening-gene result depends on how a partially overlapping coding sequence is counted: the two evaluated counting conventions disagree for 18 of the 240 anchor-supported placements (7.5\%). We therefore retain this distinction rather than assigning a single unrestricted intervening-gene frequency.
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.86\linewidth]{OVERLEAF_FIGURES_2026-11-23/figures/F06C_panel_comparison_v01.png}
-\caption[Reference geometry by published collection]{Separate distributions for 155 Khan-reference and 85 Buffington-reference biologically interpretable RNA placements. The counting unit is a published RNA placement, with the corresponding within-collection denominator. RNA boundaries are defined differently: the Khan inventory locates the reported RNA sequence, whereas the Buffington inventory uses the reported \emph{msr--msd} interval. Contrasting overlap frequencies or gap medians are therefore descriptive, potentially definitional differences and not evidence for a biological difference between collections.}
-\label{fig:f06c}
-\end{figure}
+\subsubsection{Architectural diversity in the mined collection}
 
-The published placements exhibit several legitimate arrangement classes rather than a single uniform operon schema (Figure~\ref{fig:r1a}). Within the anchor-adjudicated reference subset, 129 published entries belong to the class of an upstream, co-oriented RNA without an intervening CDS under the stated counting rule; 51 entries are classified as an overlapping, co-oriented RNA. Less frequent arrangements include an intervening coding sequence or a downstream RNA. The corresponding placement counts may differ from entry counts when a published system maps to more than one interval. The figure is an architectural reference, not a catalogue of demonstrated biochemical compatibility.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.97\linewidth]{OVERLEAF_FIGURES_2026-11-23/figures/R1A_reference_architecture_gallery_v01.png}
-\caption[Architectural classes in published retron references]{Gene-arrangement schematics and reference counts for the anchor-adjudicated Khan and Buffington published entries. A published entry is defined by its collection and published system identifier; a placement counts a reported RNA interval and is a different unit. Upstream, overlapping and downstream classes, and the presence of an intervening coding sequence, depend on annotated coordinates and declared counting conventions. These entries provide reference architecture, not a set of independently demonstrated functional RT--RNA interactions.}
-\label{fig:r1a}
-\end{figure}
-
-Intervening coding-sequence counts require an additional qualification. Under the \emph{any-overlap} convention, a CDS is counted when it intersects the interval between the RNA and RT; under the \emph{fully-inside} convention, it must fall entirely inside that interval. Both conventions were recomputed for the 240 interpretable reference placements. They disagree for 18 placements (7.5\%). Under the first convention, 215 of the 240 placements have no intervening CDS, compared with 233 under the second. Because this distinction has not been reconciled across the full database, the chapter does not report an unqualified universal percentage of retrons with no intervening gene.
-
-\subsubsection{Corpus-wide placement patterns are anchor-relative}
-
-The principal corpus-wide geometry inventory contains 306,553 included locus--CM--RNA placements assigned to the 19 retron models. A complementary table retains 12,106 included outgroup-model placements; the combined 318,659-placement display is used only when explicitly referring to all 21 models (Figure~\ref{fig:g1r2}). Model-specific position and strand percentages are computed within each covariance-model row. They reveal that pooling all included retron-model placements would conceal materially different classes.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.94\linewidth]{OVERLEAF_FIGURES_2026-11-23/figures/G1R2_cm_family_geometry_21models_v01.png}
-\caption[Position and strand of included RNA-model placements]{Predicted RNA position and strand relative to the pipeline's anchoring coding sequence, stratified by all 21 covariance models. The unit is one included locus--CM--RNA placement: 306,553 placements belong to 19 retron models and 12,106 to two outgroup models. Position--strand cell percentages use each model's own placement denominator; the pooled total of 318,659 is used only for the displayed across-model share. Outgroup geometry is measured, not missing, but remains outside the principal retron-model population. Anchor-relative co-location is not verification of the native RT--RNA relationship.}
-\label{fig:g1r2}
-\end{figure}
-
-For instance, 5,808 of the 9,486 Type V placements (61.23\%) are downstream and on the same strand. Among 5,295 Type II-A2 placements, 2,875 (54.30\%) overlap the anchor on the same strand and 2,332 (44.04\%) overlap on the opposite strand, consistent with extensive nested or overlapping model predictions rather than a simple one-hit-per-locus pattern. For Type XIII-A (Firmicutes), 1,808 of 2,995 placements (60.37\%) are upstream on the opposite strand; by contrast, 5,503 of 6,088 Type III-A3 placements (90.39\%) overlap on the same strand. These patterns are properties of genomic annotations and model hits. Opposite-strand predictions cannot be dismissed categorically as artefacts, nor can they automatically be accepted as native components without further molecular and comparative validation.
-
-Distance distributions similarly vary among models (Figure~\ref{fig:g2b}). Whereas 51,638 of 54,755 Type I-C1/I-C2 retron-model placements lie 1--50 bp from the anchor (94.31\%), Type I-A/II-A1 has 121,712 of 141,535 placements (85.99\%) in the 501--2,000 bp band. The pooled distribution is consequently dominated by model composition and recurring deposited sequences rather than providing a universal measure of retron spacing.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.93\linewidth]{OVERLEAF_FIGURES_2026-11-23/figures/G2B_separation_bins_heatmap_v01.png}
-\caption[Anchor-relative separation categories by retron RNA model]{Distance-bin composition for 306,553 included locus--CM--RNA placements across 19 retron covariance models. Each row is normalized to the number of placements assigned to that model; overlapping and abutting intervals are distinguished from positive separation bands. All distances refer to the pipeline-selected anchor, whose native correspondence has not been adjudicated universally. The frequencies are also affected by repetition of similar genomic sequences in public assemblies.}
-\label{fig:g2b}
-\end{figure}
-
-An especially prominent mode occurs at 1,037 bp for 103,973 Type I-A/II-A1 candidate placements. The same mode corresponds to 103,973 physical loci but only 6,777 distinct window DNA sequences and 260 exact RT protein sequences. Hence it represents repeated observation of a comparatively limited set of sequence contexts, not independent discovery of that many distinct molecular architectures. Separate profile checks support an RNA--NDT--RT arrangement at this mode rather than a simple alternative-RT anchoring error; nevertheless, its raw abundance must not be interpreted as evolutionary prevalence.
-
-\subsubsection{Audited schematic classes}
-
-To make the annotation rules explicit, the corpus-wide predicted arrangements were also divided by position, strand and intervening-CDS convention (Figure~\ref{fig:r1a3c}). The nine drawn schematic classes A--I together account for 306,021 of the 306,553 included retron-model placements. A further 532 downstream, same-strand placements are convention-dependent and deliberately have no schematic panel. The classes are therefore exhaustive only when this unillustrated residue is counted separately. The large class B, with 117,518 placements, is defined by a CDS counted under any-overlap but not under fully-inside; it must not be interpreted as a distinct biological operon class.
+Figure~\ref{fig:r1a3c} places the published-reference arrangements beside the larger set of predicted RNA--RT genomic configurations. The classifications consider whether the RNA is upstream, overlapping or downstream of the annotated RT, whether the two intervals are on the same strand and whether another coding sequence lies between them. The two evidence sources must be read at their own units: the published counts describe reported reference entries or placements, while the larger collection counts genomic candidate observations.
 
 \begin{sidewaysfigure}[p]
 \centering
 \includegraphics[width=0.54\textheight]{OVERLEAF_FIGURES_2026-11-23/figures/R1A3_schematic_AI_audited_custom_v01.png}
-\caption[Audited schematic classes of computational RNA placements]{Pipeline anchor-relative architecture of 306,553 included retron-model locus--CM--RNA placements, classified into schematics A--I using RNA position, strand and intervening-CDS rules. The nine illustrated classes total 306,021 placements; the remaining 532 downstream, same-strand, convention-dependent placements appear separately without a schematic. Class B depends on the any-overlap versus fully-inside CDS-counting convention. Published Khan and Buffington counts shown alongside the schematics are published entries or reference placements, not the same unit as pipeline bars. All arrangements represent computational genomic co-observations, not experimentally established native or functional RT--ncRNA pairs.}
+\caption[Genomic configurations of published and predicted retron-associated RNAs]{Schematics A--I summarize the position, orientation and intervening coding-sequence context of predicted ncRNA intervals relative to annotated RT-associated coding sequences. Published Khan and Buffington reference counts and mined RNA-candidate observations are shown separately and have different counting units. The mined bars summarize 306,553 included RNA placements from the 19-model subset used for this architecture analysis; an additional 532 placements have a convention-dependent downstream arrangement without a dedicated schematic. Class B depends on whether a partially overlapping coding sequence counts as intervening. These are genomic arrangements, not verified molecular interactions.}
 \label{fig:r1a3c}
 \end{sidewaysfigure}
 
-The schematic classifications clarify what was counted but do not resolve which of several RNA model matches at a locus is biologically correct, whether the predicted interval corresponds to a processed transcript, or whether the anchor is the native RT for that RNA.
+In the analysed set of 306,553 included RNA placements, 152,111 (49.62\%) fall into the class with an upstream, co-oriented RNA and no intervening coding sequence. A further 117,518 (38.34\%) are upstream and co-oriented but have a coding sequence that overlaps the intervening interval without lying wholly inside it. This second class is defined partly by the gene-boundary counting convention, so its frequency should not be interpreted as the prevalence of a distinct biological operon. Other arrangements include overlapping coding and RNA intervals, downstream candidates and opposite-strand candidates. A small set of 532 downstream, same-strand placements is shown separately because it cannot be assigned to one of the illustrated classes without specifying the same counting convention.
+
+The model-specific comparison further demonstrates that the apparent architecture depends on the RNA family being considered (Figure~\ref{fig:g1r2}). The complete included-model inventory contains 318,659 RNA placements across all 21 models. Among the 9,486 Type V placements, 5,808 (61.23\%) occur downstream on the same strand. Type II-A2 has 5,295 placements, of which 2,875 (54.30\%) overlap the coding interval on the same strand and 2,332 (44.04\%) overlap on the opposite strand. In Type XIII-A (Firmicutes), 1,808 of 2,995 placements (60.37\%) lie upstream on the opposite strand, while 5,503 of 6,088 Type III-A3 placements (90.39\%) overlap on the same strand. These patterns illustrate why a universal assumption that retron RNAs must occur directly upstream and on the same strand would remove substantial portions of several RNA-model families.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\linewidth]{OVERLEAF_FIGURES_2026-11-23/figures/G1R2_cm_family_geometry_21models_v01.png}
+\caption[Position and orientation of candidate RNAs by reference model]{Predicted position and strand of 318,659 included RNA placements across all 21 covariance models, measured relative to the selected coding-sequence anchor. Percentages within each position--strand category are calculated using the number of included placements belonging to that model; model contributions to the whole inventory use the 318,659-placement denominator. All 21 models, including Outgroup A and B, have measured genomic positions. Anchor-relative proximity and orientation do not establish native RT--RNA molecular correspondence.}
+\label{fig:g1r2}
+\end{figure}
+
+The distances between candidate RNAs and annotated coding sequences likewise vary considerably. In the previously characterized 19-model subset, the Type I-C1/I-C2 family has 51,638 of 54,755 placements (94.31\%) separated by 1--50 bp, whereas Type I-A/II-A1 has 121,712 of 141,535 placements (85.99\%) in the 501--2,000 bp range. A particularly common separation of 1,037 bp is associated with an RNA--intervening NDT--RT configuration. Although that spacing is observed at 103,973 genomic candidate placements, the corresponding regions comprise only 6,777 distinct genomic-window sequences and 260 exact RT amino-acid sequences. Its frequency thus reflects repeated occurrence of related sequence contexts and should not be regarded as the number of evolutionarily independent arrangements.
+
+Finally, all corpus-wide positions are relative to the selected genomic coding-sequence anchor, which has not been individually adjudicated as the native RT in every locus. Opposite-strand and overlapping RNA predictions may reflect authentic arrangements, nested RNA-model hits or imperfect gene and RNA boundaries. The full interpretation of these observations requires independent molecular annotation and reference-guided adjudication, discussed in the following section.
 
 \subsection{Reference correspondence, anchor uncertainty and limits of inference}
 \label{subsec:rt-evidence-interpretation}
