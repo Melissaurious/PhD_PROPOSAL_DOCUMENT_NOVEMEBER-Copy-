@@ -228,7 +228,7 @@ myRT + PADLOC + DefenseFinder & 352,705 & 73.12 & 20,203 & 59.15\\
 \textbf{78,287} & \textbf{37.70}\\
 \bottomrule
 \end{tabularx}
-\caption[Retron discovery-tool agreement and associated RNA evidence]{Exclusive combinations of myRT, PADLOC and DefenseFinder detections counted as distinct observations or exact amino-acid sequences. RNA (\%) is the within-combination proportion with at least one included candidate match to the 19 RNA covariance models used in the existing co-detection comparison. This is a defined subset of the 21 available RNA models, pending reassessment of the two additional profiles. At protein level, RNA co-detection means that at least one genomic occurrence of the sequence has a qualifying RNA candidate; it does not imply the same candidate at all occurrences or establish functional RT--RNA recognition.}
+\caption[Retron discovery-tool agreement and associated RNA evidence]{Exclusive combinations of myRT, PADLOC and DefenseFinder detections counted as distinct observations or exact amino-acid sequences. RNA (\%) is the within-combination proportion with at least one included candidate match to the 19 RNA covariance models used in the existing co-detection comparison. The 19-model percentages are retained for consistency with the existing comparison; the additional two models detect retron-like RNA families outside the defence-associated group, rather than negative controls. The 21-model co-detection rates are reported separately in the text. At protein level, RNA co-detection means that at least one genomic occurrence of the sequence has a qualifying RNA candidate; it does not imply the same candidate at all occurrences or establish functional RT--RNA recognition.}
 \label{tab:retron-tool-signatures}
 \end{table}
 
@@ -253,9 +253,9 @@ myRT + PADLOC + DefenseFinder & 352,705 & 73.12 & 20,203 & 59.15\\
 \caption[Retron detection-tool combinations at two analytical units]{
 Comparison of exclusive tool combinations among 663,308 distinct
 retron-labelled observations and 78,287 exact amino-acid sequences.
-The associated RNA percentages correspond to the currently
-established 19-model RNA co-detection criterion and are reported
-numerically in Table~\ref{tab:retron-tool-signatures}.
+The associated RNA percentages use the 19-model retron RNA
+co-detection criterion and are reported in Table~\ref{tab:retron-tool-signatures}.
+The 21-model result is considered separately in the text.
 Agreement among tools reflects their annotation rules and shared
 reference knowledge, not independent experimental confirmation.
 }
@@ -267,7 +267,7 @@ reference knowledge, not independent experimental confirmation.
 
 \subsubsection{RNA co-detection and the importance of genomic context}
 
-Candidate ncRNA identification adds sequence and predicted-structure homology information to protein-based detection \cite{nawrocki2013infernal,mestre2020}. In the existing 19-model co-detection comparison, 359,812 of 663,308 retron-labelled observations (54.25\%) have at least one qualifying ncRNA candidate; the corresponding exact-sequence proportion is 29,511 of 78,287 (37.70\%). These percentages address different questions. The first describes genomic observations accompanied by an RNA-model match, while the second asks whether an exact protein sequence is \emph{ever} seen in a qualifying RNA-associated context. Neither establishes which RNA is the native molecular substrate of the protein.
+Candidate ncRNA identification adds sequence and predicted-structure homology information to protein-based detection \cite{nawrocki2013infernal,mestre2020}. Considering the 19 RNA models associated with the defence-oriented retron reference group, 359,812 of 663,308 retron-labelled observations (54.25\%) have at least one included candidate; at the exact-sequence unit, the proportion is 29,511 of 78,287 (37.70\%). When the two additional non-defence retron-like RNA models are included, the corresponding counts rise to 373,850 observations (56.36\%) and 34,947 exact sequences (44.64\%), with the same respective denominators. The two model sets represent related but biologically distinct reference groups, so these results are reported as a defined comparison rather than pooled into one functional retron-positive category. These percentages address different questions. The first describes genomic observations accompanied by an RNA-model match, while the second asks whether an exact protein sequence is \emph{ever} seen in a qualifying RNA-associated context. Neither establishes which RNA is the native molecular substrate of the protein.
 
 The lower sequence-level percentage is therefore not evidence that consolidating identical proteins has removed RNA molecules. Rather, sequence-level grouping changes how the observation is summarized. Each original genomic context remains necessary to determine whether the same RT sequence co-occurs with one or several candidate RNA sequences, whether an accessory protein is present and whether the genomic arrangement is conserved. This distinction motivates the separate ncRNA and genomic-architecture analyses below.
 
@@ -276,7 +276,7 @@ The lower sequence-level percentage is therefore not evidence that consolidating
 
 \subsubsection{Covariance-model evidence and candidate composition}
 
-Candidate ncRNAs were identified with Infernal covariance models, which assess sequence and conserved secondary-structure homology to known RNA families \cite{nawrocki2013infernal,mestre2020}. The inventory contains 21 RNA profiles, including the two named Outgroup A and Outgroup B. Their names describe the reference profiles, not an experimentally established absence of retron activity. For this reason, all 21 models are retained in the descriptive inventory and their detected intervals remain available for analysis.
+Candidate ncRNAs were identified with Infernal covariance models, which assess sequence and conserved secondary-structure homology to known RNA families \cite{nawrocki2013infernal,mestre2020}. The library contains 21 RNA profiles. Nineteen describe the principal retron reference group, while the two profiles named Outgroup A and Outgroup B were developed for non-defence retron-like systems \cite{mestre2020}. These additional profiles are part of the same search library and are not experimental negative controls. All 21 are retained in the RNA inventory, but their differences in reference origin and genomic organization warrant separate interpretation.
 
 Across these 21 models, 333,529 RNA candidate observations were reported, of which 318,659 satisfied the model-specific inclusion criterion and 14,870 were classified as borderline (Figure~\ref{fig:f15}). These are candidate matches to reference models, rather than distinct experimentally confirmed transcripts. The distribution across models is strongly uneven: Type I-A/II-A1 accounts for 142,084 candidate observations (42.60\% of all reported observations), while other model families contribute much smaller numbers. The proportion satisfying inclusion also differs: 99.61\% for Type I-A/II-A1, but 29.71\% for Type III-A2. These contrasts may reflect sequence conservation, the amount and composition of the searched material, and differences among the reference models; they do not directly measure the abundance of functional retron RNAs in nature.
 
@@ -287,7 +287,55 @@ Across these 21 models, 333,529 RNA candidate observations were reported, of whi
 \label{fig:f15}
 \end{figure}
 
-This variation also limits the interpretation of RNA interval lengths. Infernal reports intervals that match each model, so the distribution of predicted intervals is influenced by the reference alignment span and is not necessarily the distribution of mature retron transcript lengths. More importantly, the absence of a match does not establish the absence of an associated ncRNA: divergent RNA sequences or different structural arrangements may be missed by existing models. Identifying such RNAs remains an open molecular-annotation question and motivates complementary comparative and structure-based approaches beyond the present catalogue.
+The five RNA-evidence categories in Table~\ref{tab:rt-rna-detection-states} distinguish a qualifying model match from a borderline prediction, a completed search without a match, and a genomic region that could not be searched. Among 563,701 retron-labelled physical loci, 302,227 have an included match to one of the principal 19 models and 8,613 have an included match only to the two additional models. Of the 563,072 searchable loci, 242,242 (43.02\%) yielded no reported RNA-model match; this does not imply that they lack an associated RNA, particularly for divergent families.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}p{0.67\linewidth}r@{}}
+\toprule
+\textbf{RNA evidence at each physical locus} & \textbf{Loci}\\
+\midrule
+Included match to one of 19 principal retron RNA models & 302,227\\
+Included match only to a non-defence retron-like model & 8,613\\
+Borderline model match only & 9,990\\
+Search completed without a reported model match & 242,242\\
+Genomic context unavailable for RNA search & 629\\
+\midrule
+\textbf{Total retron-labelled physical loci} & \textbf{563,701}\\
+\bottomrule
+\end{tabular}
+\caption[RNA evidence across retron-labelled genomic loci]{Mutually exclusive RNA-search outcomes among 563,701 physical loci. Of these, 563,072 had sufficient genomic context for a search. The classes reflect model matching and search availability, not the proven presence or absence of a biologically functional retron ncRNA.}
+\label{tab:rt-rna-detection-states}
+\end{table}
+
+The distribution of predicted RNA lengths also depends on the analytical unit (Figure~\ref{fig:f18}). Across the 333,529 reported model-aligned intervals, the median detected span is 158 nucleotides (nt), with an interquartile range of 138--167 nt. These candidate intervals can overlap and need not represent distinct mature RNA molecules. In contrast, the collection contains 23,133 \emph{distinct, strand-oriented candidate RNA sequences}, with a median length of 146 nt and an interquartile range of 130--186 nt (Table~\ref{tab:rt-rna-lengths}). This exact-sequence population includes candidates supported only by borderline model matches, so its distribution should not be conflated with the included-model subset.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.97\linewidth]{OVERLEAF_FIGURES_2026-11-23/figures/F18_melissa_preferred_v01.png}
+\caption[Lengths of covariance-model-aligned RNA candidate intervals]{Lengths of 333,529 reported genomic candidate intervals across 21 covariance models, including both included and borderline matches. These observations can overlap or refer to the same genomic RNA region and are not the 23,133 distinct oriented RNA sequences summarized in Table~\ref{tab:rt-rna-lengths}.}
+\label{fig:f18}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}p{0.51\linewidth}rrr@{}}
+\toprule
+\textbf{Distinct oriented RNA population} & \textbf{Sequences} & \textbf{Median (nt)} & \textbf{Q1--Q3 (nt)}\\
+\midrule
+All candidate RNA sequences & 23,133 & 146 & 130--186\\
+With at least one included model match & 18,997 & 151 & 132--192\\
+Borderline matches only & 4,136 & 131 & 104--154\\
+\bottomrule
+\end{tabular}
+\caption[Lengths of distinct predicted RNA sequences]{Lengths of distinct oriented candidate RNA sequences identified across all 21 models. The included and borderline-only populations partition the 23,133 unique sequences. Reported sequence boundaries follow computational predictions and have not been demonstrated to correspond to mature transcripts.}
+\label{tab:rt-rna-lengths}
+\end{table}
+
+The differences among model families reflect sequence divergence, detection sensitivity and model-specific alignment spans as well as RNA biology. Absence of a model match does not exclude a divergent or structurally distinct retron-associated RNA; complementary comparative and molecular approaches will be needed to address these cases.
 
 \subsubsection{Multiple RNA candidates within genomic regions}
 
