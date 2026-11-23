@@ -4,14 +4,14 @@
 \subsection{Composition of the RT mining corpus}
 \label{subsec:rt-corpus-composition}
 
-The genomic input comprised 4,043,557 bacterial and archaeal genome entries assembled from six public source collections: NCBI, GTDB, the GEM catalogue of metagenome-assembled genomes, and the MGnify marine, soil and human-gut (UHGG) catalogues (Table~\ref{table:genome_comparison}). Of these input entries, 3,983,326 were bacterial and 60,231 archaeal. These figures describe the material assembled for screening, not a count of distinct biological genomes. The source collections overlap, and an assembly represented in NCBI may also occur in GTDB or another collection. Repeated deposition of closely related genomes can introduce additional redundancy even when accessions differ. We therefore retain the source collection as provenance information and distinguish input entries from the analytical populations derived from the mining output.
+The initial catalogue comprised 4,043,557 planned or submitted bacterial and archaeal genome/assembly accession entries from six public source collections: NCBI, GTDB, the GEM catalogue of metagenome-assembled genomes, and the MGnify marine, soil and human-gut (UHGG) catalogues (Table~\ref{table:genome_comparison}). Of these input entries, 3,983,326 were bacterial and 60,231 archaeal. These counts describe the submitted source inventory rather than the number of assemblies successfully screened or a count of distinct biological genomes. The source collections overlap, and an assembly represented in NCBI may also occur in GTDB or another collection. Repeated deposition of closely related genomes can introduce additional redundancy even when accessions differ. We therefore retain the source collection as provenance information and distinguish input entries from the analytical populations derived from the mining output.
 
-% [U -- INPUT PROVENANCE AUDIT] The source-by-source counts in
-% Table~\ref{table:genome_comparison} are reinstated from the existing
-% manuscript at the author's request. They sum internally to 4,043,557,
-% but the original acquisition/count register and its deduplication rules
-% have not been supplied in the accepted numerical evidence package.
-% Confirm these counts against that register before the final thesis release.
+% [U -- SOURCE PROVENANCE] Five of six source collection counts can be
+% reproduced from the catalogue manifests. The GEM manifest is unavailable;
+% the reconstructed catalogue total of 4,043,560 differs by three entries
+% from the original stated input inventory of 4,043,557. Retain the original
+% numbers as provisional planned/submitted accessions, not confirmed screened
+% genomes, until the GEM manifest and catalogue version are available.
 \begin{table}[htbp]
 \centering
 \small
@@ -30,13 +30,13 @@ MGnify human gut (UHGG)    &   288{,}062 &  1{,}170 \\
 \textbf{Total}              & \textbf{3{,}983{,}326} & \textbf{60{,}231} \\
 \bottomrule
 \end{tabular}
-\caption[Genomic input entries by source collection]{Bacterial and archaeal genome entries assembled for the RT-discovery screen, grouped by source collection (4,043,557 entries in total). These are source entries before cross-collection reconciliation, not distinct biological genomes. The counts reproduce the original input inventory and await confirmation against the source acquisition register.}
+\caption[Genomic input entries by source collection]{Planned or submitted bacterial and archaeal genome/assembly accession entries in the six source catalogues (original inventory total: 4,043,557). These entries may overlap across collections and do not constitute distinct organisms or a verified count of successfully screened assemblies. The GEM input count remains provisional pending source-manifest confirmation.}
 \label{table:genome_comparison}
 \end{table}
 
 The discovery workflow combined two complementary search routes. The verified output contained 3,358,182 detections: 3,059,700 RT-anchored observations across 42 initially assigned family categories, and 298,482 observations originating from a separate ncRNA-anchored search. The RT-anchored route provides the starting point for the protein and genomic-locus inventories described below. The ncRNA-anchored detections belong to a different search population and are not included in the RT-anchored record, locus or protein counts. The 42 family labels describe the pipeline's initial assignments; their biological interpretation, including whether the selected protein anchor is an RT or an associated component, requires further examination.
 
-Predictions were generated through myRT, PADLOC and DefenseFinder, whose distinct reference collections and search requirements are introduced in Section~\ref{sec:traditional-retron-discovery} \cite{sharifi2022,payne2021padloc,tesson2024}. The scale of the detection output reflects both the scope of the search and the representation of the input collections. NCBI contributes the largest share of the recorded genomic input entries (Table~\ref{table:genome_comparison}), while cross-collection overlap and unequal deposition of sequenced organisms can cause extensive repetition. Consequently, the number of detections is informative about search coverage but does not, by itself, measure distinct RT sequence diversity or independent genomic occurrences. This motivates the explicit analytical units used throughout the chapter.
+Predictions were generated through myRT, PADLOC and DefenseFinder, whose distinct reference collections and search requirements are introduced in Section~\ref{sec:traditional-retron-discovery} \cite{sharifi2022,payne2021padloc,tesson2024}. The scale of the detection output reflects both the scope of the search and the representation of the input collections. NCBI contributes the largest share of the reported genomic input entries (Table~\ref{table:genome_comparison}), while cross-collection overlap and unequal deposition of sequenced organisms can cause extensive repetition. Consequently, the number of detections is informative about search coverage but does not, by itself, measure distinct RT sequence diversity or independent genomic occurrences. This motivates the explicit analytical units used throughout the chapter.
 
 \subsection{Analytical populations and counting units}
 \label{sec:gc:units}
@@ -102,7 +102,7 @@ Exact protein sequences & 412,555 & 17.21\%\\
 \end{tabular}
 \end{table}
 
-This concentration differs between taxa and may reflect research and surveillance priorities, including repeated sequencing of clinically important organisms. The present analysis does not, however, establish why any individual species is more heavily represented. For the comparisons that follow, record counts describe the extent of detection in the available material, whereas exact-protein counts provide a less deposition-weighted view of amino-acid sequence diversity.
+This concentration differs between taxa and may reflect research and surveillance priorities, including repeated sequencing of clinically important organisms. The present analysis does not, however, establish why any individual species is more heavily represented. Unequal recurrence can also alter the ordering of RT family labels: RVT-UG11 accounts for 2.49\% of original predictions (fourth by that unit) but only 0.26\% of distinct amino-acid sequences (twentieth at the sequence unit). Such rank changes show that deposition intensity can affect comparative family composition beyond simply increasing the total number of observations. For the comparisons that follow, record counts describe the extent of detection in the available material, whereas exact-protein counts provide a less deposition-weighted view of amino-acid sequence diversity.
 
 Taxonomic resolution introduces a separate limitation. GTDB and NCBI annotations represented in this collection do not provide equivalent information at every taxonomic rank. In particular, the available NCBI lineage representation does not consistently encode phylum, class, order and family, so these ranks cannot be pooled with GTDB assignments to infer a comprehensive phylum-level composition. The taxonomic findings are therefore interpreted with respect to the annotated populations actually available, rather than as relative abundances across all prokaryotes.
 
@@ -114,7 +114,7 @@ The collection encompasses 501,561 distinct exact RT-associated amino-acid seque
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.91\linewidth]{OVERLEAF_FIGURES_2026-11-23/figures/F02_melissa_preferred_v01.png}
-\caption[Composition of exact RT-associated protein sequences]{Number and share of the displayed RT family labels among 501,561 distinct amino-acid sequences. Aggregate and mixed-label categories are omitted from the figure but remain represented in the total population. Because a small number of proteins have more than one assigned family label, the family counts should not be summed to obtain a unique-protein total.}
+\caption[Composition of exact RT-associated protein sequences]{Distribution of the 15 displayed RT family labels among 501,561 distinct amino-acid sequences. These bars represent 472,660 of the 501,573 recorded family memberships; another 21,320 memberships belong to undisplayed biological labels and 7,593 sequences carry a mixed classification. Twelve exact sequences carry two family memberships. The displayed bar percentages use the 501,561-sequence denominator; their summed heights are not a count of unique proteins.}
 \label{fig:f02}
 \end{figure}
 
@@ -169,7 +169,7 @@ Protein length offers a complementary description of this sequence diversity (Fi
 \begin{table}[htbp]
 \centering
 \small
-\caption[Protein lengths in three major RT family groups]{Amino-acid lengths of distinct exact sequences for the three largest displayed RT family groups. Q1 and Q3 denote the 25th and 75th percentiles, respectively. Lengths describe predicted proteins; no independent protein-completeness criterion has been applied.}
+\caption[Protein lengths in three major RT family groups]{Amino-acid lengths of distinct exact sequences for the three largest displayed RT family groups. Q1 and Q3 denote the 25th and 75th percentiles, respectively. Lengths describe predicted proteins, irrespective of whether all genomic occurrences were annotated as complete; incomplete gene predictions may affect the distributions.}
 \label{tab:rt-lengths}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
