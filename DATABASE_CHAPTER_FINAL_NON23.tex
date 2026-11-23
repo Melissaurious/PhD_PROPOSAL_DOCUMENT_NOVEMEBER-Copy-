@@ -315,30 +315,29 @@ The genomic relationship between an RT and a candidate ncRNA provides informatio
 
 The published-reference comparison was assembled from the Khan and Buffington collections \cite{khan2025,buffington2025}. Of 268 reconstructed RNA placements, 240 have RT-anchor assignments sufficiently supported for the present architectural comparison, representing 208 published systems. The remaining 28 could not be interpreted confidently under the same criteria and are not included in the following proportions. These are counts of RNA placements and reference systems, respectively, rather than independent experimental demonstrations of RT--RNA activity.
 
-Among the 240 anchor-supported RNA placements, 183 (76.25\%) are upstream of their associated RT, 51 (21.25\%) overlap the annotated RT interval and six (2.50\%) are downstream. All 240 share the same strand orientation as their associated RT, and the median RNA--RT separation is 30.5 bp (Q1--Q3: 3.0--58.2 bp). These results indicate that adjacent, co-oriented arrangements are common in the reconstructed references, although the published set also contains overlapping and more distant RNA intervals.
+Among the 240 anchor-supported RNA placements, 183 (76.25\%) are upstream of their associated RT, 51 (21.25\%) overlap the annotated RT interval and six (2.50\%) are downstream. All 240 share the same strand orientation as their associated RT. Adjacent, co-oriented arrangements predominate, although the reference collections also contain overlapping and more distant RNA intervals.
 
 \begin{table}[htbp]
 \centering
 \small
 \setlength{\tabcolsep}{4pt}
-\caption[Genomic organization of published retron references]{Position of the ncRNA interval relative to the assigned RT among anchor-supported published-reference placements. Each collection is reported separately because its RNA interval was reconstructed using a different boundary definition; the observed differences in overlap and separation may therefore reflect interval definitions rather than underlying biology. Placements and published systems are different counting units.}
+\caption[Genomic organization of published retron references]{Position of the candidate RNA interval relative to the assigned RT in 240 reference placements representing 208 published systems. The RNA interval definitions differ between the Khan and Buffington collections, so the table compares positional categories rather than pooling RNA--RT distance measurements. Counts are placements except in the systems column.}
 \label{tab:rt-reference-geometry}
-\begin{tabular}{@{}lrrrrrr@{}}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
 \textbf{Collection} & \textbf{Systems} & \textbf{Placements} &
-\textbf{Upstream} & \textbf{Overlap} & \textbf{Downstream} &
-\textbf{Median gap (bp)}\\
+\textbf{Upstream} & \textbf{Overlap} & \textbf{Downstream}\\
 \midrule
-Khan & 154 & 155 & 101 & 51 & 3 & 14\\
-Buffington & 54 & 85 & 82 & 0 & 3 & 47\\
+Khan & 154 & 155 & 101 & 51 & 3\\
+Buffington & 54 & 85 & 82 & 0 & 3\\
 \midrule
 \textbf{Combined} & \textbf{208} & \textbf{240} &
-\textbf{183} & \textbf{51} & \textbf{6} & \textbf{30.5}\\
+\textbf{183} & \textbf{51} & \textbf{6}\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The separation medians are 14 bp for the 155 Khan placements (Q1--Q3: $-13$ to 45 bp, where negative gaps indicate overlap) and 47 bp for the 85 Buffington placements (Q1--Q3: 32--79 bp). Importantly, the RNA intervals used in the reconstruction are not defined identically between the two source collections. In the current reference evidence, the Khan intervals correspond to located published RNA sequences, whereas the Buffington comparison uses the identified \emph{msr--msd} interval. The numerical difference is consequently descriptive; a biological interpretation requires verifying and harmonizing these RNA boundaries.
+For Khan, the genomic RNA interval was located using the published RNA sequence; for Buffington, the comparison uses the reported \emph{msr--msd} interval. Because these boundaries are not equivalent, a pooled RNA--RT separation estimate would not have a consistent biological meaning. The reference collections are therefore compared primarily by position and orientation, with gene content considered separately.
 
 % Evidence: Q16.cds_both_conventions, A05_reference_cds_both_conventions.tsv;
 % 240 dim1-verified reference placements. Khan 257/290/1609 examples validated
@@ -380,7 +379,7 @@ CDS lies fully between RNA and RT & 233 & 3 & 4 \\
 
 
 
-Published systems also demonstrate that less common arrangements are not necessarily functionally inactive. In the Khan reference collection, systems 257 and 290 contain an intervening NDT-annotated coding sequence and have reported RT-DNA production, with RNA--RT separations of 961 and 976 bp, respectively \cite{khan2025}. Clostridium chromiireducens (fig|225345.3.peg.1103) provides a contrasting example: its candidate RNA lies 163 bp downstream of the RT without an intervening annotated coding sequence, and RT-DNA production was reported. These individual observations support the plausibility of different genomic arrangements but do not establish functional activity for other predicted loci with similar organization.
+Published systems also demonstrate that less common arrangements are not necessarily functionally inactive. In the Khan reference collection, systems 257 and 290 have reported RT-DNA production and RNA--RT separations of 961 and 976 bp, respectively \cite{khan2025}. A coding sequence assigned a nucleoside-deoxyribosyltransferase (NDT) role by profile homology occupies most of each intervening region, but overlaps the predicted RT gene boundary by 14 bp. It is therefore counted as intervening under the any-overlap convention rather than the fully-contained convention; its enzymatic function has not been established experimentally. Clostridium chromiireducens (fig|225345.3.peg.1103) provides a contrasting example: its candidate RNA lies 163 bp downstream of the RT without an intervening annotated coding sequence, and RT-DNA production was reported. These individual observations support the plausibility of different genomic arrangements but do not establish functional activity for other predicted loci with similar organization.
 
 \subsubsection{Architectural diversity in the mined collection}
 
