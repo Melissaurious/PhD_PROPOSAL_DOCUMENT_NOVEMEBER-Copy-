@@ -293,43 +293,18 @@ Of the 563,701 retron-labelled physical loci, 563,072 had sufficient genomic con
 
 Among 13,663 distinct, strand-oriented candidate RNA sequences with included matches to the 19 retron RNA models, the median predicted length was 170 nucleotides (interquartile range, 143--213 nt). These are computationally identified genomic sequences, not experimentally determined mature ncRNA boundaries. The detection and length distributions depend on the reference models, so highly divergent retron-associated RNAs may remain unidentified.
 
-\subsubsection{Multiple RNA candidates within genomic regions}
+\subsubsection{Variation in candidate RNAs associated with identical RT sequences}
 
-A genomic region can contain more than one plausible RNA-model match. These may represent partially overlapping predictions, closely related model families or intervals on opposite strands. Consequently, the occurrence of multiple models at one genomic location should not automatically be equated with the presence of multiple independently transcribed ncRNAs. Nor does proximity alone identify which candidate, if any, participates in an RT-containing system.
+To examine whether identical proteins occur with different candidate RNAs, we compared genomic associations for 31,907 distinct RT-associated amino-acid sequences with at least one included RNA candidate across the 21-model search. For 27,788 sequences (87.09\%), only one oriented candidate RNA sequence was observed. The candidate RNA set differed between genomic loci for 913 RT sequences (2.86\%). Under stricter criteria requiring sequence differences beyond predicted RNA boundaries, a single RNA model, a supported protein anchor, no competing candidates at the same locus and separately sequenced assemblies, 630 RT sequences (1.97\%) retained differences involving substitutions or insertions and deletions.
 
-For the genomic-organization results below, candidate position and strand are retained as observations rather than used as universal acceptance criteria. This is important for model families whose detected intervals frequently overlap an annotated coding sequence or are located on the opposite strand. Whether such arrangements reflect authentic ncRNA genes, unusual retron architecture or incorrect candidate boundaries remains a question for further sequence, structural and comparative evidence.
+These findings show why genomic occurrences should be retained even when the amino-acid sequence is identical: summarizing only the protein would conceal variation among its associated candidate RNAs. Predictions that overlap or differ only in their boundaries remain unresolved and are not treated as distinct functional ncRNAs. Their biological identities require further molecular and comparative characterization; genomic co-occurrence alone provides no evidence of RT--RNA specificity or promiscuity.
 
-\subsubsection{Diversity of candidate RNA associations across genomic locations}
-
-% Evidence: Q04.models_per_exact_rt and Q17.rna_multiplicity_split,
-% S05_Q04_models_per_exact_rt.tsv / S05_Q17_rna_multiplicity_classes.tsv;
-% n=31,907 exact RT sequence hashes with >=1 INCLUDED canonical candidate;
-% 21 models, four exclusive classes. ISS-003 blocks biological adjudication
-% of competing within-locus candidates. These are NEWLY COMPUTED.
-To distinguish repeated observations of the same protein from variation in its accompanying candidate RNAs, we compared the strand-oriented RNA sequences associated with each exact RT-associated amino-acid sequence across its genomic occurrences. This analysis considers 31,907 distinct amino-acid sequences with at least one included RNA candidate in the 21-model inventory. The vast majority, 29,375 (92.06\%), are associated with candidates assigned to only one covariance model, although the number of model families is not necessarily the number of biologically distinct RNAs.
-
-The sequence comparison identifies four mutually exclusive patterns (Table~\ref{tab:rt-rna-multiplicity}). Of these RT-associated sequences, 27,788 (87.09\%) have only one observed candidate RNA sequence, while 829 (2.60\%) show different candidate RNA sequences across separate genomic loci without competing predictions within any locus. A further 868 sequences (2.72\%) have differences across loci as well as competing predictions within loci. Thus, 1,697 sequences (5.32\%) exhibit an across-locus difference in candidate RNA sequence, although the origin of that difference remains to be established.
-
-\begin{table}[htbp]
-\centering
-\small
-\begin{tabular}{@{}p{0.69\linewidth}rr@{}}
-\toprule
-\textbf{RNA sequence observations associated with one exact RT sequence} & \textbf{RT sequences} & \textbf{Share (\%)}\\
-\midrule
-One candidate RNA sequence & 27,788 & 87.09\\
-Alternative candidate predictions within a locus only & 2,422 & 7.59\\
-Different candidate RNA sequences across loci only & 829 & 2.60\\
-Both within-locus alternatives and across-locus differences & 868 & 2.72\\
-\midrule
-\textbf{Total} & \textbf{31,907} & \textbf{100.00}\\
-\bottomrule
-\end{tabular}
-\caption[Candidate RNA sequence variation associated with recurring RT sequences]{Classification of 31,907 distinct RT-associated amino-acid sequences with at least one included candidate RNA prediction across the 21-model search. Each RT sequence is counted once. Within-locus alternatives may arise from overlapping models or different predicted boundaries, and their biological interpretation remains unresolved. Across-locus differences are not evidence of molecular promiscuity or functional RT--RNA recognition.}
-\label{tab:rt-rna-multiplicity}
-\end{table}
-
-Competing predictions at a single genomic location account for 2,422 sequences in the within-locus-only class and occur alongside across-locus variation for another 868. These cases cannot yet be resolved by choosing the nearest RNA or the highest-scoring model in every region: different models may identify overlapping parts of the same ncRNA, and the underlying RNA boundaries have not been independently established. This remains a question for subsequent molecular and comparative ncRNA characterization, whereas the present analysis preserves the distinction between candidate-selection uncertainty and genuine differences in observed genomic RNA sequences.
+% Evidence: THESIS_DATABASE_CHARACTERIZATION_FINAL_EVIDENCE_2026-11-23.md,
+% section 6.3 / F01_corrected_multiplicity_headline.tsv (CORRECTED):
+% 31,907 distinct exact RT sequences with >=1 included canonical candidate,
+% 913 across-locus differences; strictest 630 from F03_bounds.tsv.
+% Superseded: 1,697 across-locus; 2,422 within-locus only; 868 both.
+% Within-locus candidate sets not resolved by independent biological rule.
 
 \subsection{Genomic organization of candidate retron systems}
 \label{subsec:rt-genomic-organization}
