@@ -4,17 +4,12 @@
 \subsection{Composition of the RT mining corpus}
 \label{subsec:rt-corpus-composition}
 
-The initial catalogue comprised 4,043,557 planned or submitted bacterial and archaeal genome/assembly accession entries from six public source collections: NCBI, GTDB, the GEM catalogue of metagenome-assembled genomes, and the MGnify marine, soil and human-gut (UHGG) catalogues (Table~\ref{table:genome_comparison}). Of these input entries, 3,983,326 were bacterial and 60,231 archaeal. These counts describe the submitted source inventory rather than the number of assemblies successfully screened or a count of distinct biological genomes. The source collections overlap, and an assembly represented in NCBI may also occur in GTDB or another collection. Repeated deposition of closely related genomes can introduce additional redundancy even when accessions differ. We therefore retain the source collection as provenance information and distinguish input entries from the analytical populations derived from the mining output.
+The initial catalogue comprised 4,043,557 planned or submitted bacterial and archaeal genome/assembly accession entries from six public source collections: NCBI, GTDB, the GEM catalogue of metagenome-assembled genomes, and the MGnify marine, soil and human-gut (UHGG) catalogues (Table~\ref{table:genome_comparison}). Of these input entries, 3,983,326 were bacterial and 60,231 archaeal; 13 additional entries without a domain assignment (three MGnify marine and ten GEM) were excluded from these domain totals. The counts describe the submitted source inventory rather than the number of assemblies successfully screened or a count of distinct biological genomes. The source collections overlap, and an assembly represented in NCBI may also occur in GTDB or another collection. Repeated deposition of closely related genomes can introduce additional redundancy even when accessions differ. We therefore retain the source collection as provenance information and distinguish input entries from the analytical populations derived from the mining output.
 
-% [U -- SOURCE PROVENANCE] Five of six source collection counts can be
-% reproduced from the catalogue manifests. The GEM manifest is unavailable;
-% the reconstructed catalogue total of 4,043,560 differs by three entries
-% from the original stated input inventory of 4,043,557. Retain the original
-% numbers as provisional planned/submitted accessions, not confirmed screened
-% genomes, until the GEM manifest and catalogue version are available.
-% Evidence: Q05 Q1_manifest_counts.tsv and Q1_draft_vs_manifest.tsv.
-% Five source manifestations verified; GEM provisional; original total differs
-% from reconstructed manifest sum by three entries.
+% Source: THESIS_DATABASE_CHARACTERIZATION_FINAL_EVIDENCE_2026-11-23.md, section 1.
+% Catalogue totals are verified by per-domain assignment. The prior +3
+% discrepancy was caused by unassigned MGnify marine entries (now resolved),
+% not a missing GEM manifest. GEM snapshot date and GTDB release remain [U].
 \begin{table}[htbp]
 \centering
 \small
@@ -33,7 +28,7 @@ MGnify human gut (UHGG)    &   288{,}062 &  1{,}170 \\
 \textbf{Total}              & \textbf{3{,}983{,}326} & \textbf{60{,}231} \\
 \bottomrule
 \end{tabular}
-\caption[Genomic input entries by source collection]{Planned or submitted bacterial and archaeal genome/assembly accession entries in the six source catalogues (original inventory total: 4,043,557). These entries may overlap across collections and do not constitute distinct organisms or a verified count of successfully screened assemblies. The GEM input count remains provisional pending source-manifest confirmation.}
+\caption[Genomic input entries by source collection]{Planned or submitted bacterial and archaeal genome/assembly accession entries in the six source catalogues (original inventory total: 4,043,557). These entries may overlap across collections and do not constitute distinct organisms or a verified count of successfully screened assemblies. Thirteen accession entries without bacterial or archaeal domain assignments (three MGnify marine and ten GEM) are excluded from the tabulated totals; catalogue snapshot metadata remains to be confirmed.}
 \label{table:genome_comparison}
 \end{table}
 
@@ -105,9 +100,7 @@ Exact protein sequences & 412,555 & 17.21\%\\
 \end{tabular}
 \end{table}
 
-This concentration differs between taxa and may reflect research and surveillance priorities, including repeated sequencing of clinically important organisms. The present analysis does not, however, establish why any individual species is more heavily represented. % Evidence: CORPUS-03 (VERIFIED), N05_rank_shift design; counts are
-% distinct observation versus exact-protein comparisons.
-Unequal recurrence can also alter the ordering of RT family labels: RVT-UG11 accounts for 2.49\% of original predictions (fourth by that unit) but only 0.26\% of distinct amino-acid sequences (twentieth at the sequence unit). Such rank changes show that deposition intensity can affect comparative family composition beyond simply increasing the total number of observations. For the comparisons that follow, record counts describe the extent of detection in the available material, whereas exact-protein counts provide a less deposition-weighted view of amino-acid sequence diversity.
+This concentration differs between taxa and may reflect research and surveillance priorities, including repeated sequencing of clinically important organisms. The present analysis does not, however, establish why any individual species is more heavily represented. For the comparisons that follow, distinct observation counts describe the extent of detection in the available material, whereas exact-protein counts provide a less deposition-weighted view of amino-acid sequence diversity.
 
 Taxonomic resolution introduces a separate limitation. GTDB and NCBI annotations represented in this collection do not provide equivalent information at every taxonomic rank. In particular, the available NCBI lineage representation does not consistently encode phylum, class, order and family, so these ranks cannot be pooled with GTDB assignments to infer a comprehensive phylum-level composition. The taxonomic findings are therefore interpreted with respect to the annotated populations actually available, rather than as relative abundances across all prokaryotes.
 
