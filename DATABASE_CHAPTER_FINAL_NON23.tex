@@ -506,7 +506,7 @@ Functional assay & A specific experiment reports an RT-DNA or defence-associated
 \end{tabular}
 \end{table}
 
-The published-reference inventory contains a subset of 237 placements representing 206 published systems in which the reference RT assignment and RNA sequence correspondence satisfy the stated association-evidence rule. That rule deliberately does not require a particular genomic arrangement, and it is not a list of 237 biochemically demonstrated interactions. Although the original publications include functional investigations, experimentally reported RT-DNA production and the extent of biochemical validation must be associated with specific reference systems rather than assumed for every reconstructed genomic placement.
+The 240 published RNA placements used to describe genomic architecture represent 208 reference systems with an assessable RT anchor. A stricter, nested set of 237 placements representing 206 systems also satisfies the reference RT and RNA sequence-correspondence criteria. Neither set consists entirely of biochemically demonstrated RT--RNA interactions. Published RT-DNA measurements are instead specific to the systems examined in the original studies; a report of no production in a particular assay is not proof of biological inactivity, and an untested reference cannot be counted as a negative result.
 
 Anchoring uncertainty is the principal limitation when extending reference descriptions to the full mining output. A database-scale profile survey assessed anchor proteins against RT-related HMM libraries and identified both non-RT accessory anchors and alternative RT-like sequences near some predicted RNAs. Some candidate loci also contain alternative RT-like coding sequences that require individual adjudication. These alternatives must not be interpreted as confirmed errors in the selected anchor without further evidence. Their existence means that a highly confident RNA-family match and accurate genomic coordinates may still be associated with the wrong RT coding sequence. Consequently, corpus-wide separation and strand summaries are explicitly \emph{anchor-relative} and not statements of native molecular correspondence.
 
@@ -521,21 +521,23 @@ The mining and annotation work yields several non-interchangeable analytical res
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
-\caption[Analytical resources from the RT mining and RNA annotation work]{Accepted populations and the questions they can support. The numeric column identifies the stated counting unit, not interchangeable counts of functional retron systems. The collection of computationally associated RT and RNA candidates is a distinct analytical population from the genomic and exact-sequence inventories.}
+\caption[Analytical resources from the RT mining and RNA annotation work]{Final populations relevant to protein, genomic and candidate RNA characterization. Counts represent distinct analytical units and should not be interpreted as numbers of experimentally confirmed retron systems or RNA--RT interactions. The association-centred inventory is a separately defined population, not directly interchangeable with the original mining or genomic-system counts.}
 \label{tab:rt-final-resources}
-\begin{tabular}{@{}p{0.28\linewidth}p{0.23\linewidth}p{0.39\linewidth}@{}}
+\begin{tabular}{@{}p{0.28\linewidth}p{0.25\linewidth}p{0.36\linewidth}@{}}
 \toprule
-\textbf{Resource / population} & \textbf{Count and unit} & \textbf{Appropriate interpretation}\\
+\textbf{Analytical population} & \textbf{Count and unit} & \textbf{Scientific application}\\
 \midrule
-All-RT mining protein inventory & 501,561 exact protein sequences & Family-labelled sequence representation and protein features; family assignment requires scrutiny\\
-Retron-labelled mining protein subset & 78,287 exact anchored protein sequences & Retron-oriented protein characterization at the exact-sequence unit\\
-Retron-labelled genomic inventory & 563,701 physical loci & Repeated genomic occurrences and locus-level organization; not independent evolutionary samples\\
-Included RNA-model candidate inventory & 318,659 genomic RNA placements across 21 models & Model-relative candidate identification and anchor-relative genomic organization; some published figures summarize a 19-model subset\\
-Candidate RT--RNA association population & 326,662 association observations; 314,588 distinct association groups & Genomically associated candidates; not a count of experimentally established molecular interactions\\
+All-RT protein collection & 501,561 distinct protein sequences & Family composition and protein sequence comparisons\\
+Retron-labelled protein subset & 78,287 distinct anchored protein sequences & Retron-related sequence diversity, subject to protein-identity annotation\\
+Retron-labelled genomic occurrences & 563,701 physical loci & RNA neighbours, gene arrangements and recurrence\\
+Reconciled retron genomic systems & 545,677 systems & Genomic occurrences with supported duplicate type-III representations combined\\
+Included RNA-model predictions & 318,659 RNA placements across 21 models & Model-specific RNA detection and genomic organization\\
+Candidate RNA sequences & 23,133 distinct oriented sequences & Candidate RNA sequence diversity and length distributions\\
+Candidate association population & 326,662 linked observations; 314,588 association systems & Genomic RT--RNA co-observations under a distinct association definition\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-For future protein analyses, exact sequences avoid treating repeated public submissions as independent proteins. For questions about RNA localization and accessory context, the physical-locus and placement layers preserve information that protein deduplication removes. Comparative questions will additionally require explicit handling of shared ancestry and taxonomic sampling, and molecular identity will require analyses beyond the original discovery-tool labels. The native association of an RT with an ncRNA must ultimately be distinguished from mere genomic co-occurrence, and functional RT-DNA synthesis remains a further, separate endpoint.
+For future protein analyses, exact sequences avoid treating repeated public submissions as independent proteins. For questions about RNA localization and accessory context, the physical-locus and placement populations preserve information that protein deduplication removes. The 545,677 genomic systems are obtained by combining 18,024 supported duplicate representations of type-III-associated loci, without removing their candidate RNA observations. Such a genomic-system assignment is useful for organizing adjacent RT and accessory genes, but does not establish biochemical RT--RNA interaction. Comparative questions will additionally require explicit handling of shared ancestry and taxonomic sampling, and molecular identity will require analyses beyond the original discovery-tool labels. The native association of an RT with an ncRNA must ultimately be distinguished from mere genomic co-occurrence, and functional RT-DNA synthesis remains a further, separate endpoint.
 
 The principal result of this chapter is therefore a quantitatively characterized computational resource with visible boundaries of inference: substantial RT sequence diversity, uneven representation of source records and protein sequences, retron-model RNA homology calls, and heterogeneous candidate genomic arrangements. By preserving the counting unit, provenance, selection predicate and unresolved annotation states, this resource provides a reproducible starting point for subsequent molecular characterization without prematurely treating predicted genomic associations as experimentally established functional pairs.
