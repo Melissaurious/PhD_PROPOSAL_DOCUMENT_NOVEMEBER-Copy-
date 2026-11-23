@@ -343,6 +343,33 @@ A genomic region can contain more than one plausible RNA-model match. These may 
 
 For the genomic-organization results below, candidate position and strand are retained as observations rather than used as universal acceptance criteria. This is important for model families whose detected intervals frequently overlap an annotated coding sequence or are located on the opposite strand. Whether such arrangements reflect authentic ncRNA genes, unusual retron architecture or incorrect candidate boundaries remains a question for further sequence, structural and comparative evidence.
 
+\subsubsection{Diversity of candidate RNA associations across genomic locations}
+
+To distinguish repeated observations of the same protein from variation in its accompanying candidate RNAs, we compared the strand-oriented RNA sequences associated with each exact RT-associated amino-acid sequence across its genomic occurrences. This analysis considers 31,907 distinct amino-acid sequences with at least one included RNA candidate in the 21-model inventory. The vast majority, 29,375 (92.06\%), are associated with candidates assigned to only one covariance model, although the number of model families is not necessarily the number of biologically distinct RNAs.
+
+The sequence comparison identifies four mutually exclusive patterns (Table~\ref{tab:rt-rna-multiplicity}). Of these RT-associated sequences, 27,788 (87.09\%) have only one observed candidate RNA sequence, while 829 (2.60\%) show different candidate RNA sequences across separate genomic loci without competing predictions within any locus. A further 868 sequences (2.72\%) have differences across loci as well as competing predictions within loci. Thus, 1,697 sequences (5.32\%) exhibit an across-locus difference in candidate RNA sequence, although the origin of that difference remains to be established.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}p{0.69\linewidth}rr@{}}
+\toprule
+\textbf{RNA sequence observations associated with one exact RT sequence} & \textbf{RT sequences} & \textbf{Share (\%)}\\
+\midrule
+One candidate RNA sequence & 27,788 & 87.09\\
+Alternative candidate predictions within a locus only & 2,422 & 7.59\\
+Different candidate RNA sequences across loci only & 829 & 2.60\\
+Both within-locus alternatives and across-locus differences & 868 & 2.72\\
+\midrule
+\textbf{Total} & \textbf{31,907} & \textbf{100.00}\\
+\bottomrule
+\end{tabular}
+\caption[Candidate RNA sequence variation associated with recurring RT sequences]{Classification of 31,907 distinct RT-associated amino-acid sequences with at least one included candidate RNA prediction across the 21-model search. Each RT sequence is counted once. Within-locus alternatives may arise from overlapping models or different predicted boundaries, and their biological interpretation remains unresolved. Across-locus differences are not evidence of molecular promiscuity or functional RT--RNA recognition.}
+\label{tab:rt-rna-multiplicity}
+\end{table}
+
+Competing predictions at a single genomic location account for 2,422 sequences in the within-locus-only class and occur alongside across-locus variation for another 868. These cases cannot yet be resolved by choosing the nearest RNA or the highest-scoring model in every region: different models may identify overlapping parts of the same ncRNA, and the underlying RNA boundaries have not been independently established. This remains a question for subsequent molecular and comparative ncRNA characterization, whereas the present analysis preserves the distinction between candidate-selection uncertainty and genuine differences in observed genomic RNA sequences.
+
 \subsection{Genomic organization of candidate retron systems}
 \label{subsec:rt-genomic-organization}
 
@@ -377,7 +404,24 @@ Buffington & 54 & 85 & 82 & 0 & 3 & 47\\
 
 The separation medians are 14 bp for the 155 Khan placements (Q1--Q3: $-13$ to 45 bp, where negative gaps indicate overlap) and 47 bp for the 85 Buffington placements (Q1--Q3: 32--79 bp). Importantly, the RNA intervals used in the reconstruction are not defined identically between the two source collections. In the current reference evidence, the Khan intervals correspond to located published RNA sequences, whereas the Buffington comparison uses the identified \emph{msr--msd} interval. The numerical difference is consequently descriptive; a biological interpretation requires verifying and harmonizing these RNA boundaries.
 
-The reference comparisons also show that a single schematic cannot adequately describe all reported retron arrangements. In addition to directly adjacent RNAs, coding sequences can separate the annotated RNA interval from the RT, while other candidates overlap a coding region or lie on its downstream side. The intervening-gene result depends on how a partially overlapping coding sequence is counted: the two evaluated counting conventions disagree for 18 of the 240 anchor-supported placements (7.5\%). We therefore retain this distinction rather than assigning a single unrestricted intervening-gene frequency.
+The reference comparisons also show that a single schematic cannot describe every reported retron arrangement. RNA and RT intervals may be adjacent, overlap one another or be separated by annotated coding sequences. A separation measurement captures the bases between the interval boundaries, regardless of which genes occupy that region. The two conventions used to count intervening coding sequences produce different classifications for 18 of the 240 anchor-supported placements (7.5\%; Table~\ref{tab:rt-reference-cds}). In 13 of these cases the annotated coding sequence reaches the RT boundary, and in five it overlaps the RNA interval; the biological interpretation is therefore more specific than an unqualified intervening-gene count.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}p{0.48\linewidth}rrr@{}}
+\toprule
+\textbf{Counting rule} & \textbf{No intervening CDS} & \textbf{One CDS} & \textbf{Two or more CDS}\\
+\midrule
+Any overlap with the RNA--RT interval & 215 & 21 & 4\\
+CDS lies fully between RNA and RT & 233 & 3 & 4\\
+\bottomrule
+\end{tabular}
+\caption[Intervening coding sequences in published retron architectures]{Numbers of 240 anchor-supported published RNA placements with zero, one or at least two annotated coding sequences between the RNA and RT under alternative boundary conventions. The rules differ for 18 placements; the counts therefore should not be combined into one unqualified estimate of gene separation.}
+\label{tab:rt-reference-cds}
+\end{table}
+
+Published systems also demonstrate that less common arrangements are not necessarily functionally inactive. In the Khan reference collection, systems 257 and 290 contain an intervening NDT-annotated coding sequence and have reported RT-DNA production, with RNA--RT separations of 961 and 976 bp, respectively \cite{khan2025}. System 1609 provides a contrasting example: its candidate RNA lies 163 bp downstream of the RT without an intervening annotated coding sequence, and RT-DNA production was reported. These individual observations support the plausibility of different genomic arrangements but do not establish functional activity for other predicted loci with similar organization.
 
 \subsubsection{Architectural diversity in the mined collection}
 
@@ -418,7 +462,7 @@ molecular interactions.
 
 In the analysed set of 306,553 included RNA placements, 152,111 (49.62\%) fall into the class with an upstream, co-oriented RNA and no intervening coding sequence. A further 117,518 (38.34\%) are upstream and co-oriented but have a coding sequence that overlaps the intervening interval without lying wholly inside it. This second class is defined partly by the gene-boundary counting convention, so its frequency should not be interpreted as the prevalence of a distinct biological operon. Other arrangements include overlapping coding and RNA intervals, downstream candidates and opposite-strand candidates. A small set of 532 downstream, same-strand placements is shown separately because it cannot be assigned to one of the illustrated classes without specifying the same counting convention.
 
-The model-specific comparison further demonstrates that the apparent architecture depends on the RNA family being considered (Figure~\ref{fig:g1r2}). The complete included-model inventory contains 318,659 RNA placements across all 21 models. Among the 9,486 Type V placements, 5,808 (61.23\%) occur downstream on the same strand. Type II-A2 has 5,295 placements, of which 2,875 (54.30\%) overlap the coding interval on the same strand and 2,332 (44.04\%) overlap on the opposite strand. In Type XIII-A (Firmicutes), 1,808 of 2,995 placements (60.37\%) lie upstream on the opposite strand, while 5,503 of 6,088 Type III-A3 placements (90.39\%) overlap on the same strand. These patterns illustrate why a universal assumption that retron RNAs must occur directly upstream and on the same strand would remove substantial portions of several RNA-model families.
+The model-specific comparison further demonstrates that the apparent architecture depends on the RNA family being considered (Figure~\ref{fig:g1r2}). The complete included-model inventory contains 318,659 RNA placements across all 21 models. Among the 12,106 placements from the two non-defence retron-like models, 10,105 (83.47\%) fall in the upstream, same-strand arrangement without an intervening coding sequence, compared with 152,111 of 306,553 placements (49.62\%) for the other 19 models. Their distributions differ substantially, so the two groups are shown together for comparison but not pooled into a single architectural percentage. Among the 9,486 Type V placements, 5,808 (61.23\%) occur downstream on the same strand. Type II-A2 has 5,295 placements, of which 2,875 (54.30\%) overlap the coding interval on the same strand and 2,332 (44.04\%) overlap on the opposite strand. In Type XIII-A (Firmicutes), 1,808 of 2,995 placements (60.37\%) lie upstream on the opposite strand, while 5,503 of 6,088 Type III-A3 placements (90.39\%) overlap on the same strand. These patterns illustrate why a universal assumption that retron RNAs must occur directly upstream and on the same strand would remove substantial portions of several RNA-model families.
 
 \begin{figure}[htbp]
 \centering
@@ -428,6 +472,13 @@ The model-specific comparison further demonstrates that the apparent architectur
 \end{figure}
 
 The distances between candidate RNAs and annotated coding sequences likewise vary considerably. In the previously characterized 19-model subset, the Type I-C1/I-C2 family has 51,638 of 54,755 placements (94.31\%) separated by 1--50 bp, whereas Type I-A/II-A1 has 121,712 of 141,535 placements (85.99\%) in the 501--2,000 bp range. A particularly common separation of 1,037 bp is associated with an RNA--intervening NDT--RT configuration. Although that spacing is observed at 103,973 genomic candidate placements, the corresponding regions comprise only 6,777 distinct genomic-window sequences and 260 exact RT amino-acid sequences. Its frequency thus reflects repeated occurrence of related sequence contexts and should not be regarded as the number of evolutionarily independent arrangements.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\linewidth]{OVERLEAF_FIGURES_2026-11-23/figures/G2B_separation_bins_heatmap_v01.png}
+\caption[RNA--RT separation categories across 19 retron RNA models]{Distribution of distances between included RNA-model intervals and annotated RT-associated coding sequences for 306,553 placements in the 19-model retron subset. Percentages are calculated within each RNA model, allowing comparison of adjacent and more distant candidate arrangements. The two non-defence retron-like models are not included in this figure, and the separation is measured relative to the selected genomic coding-sequence annotation rather than a universally established native RT.}
+\label{fig:g2b}
+\end{figure}
 
 Finally, all corpus-wide positions are relative to the selected genomic coding-sequence anchor, which has not been individually adjudicated as the native RT in every locus. Opposite-strand and overlapping RNA predictions may reflect authentic arrangements, nested RNA-model hits or imperfect gene and RNA boundaries. The full interpretation of these observations requires independent molecular annotation and reference-guided adjudication, discussed in the following section.
 
