@@ -4,40 +4,69 @@
 \subsection{Composition of the RT mining corpus}
 \label{subsec:rt-corpus-composition}
 
-To investigate the diversity of retron-associated reverse transcriptases (RTs) in the context of other prokaryotic RT lineages, we assembled predictions from bacterial and archaeal genomic resources. The input encompassed NCBI, GTDB, the GEM metagenome-assembled genome catalogue, and the MGnify marine, soil and human-gut (UHGG) collections. These are provenance categories rather than non-overlapping biological samples: assemblies and closely related genomes may be represented in more than one collection. Consequently, neither the number of input entries nor the number of downstream tool calls can be interpreted directly as the number of independent RT-bearing genomes.
+The genomic input comprised 4,043,557 bacterial and archaeal genome entries assembled from six public source collections: NCBI, GTDB, the GEM catalogue of metagenome-assembled genomes, and the MGnify marine, soil and human-gut (UHGG) catalogues (Table~\ref{table:genome_comparison}). Of these input entries, 3,983,326 were bacterial and 60,231 archaeal. These figures describe the material assembled for screening, not a count of distinct biological genomes. The source collections overlap, and an assembly represented in NCBI may also occur in GTDB or another collection. Repeated deposition of closely related genomes can introduce additional redundancy even when accessions differ. We therefore retain the source collection as provenance information and distinguish input entries from the analytical populations derived from the mining output.
 
-% [U -- source-by-source genome input counts and the total of 4,043,557
-% previously reported in this chapter are not present in the accepted numerical
-% evidence package. Restore the input-provenance table only when its original
-% count register and deduplication rules have been supplied and checked.
-% No unverified input counts are reproduced in the present manuscript.]
-
-The discovery workflow combined an RT-anchored search route with a separate ncRNA-anchored route. The verified output comprises 3,358,182 source detection lines: 3,059,700 RT-anchored source prediction records distributed across 42 family-labelled output files, and 298,482 lines from the separately named ncRNA-anchored file. These counts describe two input routes, not unique loci. The analyses in this section use the RT-anchored collection; the composition of the 298,482-line ncRNA-anchored component by family, tool and taxon remains unresolved and is not inferred from the RT-anchored component.
-
-The RT-anchored records derive from predictions generated through myRT, PADLOC and DefenseFinder, whose approaches and reference requirements are introduced in Section~\ref{sec:traditional-retron-discovery} \cite{sharifi2022,payne2021padloc,tesson2024}. The deposited family label records the mining workflow's classification or output shard. It is not, by itself, independent molecular confirmation of every predicted protein, particularly where an accessory protein rather than an RT is used as a genomic anchor.
-
-\subsection{Analytical populations and counting units}
-\label{sec:gc:units}
-
-A mined collection has no unique size without an explicit counting unit. We distinguish source prediction records, distinct records, genomic loci, physical loci and exact RT-associated amino-acid sequences. The latter are exact sequence identities, not clusters at an approximate similarity threshold; repeated occurrences of the same amino-acid sequence contribute one exact-protein unit but may correspond to numerous physical loci. Conversely, a physical locus represents genomic context and must not be treated as equivalent to a sequence. Table~\ref{tab:rt-unit-ladder} introduces the principal populations used throughout this chapter.
-
+% [U -- INPUT PROVENANCE AUDIT] The source-by-source counts in
+% Table~\ref{table:genome_comparison} are reinstated from the existing
+% manuscript at the author's request. They sum internally to 4,043,557,
+% but the original acquisition/count register and its deduplication rules
+% have not been supplied in the accepted numerical evidence package.
+% Confirm these counts against that register before the final thesis release.
 \begin{table}[htbp]
 \centering
 \small
 \setlength{\tabcolsep}{5pt}
-\caption[Counting units of the RT mining corpus]{Analytical populations of the RT-anchored mining output and the retron-labelled subset. Each row defines a distinct unit; rows are not successive filters and should not be assigned one common denominator. The exact-protein row uses the first-copy predicate adopted for protein-level mining analyses. The raw-record row includes repeated lines; the distinct-record row does not.}
-\label{tab:rt-unit-ladder}
-\begin{tabular}{@{}p{0.40\linewidth}rr@{}}
+\begin{tabular}{@{}lrr@{}}
 \toprule
-\textbf{Counting unit} & \textbf{All RT labels} & \textbf{Retron label}\\
+\textbf{Source collection} & \textbf{Bacterial entries} & \textbf{Archaeal entries} \\
 \midrule
-Source prediction record (all lines) & 3,059,700 & 665,321\\
-Distinct source record & 3,051,238 & 663,308\\
-Genomic locus & 2,847,312 & 632,688\\
-Physical locus & 2,475,684 & 563,701\\
-Exact RT-associated protein sequence & 501,561 & 78,287\\
+NCBI                       & 2{,}864{,}737 & 32{,}837 \\
+GTDB                       &   715{,}230 & 17{,}245 \\
+GEM                        &    49{,}467 &  3{,}038 \\
+MGnify marine              &    45{,}621 &  5{,}242 \\
+MGnify soil                &    20{,}209 &     699 \\
+MGnify human gut (UHGG)    &   288{,}062 &  1{,}170 \\
+\midrule
+\textbf{Total}              & \textbf{3{,}983{,}326} & \textbf{60{,}231} \\
 \bottomrule
 \end{tabular}
+\caption[Genomic input entries by source collection]{Bacterial and archaeal genome entries assembled for the RT-discovery screen, grouped by source collection (4,043,557 entries in total). These are source entries before cross-collection reconciliation, not distinct biological genomes. The counts reproduce the original input inventory and await confirmation against the source acquisition register.}
+\label{table:genome_comparison}
+\end{table}
+
+The discovery workflow combined two complementary search routes. The verified output contained 3,358,182 detection lines: 3,059,700 RT-anchored source prediction records across 42 family-labelled output files, and 298,482 entries detected through a separate ncRNA-anchored search. The RT-anchored route provides the starting point for the protein and genomic-locus inventories described below. The ncRNA-anchored detections belong to a different search population and are not included in the RT-anchored record, locus or protein counts. The 42 family labels describe the pipeline's initial assignments; their biological interpretation, including whether the selected protein anchor is an RT or an associated component, requires further examination.
+
+Predictions were generated through myRT, PADLOC and DefenseFinder, whose distinct reference collections and search requirements are introduced in Section~\ref{sec:traditional-retron-discovery} \cite{sharifi2022,payne2021padloc,tesson2024}. The scale of the detection output reflects both the scope of the search and the representation of the input collections. NCBI contributes the largest share of the recorded genomic input entries (Table~\ref{table:genome_comparison}), while cross-collection overlap and unequal deposition of sequenced organisms can cause extensive repetition. Consequently, the number of detections is informative about search coverage but does not, by itself, measure distinct RT sequence diversity or independent genomic occurrences. This motivates the explicit analytical units used throughout the chapter.
+
+\subsection{Analytical populations and counting units}
+\label{sec:gc:units}
+
+A mined collection has no unique size without an explicit counting unit. We distinguish the original RT-anchored prediction records, distinct records, genomic loci, physical loci and exact anchored amino-acid sequences (Table~\ref{tab:rt-counting-units}). These are different resolutions of the same mining evidence, not successive biological confidence classes. In particular, identical amino-acid sequences are counted once at the exact-protein level irrespective of the number of genomic occurrences, whereas locus-level representations retain genomic context and recurrence.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}p{2.8cm}rrX@{}}
+\toprule
+\textbf{Analytical unit} & \textbf{All family labels} &
+\textbf{Retron label} & \textbf{Definition} \\
+\midrule
+Raw RT-anchored records & 3,059,700 & 665,321 &
+Original RT-anchored output, including repeated ingest entries. \\
+\addlinespace
+Distinct records & 3,051,238 & 663,308 &
+Repeated ingest copies of the same observation collapsed. \\
+Genomic loci & 2,847,312 & 632,688 &
+Records for the same accession and genomic position reconciled across collections. \\
+Physical loci & 2,475,684 & 563,701 &
+Equivalent RefSeq/GenBank accession representations of the same position merged. \\
+Exact anchored proteins & 501,561 & 78,287 &
+Identical amino-acid sequences represented once, irrespective of genomic occurrence count. \\
+\bottomrule
+\end{tabularx}
+\caption[Analytical units of the RT mining collection]{Counting units in the RT-anchored collection and the retron-labelled subset. The first row describes the unnormalised source output. The rows represent different analytical resolutions, not progressively more confident retron identifications; each subset percentage must use the all-family denominator in the same row. The exact-protein counts use the accepted first-copy population. Not every retron-labelled anchor is necessarily an RT enzyme: some type-III-associated anchors correspond to PRTase proteins and require separate adjudication.}
+\label{tab:rt-counting-units}
 \end{table}
 
 \begin{figure}[htbp]
