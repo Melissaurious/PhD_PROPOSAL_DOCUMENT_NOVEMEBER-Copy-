@@ -1,15 +1,15 @@
 \chapter{Large-scale mining and exploratory characterization of prokaryotic reverse transcriptases}
 \label{rt-mining-characterization}
 
-\todo{adequate the sections accordingly, e.g subsections now to sections and so on}
+% Heading hierarchy reconciled: chapter -> sections -> subsections.
 
 % \section{Large-scale mining and exploratory characterization of prokaryotic reverse transcriptases}
 % \label{sec:rt-mining-characterization}
 
-\subsection{Composition of the RT mining corpus}
+\section{Composition of the RT mining corpus}
 \label{subsec:rt-corpus-composition}
 
-The initial catalogue comprised 4,043,557 planned or submitted bacterial and archaeal genome/assembly accession entries from six public source collections: NCBI, GTDB, the GEM catalogue of metagenome-assembled genomes, and the MGnify marine, soil and human-gut (UHGG) catalogues (Table~\ref{table:genome_comparison}). Of these input entries, 3,983,326 were bacterial and 60,231 archaeal; 13 additional entries without a domain assignment (three MGnify marine and ten GEM) were excluded from these domain totals. The counts describe the submitted source inventory rather than the number of assemblies successfully screened or a count of distinct biological genomes. The source collections overlap, and an assembly represented in NCBI may also occur in GTDB or another collection. Repeated deposition of closely related genomes can introduce additional redundancy even when accessions differ. We therefore retain the source collection as provenance information and distinguish input entries from the analytical populations derived from the mining output.
+The initial catalogue comprised 4,043,557 planned or submitted bacterial and archaeal genome/assembly accession entries from six public collections: NCBI, GTDB, GEM and MGnify marine, soil and human-gut (UHGG) (Table~\ref{table:genome_comparison}). Of these domain-assigned entries, 3,983,326 were bacterial and 60,231 archaeal; 13 additional entries lacking domain assignments (three MGnify marine and ten GEM) are excluded from these totals. Because source collections overlap and closely related genomes are deposited repeatedly, these counts represent neither successfully screened assemblies nor distinct biological genomes. Source collection is therefore retained as provenance.
 
 % Source: THESIS_DATABASE_CHARACTERIZATION_FINAL_EVIDENCE_2026-11-23.md, section 1.
 % Catalogue totals are verified by per-domain assignment. The prior +3
@@ -37,14 +37,14 @@ MGnify human gut (UHGG)    &   288{,}062 &  1{,}170 \\
 \label{table:genome_comparison}
 \end{table}
 
-The discovery workflow combined two complementary search routes. The verified output contained 3,358,182 detections: 3,059,700 RT-anchored observations across 42 initially assigned family categories, and 298,482 observations originating from a separate ncRNA-anchored search. The RT-anchored route provides the starting point for the protein and genomic-locus inventories described below. The ncRNA-anchored detections belong to a different search population and are not included in the RT-anchored record, locus or protein counts. The 42 family labels describe the pipeline's initial assignments; their biological interpretation, including whether the selected protein anchor is an RT or an associated component, requires further examination.
+The workflow generated 3,358,182 detections through two searches: 3,059,700 RT-anchored observations across 42 initial family labels and 298,482 separately obtained ncRNA-anchored observations. The following protein and genomic-locus analyses use only the RT-anchored population. Initial family labels describe computational assignments, not independently verified protein roles.
 
-Predictions were generated through myRT, PADLOC and DefenseFinder, whose distinct reference collections and search requirements are introduced in Section~\ref{sec:traditional-retron-discovery} \cite{sharifi2022,payne2021padloc,tesson2024}. The scale of the detection output reflects both the scope of the search and the representation of the input collections. NCBI contributes the largest share of the reported genomic input entries (Table~\ref{table:genome_comparison}), while cross-collection overlap and unequal deposition of sequenced organisms can cause extensive repetition. Consequently, the number of detections is informative about search coverage but does not, by itself, measure distinct RT sequence diversity or independent genomic occurrences. This motivates the explicit analytical units used throughout the chapter.
+myRT, PADLOC and DefenseFinder generated the predictions, as detailed in Section~\ref{sec:traditional-retron-discovery} \cite{sharifi2022,payne2021padloc,tesson2024}. Overlap among genome sources and unequal deposition make the number of detections an unreliable proxy for unique RT diversity, motivating the separate counting units below.
 
-\subsection{Analytical populations and counting units}
+\section{Analytical populations and counting units}
 \label{sec:gc:units}
 
-The size and composition of the collection depend on the entity being counted. Table~\ref{tab:rt-counting-units} distinguishes original observations, non-redundant observations, genomic loci, physical loci and distinct amino-acid sequences. Each unit addresses a different scientific question: genomic loci retain information about the organization and repeated occurrence of an RT-associated region, whereas exact protein sequences describe sequence diversity independently of how often the same amino-acid sequence was observed. These units do not represent successive levels of biological confidence.
+The collection's size depends on the entity counted. Table~\ref{tab:rt-counting-units} distinguishes original and distinct observations, genomic and physical loci, and exact amino-acid sequences. Loci retain genomic context and recurrence; exact sequences capture protein diversity without repeated representations. These are analytical units, not increasing levels of biological confidence.
 
 \begin{table}[htbp]
 \centering
@@ -79,16 +79,16 @@ Identical amino-acid sequences counted once, regardless of their number of genom
 \label{fig:f01}
 \end{figure}
 
-As an example of the effect of analytical resolution, the retron label accounts for 663,308 of 3,051,238 distinct observations (21.74\%), but for only 78,287 of 501,561 exact protein sequences (15.61\%) (Figure~\ref{fig:f01}). The relative representation of a family therefore changes when repeated observations of identical proteins are consolidated. This difference is a property of the sampled collection, not an estimate of retron prevalence in nature.
+The Retron label represents 663,308 of 3,051,238 distinct observations (21.74\%) but 78,287 of 501,561 exact proteins (15.61\%; Figure~\ref{fig:f01}). The contrast reflects uneven sequence recurrence in the collection, not retron prevalence in nature.
 
-The distinction is especially relevant to the subsequent analysis of non-coding RNAs (ncRNAs). The same RT amino-acid sequence can occur in multiple genomic locations, where its neighbouring genes and candidate ncRNA sequences may differ. Counting that RT only once is appropriate when characterizing protein sequence diversity, but retaining its separate genomic occurrences is essential when examining RNA association and locus organization. A sequence-level analysis must therefore not discard the genomic context required to distinguish potentially different RT--ncRNA combinations.
+The same RT sequence may occur in several genomic contexts with different neighbouring genes or candidate ncRNAs. Protein deduplication is appropriate for sequence diversity but cannot replace locus-level analysis of RNA associations.
 
-\subsection{Redundancy and representation in public genomic resources}
+\section{Redundancy and representation in public genomic resources}
 \label{sec:data_redundancy}
 
-Public genome collections are not uniform samples of evolutionary diversity. Some observations represent the same deposited material more than once, while other identical protein sequences occur at genuinely different genomic locations. A further source of unequal representation is the disproportionate availability of genomes from heavily sequenced organisms. These situations must be distinguished: repeated detection is not necessarily a technical error, but large numbers of deposited genomes also do not constitute independent evolutionary observations.
+Public genomes are unevenly sampled. Technical duplication, genuinely distinct occurrences of identical proteins and disproportionately sequenced taxa can all increase observation counts without increasing the number of independent evolutionary lineages.
 
-The effect of deposition is apparent when records are compared with exact amino-acid sequences within the same taxonomically annotated population. For the NCBI-associated portion of the RT collection with species assignments, the ten species represented by the greatest numbers of observations account for 66.21\% of 2,253,802 distinct prediction records, but only 17.21\% of a reference repertoire of 412,555 exact RT-associated protein sequences (Table~\ref{tab:rt-deposition}). Their much larger contribution to the record count demonstrates how strongly sampling intensity can influence an apparent family distribution.
+Within the NCBI-associated subset with species assignments, the ten species with the most observations contribute 66.21\% of 2,253,802 distinct prediction records but only 17.21\% of 412,555 exact RT-associated protein sequences (Table~\ref{tab:rt-deposition}). This contrast quantifies the impact of deposition on record-level representation.
 
 \begin{table}[htbp]
 \centering
@@ -105,14 +105,14 @@ Exact protein sequences & 412,555 & 17.21\%\\
 \end{tabular}
 \end{table}
 
-This concentration differs between taxa and may reflect research and surveillance priorities, including repeated sequencing of clinically important organisms. The present analysis does not, however, establish why any individual species is more heavily represented. For the comparisons that follow, distinct observation counts describe the extent of detection in the available material, whereas exact-protein counts provide a less deposition-weighted view of amino-acid sequence diversity.
+The causes of overrepresentation in individual taxa are not established. Record counts describe the extent of detection in available samples; exact proteins provide a less deposition-weighted measure of amino-acid diversity.
 
-Taxonomic resolution introduces a separate limitation. GTDB and NCBI annotations represented in this collection do not provide equivalent information at every taxonomic rank. In particular, the available NCBI lineage representation does not consistently encode phylum, class, order and family, so these ranks cannot be pooled with GTDB assignments to infer a comprehensive phylum-level composition. The taxonomic findings are therefore interpreted with respect to the annotated populations actually available, rather than as relative abundances across all prokaryotes.
+Taxonomic comparisons are also constrained by incompatible source annotations: the available NCBI lineages do not consistently encode phylum, class, order and family, so they cannot be pooled with GTDB to estimate corpus-wide phylum composition.
 
-\subsection{Composition and sequence characteristics of the mined RT collection}
+\section{Composition and sequence characteristics of the mined RT collection}
 \label{subsec:rt-family-characterization}
 
-The collection encompasses 501,561 distinct exact RT-associated amino-acid sequences assigned to a range of RT family labels. Group II intron-associated RTs (RVT-GII) account for the largest represented family group, with 256,624 exact sequences (51.17\%), followed by the Retron label (78,287; 15.61\%) and diversity-generating retroelement RTs (RVT-DGRs; 76,111; 15.17\%) (Figure~\ref{fig:f02}). These proportions describe the composition of the mined protein collection and should not be interpreted as the distribution of RT families among organisms.
+Among 501,561 exact RT-associated amino-acid sequences, RVT-GII is the largest labelled group (256,624; 51.17\%), followed by Retron (78,287; 15.61\%) and RVT-DGRs (76,111; 15.17\%; Figure~\ref{fig:f02}). These shares characterize the mined collection, not family prevalence among organisms.
 
 \begin{figure}[htbp]
 \centering
@@ -124,7 +124,7 @@ The collection encompasses 501,561 distinct exact RT-associated amino-acid seque
 \label{fig:f02}
 \end{figure}
 
-The family assignments are also distributed differently between bacterial and archaeal sequence records (Figure~\ref{fig:f03}). Of the distinct sequences in the collection, 484,917 have been observed with bacterial annotations and 7,202 with archaeal annotations. These groups are not mutually exclusive: 341 exact sequences occur with both domain assignments, while 9,783 exact sequences lack a resolved bacterial or archaeal assignment. The latter are \emph{taxonomically unassigned proteins}, not the mixed-family classification category. Within the archaeal-assigned population, 326 exact sequences carry the Retron label; the corresponding bacterial-assigned count is 76,576. These observations establish the presence of retron-labelled sequences in both annotated domains, but do not determine whether the corresponding loci are functional retrons or imply any particular evolutionary mechanism, including horizontal transfer.
+Representation also varies across bacterial- and archaeal-assigned sequences (Figure~\ref{fig:f03}). There are 484,917 bacterial-assigned and 7,202 archaeal-assigned exact sequences, including 341 observed in both domains, while 9,783 have no resolved domain assignment. The Retron label occurs among 76,576 bacterial-assigned and 326 archaeal-assigned sequences. These observations do not establish functional retron identity or a mechanism of evolutionary transfer.
 
 % \begin{sidewaysfigure}[p]
 % \centering
@@ -163,7 +163,7 @@ not organism-level prevalence estimates.
 
 The family-composition analyses retain unresolved and mixed-family classifications in the overall sequence population rather than treating them as confidently assigned biological families. The broad composition plot omits the mixed-label category from display; the domain comparison retains it as a separate annotation category. Comparisons of individual resolved families should therefore be understood as comparisons of \emph{assigned} labels, not proof that all proteins have definitive molecular identities.
 
-Protein length offers a complementary description of this sequence diversity (Figure~\ref{fig:f04d}). Median lengths and their interquartile ranges vary considerably among family groups, including broad and asymmetric distributions that would be obscured by reporting a mean alone. Table~\ref{tab:rt-lengths} summarizes the three largest displayed family-labelled populations. The interquartile range (Q1--Q3) spans the 25th to 75th percentiles, containing the middle half of observed protein lengths; it is less sensitive to very short or unusually long predictions than a range based on the extremes. For retron-labelled sequences the median is 342 amino acids, with Q1--Q3 of 289--442 amino acids, compared with 407 (244--470) amino acids for RVT-GII and 359 (316--404) amino acids for RVT-DGRs. The considerable overlap means that length alone is unsuitable as a definitive family-identification criterion.
+Predicted protein lengths vary across family labels (Figure~\ref{fig:f04d}; Table~\ref{tab:rt-lengths}). Retron-labelled sequences have a median length of 342 amino acids (Q1--Q3: 289--442), versus 407 (244--470) for RVT-GII and 359 (316--404) for RVT-DGRs. Extensive overlap makes length insufficient for definitive family identification.
 
 \begin{figure}[htbp]
 \centering
@@ -188,14 +188,14 @@ RVT-DGRs & 76,111 & 359 & 316--404\\
 \end{tabular}
 \end{table}
 
-\subsection{Retron-labelled proteins and discovery-tool concordance}
+\section{Retron-labelled proteins and discovery-tool concordance}
 \label{sec:retrons}
 
-The mined collection contains 78,287 distinct amino-acid sequences assigned the Retron label and 563,701 physical loci associated with that classification (Table~\ref{tab:rt-counting-units}). These two descriptions are complementary. Exact sequence counts characterize the diversity of the detected proteins, while the genomic loci preserve variation in their neighbouring coding sequences and candidate ncRNAs. A common RT sequence should not be assumed to occur in the same retron arrangement wherever it is found.
+The retron-labelled subset comprises 78,287 exact amino-acid sequences at 563,701 physical loci (Table~\ref{tab:rt-counting-units}). These units preserve complementary information about protein diversity and local genomic organization.
 
-\subsubsection{Recurrence of retron-labelled sequences}
+\subsection{Recurrence of retron-labelled sequences}
 
-The retron-labelled subset provides a particularly clear illustration of the difference between sequence diversity and repeated genomic observations. Of the 78,287 exact amino-acid sequences, 35,160 (44.91\%) appear in only one distinct observation. Together, however, these account for only 5.30\% of the 663,308 distinct retron-labelled observations. Conversely, just six exact amino-acid sequences contribute 226,671 observations (34.17\% of that population) (Figure~\ref{fig:n23}). Such recurrence may reflect biologically real genomic occurrences as well as uneven sampling; its magnitude cannot be taken as a measure of independent retron diversity. Retaining the individual genomic contexts is particularly important when identical RT sequences are accompanied by different RNA candidates.
+Retron-labelled recurrence is highly uneven: 35,160 of 78,287 exact sequences (44.91\%) occur in a single distinct observation, together contributing only 5.30\% of 663,308 observations; six sequences alone account for 226,671 observations (34.17\%; Figure~\ref{fig:n23}). Such recurrence is not evidence of independent evolutionary diversity.
 
 \begin{figure}[htbp]
 \centering
@@ -204,13 +204,13 @@ The retron-labelled subset provides a particularly clear illustration of the dif
 \label{fig:n23}
 \end{figure}
 
-\subsubsection{Agreement and differences between retron discovery tools}
+\subsection{Agreement and differences between retron discovery tools}
 
 The retron-labelled collection combines detections from myRT, PADLOC and DefenseFinder. Their protein reference profiles, requirements for accessory genes and genomic-neighbourhood rules differ, as detailed in Table~\ref{tab:tool_comparison} in the preceding section \cite{sharifi2022,payne2021padloc,tesson2024}. Consequently, detection of a reverse-transcriptase-like protein by one method does not necessarily satisfy another method's criteria for a complete retron system. The environmental retron investigation of \cite{nakamura2025} provides an experimental example of the value of RT-DNA measurements and manual review alongside automated annotations.
 
-The comparison also has an important limitation: in the full RT collection, almost all PADLOC (99.9985\%) and DefenseFinder (99.9993\%) observations belong to the Retron category. Other RT families were not examined by these approaches with equivalent scope. Furthermore, the tools draw on overlapping biological knowledge and related reference classifications. Agreement across all three methods therefore establishes concordance of computational detection, not three independent demonstrations of retron identity or biological activity. Conversely, a single-tool detection may reflect a difference in the definitions of a retron system, rather than evidence that the prediction is incorrect.
+Concordance depends on the tools' search scope: 99.9985\% of PADLOC and 99.9993\% of DefenseFinder observations in the full collection belong to the Retron label. Agreement reflects related search criteria and reference knowledge rather than independent biological confirmation; a single-tool detection need not be incorrect.
 
-Within the retron-labelled subset, the observed tool-signature frequencies differ when counted as distinct genomic observations or as exact amino-acid sequences (Table~\ref{tab:retron-tool-signatures}; Figure~\ref{fig:f09final}). The three methods jointly identify 352,705 of 663,308 distinct observations (53.17\%), compared with 20,203 of 78,287 exact protein sequences (25.81\%). The difference again emphasizes why sequence-level summaries cannot substitute for the genomic occurrences from which they were obtained.
+Three-tool calls account for 352,705 of 663,308 distinct retron-labelled observations (53.17\%) but 20,203 of 78,287 exact sequences (25.81\%; Table~\ref{tab:retron-tool-signatures}; Figure~\ref{fig:f09final}). This difference illustrates how recurrence influences tool-signature distributions.
 
 \begin{table}[htbp]
 \centering
@@ -270,18 +270,18 @@ reference knowledge, not independent experimental confirmation.
 \end{landscape}
 \clearpage
 
-\subsubsection{RNA co-detection and the importance of genomic context}
+\subsection{RNA co-detection and the importance of genomic context}
 
-Candidate ncRNA detection adds RNA-family homology evidence to protein-oriented retron identification \cite{nawrocki2013infernal,mestre2020}. Of the 563,072 retron-labelled physical loci with sufficient genomic context for an RNA search, 302,227 (53.68\%) have an included candidate match to one of 19 retron RNA covariance models. The same evidence occurs in 359,812 of 663,308 distinct retron-labelled observations (54.25\%) and is associated with 29,511 of 78,287 exact protein sequences (37.70\%). These proportions differ because genomic occurrences and distinct protein sequences are different counting units. Retaining individual loci allows RNA candidates accompanying an identical protein sequence to be examined separately; genomic co-detection alone does not establish a functional RT--ncRNA relationship.
+RNA-model detection adds homology evidence \cite{nawrocki2013infernal,mestre2020}. Among 563,072 searchable retron-labelled physical loci, 302,227 (53.68\%) carry included hits from 19 retron models, as do 359,812 of 663,308 distinct observations (54.25\%) and 29,511 of 78,287 exact proteins (37.70\%). Protein-level positivity requires a hit at only one occurrence. None of these computational co-detections demonstrates a functional RT--ncRNA relationship.
 
-\subsection{Identification and inventory of candidate retron-associated ncRNAs}
+\section{Identification and inventory of candidate retron-associated ncRNAs}
 \label{subsec:rt-rna-inventory}
 
-\subsubsection{Covariance-model evidence and candidate composition}
+\subsection{Covariance-model evidence and candidate composition}
 
 Candidate ncRNAs were identified with Infernal covariance models, which assess sequence and conserved secondary-structure homology \cite{nawrocki2013infernal,mestre2020}. The 21-model library contains 19 retron RNA profiles and two additional profiles of non-defence retron-like systems. All 21 contribute to the descriptive inventory, while analyses restricted to the 19 retron models are labelled accordingly.
 
-Across these 21 models, 333,529 RNA candidate observations were reported, of which 318,659 satisfied the model-specific inclusion criterion and 14,870 were classified as borderline (Figure~\ref{fig:f15}). These are candidate matches to reference models, rather than distinct experimentally confirmed transcripts. The distribution across models is strongly uneven: Type I-A/II-A1 accounts for 142,084 candidate observations (42.60\% of all reported observations), while other model families contribute much smaller numbers. The proportion satisfying inclusion also differs: 99.61\% for Type I-A/II-A1, but 29.71\% for Type III-A2. These contrasts may reflect sequence conservation, the amount and composition of the searched material, and differences among the reference models; they do not directly measure the abundance of functional retron RNAs in nature.
+Across the 21 models, 333,529 RNA candidate observations were reported, including 318,659 included and 14,870 borderline predictions (Figure~\ref{fig:f15}). Type I-A/II-A1 contributes 142,084 (42.60\%), but inclusion rates differ by model: 99.61\% for Type I-A/II-A1 compared with 29.71\% for Type III-A2. Such matches support model homology, not transcription or functional RNA abundance.
 
 \begin{figure}[htbp]
 \centering
@@ -296,7 +296,7 @@ Across these 21 models, 333,529 RNA candidate observations were reported, of whi
 % RNA sequences, median 170 nt, Q1--Q3 143--213 nt.
 Of the 563,701 retron-labelled physical loci, 563,072 had sufficient genomic context for the RNA-model search. Among the searchable loci, 242,242 (43.02\%) yielded no reported RNA-model match, while 629 loci could not be searched. Failure to detect a candidate does not establish that an associated ncRNA is absent.
 
-The lengths of covariance-model-aligned RNA candidate intervals vary substantially across the 21 reference profiles (Figure~\ref{fig:f18}). This model-wise comparison comprises 333,529 reported candidate observations, including both included and borderline matches. Because these observations can overlap and reflect the alignment span of the reference model, they do not represent a distribution of distinct or experimentally determined mature ncRNAs.
+RNA-model-aligned candidate interval lengths vary (Figure~\ref{fig:f18}), but the 333,529 included and borderline observations can overlap and largely reflect model alignment spans rather than distinct mature transcripts.
 
 \begin{figure}[htbp]
 \centering
@@ -307,11 +307,11 @@ The lengths of covariance-model-aligned RNA candidate intervals vary substantial
 
 By comparison, among 13,663 distinct, strand-oriented candidate RNA sequences with included matches to the 19 retron RNA models, the median predicted length was 170 nucleotides (interquartile range, 143--213 nt). This sequence-level estimate is not derived from the population plotted in Figure~\ref{fig:f18}. The detection and length distributions depend on the reference models, so highly divergent retron-associated RNAs may remain unidentified.
 
-\subsubsection{Variation in candidate RNAs associated with identical RT sequences}
+\subsection{Variation in candidate RNAs associated with identical RT sequences}
 
-To examine whether identical proteins occur with different candidate RNAs, we compared genomic associations for 31,907 distinct RT-associated amino-acid sequences with at least one included RNA candidate across the 21-model search. For 27,788 sequences (87.09\%), only one oriented candidate RNA sequence was observed. The candidate RNA set differed between genomic loci for 913 RT sequences (2.86\%). Under stricter criteria requiring sequence differences beyond predicted RNA boundaries, a single RNA model, a supported protein anchor, no competing candidates at the same locus and separately sequenced assemblies, 630 RT sequences (1.97\%) retained differences involving substitutions or insertions and deletions.
+Among 31,907 exact RT-associated sequences with an included candidate in the 21-model search, 27,788 (87.09\%) have one distinct oriented RNA sequence. Candidate sets differ across loci for 913 RT sequences (2.86\%); applying stricter criteria that exclude boundary-only differences, competing predictions, unreliable anchors and repeated genomic representations retains 630 (1.97\%) with substitutions or indels in separately sequenced assemblies.
 
-These findings show why genomic occurrences should be retained even when the amino-acid sequence is identical: summarizing only the protein would conceal variation among its associated candidate RNAs. Predictions that overlap or differ only in their boundaries remain unresolved and are not treated as distinct functional ncRNAs. Their biological identities require further molecular and comparative characterization; genomic co-occurrence alone provides no evidence of RT--RNA specificity or promiscuity.
+The 630 strict cases show why locus-specific RNA candidates must be retained even for identical RT sequences. The computational data do not determine which RNA is functional or establish RT--RNA specificity or promiscuity.
 
 % Evidence: THESIS_DATABASE_CHARACTERIZATION_FINAL_EVIDENCE_2026-11-23.md,
 % section 6.3 / F01_corrected_multiplicity_headline.tsv (CORRECTED):
@@ -320,14 +320,14 @@ These findings show why genomic occurrences should be retained even when the ami
 % Superseded: 1,697 across-locus; 2,422 within-locus only; 868 both.
 % Within-locus candidate sets not resolved by independent biological rule.
 
-\subsection{Genomic organization of candidate retron systems}
+\section{Genomic organization of candidate retron systems}
 \label{subsec:rt-genomic-organization}
 
-The genomic relationship between an RT and a candidate ncRNA provides information that is not captured by either sequence alone. Their orientation, relative position, separation and neighbouring coding sequences can distinguish recurrent arrangements and identify candidates for further molecular study. Such genomic context is evidence of association, however, not proof of direct recognition or reverse-transcription activity. To distinguish reference-supported patterns from broader computational predictions, we first consider the published systems and then examine the larger mined collection.
+RNA orientation, position, separation and neighbouring CDSs describe genomic configurations not apparent from the sequences alone. We first examine published-reference systems and then the larger, anchor-relative candidate collection; co-location does not establish molecular activity.
 
-\subsubsection{Genomic arrangements in published retron references}
+\subsection{Genomic arrangements in published retron references}
 
-The published-reference comparison was assembled from the Khan and Buffington collections \cite{khan2025,buffington2025}. Of 268 reconstructed RNA placements, 240 have RT-anchor assignments sufficiently supported for the present architectural comparison, representing 208 published systems. The remaining 28 could not be interpreted confidently under the same criteria and are not included in the following proportions. These are counts of RNA placements and reference systems, respectively, rather than independent experimental demonstrations of RT--RNA activity.
+The Khan and Buffington reference collections \cite{khan2025,buffington2025} contain 268 reconstructed RNA placements. Of these, 240 placements representing 208 published systems have sufficiently supported RT anchors for architectural comparison; 28 are excluded. Placement and system counts do not constitute independent functional confirmations.
 
 Among the 240 anchor-supported RNA placements, 183 (76.25\%) are upstream of their associated RT, 51 (21.25\%) overlap the annotated RT interval and six (2.50\%) are downstream. All 240 share the same strand orientation as their associated RT. Adjacent, co-oriented arrangements predominate, although the reference collections also contain overlapping and more distant RNA intervals.
 
@@ -351,12 +351,12 @@ Buffington & 54 & 85 & 82 & 0 & 3\\
 \end{tabular}
 \end{table}
 
-For Khan, the genomic RNA interval was located using the published RNA sequence; for Buffington, the comparison uses the reported \emph{msr--msd} interval. Because these boundaries are not equivalent, a pooled RNA--RT separation estimate would not have a consistent biological meaning. The reference collections are therefore compared primarily by position and orientation, with gene content considered separately.
+The two references use different RNA interval definitions: Khan's published RNA sequence versus Buffington's reported \emph{msr--msd} region. Their distances therefore cannot be pooled as if measured from equivalent biological boundaries.
 
 % Evidence: Q16.cds_both_conventions, A05_reference_cds_both_conventions.tsv;
 % 240 dim1-verified reference placements. Khan 257/290/1609 examples validated
 % by Q16.khan1609_correction and original reference coordinates.
-The reference comparisons also show that a single schematic cannot describe every reported retron arrangement. RNA and RT intervals may be adjacent, overlap one another or be separated by annotated coding sequences. A separation measurement captures the bases between the interval boundaries, regardless of which genes occupy that region. The two conventions used to count intervening coding sequences produce different classifications for 18 of the 240 anchor-supported placements (7.5\%; Table~\ref{tab:rt-reference-cds}). In 13 of these cases the annotated coding sequence reaches the RT boundary, and in five it overlaps the RNA interval; the biological interpretation is therefore more specific than an unqualified intervening-gene count.
+Intervening CDS counts depend on whether a gene touching the RNA--RT interval qualifies or must lie fully between its endpoints. The rules disagree for 18 of 240 placements (7.5\%; Table~\ref{tab:rt-reference-cds}): 13 CDSs reach the RT boundary and five overlap the RNA.
 
 % \begin{table}[htbp]
 % \centering
@@ -395,9 +395,9 @@ CDS lies fully between RNA and RT & 233 & 3 & 4 \\
 
 Published systems also demonstrate that less common arrangements are not necessarily functionally inactive. In the Khan reference collection, systems 257 and 290 have reported RT-DNA production and RNA--RT separations of 961 and 976 bp, respectively \cite{khan2025}. A coding sequence assigned a nucleoside-deoxyribosyltransferase (NDT) role by profile homology occupies most of each intervening region, but overlaps the predicted RT gene boundary by 14 bp. It is therefore counted as intervening under the any-overlap convention rather than the fully-contained convention; its enzymatic function has not been established experimentally. Clostridium chromiireducens (fig|225345.3.peg.1103) provides a contrasting example: its candidate RNA lies 163 bp downstream of the RT without an intervening annotated coding sequence, and RT-DNA production was reported. These individual observations support the plausibility of different genomic arrangements but do not establish functional activity for other predicted loci with similar organization.
 
-\subsubsection{Architectural diversity in the mined collection}
+\subsection{Architectural diversity in the mined collection}
 
-Figure~\ref{fig:r1a3c} places the published-reference arrangements beside the larger set of predicted RNA--RT genomic configurations. The classifications consider whether the RNA is upstream, overlapping or downstream of the annotated RT, whether the two intervals are on the same strand and whether another coding sequence lies between them. The two evidence sources must be read at their own units: the published counts describe reported reference entries or placements, while the larger collection counts genomic candidate observations.
+Figure~\ref{fig:r1a3c} compares RNA position, orientation and intervening-CDS arrangements in published references and mined candidate placements. The two sources use different counting units and are not pooled.
 
 % \begin{sidewaysfigure}[p]
 % \centering
@@ -446,7 +446,7 @@ The model-specific comparison further demonstrates that the apparent architectur
 \label{fig:g1r2}
 \end{figure}
 
-The distances between candidate RNAs and annotated coding sequences likewise vary considerably. In the previously characterized 19-model subset, the Type I-C1/I-C2 family has 51,638 of 54,755 placements (94.31\%) separated by 1--50 bp, whereas Type I-A/II-A1 has 121,712 of 141,535 placements (85.99\%) in the 501--2,000 bp range. A particularly common separation of 1,037 bp is associated with an RNA--intervening NDT--RT configuration. Although that spacing is observed at 103,973 genomic candidate placements, the corresponding regions comprise only 6,777 distinct genomic-window sequences and 260 exact RT amino-acid sequences. Its frequency thus reflects repeated occurrence of related sequence contexts and should not be regarded as the number of evolutionarily independent arrangements.
+RNA--anchor distance varies across models (Figure~\ref{fig:g2b}). Type I-C1/I-C2 has 51,638 of 54,755 placements (94.31\%) within 1--50 bp; Type I-A/II-A1 has 121,712 of 141,535 (85.99\%) at 501--2,000 bp. The 1,037 bp RNA--NDT--RT configuration appears at 103,973 placements but comprises only 6,777 distinct genomic-window sequences and 260 exact RT proteins. Its frequency reflects recurrent contexts, not independent architectures.
 
 \begin{figure}[htbp]
 \centering
@@ -457,12 +457,12 @@ The distances between candidate RNAs and annotated coding sequences likewise var
 \label{fig:g2b}
 \end{figure}
 
-Finally, all corpus-wide positions are relative to the selected genomic coding-sequence anchor, which has not been individually adjudicated as the native RT in every locus. Opposite-strand and overlapping RNA predictions may reflect authentic arrangements, nested RNA-model hits or imperfect gene and RNA boundaries. The full interpretation of these observations requires independent molecular annotation and reference-guided adjudication, discussed in the following section.
+Corpus-wide positions remain relative to selected genomic anchors, not necessarily native RT partners. Opposite-strand and overlapping candidates can also reflect nested hits or uncertain prediction boundaries.
 
-\subsection{Reference correspondence, anchor uncertainty and limits of inference}
+\section{Reference correspondence, anchor uncertainty and limits of inference}
 \label{subsec:rt-evidence-interpretation}
 
-The scientific status of an RT--RNA observation depends on several distinct evidence dimensions. A protein sequence may resemble a retron RT, an RNA may match a retron covariance model, both features may occupy the same genomic window, and published coordinates may agree with a reconstructed locus. None of these facts alone demonstrates an RT--RNA molecular interaction or production of reverse-transcribed DNA. The distinction is summarized in Table~\ref{tab:rt-evidence-levels}.
+Protein annotation, RNA-model homology, genomic position, published-reference correspondence and functional assays support distinct evidentiary claims (Table~\ref{tab:rt-evidence-levels}). None alone establishes an RT--RNA interaction or RT-DNA synthesis.
 
 \begin{table}[htbp]
 \centering
@@ -485,14 +485,14 @@ Functional assay & A specific experiment reports an RT-DNA or defence-associated
 
 The 240 published RNA placements used to describe genomic architecture represent 208 reference systems with an assessable RT anchor. A stricter, nested set of 237 placements representing 206 systems also satisfies the reference RT and RNA sequence-correspondence criteria. Neither set consists entirely of biochemically demonstrated RT--RNA interactions. Published RT-DNA measurements are instead specific to the systems examined in the original studies; a report of no production in a particular assay is not proof of biological inactivity, and an untested reference cannot be counted as a negative result.
 
-Anchoring uncertainty is the principal limitation when extending reference descriptions to the full mining output. A database-scale profile survey assessed anchor proteins against RT-related HMM libraries and identified both non-RT accessory anchors and alternative RT-like sequences near some predicted RNAs. Some candidate loci also contain alternative RT-like coding sequences that require individual adjudication. These alternatives must not be interpreted as confirmed errors in the selected anchor without further evidence. Their existence means that a highly confident RNA-family match and accurate genomic coordinates may still be associated with the wrong RT coding sequence. Consequently, corpus-wide separation and strand summaries are explicitly \emph{anchor-relative} and not statements of native molecular correspondence.
+Database-scale anchor profiling identified accessory anchors and alternative RT-like candidates, but native RT--RNA assignments have not been adjudicated for every locus. An accurate RNA-model match can therefore be attached to the wrong RT. Corpus-wide strand and distance findings remain anchor-relative, not measurements of established molecular correspondence.
 
-Further limitations arise from reference-model dependence, mixed taxonomic conventions and incomplete molecular characterization of some predicted proteins and RNA intervals. A lack of an included ncRNA model match is not proof that a retron lacks a structured RNA, nor is an unobserved association in a sampled genomic collection evidence of biological absence.
+Reference-model dependence, non-equivalent taxonomy and incompletely resolved protein and RNA boundaries further restrict biological interpretation. Non-detection is not evidence of biological absence.
 
-\subsection{Final analytical resources and implications for downstream characterization}
+\section{Final analytical resources and implications for downstream characterization}
 \label{sec:datasets}
 
-The mining and annotation work yields several non-interchangeable analytical resources (Table~\ref{tab:rt-final-resources}). Their value is not that a single predicted collection can be treated as a validated molecular interaction dataset. Rather, they preserve distinct evidence layers so that sequence-level, locus-level and RNA-placement questions can be addressed using appropriate denominators and explicit selection rules.
+The resources summarized in Table~\ref{tab:rt-final-resources} retain distinct sequence, locus, placement and association units. They provide complementary computational evidence layers, not validated molecular interactions.
 
 \begin{table}[htbp]
 \centering
@@ -515,8 +515,8 @@ Candidate association population & 326,662 linked observations; 314,588 associat
 \end{tabular}
 \end{table}
 
-For future protein analyses, exact sequences avoid treating repeated public submissions as independent proteins. For questions about RNA localization and accessory context, the physical-locus and placement populations preserve information that protein deduplication removes. % Evidence: Q22.system_grouping, S00_build_checks.tsv; 563,701 loci
+For Task A, exact RT amino-acid sequences provide a non-redundant starting point for molecular characterization. For Task B, locus-associated candidate RNAs retain sequence and genomic-boundary information needed for molecular RNA characterization. Task C must then evaluate native RT--ncRNA correspondence using locus context and comparative evidence while accounting for shared ancestry and uneven genome sampling. Genomic co-occurrence alone cannot establish molecular recognition or functional RT-DNA production.
 % minus 18,024 merged type-III locus pairs = 545,677 genomic systems.
 The 545,677 genomic systems are obtained by combining 18,024 supported duplicate representations of type-III-associated loci, without removing their candidate RNA observations. Such a genomic-system assignment is useful for organizing adjacent RT and accessory genes, but does not establish biochemical RT--RNA interaction. Comparative questions will additionally require explicit handling of shared ancestry and taxonomic sampling, and molecular identity will require analyses beyond the original discovery-tool labels. The native association of an RT with an ncRNA must ultimately be distinguished from mere genomic co-occurrence, and functional RT-DNA synthesis remains a further, separate endpoint.
 
-The principal result of this chapter is therefore a quantitatively characterized computational resource with visible boundaries of inference: substantial RT sequence diversity, uneven representation of source records and protein sequences, retron-model RNA homology calls, and heterogeneous candidate genomic arrangements. By preserving the counting unit, provenance, selection predicate and unresolved annotation states, this resource provides a reproducible starting point for subsequent molecular characterization without prematurely treating predicted genomic associations as experimentally established functional pairs.
+This chapter therefore establishes a reproducible computational foundation: diverse RT sequences, unevenly sampled genomic observations, retron-model RNA candidates and heterogeneous genomic arrangements. Preserving provenance and unresolved annotation states enables subsequent molecular characterization without equating co-observation with a functional RT--RNA pair.
