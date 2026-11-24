@@ -10,7 +10,8 @@
 \label{subsec:rt-corpus-composition}
 
 
-The initial catalogue comprised 4,043,557 planned or submitted bacterial and archaeal genome/assembly accession entries from six public source collections: NCBI, GTDB, the GEM catalogue of metagenome-assembled genomes, and the MGnify marine, soil and human-gut (UHGG) catalogues. % Of these domain-assigned entries, 3,983,326 were bacterial and 60,231 archaeal; 13 additional entries lacking domain assignments (three MGnify marine and ten GEM) are excluded from these totals. 
+The initial catalogue comprised 4,043,557 planned or submitted bacterial and archaeal genome/assembly accession entries from six public source collections: NCBI, GTDB, the GEM catalogue of metagenome-assembled genomes, and the MGnify marine, soil and human-gut (UHGG) catalogues.
+Of the 4,043,557 domain-assigned entries, 3,983,326 were bacterial and 60,231 archaeal. A further 13 accession entries (three MGnify marine and ten GEM) lacked domain assignment and are excluded from the inventory total.
 Because source collections overlap and closely related genomes are deposited repeatedly, these counts represent neither successfully screened assemblies nor distinct biological genomes. Source collection is therefore retained as provenance.
 
 % Source: THESIS_DATABASE_CHARACTERIZATION_FINAL_EVIDENCE_2026-11-23.md, section 1.
@@ -322,7 +323,7 @@ The final candidate-sequence resource separately contains 23,133 distinct strand
 
 To examine whether identical proteins occur with different candidate RNAs, we compared genomic associations for 31,907 exact RT-associated amino-acid sequences with an included candidate across the 21-model search. Of these, 27,788 (87.09\%) have only one distinct oriented candidate RNA sequence. For 913 RT sequences (2.86\%), two or more genomic occurrences encoding the same exact RT have different candidate RNA sets. This initially includes differences in model calls or predicted boundaries; stricter filtering leaves 630 RT sequences (1.97\%) with RNA substitutions or indels across separately sequenced assemblies.
 
-The 630 strict cases show why locus-specific RNA candidates must be retained even for identical RT sequences. The computational data do not determine which RNA is functional or establish RT-The candidate RNA set differed between genomic loci for 913 RT s-RNA specificity or promiscuity.
+The 630 strict cases show why locus-specific RNA candidates must be retained even when the encoded RT amino-acid sequence is identical. The computational data do not establish which candidate RNA is functional or whether RT--RNA recognition is selective or promiscuous.
 
 
 
@@ -346,10 +347,13 @@ Among the 240 anchor-supported RNA placements, 183 (76.25\%) are upstream of the
 
 \begin{table}[htbp]
 \centering
-\small
+\footnotesize
 \setlength{\tabcolsep}{4pt}
-\caption[Genomic organization of published retron references]{Position of the candidate RNA interval relative to the assigned RT in 240 reference placements representing 208 published systems. The RNA interval definitions differ between the Khan and Buffington collections, so the table compares positional categories rather than pooling RNA--RT distance measurements. Counts are placements except in the systems column.}
+\caption[Published retron reference positions and intervening coding sequences]{Two complementary summaries for 240 RNA placements representing 208 published retron systems with assessable RT anchors. Panel A shows RNA position relative to the assigned RT by source collection; only the Systems column counts systems, whereas the other columns count placements. Panel B reports annotated CDSs between RNA and RT using two explicit boundary rules, which differ for 18 placements. The two references use different RNA-interval definitions, so absolute RNA--RT separations are not pooled.}
 \label{tab:rt-reference-geometry}
+\label{tab:rt-reference-cds}
+\textbf{A. RNA interval position relative to the assigned RT}
+\smallskip
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
 \textbf{Collection} & \textbf{Systems} & \textbf{Placements} &
@@ -362,36 +366,9 @@ Buffington & 54 & 85 & 82 & 0 & 3\\
 \textbf{183} & \textbf{51} & \textbf{6}\\
 \bottomrule
 \end{tabular}
-\end{table}
-
-Khan's RNA intervals derive from the published RNA sequence, whereas Buffington's refer to the reported \emph{msr--msd} region. Different endpoints affect measured RNA--RT distances and whether intervals overlap, so apparent differences between collections may partly reflect the published interval definitions rather than different biology.
-
-% Evidence: Q16.cds_both_conventions, A05_reference_cds_both_conventions.tsv;
-% 240 dim1-verified reference placements. Khan 257/290/1609 examples validated
-% by Q16.khan1609_correction and original reference coordinates.
-The count of CDSs between an RNA and an RT depends on whether a gene merely touching the interval is included or must lie fully between its boundaries. The rules disagree for 18 of 240 placements (7.5\%; Table~\ref{tab:rt-reference-cds}): in 13 cases a CDS reaches the RT boundary, and in five it overlaps the RNA. The disagreement highlights sensitivity to genomic annotation boundaries.
-
-% \begin{table}[htbp]
-% \centering
-% \small
-% \begin{tabular}{@{}p{0.48\linewidth}rrr@{}}
-% \toprule
-% \textbf{Counting rule} & \textbf{No intervening CDS} & \textbf{One CDS} & \textbf{Two or more CDS}\\
-% \midrule
-% Any overlap with the RNA--RT interval & 215 & 21 & 4\\
-% CDS lies fully between RNA and RT & 233 & 3 & 4\\
-% \bottomrule
-% \end{tabular}
-% \caption[Intervening coding sequences in published retron architectures]{Numbers of 240 anchor-supported published RNA placements with zero, one or at least two annotated coding sequences between the RNA and RT under alternative boundary conventions. The rules differ for 18 placements; the counts therefore should not be combined into one unqualified estimate of gene separation.}
-% \label{tab:rt-reference-cds}
-% \end{table}
-
-
-% Requires \usepackage{booktabs} and \usepackage{tabularx}
-\begin{table}[htbp]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3pt}
+\medskip
+\textbf{B. Intervening coding sequences under alternative boundary rules}
+\smallskip
 \begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}X >{\raggedleft\arraybackslash}p{0.16\linewidth} >{\raggedleft\arraybackslash}p{0.14\linewidth} >{\raggedleft\arraybackslash}p{0.17\linewidth} @{} }
 \toprule
 \textbf{Counting rule} & \textbf{No intervening CDS} & \textbf{One CDS} & \textbf{Two or more CDS} \\
@@ -400,9 +377,19 @@ Any overlap with the RNA--RT interval & 215 & 21 & 4 \\
 CDS lies fully between RNA and RT & 233 & 3 & 4 \\
 \bottomrule
 \end{tabularx}
-\caption[Intervening coding sequences in published retron architectures]{Numbers of 240 anchor-supported published RNA placements with zero, one or at least two annotated coding sequences between the RNA and RT under alternative boundary conventions. The rules differ for 18 placements; the counts therefore should not be combined into one unqualified estimate of gene separation.}
-\label{tab:rt-reference-cds}
 \end{table}
+
+Khan's RNA intervals derive from the published RNA sequence, whereas Buffington's refer to the reported \emph{msr--msd} region. Different endpoints affect measured RNA--RT distances and whether intervals overlap, so apparent differences between collections may partly reflect the published interval definitions rather than different biology.
+
+% Evidence: Q16.cds_both_conventions, A05_reference_cds_both_conventions.tsv;
+% 240 dim1-verified reference placements. Khan 257/290/1609 examples validated
+% by Q16.khan1609_correction and original reference coordinates.
+Intervening-CDS counts depend on whether a gene touching the RNA--RT interval is included or must lie fully between it (Table~\ref{tab:rt-reference-geometry}, panel B). The rules disagree for 18 of 240 placements (7.5\%): in 13 cases a CDS reaches the RT boundary, and in five it overlaps the RNA. The distinction reflects boundary conventions rather than necessarily different gene organizations.
+
+
+
+
+
 
 % 102,257,Colwellia psychrerythraea,Cps,II-A1,1,fig|28229.4.peg.4229
 
