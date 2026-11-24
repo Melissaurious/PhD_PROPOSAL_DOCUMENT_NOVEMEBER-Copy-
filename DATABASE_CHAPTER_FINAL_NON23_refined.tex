@@ -167,13 +167,6 @@ The family-composition analyses retain unresolved and mixed-family classificatio
 
 Predicted protein lengths vary across family labels (Figure~\ref{fig:f04d}; Table~\ref{tab:rt-lengths}). Retron-labelled sequences have a median length of 342 amino acids (Q1--Q3: 289--442), versus 407 (244--470) for RVT-GII and 359 (316--404) for RVT-DGRs. Q1 and Q3 denote the 25th and 75th percentiles: half the sequences in each family lie in this interval. The shaded violin represents the smoothed length distribution, the inner summary shows the median and interquartile range, and the whiskers mark the 5th--95th percentiles. Length alone cannot establish family identity because the distributions overlap.
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.98\linewidth]{OVERLEAF_FIGURES_2026-11-23/figures/F04D_violin_boxplot_FINAL_v01.png}
-\caption[Protein length distributions across RT family labels]{Predicted amino-acid lengths for exact RT-associated sequences grouped by family. Violin width represents smoothed within-family length density, not the number of proteins. The inner box spans the 25th--75th percentiles, the marker indicates the median (50th percentile), and the whiskers indicate the 5th--95th percentiles. Sequence counts are shown separately. Extreme lengths may reflect genuine variation or incomplete or atypical coding-sequence predictions, not verified domain boundaries.}
-\label{fig:f04d}
-\end{figure}
-
 \begin{table}[htbp]
 \centering
 \small
@@ -227,8 +220,7 @@ Agreement across all three methods establishes concordance of computational dete
 
 
 Three-tool calls account for 352,705 of 663,308 distinct retron-labelled observations (53.17\%) but 20,203 of 78,287 exact sequences (25.81\%; Table~\ref{tab:retron-tool-signatures}; Figure~\ref{fig:f09final}). These proportions differ because repeated genomic observations and distinct proteins are different counting units. The locus-level view retains candidate RNAs accompanying identical RT sequences.
-=======
-Three-tool calls account for 352,705 of 663,308 distinct retron-labelled observations (53.17\%) but 20,203 of 78,287 exact sequences (25.81\%; Table~\ref{tab:retron-tool-signatures}; Figure~\ref{fig:f09final}). The difference again emphasizes why sequence-level summaries cannot substitute for the genomic occurrences from which they were obtained.
+
 
 
 \begin{table}[htbp]
@@ -422,8 +414,6 @@ CDS lies fully between RNA and RT & 233 & 3 & 4 \\
 
 
 
-Published references also contain arrangements beyond short upstream RNA--RT intervals. Khan system 290 has a published RNA interval 976 bp from the RT with an intervening NDT-profile-associated CDS, while system 1609 has a candidate RNA 163 bp downstream with no intervening annotated CDS \cite{khan2025}. Their individual RT-DNA assay outcomes have not been independently verified here; these genomic configurations alone are not evidence of activity.
-=======
  
 Published systems also demonstrate that less common arrangements are not necessarily functionally inactive. In the Khan reference collection, systems \textit{Colwellia psychrerythraea}
 (fig|\allowbreak{}28229.4.peg.\allowbreak{}4229) and \textit{Klebsiella pneumoniae}
