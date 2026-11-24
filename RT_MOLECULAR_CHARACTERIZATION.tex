@@ -316,6 +316,57 @@ units (LtrA). Shared myRT-derived family labels further
 prevent an independent specificity interpretation.
 % N.RT.9-11
 
+
+\subsubsection{Historical-region locatability and corrected motif controls}
+\label{subsubsec:taska-region-status}
+
+The 24 November P1F reconciliation assigned different evidence statuses
+to historical features rather than treating every unmapped interval as
+a negative result. RT5 is \texttt{PLACED} at catalytic match states
+152--155, concordant across 59 held-out anchors. Region X is only
+\texttt{RESIDUE\_PLACED}: the histidine H64 is an identifiable
+anchor but not the complete interval. A nearly invariant G at state
+202 corresponds to a region-Y-associated residue, while the
+broader historical region Y remains \texttt{OUTSIDE\_THE\_FRAME}.
+State 202 is addressable in only 44.94\% of canonical proteins,
+against approximately 86\% at the two catalytic DD states.
+Inability to place a profile state is thus not an observation
+of biological loss. RT0 is \texttt{UNDEFINED\_FOR\_RETRONS}
+from the references available; RT1--RT4, RT6, RT7 and
+full fingers/palm/thumb intervals remain unplaced.
+The group-II-intron maturase domain X is distinct from retron
+region X, and insufficiently detected thumb/connect profiles
+cannot rescue its universal transfer.
+The name RT2a originates in non-LTR reverse-transcriptase
+literature and must not be attributed to Xiong and Eickbush (1990).
+% P1F_ATLAS_RECONCILIATION.md sec 3; FDA10
+
+Recovered \texttt{ALIGN\_000044} contains 66 group-II-intron
+open reading frames, not retron historical region definitions.
+The deposit is now known to be locally recoverable, which
+corrects its archival availability status without changing
+the negative conclusion on RT0--RT7 boundary transfer.
+A separate legacy collection previously described as 190
+chains actually comprises 24 PDB-keyed chains and 166
+computational models, with unusable constant retron labels.
+Neither is a validated retron-specific seven-region coordinate
+reference. % LEGACY_EVIDENCE_INTEGRATION_2026-11-24.md
+
+The executed within-retron motif Pilot A found the
+degenerate region-Y-associated pattern \texttt{[VIL]TG}
+in 29,870 of 35,182 proteins assessable at all three
+states (84.90\%), compared with 82.35\% expected under
+the independent-state null. This test contains no independent
+non-retron arm and therefore establishes neither retron
+specificity nor family-classification performance. The
+proposed \texttt{XQG} pattern did not exceed its
+permutation control even at the best HMM address
+(52,189 observed against a 95th-percentile count
+of 52,190). A separate within-lineage conserved-block
+Pilot B was designed but not executed. Retron RT0--RT7
+boundaries should not be inferred from its proposal.
+% P1F Pilot A; PILOTA_MOTIF_JOINT_PREVALENCE.tsv
+
 \subsection{Comparative sequence evidence and phylogenetic controls}
 \label{subsec:taska-phylogeny}
 
