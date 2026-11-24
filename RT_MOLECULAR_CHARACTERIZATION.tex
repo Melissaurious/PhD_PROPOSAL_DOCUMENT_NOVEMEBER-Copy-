@@ -194,91 +194,171 @@ Section~\ref{subsec:taska-selection}.
 \subsection{Generic RT-domain evidence and catalytic conservation}
 \label{subsec:taska-core}
 
-Pfam \texttt{RVT\_1} (PF00078.32, 205 HMM match states; gathering
-score 29.60) provided a defined, reproducible coordinate frame for
-comparisons across proteins \cite{mistry2021pfam,eddy2011hmmer}.
-The Task A alignment used \texttt{hmmsearch} and \texttt{hmmalign}
-without \texttt{--trim}, with the union of all
-\texttt{RVT\_1} envelopes reported at $E\leq10$ for state
-\emph{assessability}. This permissive envelope answers whether a
-state can be read, not whether the protein has passed Pfam's curated
-gathering threshold. Per-state residue frequencies and Shannon entropy
-were assessed only for addressable observations; the structural analysis
-instead used the best-scoring domain to avoid slicing into a fusion.
-These two envelope rules serve different purposes and must not be
-substituted for one another. % N.RT.1-14; limitation L.3
+Reverse transcriptases share a homologous polymerase domain,
+but proteins assigned to different RT families can vary
+considerably in length and in regions outside that domain.
+To compare equivalent positions, we aligned the protein
+sequences to the Pfam \texttt{RVT\_1} profile
+(PF00078.32), which represents the conserved
+domain as 205 \emph{match states}
+\cite{mistry2021pfam,eddy2011hmmer}.
+A match state is a position in the statistical profile
+of a sequence alignment, rather than a fixed residue
+number in every protein. Thus, state 154 can represent
+homologous positions in proteins whose actual amino-acid
+coordinates differ.
 
-The canonical DD states 154 and 155 were assessable in 67,821 of
-78,287 proteins (86.63\%; 3,684 clusters). Among the canonical
-sequences, 67,451 were classified \texttt{DD\_INTACT},
-370 as \texttt{DD\_VARIANT}, and 10,466 as
-\texttt{DD\_NOT\_ASSESSABLE}. The last category is a
-coverage limitation, \emph{not} an observation that the enzyme lacks
-catalytic residues. In the full register, the frequencies of aspartate
-at states 154 and 155 were 0.9992 and 0.9953, respectively, with
-Shannon entropies 0.0117 and 0.0482 bits. Aspartate at state 74
-was also conserved (0.9990) but is \emph{not} part of the
-catalytic DD. The concordance of the motif evidence with
-the structural core described below provides strong generic RT
-evidence for the assessable majority, without asserting biochemical
-activity of each protein. A further apparently similar field,
-\texttt{catalytic\_states\_all\_addressable}, instead requires
-\emph{three} sites (74, 154 and 155) to be within the profile
-envelope. That addressability condition is distinct from
-\texttt{axis\_B\_catalytic}, which evaluates the two DD
-sites with assessability and residue-outcome criteria. The two
-predicates disagree for 5,362 canonical proteins (6.85\%);
-the evidence-tier and eligibility rules use
-\texttt{axis\_B\_catalytic}. They cannot be exchanged
-in a loader or a chapter denominator. % N.RT.1-8; P2 correction 38
+We used the union of all reported \texttt{RVT\_1}
+alignments at $E\leq10$ to determine whether
+a profile position could be examined in a given
+sequence. This deliberately permissive search
+retains weak alignments for \emph{coverage assessment};
+it does not mean that all such alignments meet
+Pfam's more stringent, curated gathering threshold
+(score 29.60) for domain assignment.
+For subsequent structural superpositions,
+the best-scoring RT-domain alignment was used
+to extract a single comparable core, rather
+than allowing multiple profile envelopes to
+extend into adjacent protein modules.
+% E03-E05; N.RT.1-14; profile PF00078.32, 205 match states;
+% union reported E<=10 for assessability; best domain for structure
 
-The YxDD motif was assessed separately from the binary DD state.
-Across the 78,287 canonical exact proteins, the full
-four-state motif at \texttt{RVT\_1} positions 152--155
-is canonical YxDD in 63,341 proteins (80.91\%).
-A further 4,096 (5.23\%) differ at the first, normally
-tyrosine, position but retain both aspartates; these are
-\emph{not} catalytic-DD variants. The 370 genuinely
-assessable aspartate substitutions comprise 315
-D155-substituted, 51 D154-substituted and four
-double-substituted proteins. Another 10,270 proteins
-are unaddressable across all four motif states, 202
-are partially unaddressable and eight have an alignment
-gap. The flexible position \emph{x} is not a motif
-failure: its observed alternatives account for
-much of the 170 distinct tetrads. These category
-counts are a sequence census, not observations of
-polymerase activity, and no class is assigned an
-activity phenotype from its motif alone. % FDA03;
-% CATALYTIC_AND_MOTIF_VARIANTS.tsv; N.RT
-There is a non-negotiable coordinate bound. In the experimentally
-characterised Eco2 structure, Pfam \texttt{RVT\_1} covers
-residues 48--262, only 58.4\% of the experimentally defined RT
-domain (residues 1--368). The segment 263--368, which has important
-mature-product contacts, lies \emph{outside} the profile envelope but
-\emph{inside} the experimental RT domain \cite{jasnauskaite2026,wang2025}.
-A negative result in the 205-state Pfam frame cannot be interpreted as
-absence of a feature from the rest of the RT. % N.RT.14
+The most informative catalytic landmark is the
+\texttt{YxDD} motif: a tyrosine, a variable
+amino acid and two aspartates at profile
+states 152--155. The two aspartates could
+both be evaluated in 67,821 of the
+78,287 proteins (86.63\%), representing
+3,684 of the 5,598 sequence clusters.
+Of these, 67,451 contained the expected
+two aspartates and 370 had at least
+one different, observed amino acid.
+For the remaining 10,466, one or both
+positions could not be evaluated reliably
+from the available profile alignment.
+The latter group was therefore
+\emph{not assessable}, rather than
+being classified as lacking a catalytic motif.
+% N.RT.1-5; canonical exact-protein unit
 
-Structural comparison tested whether the same core geometry occurs in
-other RT lineages. Twenty deposited chains from six families were
-compared after core slicing. Median query-normalised TM scores between
-retron cores and the other families were 0.749 (group~II intron),
-0.779 (DGR), 0.736 (G2L4), 0.687 (DRT), and 0.649
-(retroviral), against 0.839 within the retron panel.
-The evaluated families therefore share an RT-like fold, including
-the most remote retroviral comparison. These scores concern the
-limited deposited structures and are not measures of lineage-specific
-classification accuracy. The central result is that the RT core is
-\emph{generic}: it supports RT molecular identity but is
-insufficient to identify the retron lineage. Fifteen divergent
-ESMFold representatives yielded core scores 0.804--0.873 against
-deposited retron cores, extending the structural observation without
-turning predictions into experimental evidence. % N.STR.1-7
+Conservation can be summarised in two
+complementary ways: the frequency of
+each amino acid among the sequences
+with an observed residue at a position,
+and its Shannon entropy. Entropy measures
+how varied those residues are; it is
+zero when every observation is identical
+and increases as the amino-acid
+distribution becomes more heterogeneous.
+The unit is \emph{bits} because the
+calculation uses a base-two logarithm.
+At the two DD states, aspartate
+frequencies were approximately
+99.92\% and 99.53\%, with very
+low entropies of 0.0117 and
+0.0482 bits, respectively.
+Aspartate was also frequent at
+state 74 (99.90\%), an additional
+conserved RT-core landmark that is
+\emph{not} one of the catalytic DD
+positions. These calculations use only
+observed residues at each state:
+positions that could not be reached
+by the alignment are not counted
+as substitutions.
+% FD10, N.RT.6-8; frequencies/entropies originate from the
+% 78,292 full-state register, not canonical counts. The canonical
+% catalytic-group counts above have the 78,287 denominator.
+% Shannon H = -sum_i p_i log2(p_i), observed aa only.
 
-% Supplemental exhibit candidate fig:taska-rt-core; source and claim retained in manuscript text.
+Examining the entire four-position motif
+showed that 63,341 proteins contained
+\texttt{YxDD}, whereas 4,096 differed
+at the first, normally tyrosine, position
+while retaining both aspartates.
+The 370 assessable aspartate variants
+comprised 315 changes at the second
+aspartate position, 51 at the first
+and four affecting both. The remaining
+observations were 10,270 proteins
+with no assessable four-position motif,
+202 with only partial motif coverage
+and eight with a gap within
+the aligned region. Here, a
+\emph{gap} means the sequence aligns
+without an amino acid at a profile
+match state; it does not on its
+own demonstrate a biological deletion
+or inactive enzyme. The variable
+\emph{x} position is not itself a
+motif failure. In total, 170 distinct
+four-state patterns were recorded,
+providing a descriptive account of
+catalytic-region variation for
+subsequent studies.
+% FDA03 tetrad census; canonical denominator 78,287.
+% Independently audit noncanonical DD residues as done in QC E24.
 
+A limitation of the profile coordinate
+system is illustrated by the experimentally
+characterised Eco2 protein. Its
+\texttt{RVT\_1} alignment covers residues
+48--262, or only 58.4\% of the
+experimentally defined RT domain
+(residues 1--368)
+\cite{jasnauskaite2026,wang2025}.
+The remaining RT segment includes
+experimentally observed contacts with
+the mature RNA--DNA product, despite
+lying outside the profile envelope.
+Consequently, an unaligned residue
+or region in the 205-state model
+cannot be taken as absent from
+the complete polymerase.
+% N.RT.14; E08
 
+We next compared experimentally deposited
+RT structures to establish whether
+proteins annotated in different RT
+families shared the same core fold.
+Twenty selected deposited chains
+from six families were superposed
+after extracting comparable
+polymerase regions. Median
+query-normalised TM scores were
+0.839 within the retron reference
+set and 0.749 (group-II intron),
+0.779 (diversity-generating retron),
+0.736 (group-II-like RT),
+0.687 (defence-associated RT)
+and 0.649 (retroviral RT)
+against retron references.
+These results support the presence
+of a common RT-like structural
+core across the examined families,
+but show why the fold alone is not
+diagnostic of retron lineage.
+The experimentally determined
+structures were used as external
+reference anchors rather than
+as a representative sample of the
+entire predicted collection.
+An additional selected panel of
+15 divergent ESMFold predictions
+showed core similarities of
+0.804--0.873 to deposited
+retron cores; predictions provide
+broader comparative context but
+do not replace the experimental
+structure references. The
+coverage of predicted models
+and additional structural
+comparisons is considered in
+Sections~\ref{subsec:taska-structure}
+and~\ref{subsec:taska-selection}.
+% N.STR.1-7; FD01; 20 deposited chains, six RT families.
+% Do not pool deposited and predicted models in one inferential n.
 
 \subsection{Motifs, positional conservation and historical RT regions}
 \label{subsec:taska-motifs}
