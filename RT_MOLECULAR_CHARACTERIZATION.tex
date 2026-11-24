@@ -594,7 +594,7 @@ motif and fold observations.
 
 A comparative approach was needed because conserved RT catalytic
 residues alone could not resolve lineage identity.
-Task A first reproduced a published reference-alignment
+We first reproduced a published reference-alignment
 placement workflow by adding query sequences to the authors'
 existing alignments and applying EPA-ng to their fixed trees.
 The two published likelihoods were reproduced to the reported
@@ -619,15 +619,15 @@ records collapsed to only 80 clusters at 30\% identity;
 control nonetheless mapped the published column 1099 to
 catalytic \texttt{RVT\_1} state 154. The issue was
 asymmetric reference overlap, not a failure of the
-catalytic anchor. Task A applied the same standard to its
-own P1 reference inventory, finding 158 of 184
+catalytic anchor. The same reference-overlap assessment was applied to an
+independently assembled reference inventory, finding 158 of 184
 (85.87\%) retron references embedded as exact substrings
 of the population versus zero among comparator references.
 That composition was replaced with a population-free
 comparison arm of 19 retron and 15 independently curated
 group~II intron sequence clusters. % N.GATE0.1-4; N.P1.3-4
 
-P1 constructed an explicit ledger of 1,055 reference records
+The comparative analysis assembled a ledger of 1,055 reference records
 (909 exact-unique sequences, 530 clusters) and assessed
 independence of the family evidence. Only two of 12
 comparator family groups reached the prespecified diversity
@@ -715,7 +715,7 @@ family-classification performance. % FDA05;
 Full-protein and RT-core clusters per 1,000 eligible
 sequences, 30\%-identity/coverage sensitivity,
 and the largest RT-core group (65.52\%).
-Sources: FDA05, FDA12, chance-corrected agreement.}}
+}}
 \caption{Proposed matched comparison of exact-protein
 and RVT\_1-core redundancy. The 57,258 canonical
 proteins passing the core gate form the denominator
@@ -751,8 +751,8 @@ withdrawn purity argument.
 \subsection{Sequence extensions and effector-domain architectures}
 \label{subsec:taska-effector}
 
-To avoid treating sequence length as a domain call, Task A
-partitioned each protein into five geometric objects:
+To distinguish geometric extensions from functional domain
+assignments, we partitioned each protein into five geometric objects:
 \texttt{MATCH} (aligned RT-core sequence), O1
 (internal insertion), O4 (split-core intervening region),
 O2 (N-terminal extension), and O3 (C-terminal extension).
@@ -831,7 +831,7 @@ different ways: the original annotation label,
 a curated-threshold sequence-domain profile,
 and a selected representative's predicted module
 compared against an independently deposited fold.
-Pilot P3 additionally tested sequence-family
+A separate remote-homology approach tested sequence-family
 homology through HMM--HMM comparison for VII-A1.
 These tests do not share a denominator and
 cannot be converted to a pooled success rate.
@@ -840,7 +840,7 @@ The inherited labels cover 10,302 I-C TOPRIM
 proteins, 6,497 XI protease proteins,
 2,432 XII TIR proteins and 290 VII-A1
 DUF3800 proteins. In the \emph{model-specific}
-Pfam tests recorded in FDA07, \texttt{Toprim}
+Pfam tests, \texttt{Toprim}
 is detected at gathering threshold in 2 of
 10,302, \texttt{Trypsin} in 1,081 of 6,497,
 \texttt{TIR} in 1,019 of 2,432 and
@@ -879,16 +879,16 @@ annotation agreement.
 Panel A: inherited labelled protein populations (I-C, XI, XII, VII-A1).\\
 Panel B: model-specific Pfam calls at curated GA,
 with same-label protein denominators.\\
-Panel C: selected structural representatives and P3
+Panel C: selected structural representatives and
 remote-homology controls (different counting units).\\
-Sources: FDA07, FD03b, FD21--FD22.}}
+}}
 \caption{Complementary protein-domain evidence for
 four annotated retron fusion classes. A label
 describes the original annotation, a domain
 profile reports sequence homology at a stated
 threshold, and a structural assignment describes
 a selected predicted protein module against a
-deposited structural reference. P3 remote
+deposited structural reference. Remote
 homology counts query profiles and matched
 controls. These are distinct units and may not
 share a single bar or denominator. Non-detection
@@ -902,13 +902,13 @@ the experimental DUF3800 fold. Placeholder only.}
 \label{subsec:taska-duf3800}
 
 An apparent contradiction in type VII-A1 motivated
-a separate pilot (P3). The expected
+a separate remote-homology assessment. The expected
 \texttt{DUF3800} Pfam profile (PF12686)
 reached none of 221 candidate C-terminal
 modules at its curated gathering threshold;
 a weak profile match was therefore not
 sufficient to assert or reject the family.
-Pilot P3 constructed remote-homology probes
+The remote-homology analysis constructed query profiles
 and passed them through same-batch positive
 and negative controls. Nine of 16 VII-A1
 queries recruited sequences explicitly
@@ -1053,8 +1053,7 @@ Ec86/Eco1: Pfam RVT\_1 53--248;
 RNA-binding fragment 255--320.\\
 4INL protease and 8ISZ TIR: independent fold references,
 not fused retron constructs.\\
-Sources: FDA10, experimental reference overlay,
-protein/domain catalogue.}}
+}}
 \caption{Reference-specific domain and landmark
 schematics. Experimentally identified regions
 and computational profile envelopes are distinguished
@@ -1126,7 +1125,7 @@ structural analogy, rather than on
 an experimentally solved isolated
 Ec86 fragment fold. No deposited
 precursor ncRNA-bound fusion structure
-was established by Task A.
+was established in these analyses.
 % N.EXP.3-8; N.NOT.7; original PMID 15371452
 
 % Supplemental exhibit candidate fig:taska-structural-evidence; source and claim retained in manuscript text.
@@ -1274,7 +1273,7 @@ comparing per-residue structural and sequence features.
 % Exact join key rt_seq_hash = full SHA-256, not earlier SHA1-16.
 The accepted molecular resource contains 22 asset categories,
 including amino-acid
-sequences, P2 nucleotide quality, the RVT\_1 205-state
+sequences, nucleotide-level quality, the RVT\_1 205-state
 residue and posterior matrix, per-state reliability,
 reference-anchored sequence alignments, effector-domain
 coordinates, deposited structure matches, predicted
@@ -1307,7 +1306,7 @@ ESMFold panel: canonical matches & 11 &
 Subset of 15 selected prediction models, not a population sample.\\
 \bottomrule
 \end{tabular}
-\caption{Selected examples from the 22-entry Task A molecular
+\caption{Selected examples from the 22-category molecular
 asset manifest. Coverage is shown at the exact canonical protein
 unit (78,287 possible); ESM-C also reports 30\%-identity
 cluster coverage. The table does not assign missing structure
@@ -1389,8 +1388,8 @@ Module-cluster-level evidence, including transferred assignments, not 221 indepe
 for downstream modelling. Availability refers to the canonical
 78,287-protein register; positive-call counts do not constitute
 the denominators of negative calls. Fields and conditions are taken
-from the Task A molecular-priors dictionary (v1 Sections 1--10;
-v2 Section 11), and the authoritative number register.
+from the underlying molecular-feature definitions and the
+accepted numerical assessment.
 The AF3 count is the historical release snapshot, not a current
 prediction census.}
 \label{tab:taska-prior-fields}
@@ -1471,7 +1470,7 @@ the 1,820 record-extent-untestable cases
 are non-randomly distributed and cannot be
 coded as a biological negative.
 
-A conservative P2-derived change excludes
+A conservative nucleotide-quality criterion excludes
 1,291 proteins containing nucleotide-verified
 in-frame stops from structure-prediction and
 structure-evaluation sets. It costs no V1
@@ -1480,8 +1479,8 @@ canonical clusters (9.9\%); the loss must
 be reported as reduced molecular breadth,
 not improved classification accuracy.
 The V1/V2 eligibility assignments themselves
-remain unchanged after P1--P3. Similarly,
-the P3 label transferred to 165 VII-A1
+remain unchanged after these molecular assessments. Similarly,
+the DUF3800 family assignment transferred to 165 VII-A1
 module-cluster members is sequence-family
 evidence and does not supply a retron-identity
 ground-truth target.
@@ -1503,7 +1502,7 @@ or productive RT--DNA synthesis.
 A likelihood weight ratio must likewise
 never be used as a molecular predictor,
 a family-membership confidence, or an
-admission filter; the P1 open-set result
+admission filter; the leave-family-out placement control
 directly falsified that interpretation.
 % N.V2.1; N.ELIG.1-6; N.P1.10-11; TASK_A_MOLECULAR_PRIORS_DATA_DICTIONARY.md.
 
@@ -1521,10 +1520,10 @@ retron RTs from other RT families.
 Architecture and independent
 domain-fold comparisons strengthen
 the description of some annotated
-retron types, while P3 supplies
+retron types, while remote-homology analysis supplies
 DUF3800 family homology for VII-A1
 without resolving its fold.
-P1 yields a testable,
+The phylogenetic comparisons yield a testable,
 reference-conditioned lineage
 signal, but support criteria and
 independent comparator coverage
@@ -1592,7 +1591,7 @@ protein--RNA genomic
 co-occurrence, native
 correspondence, direct binding
 and productive retron
-RT-DNA synthesis. Task A
+RT-DNA synthesis. The present resource
 supplies annotated protein
 molecular features, quality
 flags, and externally anchored
