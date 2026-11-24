@@ -1135,8 +1135,8 @@ was established by Task A.
 \subsection{Molecular resource, evidence tiers and modelling eligibility}
 \label{subsec:taska-selection}
 
-Task A exported evidence levels rather than a
-classifier. Of the 78,287 canonical proteins,
+The molecular resource assigns different levels of evidence
+rather than returning a single retron-identity classifier. Of the 78,287 canonical proteins,
 only four (0.0051\%; two clusters) have an
 experimental-chain match; this correspondence
 must not be promoted to direct functional
@@ -1173,17 +1173,64 @@ Evidence tier & Proteins & Claim supported\\
 Canonical total & 78,287 & Not a count of verified retron enzymes\\
 \bottomrule
 \end{tabular}
-\caption{Canonical Task A evidence-tier census
-(N.TIER.1--5; FD06\_evidence\_tiers.tsv).
-Tier 1 denotes a match in the experimental-reference
-chain, not a claim that each protein has been
-biochemically validated for precursor binding,
-RT-DNA synthesis or defence.}
+\caption{Mutually exclusive molecular-evidence categories
+for the 78,287 distinct retron-associated protein sequences.
+The categories distinguish direct reference correspondence,
+architecture-supported assignment, general RT evidence,
+limited assessability and accessory-protein status.
+A match to a deposited experimental chain does not
+constitute functional validation of every sequence feature.}
+% N.TIER.1--5; FD06_evidence_tiers.tsv
 \label{tab:taska-evidence-tiers}
 \end{table}
 
+For downstream work we distinguished four
+mutually exclusive \emph{analysis views},
+rather than requiring all proteins to
+pass the same set of filters.
+The higher-assessability view (V1)
+prioritises proteins for molecular-feature
+analysis; the discovery-retained view
+(V2) preserves sequences carrying quality
+or annotation limitations; the accessory
+view (V3) separates proteins that are not
+the target RT; and the experimental-reference
+view (V4) retains exact matches to deposited
+retron RT chains. These views describe how
+a protein can be used and do not rank its
+likelihood of being a functional retron.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}p{5.0cm}rr@{}}
+\toprule
+Analysis view & Proteins & 30\%-identity clusters\\
+\midrule
+V1: higher-assessability proteins & 50,653 & 1,824\\
+V2: divergent or incompletely assessed proteins retained for discovery
+& 24,931 & 4,428\\
+V3: accessory or unsupported RT role & 2,699 & 157\\
+V4: exact experimental-reference matches & 4 & 2\\
+\midrule
+Total distinct proteins & 78,287 & 5,598\\
+\bottomrule
+\end{tabular}
+\caption{Mutually exclusive protein-level analysis views used to
+separate molecular assessability, diversity preservation,
+accessory-protein status and exact experimental-reference
+correspondence. Counts of protein sequences sum to the
+78,287-protein population. Cluster counts are \emph{not
+additive}: different views may contain members of the
+same 30\%-identity sequence cluster.}
+\label{tab:taska-eligibility}
+\end{table}
+% Source FD07_eligibility_views.tsv; N.ELIG.1--6.
+% V4 takes precedence over V1 for two otherwise V1-eligible sequences.
+
 Selection creates a measurable tension
-between sequence quality and diversity.
+between sequence assessability and
+the molecular diversity represented.
 V1 contains 50,653 proteins (64.70\%)
 but only 1,824 of 5,598 clusters (32.6\%).
 V2 contains 24,931 proteins (31.85\%)
@@ -1198,22 +1245,18 @@ training and evaluation data.
 Importantly, V1 is not a guarantee of
 complete gene calls: eight of twenty
 audited V1 clusters also had a partial
-boundary call (N.P2.21).
+boundary call.
 Conversely, including partial records
 without flags can confound associations
 between molecular features and partner
 identity. % N.ELIG.1-6
 
-The sequence-indexed v1 and v2 evidence resources
-are retained as separate, row-alignable
-derivatives rather than overwritten releases.
-An earlier ESMFold join failure resulted
-from confusing a historical SHA1-16 identifier
-with the exact-sequence SHA-256 hash,
-not from evidence of biologically unlinked
-protein populations. The following inventory
-makes the available measurements and the
-selection-dependent missingness explicit.
+The resulting per-protein annotations and
+separate evidence derivatives were retained
+with consistent sequence identifiers.
+Their coverage and selection-dependent
+missingness determine which measurements
+can be used for subsequent questions.
 
 
 \subsubsection{Reusable molecular asset inventory and feature coverage}
@@ -1222,10 +1265,15 @@ selection-dependent missingness explicit.
 The reusable protein-indexed resource is not a uniformly observed
 model-input matrix. The v1 table contains 83 annotation fields and
 the separate row-aligned v2 derivative contains 33 evidence fields.
-Their stable key is \texttt{rt\_seq\_hash}, a SHA-256 digest
-of the \emph{exact} amino-acid sequence; the historical
-SHA1-16 ESMFold identifier is not interchangeable.
-A verified 22-entry asset manifest documents amino-acid
+The files are joined using a cryptographic identifier
+calculated from each exact amino-acid sequence. A
+different identifier used in an older prediction
+inventory is not interchangeable with this key;
+mismatched identifiers must be reconciled before
+comparing per-residue structural and sequence features.
+% Exact join key rt_seq_hash = full SHA-256, not earlier SHA1-16.
+The accepted molecular resource contains 22 asset categories,
+including amino-acid
 sequences, P2 nucleotide quality, the RVT\_1 205-state
 residue and posterior matrix, per-state reliability,
 reference-anchored sequence alignments, effector-domain
@@ -1247,7 +1295,7 @@ Molecular asset & Canonical protein coverage & Interpretive constraint\\
 \midrule
 Exact sequences and basic annotations & 78,287 &
 The protein hash defines the record; annotation labels are not truth labels.\\
-P2 nucleotide quality & 78,287 &
+Nucleotide-level quality & 78,287 &
 Includes boundary-partial, untestable and other distinct classes.\\
 205-state RVT\_1 residue matrix & 78,287 &
 Residues, posteriors and profile-state missingness require separate masks.\\
