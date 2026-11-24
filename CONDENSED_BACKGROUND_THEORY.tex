@@ -1,56 +1,420 @@
+% ======================================================================
+% CONDENSED_BACKGROUND_THEORY.tex -- review draft (24 November 2026)
+% ======================================================================
+% Original files I.3_RETRON_BACKGROUND.tex, I.Origin_of_retron_data.tex
+% and I_TRADITIONAL_METHODS.tex are unchanged.
+%
+% AUTHOR'S DECISIONS:
+% - Emphasize antiphage systems, RT/ncRNA/effector biology and evolution.
+% - Mention biotech once; the full applications table is in Appendix_A.tex.
+% - Keep the Mestre classification FIGURE and the original tool TABLE.
+% - Keep the discovery WORKFLOW, but flag corrections needed in its
+%   separate source file general_workflow2.tex.
+% - Transfer deep structural and historical-method details elsewhere.
+%
+% INTEGRATION: Thesis.tex still includes the three original sources;
+% this replacement must NOT be included alongside them because labels
+% would be duplicated. Swap includes only after author approval.
+% Thesis.tex also needs an explicit report-class chapter hierarchy:
+% this file retains \section commands compatible with source files.
+% Original author notes are preserved as commented text below.
+% ======================================================================
 
+% EDITORIAL: Condensed chronology; explicitly explains what an operon is.
+% Detailed RT subdomains, regions X/Y and Ec86 contacts belong in Task A.
+\section{Retrons: molecular organization and antiphage function}
+\label{subsec:retron_mechanism}
+\label{sec:retron-background}
 
-"Retrons were first identified in 1984" if possible make this paragraph more concrete. Explain briefly what is a an operon?
+Retrons were discovered in 1984 through abundant, unusual
+single-stranded DNA molecules observed in \textit{Myxococcus xanthus}
+\cite{yee1984}. Subsequent studies showed that these molecules,
+historically called multicopy single-stranded DNA (msDNA), are
+generated through reverse transcription of a retron-encoded
+non-coding RNA (ncRNA) \cite{lampson1989,simon2019}. The minimal
+biosynthetic module thus comprises a reverse transcriptase (RT),
+an RNA-dependent DNA polymerase, and an associated ncRNA providing
+the template and structural features required for DNA synthesis.
+The DNA product is also called retron RT-DNA in this thesis.
 
-"The RT is an RNA-dependent DNA polymerase. Structurally characterized" this paragraph sounds very detailed and may not be needed to be that extense for introduction of what are retrons. Maybe keep the most relevant.
+An unusual feature of this reaction is that the ncRNA supplies
+both the template and an internal primer. In the classical
+organization, its \textit{msr} region contributes to the RNA
+portion of the product, and its \textit{msd} region is copied
+into DNA. Complementary a1/a2 sequences and other RNA stems
+help organize the precursor. Synthesis initiates at the
+\(2'\)-hydroxyl of an internal guanosine and creates a branched
+RNA--DNA linkage \cite{lampson1989,simon2019}. The RNA structures,
+processing steps and mature products are not identical across
+every retron \cite{palka2022}. This coupling of a protein
+enzyme to a structured, self-priming RNA is particularly relevant
+when considering how different RTs recognize their associated
+ncRNAs.
 
-Important to mention why they are intersting systems, like they contain self priming stuff. Briedy describe their RT/ncRNA architecture whcih no so much detail, highlight that they are higly diverse systems (if true) and that minimally RT + ncRNA is needed to produce RT-DNA and other effector proteins trigger different phage responses.
+Retron components occur together in genomic loci, often
+alongside accessory proteins or with additional domains fused
+to the RT. An \emph{operon} is a set of neighbouring genes
+transcribed together as a unit; because co-transcription is not
+established for every computationally predicted retron, we use
+\emph{locus} for the more general genomic association.
+Many characterized retrons participate in bacterial antiphage
+defence, in which an associated effector contributes to a
+response that restricts phage propagation, sometimes by
+arresting growth or killing infected cells
+\cite{gao2020,millman2020,mestre2020,bobonis2022}.
+The route by which an effector is activated varies among
+systems, and the presence of a retron-like RT--ncRNA module
+does not establish antiphage activity. In particular,
+production of RT-DNA and effector-mediated defence are
+distinct biological outcomes.
 
-Likewise the next section has to be condensed to keep the most relevant, if any important detail is contained in tables then let them speak instead of describing so much in the apragrpah: "\section{Current Retron Classification}
-\label{sec:current-classification}  Explaining all Mestre paper proceedings may not be needed.
-
-\begin{table}[H]
-\centering
-\scriptsize
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.25}
-\begin{threeparttable}
-\caption[Methodological framework of Rodríguez Mestre et al.]{Methodological framework used by Mestre et al.
-\cite{mestre2020} to establish the current retron classification. Tool versions and 
-
-"\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth]{MESTRE_tree_and_retron_operons.png}"
+    \includegraphics[width=0.78\textwidth]{retron_architecture.png}
+    \caption[Representative retron organization]{Representative retron
+    genomic organization and structured ncRNA. The RT and ncRNA
+    form the core RT-DNA-producing module, whereas associated
+    effectors or RT-fused domains vary among systems. Neither
+    genomic arrangement nor mature RNA structure is invariant.}
+    \label{fig:retron_architecture}
+\end{figure}
 
-i would leave this figure in place
+% EDITORIAL: Biotechnology is not a second main theme of this section.
+% Its full table already exists in Appendix_A.tex; we point to it.
+Retrons have also been adapted to produce defined DNA sequences
+for genome engineering and molecular recording
+\cite{sharon2018,farzadfard2014scribe}. Selected applications
+are listed in the appendix
+(Table~\ref{tab:retron_biotechnological_applications}).
 
-This one may also be moved to Appendix
+% EDITORIAL: Keep the conceptual difference between RT lineage and
+% system architecture; move the full classification/method tables
+% from I.Origin_of_retron_data.tex to Appendix B after review.
+\section{Diversity and reference classification of retrons}
+\label{sec:current-classification}
 
-\begin{table}[H]
-\centering
-\caption[Classification of retron systems]{Classification of retron systems after
-\cite{mestre2020}. Types are defined by the identity of the third component, which is either a
+Retron systems vary in RT sequence, ncRNA structure, gene
+arrangement and accessory-protein composition. Broader surveys
+of prokaryotic RT diversity by Toro and colleagues provided
+a sequence foundation for later retron classification
+\cite{toro2014,toro2019}. Using these resources and
+experimentally characterized retrons, Mestre et al.
+\cite{mestre2020} described eleven well-supported
+retron-RT phylogenetic clades and thirteen system types
+based on associated proteins or RT-fused domains.
 
-Likewise here, leave the most relevant, important to leave the citation to other work when needed and relevant, but maybe not go into so much detail if not needed
+The distinction matters for this thesis: an \emph{RT clade}
+groups proteins by inferred evolutionary relationships,
+whereas a \emph{system type} describes a wider genomic and
+molecular arrangement. Related RTs may be associated with
+different accessory modules, and similar associated-protein
+families may occur with different RT lineages.
+Figure~\ref{fig:mestre-tree} illustrates these complementary
+classification levels. The Mestre et al. framework is an
+important reference, not an exhaustive inventory of all
+retrons or of subsequently discovered architectures.
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{MESTRE_tree_and_retron_operons.png}
+    \caption[Evolutionary and structural diversity of retrons]{
+    (A) Phylogeny of retron/retron-like RTs organized into
+    eleven clades. (B) Representative genomic architectures
+    of the thirteen system types and their variants, classified
+    through associated proteins or RT-fused domains. RT clades
+    and system types represent distinct levels of classification.
+    Composite adapted from Figures 2A and 5 of Mestre et al.
+    \cite{mestre2020}, licensed under CC BY-NC 4.0.}
+    \label{fig:mestre-tree}
+\end{figure}
+
+Retron RNA diversity complicates classification further.
+Mestre et al. recovered characteristic \textit{msr}--\textit{msd}
+consensus structures for eight of the eleven RT clades,
+but not for all of them \cite{mestre2020}. Failure to
+recover a canonical consensus is not proof that an
+ncRNA component is absent. Phylogenetic comparisons also
+suggested related evolutionary histories for RTs, ncRNAs
+and associated proteins \cite{mestre2020}. Such observations
+motivate hypotheses about co-evolution and native
+RT--RNA correspondence, while also admitting explanations
+based on shared ancestry or co-inheritance of a genomic
+cassette. Genomic association alone does not identify the
+molecular basis of RNA recognition.
+
+% EDITORIAL: Only definitions and limitations that are not
+% self-evident from the workflow and tool comparison are narrated.
 \section{Traditional methods for retron discovery and annotation}
 \label{sec:traditional-retron-discovery}
 
+Computational discovery often begins by identifying
+protein-coding sequences with homology to known RT families.
+Profile hidden Markov models (HMMs) represent the conserved
+patterns of a protein-family alignment and can detect
+homologues across considerable sequence divergence
+\cite{eddy2011hmmer}. Covariance models (CMs) provide
+a complementary approach for structured ncRNAs by using
+sequence conservation together with information about
+RNA secondary structure; Infernal implements such
+searches \cite{nawrocki2013infernal}. Candidate retron
+annotations then draw on genomic context, including
+the presence, orientation and arrangement of nearby
+ncRNAs and associated genes. Both HMMs and CMs remain
+dependent on the reference sequences and structures
+from which they were constructed.
 
-I would leave this table:
+The three discovery tools considered in this thesis
+have distinct purposes (Table~\ref{tab:tool_comparison}).
+MyRT surveys RT protein families, whereas DefenseFinder
+and PADLOC identify defence-related systems using
+protein profiles and genomic-component requirements
+\cite{sharifi2022,tesson2024,payne2021padloc}.
+PADLOC also provides retron ncRNA covariance models
+that can support RNA detection \cite{payne2022padloc}.
+Accordingly, detecting a candidate RT is not equivalent
+to annotating an entire retron system. Furthermore,
+shared reference ancestry means that agreement among
+these tools is not independent experimental evidence
+that the component assignments or their predicted
+molecular relationships are correct.
+
+% EDITORIAL: Original comparison table copied in full, unchanged.
+% REVIEW: Recheck version-specific model counts and neighbour rules
+% against the installed databases; a model count is not a training
+% sequence count.
+
 \begin{table}[htbp]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \caption[Comparison of retron discovery tools]{%
 Comparison of MyRT, DefenseFinder and PADLOC based on their
-retron-specific reference 
+retron-specific reference models, genomic-context requirements and
+classification outputs. Counts correspond to the database versions
+used in this study and refer to statistical profiles or system
+models, rather than the number of sequences used for their
+construction.}
+\label{tab:tool_comparison}
 
-when possbile refer to this one and explain only what is not easy to get from the diagram alone:
+\begin{tabular}{@{}p{0.22\linewidth}p{0.24\linewidth}p{0.24\linewidth}p{0.24\linewidth}@{}}
+\toprule
+ & \textbf{MyRT} & \textbf{DefenseFinder} & \textbf{PADLOC} \\
+\midrule
+
+Version / database
+ & Bundled models
+ & v2.0.1 model set
+ & PADLOC-DB v2.0.0 \\
+\addlinespace
+
+Primary purpose
+ & Identification and classification of bacterial RTs
+ & Detection of antiviral defence systems
+ & Detection and subtyping of antiviral defence systems \\
+\addlinespace
+
+Retron classification models
+ & 1 retron RT family (RVT-Retrons)
+ & 16 retron subtypes
+ & 18 retron system models \\
+\addlinespace
+
+Retron-related protein HMMs
+ & 1 retron RT profile
+ & 15 RT and 24 accessory profiles
+ & 64 retron-associated protein profiles in total \\
+\addlinespace
+
+\textit{msr}--\textit{msd} covariance models
+ & None
+ & None
+ & 21 CMs, providing additional ncRNA evidence \\
+\addlinespace
+
+Genomic architecture
+ & No mandatory retron operon; neighbouring domains provide context
+ & Mandatory, accessory and forbidden components
+ & Core, secondary, neutral and prohibited components \\
+\addlinespace
+
+Neighbourhood constraints
+ & Up to 4 neighbouring genes (2 upstream, 2 downstream); $\leq 2$\,kb intergenic distance
+ & Model-specific MacSyFinder clustering rules
+ & Model-specific separation rules; \texttt{maximum\_separation: 1} in the retron models \\
+\addlinespace
+
+Classification / acceptance
+ & HMM-based RT classification; phylogenetic placement for ambiguous assignments
+ & Component quorum and genomic organisation requirements
+ & Minimum core/total component requirements and genomic organisation rules \\
+\addlinespace
+
+Prediction level
+ & Candidate retron RT
+ & Predicted retron system/subtype
+ & Predicted retron system/subtype, with optional ncRNA evidence \\
+\midrule
+
+\textbf{Output analysed in this thesis}
+ & \textbf{All RT families}
+ & \textbf{Retron systems}
+ & \textbf{Retron systems} \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+% EDITORIAL: Keep the original workflow graphic as requested.
+% SCIENTIFIC REVIEW NEEDED IN general_workflow2.tex BEFORE finalization:
+% - de novo CM construction is not required in every genome search;
+% - R-scape requires suitable comparative data and is not universal;
+% - the "fully annotated retron operon" outcome is not guaranteed;
+% - the depiction of exclusively intergenic ncRNAs is too restrictive.
+% Do not change the original figure source without a later decision.
+A general workflow is summarized in
+Figure~\ref{fig:retron-workflow}. In practice, manual
+RNA-structure assessment and iterative refinement
+may be necessary when existing CM searches fail.
+Experimentally informed discovery has found retrons
+with unusual or incompletely annotated architectures
+\cite{nakamura2025}. Other surveys have required
+manual scrutiny of predicted ncRNAs, and experimental
+measurements of RT-DNA have provided evidence not
+available from sequence searches alone
+\cite{buffington2025,khan2025}. Recent work on divergent
+retron lineages further illustrates the limited
+coverage of established profiles \cite{toro2026}.
+A missing CM match is therefore not proof of
+biological absence, just as a positive match does
+not establish transcription or RT-DNA production.
 
 \begin{figure}[htbp]
-  \centering
-  \resizebox{\textwidth}{!}{\input{general_workflow2}}
-  \caption[General workflow for retron discovery]{General workflow for retron discovery and annotation, covering protein-profile searches, genomic-context assessment, ncRNA identification and system classification. Manual refinement can supplement the automated steps for unresolved ncRNA candidates.}
-  \label{fig:retron-workflow}
+    \centering
+    \resizebox{\textwidth}{!}{\input{general_workflow2}}
+    \caption[General workflow for retron discovery]{An
+    illustrative route from protein-profile detection to
+    ncRNA and associated-gene annotation. New model
+    construction, covariation analyses and manual
+    refinement are conditional rather than compulsory
+    steps; a predicted locus need not form a complete
+    operon or a demonstrated functional retron. The
+    diagram itself remains under editorial review.}
+    \label{fig:retron-workflow}
 \end{figure}
+
+% EDITORIAL: Newly integrated research rationale; avoids repeating
+% detailed findings of DATABASE_CHAPTER_FINAL_NON23.tex or Task A.
+\section{Remaining challenges and rationale for this thesis}
+\label{sec:retron-thesis-rationale}
+
+The molecular diversity of retrons creates several
+interconnected challenges. First, RT-related sequence
+homology does not always resolve whether a predicted
+protein belongs to a retron-associated lineage or
+performs the expected molecular role. Second, the
+identity and boundaries of candidate ncRNAs may remain
+uncertain when existing family models do not represent
+the relevant lineage or when alternative RNA structures
+are plausible. Third, the proximity of an RT gene
+and an RNA candidate does not by itself establish
+their native correspondence, direct molecular
+interaction or capacity to produce RT-DNA.
+Evolutionary association can also reflect inheritance
+of a linked genetic element rather than selective
+recognition between the individual molecules.
+
+These limitations motivate the research developed in
+the following chapters. A large-scale computational
+resource first allows protein sequences, genomic loci
+and RNA predictions to be described with explicit
+provenance and without treating repeated assemblies
+as independent discoveries. Molecular characterization
+can then assess the evidence for the identity of RTs
+and their associated ncRNAs. Genomic organization,
+comparative sequence and evolutionary information
+provide further, but not conclusive, evidence for
+proposed native RT--ncRNA relationships. Direct
+recognition and productive RT-DNA synthesis remain
+separate biological questions requiring appropriate
+experimental tests. Keeping these distinctions visible
+is necessary to interpret retron diversity and to
+build a sound basis for later studies of molecular
+specificity.
+
+% ======================================================================
+% EDITORIAL TRANSFER REGISTER: decisions proposed, NOT executed
+% ======================================================================
+% Appendix A: Biotechnology table already exists there under
+%   tab:retron_biotechnological_applications; no duplicate added.
+% Appendix B: Move the complete original Mestre methodology table
+%   tab:mestre-methodology and retron type table tab:retron-types
+%   from I.Origin_of_retron_data.tex. Appendix_B.tex is still a placeholder.
+% Task A: Move detailed RT1--RT7, region X/Y, palm/fingers/thumb,
+%   and the Ec86 product-bound contacts figure fig:Ec86_structure.
+% Database methods/results: Keep original-study parameters, raw
+%   tool training-model inventory research, and case-study statistics
+%   only where they clarify the analytical work, rather than here.
+% Main integration: update Thesis.tex includes / chapter hierarchy
+%   only AFTER author reviews this draft.
+%
+% ======================================================================
+% ORIGINAL AUTHOR NOTES (retained from previous file, now commented)
+% ======================================================================
+
+% 
+% 
+% "Retrons were first identified in 1984" if possible make this paragraph more concrete. Explain briefly what is a an operon?
+% 
+% "The RT is an RNA-dependent DNA polymerase. Structurally characterized" this paragraph sounds very detailed and may not be needed to be that extense for introduction of what are retrons. Maybe keep the most relevant.
+% 
+% Important to mention why they are intersting systems, like they contain self priming stuff. Briedy describe their RT/ncRNA architecture whcih no so much detail, highlight that they are higly diverse systems (if true) and that minimally RT + ncRNA is needed to produce RT-DNA and other effector proteins trigger different phage responses.
+% 
+% Likewise the next section has to be condensed to keep the most relevant, if any important detail is contained in tables then let them speak instead of describing so much in the apragrpah: "\section{Current Retron Classification}
+% \label{sec:current-classification}  Explaining all Mestre paper proceedings may not be needed.
+% 
+% \begin{table}[H]
+% \centering
+% \scriptsize
+% \setlength{\tabcolsep}{4pt}
+% \renewcommand{\arraystretch}{1.25}
+% \begin{threeparttable}
+% \caption[Methodological framework of Rodríguez Mestre et al.]{Methodological framework used by Mestre et al.
+% \cite{mestre2020} to establish the current retron classification. Tool versions and 
+% 
+% "\begin{figure}[H]
+%     \centering
+%     \includegraphics[width=\textwidth]{MESTRE_tree_and_retron_operons.png}"
+% 
+% i would leave this figure in place
+% 
+% This one may also be moved to Appendix
+% 
+% \begin{table}[H]
+% \centering
+% \caption[Classification of retron systems]{Classification of retron systems after
+% \cite{mestre2020}. Types are defined by the identity of the third component, which is either a
+% 
+% Likewise here, leave the most relevant, important to leave the citation to other work when needed and relevant, but maybe not go into so much detail if not needed
+% 
+% \section{Traditional methods for retron discovery and annotation}
+% \label{sec:traditional-retron-discovery}
+% 
+% 
+% I would leave this table:
+% \begin{table}[htbp]
+% \centering
+% \footnotesize
+% \setlength{\tabcolsep}{4pt}
+% \caption[Comparison of retron discovery tools]{%
+% Comparison of MyRT, DefenseFinder and PADLOC based on their
+% retron-specific reference 
+% 
+% when possbile refer to this one and explain only what is not easy to get from the diagram alone:
+% 
+% \begin{figure}[htbp]
+%   \centering
+%   \resizebox{\textwidth}{!}{\input{general_workflow2}}
+%   \caption[General workflow for retron discovery]{General workflow for retron discovery and annotation, covering protein-profile searches, genomic-context assessment, ncRNA identification and system classification. Manual refinement can supplement the automated steps for unresolved ncRNA candidates.}
+%   \label{fig:retron-workflow}
+% \end{figure}
+% 
