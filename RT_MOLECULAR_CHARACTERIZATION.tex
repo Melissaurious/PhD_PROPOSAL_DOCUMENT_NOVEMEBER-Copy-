@@ -329,7 +329,7 @@ polymerase regions. Median
 query-normalised TM scores were
 0.839 within the retron reference
 set and 0.749 (group-II intron),
-0.779 (diversity-generating retron),
+0.779 (diversity-generating retroelement),
 0.736 (group-II-like RT),
 0.687 (defence-associated RT)
 and 0.649 (retroviral RT)
@@ -1329,125 +1329,112 @@ rather than imputed as negative biological evidence.
 \subsubsection{Molecular measurements, annotations and missingness}
 \label{subsubsec:taska-priors}
 
-For future correspondence analysis, we distinguish features
-measured on an exact protein from summaries assigned by
-reference-dependent annotation. Protein length,
-the five-object partition, profile-state occupancy and residues,
-the position of an explicitly detected motif, nucleotide-record
-quality, and confidence-qualified structural measurements
-are potential explanatory features. They are not equivalent
-to experimental evidence of retron identity. Conversely,
-\texttt{padloc\_best\_role},
-\texttt{family\_identity\_evidence},
-\texttt{supported\_rt\_protein},
-\texttt{axis\_A\_rt\_domain} through
-\texttt{axis\_D\_competing\_family},
-\texttt{architecture\_ga},
-\texttt{evidence\_tier} and
-\texttt{eligibility\_view} are annotation or
-assessability \emph{labels}. Predicting one of those
-as if it were retron ground truth would reproduce the
-labels used in constructing the dataset, not measure
-native biological correspondence. A profile-recovery
-score, however high, does not correct that circularity.
+For subsequent molecular analyses, a distinction is needed
+between a property \emph{measured or inferred from the sequence}
+and a label inherited from the discovery process.
+Protein length, the presence of an aligned catalytic residue,
+the extent of the conserved RT domain, the geometry of
+terminal extensions and confidence-qualified structural
+properties can contribute to interpretable molecular
+comparisons. In contrast, the originally assigned
+retron subtype, an aggregate evidence category or
+an analysis-eligibility view are not independently
+validated molecular phenotypes. Including such
+labels as if they were independent evidence of
+retron identity would make later evaluation circular.
+
+The available molecular features differ greatly in
+coverage (Table~\ref{tab:taska-prior-fields}). Some
+properties can be calculated for nearly every stored
+protein sequence, whereas others exist only where a
+particular sequence region was sufficiently long,
+a profile alignment could be obtained or a
+structure was available. A missing value can therefore
+mean \emph{not tested}, \emph{below the tested threshold},
+\emph{outside the alignable region}, \emph{inapplicable}
+or \emph{prediction not available}. These distinct
+cases should remain explicit rather than
+being combined into a zero measurement.
 
 \begin{table}[htbp]
 \centering
 \footnotesize
-\begin{tabularx}{\textwidth}{@{}p{3.15cm}p{2.3cm}X@{}}
+\begin{tabularx}{\textwidth}{@{}p{3.55cm}p{2.5cm}X@{}}
 \toprule
-Feature or evidence field & Canonical availability & Interpretation and missingness\\
+Molecular feature or test & Observed coverage & What limits interpretation\\
 \midrule
-\texttt{rt\_aa\_len}, \texttt{five\_object\_*}
-& 78,287 proteins &
-Measured length and region geometry; extensions are not effector calls.\\
-\texttt{rvt1\_coverage\_frac} and \texttt{state*\_outcome}
-& 78,287 proteins &
-Coverage and outcomes in the 205-state Pfam frame; an unaddressable state is not a negative residue observation.\\
-\texttt{egxxd\_first\_offset\_in\_O3}
-& 7,782 positives &
-The motif offset is defined only for positive cases; 63,538 proteins had O3 $\geq30$ residues and were eligible for scanning.\\
-\texttt{cterm\_effector\_domains\_at\_GA}
-& 2,583 positive calls &
-Six-model panel and curated thresholds only; an empty cell does not exclude an untested or divergent effector.\\
-\texttt{NT\_BOUNDARY\_PARTIAL}
-& 78,287 screened; 20,095 flagged &
-A gene-call/record-boundary covariate, not a protein-defect verdict.\\
-\texttt{NT\_RECORD\_EXTENT\_UNTESTABLE}
-& 78,287 screened; 1,820 flagged &
-A missing-not-at-random nucleotide-evidence status, not a tested negative.\\
-\texttt{af3\_model\_available}
-& 30,289 in the dated ledger &
-Historically selected predictions, not population-wide experimental structures; residue-level use requires exact sequence agreement and model confidence.\\
-\texttt{p3\_duf3800\_module\_evidence}
-& 221 VII-A1 proteins &
-Module-cluster-level evidence, including transferred assignments, not 221 independent per-protein remote-homology tests.\\
+Protein length and core/extension geometry & 78,287 proteins &
+Coordinates are defined for stored sequences; terminal completeness may be uncertain.\\
+Catalytic aspartate assessment & 67,821 assessable proteins &
+A missing or ambiguous alignment state does not establish motif absence.\\
+C-terminal \texttt{EGxxD} motif & 7,782 positives among 63,538 proteins with a testable extension &
+A motif occurrence is not equivalent to an identified effector domain.\\
+Curated C-terminal domain profiles & 2,583 positive protein calls &
+The six-model panel and its score thresholds restrict what non-detection means.\\
+Nucleotide-boundary assessment & 20,095 boundary flags among 78,287 proteins &
+A boundary affects confidence in completeness, not necessarily the observed translation.\\
+Predicted AF3 structures & 30,289 proteins with recorded model availability &
+Availability was highly non-random across annotated types; prediction confidence varies.\\
+VII-A1 DUF3800 family evidence & 221 proteins considered &
+Some family assignments were transferred among closely related modules and are not independent direct tests.\\
 \bottomrule
 \end{tabularx}
-\caption{Selected, non-imputed features and evidence fields available
-for downstream modelling. Availability refers to the canonical
-78,287-protein register; positive-call counts do not constitute
-the denominators of negative calls. Fields and conditions are taken
-from the underlying molecular-feature definitions and the
-accepted numerical assessment.
-The AF3 count is the historical release snapshot, not a current
-prediction census.}
+\caption{Examples of molecular-feature assessability and coverage
+in the accepted protein population. Different rows report
+different tests: a positive-call count is not a negative-call
+denominator, and structural prediction availability is not
+experimental structure coverage.}
 \label{tab:taska-prior-fields}
 \end{table}
+% Source feature dictionary and FD13; exact fields for reproducibility:
+% rt_aa_len, five_object_*, rvt1_coverage_frac, state*_outcome,
+% egxxd_first_offset_in_O3, cterm_effector_domains_at_GA,
+% NT_BOUNDARY_PARTIAL, NT_RECORD_EXTENT_UNTESTABLE,
+% af3_model_available, p3_duf3800_module_evidence.
 
-Absence of a value requires a reason code, not zero imputation.
-At least eight cases occur: input too short to scan
-(\texttt{NOT\_SCANNED}), no profile match at the curated
-threshold (\texttt{NO\_HIT\_AT\_CURATED\_THRESHOLD}),
-no hit at a stated E-value, an unaddressable state,
-an unalignable profile, no deposited or predicted
-structure, an inapplicable RT feature in an accessory
-protein, or a column that was never populated.
-For example, the source column
-\texttt{cterm\_ext\_len\_scanned} is filled
-\emph{only} for the 7,782 EGxxD-positive cases.
-Its emptiness cannot distinguish an extension too
-short to scan from a sufficiently long extension
-with no motif. The scan denominator must instead
-be reconstructed from \texttt{five\_object\_O3}.
+The distinction between \emph{tested negative}
+and \emph{not tested} is particularly relevant
+for C-terminal motifs and effector profiles:
+absence of the recorded motif offset may
+indicate that a protein has insufficient
+C-terminal sequence, not that it was
+searched and found negative. The same
+principle applies to residues outside the
+205-state alignment. Position-specific
+measurements should be accompanied by
+state coverage and alignment confidence;
+the original residue fields use more than
+one missing-value encoding, so an explicit
+assessability mask is preferable to reading
+the raw character alone.
 
-The six landmark \texttt{state*\_residue} columns
-also use inconsistent literal missing-value encodings:
-some contain a period or hyphen for uncovered or
-gapped states, while others have an empty cell.
-Therefore the corresponding \texttt{state*\_outcome}
-values (\texttt{MATCH}, \texttt{VARIANT}, \texttt{GAP},
-\texttt{AMBIGUOUS}, \texttt{UNADDRESSABLE}) must
-define whether a residue can be analysed. The
-\texttt{rvt1\_coverage\_band} should accompany
-any state-level comparison to guard against interpreting
-low coverage as altered molecular function.
-Three columns offer no independent model information:
-\texttt{axis\_D\_competing\_family} has one value
-throughout the release, \texttt{sibling\_diagnostic\_domains}
-is never populated, and
-\texttt{rvt1\_domain\_reading} duplicates
-\texttt{five\_object\_domain\_reading}.
-They should be excluded from variable-importance analysis.
-
-Structural evidence requires the same discipline.
-The AF3 availability ledger held predictions for
-30,289 canonical proteins at the frozen
-18 November 2026 snapshot, and is highly
-non-random across annotated types. The set of
-fully extracted representative models with
-\texttt{af3\_mean\_atom\_plddt} and
-\texttt{af3\_ptm} in the v1 table contains
-only 19 entries; those confidence fields must
-not be presumed to exist for every model in
-the larger availability ledger. A further 931
-models map \texttt{U} or \texttt{X} to
-\texttt{UNK} and are excluded from residue-level
-structural comparisons. For every remaining
-prediction, confidence and provenance must
-accompany any regional contact, fold or
-exposure feature. Predictor agreement alone is
-not independent experimental validation.
+Structural predictions also require
+sequence correspondence and confidence
+checks. In 931 recorded AF3 models,
+ambiguous characters in the source
+protein were represented by unknown
+residues, precluding an exact
+residue-by-residue comparison without
+further reconciliation. Moreover,
+only 19 of the historically extracted
+representatives have the full model
+confidence summaries recorded in the
+annotation table; those values must
+not be assumed available for every
+protein with a predicted structure.
+Finally, some original metadata fields
+were invariant, unpopulated or
+duplicates of another field. Such
+columns add no independent molecular
+information and should be removed
+from a downstream feature analysis
+before interpreting model importance.
+% AF3 30,289 model ledger; extracted 19; 931 U/X -> UNK.
+% Drop invariant axis_D_competing_family, empty sibling_diagnostic_domains,
+% and one redundant rvt1_domain_reading/five_object_domain_reading.
+% 74+154+155 state addressability differs from 154+155 catalytic
+% assessability for 5,362 canonical proteins; use axis_B_catalytic
+% to define the DD status in the accepted views.
 
 \subsubsection{Evaluation groups and joins to native systems}
 \label{subsubsec:taska-integration-joins}
