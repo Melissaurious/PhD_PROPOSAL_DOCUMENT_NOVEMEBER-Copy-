@@ -15,72 +15,51 @@
 \subsection{Scientific rationale and analytical population}
 \label{subsec:taska-rationale}
 
-The preceding mining chapter established the genomic sources, detection
-workflow, de-duplication rules, and counting units of the reverse-transcriptase
-(RT) collection (Section~\ref{sec:rt-mining-characterization}). The
-question addressed here is different: what molecular evidence is carried by
-the proteins assigned a retron label, and which of their properties may
-reliably be taken forward to the analysis of RT--non-coding RNA (ncRNA)
-correspondence? A genomic hit, a matching profile, an RT fold, a retron-lineage
-assignment, recognition of a particular precursor ncRNA, and production of
-retron DNA are distinct claims. In particular, agreement between myRT and
-related annotation resources does not constitute independent experimental
-validation; these resources have overlapping reference ancestry
-\cite{myrt2022,payne2022padloc,mestre2020}.
+The preceding chapter established the genomic sources and annotation
+workflow from which retron-associated protein sequences were obtained
+(Section~\ref{sec:rt-mining-characterization}). Here, the central
+question is more specific: \emph{which molecular properties support
+assignment of the annotated proteins as reverse transcriptases (RTs),
+and which features can be characterised reliably enough for subsequent
+studies of retron molecular diversity and RNA recognition?}
+We therefore examined sequence integrity, conserved polymerase
+residues, comparative homology, domain architecture and structural
+evidence. Because the discovery resources use partly overlapping
+reference information, agreement among their labels alone is not
+an independent molecular test \cite{myrt2022,payne2022padloc,mestre2020}.
 
-The chapter evaluates several biologically distinct hypotheses, rather
-than treating the inherited annotation label as a validated phenotype.
-Sequence similarity and a conserved polymerase core can establish
-\emph{generic RT molecular identity}. An appropriately located
-catalytic motif supports \emph{predicted catalytic competence},
-not a measured reaction. Comparative association with retron
-reference proteins and experimentally characterised fusion architectures
-provides \emph{conditional retron-lineage evidence}. An experimental
-structure supports particular protein-domain boundaries or
-ligand contacts only in the system and molecular state actually studied.
-Neither a shared fold nor an annotation label demonstrates
-recognition of a natural precursor ncRNA, successful RT--DNA synthesis,
-or cellular defence. This evidence ladder sets the interpretation
-used throughout the chapter.
-The canonical analytical population contains 78,287 unique amino-acid
-sequences assigned a retron label, represented by 5,598 clusters at
-30\% sequence identity and 6,235 annotated genera. An accompanying full
-register retains 78,292 sequences and 5,601 clusters, including five
-full-register-only sequences. The canonical register is the default
-denominator below unless specified; clusters describe redundancy and
-sequence breadth, not statistically independent evolutionary lineages.
-Most importantly, the 78,287 are \emph{retron-labelled anchored proteins},
-not 78,287 experimentally confirmed retron RT enzymes. Some
-type-III-associated anchors correspond instead to accessory
-phosphoribosyltransferases (PRTases). The molecular assessment therefore
-asks first whether the available sequence supports a generic RT catalytic
-core; second whether comparative and architectural evidence supports
-retron-lineage association; and explicitly does not attempt to certify every
-protein as a retron. % N.POP.1-5; N.PRT.1-3
+These analyses address related but distinct biological questions.
+Conservation of the polymerase core supports \emph{generic RT identity};
+the presence of catalytic residues supports a hypothesis of catalytic
+competence; and comparative evolutionary or effector-domain evidence
+may strengthen an assignment to a retron-associated lineage.
+Experimental structures and biochemical studies supply more
+specific evidence where such references exist. The chapter evaluates
+the scope and limitations of each evidence class, then considers
+what can be retained for downstream molecular analyses.
 
-\begin{table}[htbp]
-\centering
-\small
-\begin{tabular}{@{}lrrl@{}}
-\toprule
-Population or view & Proteins & 30\%-ID clusters & Interpretation\\
-\midrule
-Canonical retron-labelled & 78,287 & 5,598 & Main denominator\\
-Full register & 78,292 & 5,601 & Includes five additional records\\
-V1: quality-focused/model-ready & 50,653 & 1,824 & Stronger sequence assessability\\
-V2: diversity-preserving & 24,931 & 4,428 & Greater cluster breadth\\
-V3: accessory/non-RT & 2,699 & 157 & Not an RT training set\\
-V4: experimental-chain match & 4 & 2 & Limited reference correspondence\\
-\bottomrule
-\end{tabular}
-\caption{Analytical population and eligibility views in Task A. The
-canonical and full registers are distinct. View-specific cluster counts
-are \emph{not additive}: a cluster can contain proteins in more than one
-view. Eligibility measures assessability and selection, not verified retron
-identity. Source: Task A number register N.POP.1--3 and N.ELIG.1--6;
-producing extract FD07\_eligibility\_views.tsv.}
-\label{tab:taska-eligibility}
-\end{table}
+The principal population comprises \textbf{78,287 distinct amino-acid
+sequences} carrying a retron-associated annotation. It includes
+some proteins subsequently identified as accessory
+phosphoribosyltransferases rather than RT enzymes; these are
+distinguished in the molecular assessment. To describe sequence
+redundancy, we grouped the population into 5,598 clusters using a
+minimum of 30\% amino-acid identity and 80\% alignment coverage.
+This deliberately broad threshold is an \emph{operational measure
+of redundancy}, not a biological boundary between retron
+lineages. Its sensitivity to the clustering representation and
+coverage criterion is examined in
+Section~\ref{subsec:taska-clustering}.
+Genus annotations were available for 76,576 of the
+proteins and encompassed 6,235 distinct genus labels,
+indicating broad taxonomic representation but not
+6,235 independent molecular lineages.
+% N.POP.1,3-5; E01. Canonical filter = in_canonical_population.
+% The unfiltered provenance register contains 78,292 sequences and 5,601
+% clusters (N.POP.2): five additional first-copy bookkeeping cases whose
+% retron records were non-first copies across the source-family inventory.
+% They are retained for traceability but excluded by the accepted canonical
+% filter; do not substitute the full population in the chapter.
 
 \subsection{Protein records and nucleotide-level quality}
 \label{subsec:taska-quality}
