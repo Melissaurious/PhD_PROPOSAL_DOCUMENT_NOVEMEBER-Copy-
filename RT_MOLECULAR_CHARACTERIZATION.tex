@@ -363,197 +363,232 @@ and~\ref{subsec:taska-selection}.
 \subsection{Motifs, positional conservation and historical RT regions}
 \label{subsec:taska-motifs}
 
-The conservation profile also indicates where homology is
-well constrained and where it cannot be trusted.
-For a partially aligned protein, the number of states
-\emph{addressable} by the HMM envelope differs
-from the number \emph{assessable} as an observed
-amino acid. The underlying posterior at each state
-is retained, enabling local confidence filtering in
-comparative analyses. Neither low posterior confidence
-nor missing profile coverage supplies evidence of a
-biologically lost residue. This distinction becomes
-especially important for historical region Y, close
-to the end of the computational core.
+Conserved RT sequence motifs provide useful molecular landmarks,
+but the boundaries of a \emph{motif}, a homologous sequence
+\emph{block} and a three-dimensional structural \emph{region}
+are not necessarily the same. The established RT literature
+describes numbered conserved blocks, commonly designated
+RT0--RT7, and the fingers, palm and thumb structural
+subdomains of polymerases
+\cite{xiong1990,blocker2005,simon2008,toro2014}.
+These descriptions come from different protein families,
+alignment conventions and experimental contexts.
+Here we asked which landmarks could actually be located
+in the observed retron protein sequences, rather than
+assigning an entire historical region from a single
+conserved residue.
+% E12; historical-region adjudication; FDA10.
+
 \subsubsection{Reference-anchored RT-core sequence alignments}
 \label{subsubsec:taska-core-alignment}
 
-A residue-level representation complements the HMM-state census. The corrected
-molecular atlas provides a reference-anchored alignment of 32 selected
-protein sequences and a separate panel of 370 proteins with assessable,
-non-canonical DD residues. These display panels are not representative
-denominators for the full population. The companion tetrad census enumerates
-170 observed four-state patterns per exact canonical protein, while
-per-state residue frequencies use only proteins whose given state can
-actually be addressed. Consequently, an unaligned or unaddressable
-profile state cannot be reported as an amino-acid substitution, and
-a conserved individual residue is not a mapped historical region.
-% FDA01, FDA02, FDA03, FD10, FDA10
+The shared 205-state profile provides a common
+frame for examining residues with different
+protein coordinates. We assembled a
+reference-anchored alignment of 32 selected
+proteins, including available experimentally
+characterised matches and representative
+annotated retron types. A complementary
+alignment contains the 370 proteins with
+assessable substitutions at one or both
+catalytic aspartates. These panels allow
+the observed amino acids, alignment gaps
+and profile coverage to be displayed directly,
+rather than using a consensus sequence
+to represent all proteins.
+However, a state outside the aligned
+profile region is \emph{unaddressable},
+whereas a gap inside that region
+is an observed alignment outcome;
+neither should automatically be
+interpreted as a biologically
+deleted residue. Alignment confidence
+can be examined using the posterior
+probability attached to each
+aligned profile position.
+% FDA01/02 FASTA and TSV; FD10; FDA11; 32 selected, 370 variants.
 
 \begin{figure}[htbp]
 \centering
 \fbox{\parbox[c][3.0cm][c]{0.87\textwidth}{\centering
 \textbf{Reference-anchored RT alignment: artwork pending}\\
-Show observed amino-acid residues and missing state coverage at
-RVT\_1 states 64, 152--155 and 202 for selected named references.\\
-Sources: FDA01/FDA02 FASTA and TSV; FD10; FDA10.}}
-\caption{Reserved place for actual reference-protein RT-core
-amino-acid alignments, with protein residue numbers and RVT\_1
-match-state coordinates distinguished. The reference panel contains
-32 selected sequences, and the separate variant panel contains 370
-proteins; neither panel alone measures population-level motif
-prevalence. Region X/Y markers locate residue anchors only.
-The present box is a figure placeholder.}
+Show observed amino acids, missing coverage and
+gaps at the RT5 catalytic positions,
+the region-X H anchor and region-Y-associated residues,
+with protein and profile coordinates distinguished.}}
+\caption{Planned alignment of selected retron-associated RT
+protein sequences using their observed amino acids.
+Catalytic and historical motif anchors are indicated
+without drawing unvalidated boundaries for entire
+RT0--RT7, X or Y intervals. The reference panel
+contains 32 selected proteins; the 370-protein
+catalytic-variant panel is assessed separately.
+Both are selected displays rather than
+independent prevalence estimates.}
 \label{fig:taska-reference-alignment}
 \end{figure}
-
 
 \subsubsection{Published region-X/Y landmarks and candidate signatures}
 \label{subsubsec:taska-xy-anchors}
 
-Conserved motifs were used for annotation and for testing the
-transferability of published coordinates, rather than to declare
-unmeasured molecular functions. RT5 can be anchored to the
-Eco2 \texttt{YADD} catalytic motif; in the Ec86 system the
-region-X motif \texttt{NAxxH} has anchor residues
-N105/A106/H109 mapping approximately to \texttt{RVT\_1}
-states 60--64, and the region-Y anchor V243/T244/G245
-maps to states 200--202. However, a published
-RT0--RT7/RT2a segmentation, Pfam's 205-state profile and
-the SPIRE 203-column alignment are different coordinate
-systems. The historical intervals RT0--RT4, RT6, RT7 and
-RT2a, the maturase domain X, and fingers/palm/thumb
-boundaries cannot be transferred automatically to these
-retron proteins \cite{xiong1990,blocker2005,simon2008,toro2014}.
-% N.NOT.6; E12; CITATION CHECK: direct Zimmerly 2001
-% bibliography entry contains [VERIFY TITLE]/[VERIFY JOURNAL].
-% Also verify original region-Y chimera and binding-fragment studies.
+The catalytic \texttt{YxDD} sequence provides
+an identifiable anchor for the historical
+RT5 block. For the experimentally investigated
+Ec86 retron, the published region-X
+\texttt{NAxxH} motif includes residues
+N105, A106 and H109; the histidine
+aligns approximately to profile
+state 64. A separate region-Y-associated
+\texttt{VTG} motif includes
+Ec86 V243, T244 and G245,
+corresponding approximately to
+states 200--202. These are
+\emph{specific residue correspondences},
+not complete mapped regions.
+The G-associated position near the
+end of the profile can be assessed
+in only 44.94\% of canonical proteins;
+low coverage at this position
+limits claims about its prevalence
+in the entire collection.
+% N.NOT.6; FDA10; P1F region-anchor audit
 
-Similarly, three distinct region-Y definitions must not be
-collapsed: the V243--G245 anchor (inside the Pfam core),
-the 230--320 chimera interval (spanning its boundary), and
-the 255--320 biochemical binding fragment (outside that
-Pfam interval for the relevant Ec86 comparison).
-The terms \emph{defined}, \emph{alignable},
-\emph{localised}, \emph{transferable}, and
-\emph{biologically absent} describe distinct evidence levels.
-We retained specific residue anchors but left historical
-region intervals unresolved whenever no direct mapping existed.
+The term \emph{region Y} has also
+been used for experimentally tested
+C-terminal fragments of different
+lengths. In Ec86, an exchange-tested
+interval spanning residues 230--320
+and an RNA-binding fragment spanning
+255--320 are distinct constructs
+\cite{inouye1999,inouye2004}.
+They lie beyond, or partly beyond,
+the computational profile's
+53--248 envelope. In reference-specific
+experiments, C-terminal regions
+of Ec86 and Ec73 contributed to
+recognition of cognate RNA
+stem--loop and priming-region
+features; these observations
+provide a functional reason to
+examine the region but do not
+establish a common region-Y
+boundary in all retron RTs.
+Experimental molecular contacts
+are considered in
+Section~\ref{subsec:taska-structure}.
 
-The historical region-Y hypothesis also has
-functional motivation independent of
-the present profile annotation.
-In reference-specific experiments,
-comparisons of RT-Ec86 and RT-Ec73
-and selection of primer-recognition
-RNA sequences implicated their
-divergent C-terminal regions in
-recognition of cognate stem--loop
-and upstream branching-G features
-\cite{inouye1999}. These experiments
-support the molecular plausibility
-of a recognition role in the
-studied non-fusion proteins,
-but do not define an alignable
-region-Y interval throughout the
-retrons considered here.
-The presence of a conserved VTG-associated
-residue must therefore remain a
-localisation observation, whereas
-recognition of a complete precursor
-RNA is a separate molecular phenotype.
+Several additional profile positions
+were considered as possible
+comparative markers because they
+were frequent within the annotated
+retron collection: histidine at
+state 64 (96.53\%), serine or
+threonine at state 150
+(approximately 99\% combined)
+and serine at state 159
+(98.40\%). The original
+cross-family comparison had only
+15 independently represented
+non-retron reference units;
+state 159 was also serine in
+one of 14 assessable units.
+Consequently, these observations
+describe within-collection
+conservation and suggest
+candidate sites for future
+comparisons, but are
+insufficient to establish
+retron-specific sequence markers.
+A separate test of the
+region-Y-associated degenerate
+pattern \texttt{[VIL]TG}
+found it in 29,870 of 35,182
+proteins assessable at all
+three positions (84.90\%),
+compared with 82.35\%
+expected under a simple
+independent-position model.
+This modest enrichment was
+not tested against an
+independently labelled
+non-retron population and
+should not be treated as
+lineage discrimination.
+% N.RT.9-11, full-state register values, n=15 sibling units.
+% Within-retron joint-prevalence result from executed motif test.
+% Other tested XQG pattern did not pass permutation null (52,189
+% observed versus p95=52,190); do not present as positive motif.
 
-Three further Pfam states were annotated as
-\texttt{RETRON\_ENRICHED\_CANDIDATE}:
-H64 (frequency 0.9653), the declared pair
-$\{\mathrm{S},\mathrm{T}\}$ at state 150
-(T 0.7131, S 0.2774), and S159 (0.9840)
-in the full register. These are hypotheses, not
-retron-specific molecular signatures. The relevant
-cross-family control has only 15 independent sibling
-units, and S159 occurs in one of 14 assessable sibling
-units (LtrA). Shared myRT-derived family labels further
-prevent an independent specificity interpretation.
-% N.RT.9-11
-
-
-\subsubsection{Historical-region locatability and corrected motif controls}
+\subsubsection{Historical-region locatability and structural interpretation}
 \label{subsubsec:taska-region-status}
 
-The 24 November P1F reconciliation assigned different evidence statuses
-to historical features rather than treating every unmapped interval as
-a negative result. RT5 is \texttt{PLACED} at catalytic match states
-152--155, concordant across 59 held-out anchors. Region X is only
-\texttt{RESIDUE\_PLACED}: the histidine H64 is an identifiable
-anchor but not the complete interval. A nearly invariant G at state
-202 corresponds to a region-Y-associated residue, while the
-broader historical region Y remains \texttt{OUTSIDE\_THE\_FRAME}.
-State 202 is addressable in only 44.94\% of canonical proteins,
-against approximately 86\% at the two catalytic DD states.
-Inability to place a profile state is thus not an observation
-of biological loss. RT0 is \texttt{UNDEFINED\_FOR\_RETRONS}
-from the references available; RT1--RT4, RT6, RT7 and
-full fingers/palm/thumb intervals remain unplaced.
-The group-II-intron maturase domain X is distinct from retron
-region X, and insufficiently detected thumb/connect profiles
-cannot rescue its universal transfer.
-The name RT2a originates in non-LTR reverse-transcriptase
-literature and must not be attributed to Xiong and Eickbush (1990).
-% P1F_ATLAS_RECONCILIATION.md sec 3; FDA10
+Beyond the catalytic RT5 motif, a
+complete correspondence between
+historical RT0--RT7 blocks and
+the 205 profile positions could
+not be established from the
+available retron reference
+alignments. The RT0 interval
+remains undefined for these
+retron proteins; RT1--RT4,
+RT6, RT7 and the additional
+RT2a label cannot currently
+be assigned transferable
+residue boundaries.
+The historical RT2a terminology
+originated from non-LTR RT
+comparisons, and the group-II
+intron \emph{maturase domain X}
+is distinct from the retron
+\emph{region X} described above.
+In the original published
+comparisons, the spacing between
+RT4 and RT5 or between RT7
+and the downstream domain
+varied substantially among
+proteins. A fixed coordinate
+offset from one reference
+protein would therefore not
+locate these regions reliably
+in another.
+% E12, FDA10, recovered historical literature:
+% full RT0-RT7 masks not transferable; RT5 anchor placed;
+% RT2a is a non-LTR-origin name, not Xiong 1990's original block.
+% The 203-column SPIRE alignment has a separate coordinate frame
+% from Pfam's 205 states; do not numerically interchange them.
+% Locally recovered ALIGN_000044 contains 66 group-II-intron ORFs,
+% not retron RT0--RT7 boundary annotations.
 
-Recovered \texttt{ALIGN\_000044} contains 66 group-II-intron
-open reading frames, not retron historical region definitions.
-The deposit is now known to be locally recoverable, which
-corrects its archival availability status without changing
-the negative conclusion on RT0--RT7 boundary transfer.
-A separate legacy collection previously described as 190
-chains actually comprises 24 PDB-keyed chains and 166
-computational models, with unusable constant retron labels.
-Neither is a validated retron-specific seven-region coordinate
-reference. % LEGACY_EVIDENCE_INTEGRATION_2026-11-24.md
+The structural fingers, palm and
+thumb are different kinds of
+descriptors from those sequence
+blocks. The palm contains the
+catalytic polymerase region, but
+the exact extent of the fingers
+and thumb depends on the
+reference structure and
+published partition convention.
+Two reported structural
+segmentations agreed on
+236 of 374 mapped residues
+in their shared reference,
+with much poorer agreement
+for the fingers than
+for the thumb. The present
+results therefore support
+localising catalytic residues
+and comparing named
+experimental protein regions,
+not transferring a universal
+fingers/palm/thumb mask to
+all 78,287 sequences.
+The unresolved boundaries
+can be reported without
+discarding the well-supported
+motif and fold observations.
+% FDA10; P1F fingers/palm/thumb comparison
+% (236/374 shared; Jaccard fingers 0.118 vs thumb 0.972).
 
-The executed within-retron motif Pilot A found the
-degenerate region-Y-associated pattern \texttt{[VIL]TG}
-in 29,870 of 35,182 proteins assessable at all three
-states (84.90\%), compared with 82.35\% expected under
-the independent-state null. This test contains no independent
-non-retron arm and therefore establishes neither retron
-specificity nor family-classification performance. The
-proposed \texttt{XQG} pattern did not exceed its
-permutation control even at the best HMM address
-(52,189 observed against a 95th-percentile count
-of 52,190). A separate within-lineage conserved-block
-Pilot B was designed but not executed. Retron RT0--RT7
-boundaries should not be inferred from its proposal.
-% P1F Pilot A; PILOTA_MOTIF_JOINT_PREVALENCE.tsv
-
-Historical RT0--RT7 labels describe sequence-homology blocks,
-whereas the polymerase fingers, palm and thumb name
-three-dimensional structural subdivisions. They are related
-descriptive systems, not alternative numbering schemes.
-Published structural partitions of the latter agree on
-236 of 374 annotated residue positions in the
-reconciled comparison, but the fingers-region Jaccard
-overlap is only 0.118, compared with 0.972 for the
-thumb, and eight of 18 proposed boundaries fall in
-\texttt{RVT\_1} inserts. There is therefore no single
-experimentally validated full-protein
-fingers/palm/thumb mask transferable across this
-retron collection. The palm's catalytic motif is
-positionally supported; that does not place the entire
-palm in every candidate sequence. The thumb may
-participate in template/product accommodation
-in experimentally studied RTs, but this work did not
-map precursor-ncRNA recognition sites across the
-population. Similarly, the very broad published
-RT4/RT5 and RT7/domain-X inter-block spacings
-(1--179 and 0--235 amino acids, respectively)
-make a fixed residue-offset transfer invalid.
-A neutral, evidence-labelled alignment mask
-could be a future structural-analysis feature,
-but is not part of the accepted residue-level
-identifications. % P1F sec 3; FDA10;
-% P1F_RT_REGION_MAPPING_FEASIBILITY.md
 \subsection{Comparative evolution, phylogenetic controls and protein redundancy}
 \label{subsec:taska-phylogeny}
 
