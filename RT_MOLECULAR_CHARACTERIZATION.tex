@@ -401,6 +401,33 @@ Pilot B was designed but not executed. Retron RT0--RT7
 boundaries should not be inferred from its proposal.
 % P1F Pilot A; PILOTA_MOTIF_JOINT_PREVALENCE.tsv
 
+Historical RT0--RT7 labels describe sequence-homology blocks,
+whereas the polymerase fingers, palm and thumb name
+three-dimensional structural subdivisions. They are related
+descriptive systems, not alternative numbering schemes.
+Published structural partitions of the latter agree on
+236 of 374 annotated residue positions in the
+reconciled comparison, but the fingers-region Jaccard
+overlap is only 0.118, compared with 0.972 for the
+thumb, and eight of 18 proposed boundaries fall in
+\texttt{RVT\_1} inserts. There is therefore no single
+experimentally validated full-protein
+fingers/palm/thumb mask transferable across this
+retron collection. The palm's catalytic motif is
+positionally supported; that does not place the entire
+palm in every candidate sequence. The thumb may
+participate in template/product accommodation
+in experimentally studied RTs, but this work did not
+map precursor-ncRNA recognition sites across the
+population. Similarly, the very broad published
+RT4/RT5 and RT7/domain-X inter-block spacings
+(1--179 and 0--235 amino acids, respectively)
+make a fixed residue-offset transfer invalid.
+A neutral, evidence-labelled alignment mask
+could be a future structural-analysis feature,
+but is not part of the accepted residue-level
+identifications. % P1F sec 3; FDA10;
+% P1F_RT_REGION_MAPPING_FEASIBILITY.md
 \subsection{Comparative sequence evidence and phylogenetic controls}
 \label{subsec:taska-phylogeny}
 
@@ -498,6 +525,47 @@ validated retron types. The measured core-sequence
 compression is real under the specified coverage and
 identity thresholds, but is subject to the non-random
 RT-core extraction gate. % FDA05; FDA12; P1F corrected sec 2
+
+The sensitivity runs also show that the reported
+diversity depends on both the sequence definition
+and the coverage rule. In the full register,
+the 30\%-identity, 80\%-coverage reproduction
+contains 5,601 groups, whereas relaxing coverage
+to 50\% can reduce this total to 1,377.
+These numbers do not describe the same
+evolutionary resolution; they measure thresholded
+redundancy. In the chance-corrected comparisons,
+selected core partitions \emph{do not} show
+less agreement with inherited family labels
+than full-protein partitions: for example,
+adjusted mutual information (AMI) against
+\texttt{padloc\_best\_role} reaches 0.6044
+for the tested core partition against 0.5430
+for a full-protein sensitivity run.
+These are different run settings and
+reference-derived labels, not independent
+family-classification performance. % FDA05;
+% CLUSTERING_CHANCE_CORRECTED_AGREEMENT.tsv
+
+\begin{figure}[htbp]
+\centering
+\fbox{\parbox[c][3.0cm][c]{0.87\textwidth}{\centering
+\textbf{Matched clustering sensitivity: artwork pending}\\
+Full-protein and RT-core clusters per 1,000 eligible
+sequences, 30\%-identity/coverage sensitivity,
+and the largest RT-core group (65.52\%).
+Sources: FDA05, FDA12, chance-corrected agreement.}}
+\caption{Proposed matched comparison of exact-protein
+and RVT\_1-core redundancy. The 57,258 canonical
+proteins passing the core gate form the denominator
+of the 2,072 versus 80 groups; only comparisons
+on common units should share a scale. The core
+largest-group fraction and chance-corrected
+label association must be shown, not uncorrected
+purity alone. No 30\%-identity group is labelled
+an evolutionary lineage. Placeholder only.}
+\label{fig:taska-clustering}
+\end{figure}
 
 An earlier size-weighted purity contrast between the
 full-protein and RT-core partitions was subsequently
