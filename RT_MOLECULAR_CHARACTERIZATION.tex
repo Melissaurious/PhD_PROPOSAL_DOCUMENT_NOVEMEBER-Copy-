@@ -308,6 +308,9 @@ The present box is a figure placeholder.}
 \end{figure}
 
 
+\subsubsection{Published region-X/Y landmarks and candidate signatures}
+\label{subsubsec:taska-xy-anchors}
+
 Conserved motifs were used for annotation and for testing the
 transferability of published coordinates, rather than to declare
 unmeasured molecular functions. RT5 can be anchored to the
@@ -428,7 +431,7 @@ could be a future structural-analysis feature,
 but is not part of the accepted residue-level
 identifications. % P1F sec 3; FDA10;
 % P1F_RT_REGION_MAPPING_FEASIBILITY.md
-\subsection{Comparative sequence evidence and phylogenetic controls}
+\subsection{Comparative evolution, phylogenetic controls and protein redundancy}
 \label{subsec:taska-phylogeny}
 
 A comparative approach was needed because conserved RT catalytic
@@ -587,7 +590,7 @@ withdrawn purity argument.
 % CLUSTERING_CHANCE_CORRECTED_AGREEMENT.tsv
 % P1F_ATLAS_RECONCILIATION.md [SUPERSEDED 2026-11-24]
 
-\subsection{Sequence extensions and effector architectures}
+\subsection{Sequence extensions and effector-domain architectures}
 \label{subsec:taska-effector}
 
 To avoid treating sequence length as a domain call, Task A
@@ -798,7 +801,7 @@ not as biological domain absence.
 % Supplemental exhibit candidate fig:taska-duf3800; source and claim retained in manuscript text.
 
 
-\subsection{Structural modules and experimentally characterised regions}
+\subsection{Structural evidence and experimentally characterised regions}
 \label{subsec:taska-structure}
 
 Experimental structures and predictions were treated as
@@ -951,7 +954,7 @@ was established by Task A.
 % Supplemental exhibit candidate fig:taska-structural-evidence; source and claim retained in manuscript text.
 
 
-\subsection{Evidence-qualified annotations and downstream selection}
+\subsection{Molecular resource, evidence tiers and modelling eligibility}
 \label{subsec:taska-selection}
 
 Task A exported evidence levels rather than a
@@ -1023,17 +1026,16 @@ without flags can confound associations
 between molecular features and partner
 identity. % N.ELIG.1-6
 
-The sequence-indexed annotation table contains 83 columns in
-its original v1 release. The accepted P1--P3 pilots add
-a separate, row-aligned v2 evidence derivative with
-33 columns; neither source was relabelled or overwritten.
-Their common key is \texttt{rt\_seq\_hash}, the SHA-256
-digest of the \emph{exact amino-acid sequence}. It is
-not interchangeable with the SHA1-16 key used by
-the earlier ESMFold residual inventory.
-This distinction matters because the previous
-ESMFold join error was methodological, not a
-discovery of thousands of unlinked retron RTs.
+The sequence-indexed v1 and v2 evidence resources
+are retained as separate, row-alignable
+derivatives rather than overwritten releases.
+An earlier ESMFold join failure resulted
+from confusing a historical SHA1-16 identifier
+with the exact-sequence SHA-256 hash,
+not from evidence of biologically unlinked
+protein populations. The following inventory
+makes the available measurements and the
+selection-dependent missingness explicit.
 
 
 \subsubsection{Reusable molecular asset inventory and feature coverage}
@@ -1280,7 +1282,7 @@ directly falsified that interpretation.
 % N.V2.1; N.ELIG.1-6; N.P1.10-11; TASK_A_MOLECULAR_PRIORS_DATA_DICTIONARY.md.
 
 
-\subsection{Interpretation, limitations and the transition to RNA analysis}
+\subsection{Scientific conclusions and transition to Tasks B and C}
 \label{subsec:taska-implications}
 
 The most secure positive result is
@@ -1363,9 +1365,11 @@ independent evidence.
 % 3. Replace the unverified Zimmerly 2001 bibliography entry only after checking.
 % 4. Verify primary structure references for 4INL/8ISZ; check the Eco2
 %    mature-product citations against the exact deposited entries.
-% 5. Choose final FIG-5 versus FIG-7; insert verified artwork at the
-%    existing figure paths, with genuine n and measurement definitions.
+% 5. Replace the five main exhibit placeholders only after inspecting
+%    actual FDA/FD source data, reference coordinates and captions.
+%    The remaining former FIG-1/4/5/7/10/11 are supplementary candidates.
 % 6. Review overlap of N.P2.4 NT_VERIFIED (75,090) with the exclusive
 %    N.P2.10 partition (verified clean + boundary partial); they use
 %    different predicates and should not be algebraically equated.
-% 7. No other thesis file or bibliography entry changed in this draft.
+% 7. Only this included Task A draft is revised; the database chapter,
+%    Thesis.tex, taskA_section.tex and References.bib remain unchanged.
