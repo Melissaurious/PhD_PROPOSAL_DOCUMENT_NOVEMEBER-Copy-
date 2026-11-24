@@ -6,11 +6,16 @@
 % \section{Large-scale mining and exploratory characterization of prokaryotic reverse transcriptases}
 % \label{sec:rt-mining-characterization}
 
+
+% https://chatgpt.com/g/g-p-6b031bf45ce081919e8026fe0800f24f-thesis-writing-nov-22-db-char/c/6b05b357-1190-83ed-82e7-fabd28eeecea
+
+% old one, but may be useful:
+% https://chatgpt.com/g/g-p-6b031bf45ce081919e8026fe0800f24f-thesis-writing-nov-22-db-char/c/6b037efc-6868-83eb-adda-aa28f52d32bf
+
 \section{Composition of the RT mining corpus}
 \label{subsec:rt-corpus-composition}
 
-
-The initial catalogue comprised 4,043,557 planned or submitted bacterial and archaeal genome/assembly accession entries from six public source collections: NCBI, GTDB, the GEM catalogue of metagenome-assembled genomes, and the MGnify marine, soil and human-gut (UHGG) catalogues.
+The initial catalogue comprised 4,043,557  bacterial and archaeal genome and metagenomes entries from six public source collections: NCBI, GTDB, the GEM catalogue of metagenome-assembled genomes, and the MGnify marine, soil and human-gut (UHGG) catalogues (Table~\ref{table:genome_comparison}). 
 Of the 4,043,557 domain-assigned entries, 3,983,326 were bacterial and 60,231 archaeal. A further 13 accession entries (three MGnify marine and ten GEM) lacked domain assignment and are excluded from the inventory total.
 Because source collections overlap and closely related genomes are deposited repeatedly, these counts represent neither successfully screened assemblies nor distinct biological genomes. Source collection is therefore retained as provenance.
 
@@ -345,38 +350,87 @@ The Khan and Buffington collections \cite{khan2025,buffington2025} provide 268 r
 
 Among the 240 anchor-supported RNA placements, 183 (76.25\%) are upstream of their associated RT, 51 (21.25\%) overlap the annotated RT interval and six (2.50\%) are downstream. All 240 share the same strand orientation as their associated RT. Adjacent, co-oriented arrangements predominate, although the reference collections also contain overlapping and more distant RNA intervals.
 
+% \begin{table}[htbp]
+% \centering
+% \footnotesize
+% \setlength{\tabcolsep}{4pt}
+% \caption[Published retron reference positions and intervening coding sequences]{Two complementary summaries for 240 RNA placements representing 208 published retron systems with assessable RT anchors. Panel A shows RNA position relative to the assigned RT by source collection; only the Systems column counts systems, whereas the other columns count placements. Panel B reports annotated CDSs between RNA and RT using two explicit boundary rules, which differ for 18 placements. The two references use different RNA-interval definitions, so absolute RNA--RT separations are not pooled.}
+% \label{tab:rt-reference-geometry}
+% \label{tab:rt-reference-cds}
+% \textbf{A. RNA interval position relative to the assigned RT}
+% \smallskip
+% \begin{tabular}{@{}lrrrrr@{}}
+% \toprule
+% \textbf{Collection} & \textbf{Systems} & \textbf{Placements} &
+% \textbf{Upstream} & \textbf{Overlap} & \textbf{Downstream}\\
+% \midrule
+% Khan & 154 & 155 & 101 & 51 & 3\\
+% Buffington & 54 & 85 & 82 & 0 & 3\\
+% \midrule
+% \textbf{Combined} & \textbf{208} & \textbf{240} &
+% \textbf{183} & \textbf{51} & \textbf{6}\\
+% \bottomrule
+% \end{tabular}
+% \medskip
+% \textbf{B. Intervening coding sequences under alternative boundary rules}
+% \smallskip
+% \begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}X >{\raggedleft\arraybackslash}p{0.16\linewidth} >{\raggedleft\arraybackslash}p{0.14\linewidth} >{\raggedleft\arraybackslash}p{0.17\linewidth} @{} }
+% \toprule
+% \textbf{Counting rule} & \textbf{No intervening CDS} & \textbf{One CDS} & \textbf{Two or more CDS} \\
+% \midrule
+% Any overlap with the RNA--RT interval & 215 & 21 & 4 \\
+% CDS lies fully between RNA and RT & 233 & 3 & 4 \\
+% \bottomrule
+% \end{tabularx}
+% \end{table}
+
+
+% Requires: \usepackage{booktabs, tabularx, array, threeparttable}
+% (Optional: \newcolumntype{R}{>{\raggedleft\arraybackslash}X} or use standard p/X columns as below)
+
 \begin{table}[htbp]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\caption[Published retron reference positions and intervening coding sequences]{Two complementary summaries for 240 RNA placements representing 208 published retron systems with assessable RT anchors. Panel A shows RNA position relative to the assigned RT by source collection; only the Systems column counts systems, whereas the other columns count placements. Panel B reports annotated CDSs between RNA and RT using two explicit boundary rules, which differ for 18 placements. The two references use different RNA-interval definitions, so absolute RNA--RT separations are not pooled.}
-\label{tab:rt-reference-geometry}
-\label{tab:rt-reference-cds}
-\textbf{A. RNA interval position relative to the assigned RT}
-\smallskip
-\begin{tabular}{@{}lrrrrr@{}}
-\toprule
-\textbf{Collection} & \textbf{Systems} & \textbf{Placements} &
-\textbf{Upstream} & \textbf{Overlap} & \textbf{Downstream}\\
-\midrule
-Khan & 154 & 155 & 101 & 51 & 3\\
-Buffington & 54 & 85 & 82 & 0 & 3\\
-\midrule
-\textbf{Combined} & \textbf{208} & \textbf{240} &
-\textbf{183} & \textbf{51} & \textbf{6}\\
-\bottomrule
-\end{tabular}
-\medskip
-\textbf{B. Intervening coding sequences under alternative boundary rules}
-\smallskip
-\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}X >{\raggedleft\arraybackslash}p{0.16\linewidth} >{\raggedleft\arraybackslash}p{0.14\linewidth} >{\raggedleft\arraybackslash}p{0.17\linewidth} @{} }
-\toprule
-\textbf{Counting rule} & \textbf{No intervening CDS} & \textbf{One CDS} & \textbf{Two or more CDS} \\
-\midrule
-Any overlap with the RNA--RT interval & 215 & 21 & 4 \\
-CDS lies fully between RNA and RT & 233 & 3 & 4 \\
-\bottomrule
-\end{tabularx}
+  \centering
+  \footnotesize
+  \begin{threeparttable}
+    \caption[Published retron reference positions and intervening CDSs]{%
+      RNA--RT positional geometry and intervening coding sequences across 240 published retron placements (208 systems).%
+    }
+    \label{tab:rt-reference-geometry}
+
+    \textbf{A. RNA position relative to assigned RT (by source collection)}
+    \smallskip
+    \begin{tabularx}{\linewidth}{@{} l *5{>{\raggedleft\arraybackslash}p{0.115\linewidth}} @{}}
+      \toprule
+      \textbf{Collection} & \textbf{Systems}\tnote{a} & \textbf{Placements} & \textbf{Upstream} & \textbf{Overlap} & \textbf{Downstream} \\
+      \midrule
+      Khan & 154 & 155 & 101 & 51 & 3 \\
+      Buffington & 54 & 85 & 82 & 0 & 3 \\
+      \midrule
+      \textbf{Combined} & \textbf{208} & \textbf{240} & \textbf{183} & \textbf{51} & \textbf{6} \\
+      \bottomrule
+    \end{tabularx}
+    \label{tab:rt-reference-positions}
+
+    \vspace{0.85em}
+
+    \textbf{B. Intervening coding sequences under alternative boundary rules ($n = 240$ placements)}\label{tab:rt-reference-cds}
+    \smallskip
+    \begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}X *3{>{\raggedleft\arraybackslash}p{0.165\linewidth}} @{}}
+      \toprule
+      \textbf{Boundary rule}\tnote{b} & \textbf{0 CDS} & \textbf{1 CDS} & \textbf{$\ge 2$ CDS} \\
+      \midrule
+      Any overlap with RNA--RT interval & 215 & 21 & 4 \\
+      CDS lies strictly between RNA and RT & 233 & 3 & 4 \\
+      \bottomrule
+    \end{tabularx}
+
+    \smallskip
+    \begin{tablenotes}[flushleft,para]
+      \footnotesize
+      \item[a] Only \emph{Systems} counts unique retron systems with assessable RT anchors; all remaining columns count placements.
+      \item[b] The two boundary definitions yield different intervening CDS counts for 18 placements. Because the source collections use different RNA-interval definitions, absolute RNA--RT distances are not pooled.
+    \end{tablenotes}
+  \end{threeparttable}
 \end{table}
 
 Khan reports RNA sequence intervals whereas Buffington reports \emph{msr--msd} coordinates. These are not necessarily equivalent RNA boundaries, so the corresponding RNA--RT separation measurements cannot be interpreted as a directly comparable biological distance distribution.
