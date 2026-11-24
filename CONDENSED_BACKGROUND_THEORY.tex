@@ -51,6 +51,17 @@ enzyme to a structured, self-priming RNA is particularly relevant
 when considering how different RTs recognize their associated
 ncRNAs.
 
+% EDITORIAL (2026-11-24): Added a concise RT-core explanation.
+% The Ec86 cryo-EM structure is a specific example, not evidence that
+% every retron RT has experimentally confirmed identical boundaries.
+Structurally characterized retron RTs share the characteristic
+right-hand-like polymerase architecture found in other reverse
+transcriptases, with fingers, palm and thumb subdomains.
+The cryo-EM structure of the \textit{Escherichia coli} Ec86 RT
+provides a concrete example \cite{wang2022}; however, conservation of a generic RT core
+does not by itself establish retron-specific molecular identity
+or explain how different RTs recognize their ncRNAs.
+
 Retron components occur together in genomic loci, often
 alongside accessory proteins or with additional domains fused
 to the RT. An \emph{operon} is a set of neighbouring genes
@@ -79,6 +90,35 @@ distinct biological outcomes.
     \label{fig:retron_architecture}
 \end{figure}
 
+% EDITORIAL (2026-11-24): Optional introductory structural illustration.
+% Upload ec86_RT_structure.png to the Overleaf project root with EXACT
+% capitalization. The figure is rendered only when the file exists.
+% Source: Wang et al. 2022, Nature Microbiology, Fig. 2,
+% DOI: 10.1038/s41564-022-01197-7.
+% REVIEW: Check Springer Nature's reuse terms and image resolution before
+% thesis submission; a bibliographic citation alone is not permission.
+% This is an Ec86-specific example, not a universal RT fold annotation.
+% Detailed molecular contacts remain in the Task A chapter.
+\IfFileExists{ec86_RT_structure.png}{%
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.78\textwidth]{ec86_RT_structure.png}
+    \caption[Structure of the Ec86 retron reverse transcriptase]{%
+    Experimentally determined structure of the
+    \textit{Escherichia coli} Ec86 retron reverse transcriptase
+    and its association with the RNA--DNA product.
+    The fingers, palm and thumb illustrate a conserved
+    reverse-transcriptase-like polymerase architecture.
+    This example does not establish identical domain boundaries
+    or RNA-recognition mechanisms in all retron lineages.
+    Source: Figure 2 of Wang et al. \cite{wang2022}.}
+    \label{fig:ec86_rt_structure}
+\end{figure}
+}{%
+% Image not yet uploaded; skip without breaking thesis compilation.
+}
+
+
 % EDITORIAL: Biotechnology is not a second main theme of this section.
 % Its full table already exists in Appendix_A.tex; we point to it.
 Retrons have also been adapted to produce defined DNA sequences
@@ -93,15 +133,23 @@ are listed in the appendix
 \section{Diversity and reference classification of retrons}
 \label{sec:current-classification}
 
+% EDITORIAL (2026-11-24): Added 1,912 + 16 = 1,928 sequence scope,
+% the six-clade experimental coverage, and explicit counting-unit caveat.
 Retron systems vary in RT sequence, ncRNA structure, gene
 arrangement and accessory-protein composition. Broader surveys
 of prokaryotic RT diversity by Toro and colleagues provided
 a sequence foundation for later retron classification
-\cite{toro2014,toro2019}. Using these resources and
-experimentally characterized retrons, Mestre et al.
-\cite{mestre2020} described eleven well-supported
-retron-RT phylogenetic clades and thirteen system types
-based on associated proteins or RT-fused domains.
+\cite{toro2014,toro2019}. Mestre et al. \cite{mestre2020}
+analysed 1,928 retron or retron-like RT protein sequences:
+1,912 drawn from an earlier computational RT collection and
+16 added experimentally characterized retron RTs.
+Their RT-based phylogeny distinguished eleven well-supported
+clades, only six of which contained a previously
+experimentally characterized representative, while analysis
+of associated components supported thirteen system types.
+These numbers describe the reference sequences and their
+experimental coverage, not 1,928 independently validated
+functional retron systems.
 
 The distinction matters for this thesis: an \emph{RT clade}
 groups proteins by inferred evolutionary relationships,
