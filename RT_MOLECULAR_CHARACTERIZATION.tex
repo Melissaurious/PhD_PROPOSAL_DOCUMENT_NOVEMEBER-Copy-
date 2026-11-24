@@ -28,6 +28,20 @@ related annotation resources does not constitute independent experimental
 validation; these resources have overlapping reference ancestry
 \cite{myrt2022,payne2022padloc,mestre2020}.
 
+The chapter evaluates several biologically distinct hypotheses, rather
+than treating the inherited annotation label as a validated phenotype.
+Sequence similarity and a conserved polymerase core can establish
+\emph{generic RT molecular identity}. An appropriately located
+catalytic motif supports \emph{predicted catalytic competence},
+not a measured reaction. Comparative association with retron
+reference proteins and experimentally characterised fusion architectures
+provides \emph{conditional retron-lineage evidence}. An experimental
+structure supports particular protein-domain boundaries or
+ligand contacts only in the system and molecular state actually studied.
+Neither a shared fold nor an annotation label demonstrates
+recognition of a natural precursor ncRNA, successful RT--DNA synthesis,
+or cellular defence. This evidence ladder sets the interpretation
+used throughout the chapter.
 The canonical analytical population contains 78,287 unique amino-acid
 sequences assigned a retron label, represented by 5,598 clusters at
 30\% sequence identity and 6,235 annotated genera. An accompanying full
@@ -198,6 +212,25 @@ the evidence-tier and eligibility rules use
 \texttt{axis\_B\_catalytic}. They cannot be exchanged
 in a loader or a chapter denominator. % N.RT.1-8; P2 correction 38
 
+The YxDD motif was assessed separately from the binary DD state.
+Across the 78,287 canonical exact proteins, the full
+four-state motif at \texttt{RVT\_1} positions 152--155
+is canonical YxDD in 63,341 proteins (80.91\%).
+A further 4,096 (5.23\%) differ at the first, normally
+tyrosine, position but retain both aspartates; these are
+\emph{not} catalytic-DD variants. The 370 genuinely
+assessable aspartate substitutions comprise 315
+D155-substituted, 51 D154-substituted and four
+double-substituted proteins. Another 10,270 proteins
+are unaddressable across all four motif states, 202
+are partially unaddressable and eight have an alignment
+gap. The flexible position \emph{x} is not a motif
+failure: its observed alternatives account for
+much of the 170 distinct tetrads. These category
+counts are a sequence census, not observations of
+polymerase activity, and no class is assigned an
+activity phenotype from its motif alone. % FDA03;
+% CATALYTIC_AND_MOTIF_VARIANTS.tsv; N.RT
 There is a non-negotiable coordinate bound. In the experimentally
 characterised Eco2 structure, Pfam \texttt{RVT\_1} covers
 residues 48--262, only 58.4\% of the experimentally defined RT
@@ -230,6 +263,18 @@ turning predictions into experimental evidence. % N.STR.1-7
 \subsection{Motifs, positional conservation and historical RT regions}
 \label{subsec:taska-motifs}
 
+The conservation profile also indicates where homology is
+well constrained and where it cannot be trusted.
+For a partially aligned protein, the number of states
+\emph{addressable} by the HMM envelope differs
+from the number \emph{assessable} as an observed
+amino acid. The underlying posterior at each state
+is retained, enabling local confidence filtering in
+comparative analyses. Neither low posterior confidence
+nor missing profile coverage supplies evidence of a
+biologically lost residue. This distinction becomes
+especially important for historical region Y, close
+to the end of the computational core.
 \subsubsection{Reference-anchored RT-core sequence alignments}
 \label{subsubsec:taska-core-alignment}
 
