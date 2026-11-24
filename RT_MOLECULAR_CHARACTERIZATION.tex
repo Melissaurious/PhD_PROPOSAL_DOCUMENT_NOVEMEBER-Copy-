@@ -458,6 +458,45 @@ not evidence of biological classification accuracy.}
 \label{fig:taska-p1-phylogeny}
 \end{figure}
 
+
+\subsection{Protein redundancy and RT-core clustering sensitivity}
+\label{subsec:taska-clustering}
+
+Whole-protein and RT-core clustering probe different aspects of sequence
+redundancy. On the population-matched set of 57,258 canonical proteins
+that passed the RT-core extraction gate, clustering at 30\%
+sequence identity produced 2,072 whole-protein groups but only
+80 RT-core groups. The latter partition is strongly unbalanced:
+its largest group contains 37,515 proteins (65.52\% of the
+tested set), spans 1,522 whole-protein clusters and
+4,620 recorded genera; its exponential Shannon effective
+width is only 4.1 groups. Thus the number 80 does not
+describe 80 similarly sized lineages or independently
+validated retron types. The measured core-sequence
+compression is real under the specified coverage and
+identity thresholds, but is subject to the non-random
+RT-core extraction gate. % FDA05; FDA12; P1F corrected sec 2
+
+An earlier size-weighted purity contrast between the
+full-protein and RT-core partitions was subsequently
+\emph{withdrawn as evidence that retron type labels
+reside primarily outside the RT core}. Purity rises as
+a partition becomes finer; the compared partitions
+differed markedly in granularity and covered different
+protein strata. An instructive negative control gave
+purity 1.0000 yet adjusted mutual information only
+0.0013. The chance-corrected sensitivity analysis
+therefore does not support that former interpretation.
+Comparative studies should use population-matched
+partitions, permutation baselines and chance-adjusted
+agreement (for example, adjusted mutual information),
+with explicit coverage and label definitions. Fusion
+architectures remain biologically interesting by direct
+domain and structural evidence, independently of this
+withdrawn purity argument.
+% CLUSTERING_CHANCE_CORRECTED_AGREEMENT.tsv
+% P1F_ATLAS_RECONCILIATION.md [SUPERSEDED 2026-11-24]
+
 \subsection{Sequence extensions and effector architectures}
 \label{subsec:taska-effector}
 
