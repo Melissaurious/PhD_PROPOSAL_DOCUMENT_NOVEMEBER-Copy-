@@ -9,7 +9,9 @@
 \section{Composition of the RT mining corpus}
 \label{subsec:rt-corpus-composition}
 
-The initial catalogue comprised 4,043,557 planned or submitted bacterial and archaeal genome/assembly accession entries from six public collections: NCBI, GTDB, GEM and MGnify marine, soil and human-gut (UHGG) (Table~\ref{table:genome_comparison}). Of these domain-assigned entries, 3,983,326 were bacterial and 60,231 archaeal; 13 additional entries lacking domain assignments (three MGnify marine and ten GEM) are excluded from these totals. Because source collections overlap and closely related genomes are deposited repeatedly, these counts represent neither successfully screened assemblies nor distinct biological genomes. Source collection is therefore retained as provenance.
+
+The initial catalogue comprised 4,043,557 planned or submitted bacterial and archaeal genome/assembly accession entries from six public source collections: NCBI, GTDB, the GEM catalogue of metagenome-assembled genomes, and the MGnify marine, soil and human-gut (UHGG) catalogues. % Of these domain-assigned entries, 3,983,326 were bacterial and 60,231 archaeal; 13 additional entries lacking domain assignments (three MGnify marine and ten GEM) are excluded from these totals. 
+Because source collections overlap and closely related genomes are deposited repeatedly, these counts represent neither successfully screened assemblies nor distinct biological genomes. Source collection is therefore retained as provenance.
 
 % Source: THESIS_DATABASE_CHARACTERIZATION_FINAL_EVIDENCE_2026-11-23.md, section 1.
 % Catalogue totals are verified by per-domain assignment. The prior +3
@@ -188,10 +190,23 @@ RVT-DGRs & 76,111 & 359 & 316--404\\
 \end{tabular}
 \end{table}
 
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{OVERLEAF_FIGURES_2026-11-23/figures/F04D_violin_boxplot_FINAL_v01.png}
+\caption[Protein length distributions across RT family labels]{Distribution of predicted protein lengths for exact amino-acid sequences within the displayed RT family groups. Each family is summarized by its observed sequence count, median and quantiles; unresolved mixed-family annotations are not interpreted as a separate molecular family. Extreme lengths may reflect biological variation or incomplete or atypical gene predictions and are not independently verified protein-domain boundaries.}
+\label{fig:f04d}
+\end{figure}
+
+
 \section{Retron-labelled proteins and discovery-tool concordance}
 \label{sec:retrons}
 
-The retron-labelled subset comprises 78,287 exact amino-acid sequences at 563,701 physical loci (Table~\ref{tab:rt-counting-units}). These units preserve complementary information about protein diversity and local genomic organization.
+% The retron-labelled subset comprises 78,287 exact amino-acid sequences at 563,701 physical loci (Table~\ref{tab:rt-counting-units}). These units preserve complementary information about protein diversity and local genomic organization.
+
+
+The retron-labelled subset comprises 78,287 exact amino-acid sequences at 563,701 physical loci (Table~\ref{tab:rt-counting-units}). These two descriptions are complementary. Exact sequence counts characterize the diversity of the detected proteins, while the genomic loci preserve variation in their neighbouring coding sequences and candidate ncRNAs. A common RT sequence should not be assumed to occur in the same retron arrangement wherever it is found.
 
 \subsection{Recurrence of retron-labelled sequences}
 
@@ -210,7 +225,11 @@ The retron-labelled collection combines myRT, PADLOC and DefenseFinder, whose re
 
 Agreement across all three methods establishes concordance of computational detection, not three independent demonstrations of retron identity or biological activity. Conversely, a single-tool detection may reflect differences in reference coverage or retron-system definitions, rather than evidence that a prediction is incorrect.
 
+
 Three-tool calls account for 352,705 of 663,308 distinct retron-labelled observations (53.17\%) but 20,203 of 78,287 exact sequences (25.81\%; Table~\ref{tab:retron-tool-signatures}; Figure~\ref{fig:f09final}). These proportions differ because repeated genomic observations and distinct proteins are different counting units. The locus-level view retains candidate RNAs accompanying identical RT sequences.
+=======
+Three-tool calls account for 352,705 of 663,308 distinct retron-labelled observations (53.17\%) but 20,203 of 78,287 exact sequences (25.81\%; Table~\ref{tab:retron-tool-signatures}; Figure~\ref{fig:f09final}). The difference again emphasizes why sequence-level summaries cannot substitute for the genomic occurrences from which they were obtained.
+
 
 \begin{table}[htbp]
 \centering
@@ -311,7 +330,9 @@ The final candidate-sequence resource separately contains 23,133 distinct strand
 
 To examine whether identical proteins occur with different candidate RNAs, we compared genomic associations for 31,907 exact RT-associated amino-acid sequences with an included candidate across the 21-model search. Of these, 27,788 (87.09\%) have only one distinct oriented candidate RNA sequence. For 913 RT sequences (2.86\%), two or more genomic occurrences encoding the same exact RT have different candidate RNA sets. This initially includes differences in model calls or predicted boundaries; stricter filtering leaves 630 RT sequences (1.97\%) with RNA substitutions or indels across separately sequenced assemblies.
 
-The 630 strict cases show why locus-specific RNA candidates must be retained even for identical RT sequences. The computational data do not determine which RNA is functional or establish RT--RNA specificity or promiscuity.
+The 630 strict cases show why locus-specific RNA candidates must be retained even for identical RT sequences. The computational data do not determine which RNA is functional or establish RT-The candidate RNA set differed between genomic loci for 913 RT s-RNA specificity or promiscuity.
+
+
 
 % Evidence: THESIS_DATABASE_CHARACTERIZATION_FINAL_EVIDENCE_2026-11-23.md,
 % section 6.3 / F01_corrected_multiplicity_headline.tsv (CORRECTED):
@@ -391,9 +412,23 @@ CDS lies fully between RNA and RT & 233 & 3 & 4 \\
 \label{tab:rt-reference-cds}
 \end{table}
 
+% 102,257,Colwellia psychrerythraea,Cps,II-A1,1,fig|28229.4.peg.4229
+
+% Colwellia psychrerythraea (fig|28229.4.peg.4229)
+
+% 46,290,Klebsiella pneumoniae,Kpn,II-A1,1,fig|573.14856.peg.3852,Bacteria
+
+% Klebsiella pneumoniae (fig|573.14856.peg.3852)
+
 
 
 Published references also contain arrangements beyond short upstream RNA--RT intervals. Khan system 290 has a published RNA interval 976 bp from the RT with an intervening NDT-profile-associated CDS, while system 1609 has a candidate RNA 163 bp downstream with no intervening annotated CDS \cite{khan2025}. Their individual RT-DNA assay outcomes have not been independently verified here; these genomic configurations alone are not evidence of activity.
+=======
+ 
+Published systems also demonstrate that less common arrangements are not necessarily functionally inactive. In the Khan reference collection, systems \textit{Colwellia psychrerythraea}
+(fig|\allowbreak{}28229.4.peg.\allowbreak{}4229) and \textit{Klebsiella pneumoniae}
+(fig|\allowbreak{}573.14856.peg.\allowbreak{}3852) have reported RT-DNA production and RNA--RT separations of 961 and 976 bp, respectively \cite{khan2025}. A coding sequence assigned a nucleoside-deoxyribosyl transferase (NDT) role by profile homology occupies most of each intervening region, but overlaps the predicted RT gene boundary by 14 bp. It is therefore counted as intervening under the any-overlap convention rather than the fully-contained convention; its enzymatic function has not been established experimentally. Clostridium chromiireducens (fig|225345.3.peg.1103) provides a contrasting example: its candidate RNA lies 163 bp downstream of the RT without an intervening annotated coding sequence, and RT-DNA production was reported. These individual observations support the plausibility of different genomic arrangements but do not establish functional activity for other predicted loci with similar organization.
+
 
 \subsection{Architectural diversity in the mined collection}
 
