@@ -846,6 +846,70 @@ This distinction matters because the previous
 ESMFold join error was methodological, not a
 discovery of thousands of unlinked retron RTs.
 
+
+\subsubsection{Reusable molecular asset inventory and feature coverage}
+\label{subsubsec:taska-asset-inventory}
+
+The reusable protein-indexed resource is not a uniformly observed
+model-input matrix. The v1 table contains 83 annotation fields and
+the separate row-aligned v2 derivative contains 33 evidence fields.
+Their stable key is \texttt{rt\_seq\_hash}, a SHA-256 digest
+of the \emph{exact} amino-acid sequence; the historical
+SHA1-16 ESMFold identifier is not interchangeable.
+A verified 22-entry asset manifest documents amino-acid
+sequences, P2 nucleotide quality, the RVT\_1 205-state
+residue and posterior matrix, per-state reliability,
+reference-anchored sequence alignments, effector-domain
+coordinates, deposited structure matches, predicted
+structures, protein embeddings, sequence clusters,
+phylogenetic trees and reference identifier crosswalks.
+These resources have different observational units
+and cannot be concatenated without coverage and key
+checks. A dot for an out-of-envelope state in the
+205-state matrix means \emph{not addressable},
+not a residue deletion. % Modeling asset manifest; FD13
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}p{3.5cm}rp{6.1cm}@{}}
+\toprule
+Molecular asset & Canonical protein coverage & Interpretive constraint\\
+\midrule
+Exact sequences and basic annotations & 78,287 &
+The protein hash defines the record; annotation labels are not truth labels.\\
+P2 nucleotide quality & 78,287 &
+Includes boundary-partial, untestable and other distinct classes.\\
+205-state RVT\_1 residue matrix & 78,287 &
+Residues, posteriors and profile-state missingness require separate masks.\\
+ESM-C pooled embeddings & 32,879 &
+Covers 1,598 of 5,598 30\%-identity clusters; non-random subset.\\
+Deposited experimental chain matches & 4 &
+Only exact protein correspondence; Eco2 and Ec86 are external anchors.\\
+ESMFold panel: canonical matches & 11 &
+Subset of 15 selected prediction models, not a population sample.\\
+\bottomrule
+\end{tabular}
+\caption{Selected examples from the 22-entry Task A molecular
+asset manifest. Coverage is shown at the exact canonical protein
+unit (78,287 possible); ESM-C also reports 30\%-identity
+cluster coverage. The table does not assign missing structure
+or embedding to biological absence.}
+\label{tab:taska-assets}
+\end{table}
+
+The AF3 model ledger is historically selected and highly
+uneven among retron type labels; 19 rescued selected model
+files belong to a different, narrower structural panel
+and cannot be treated as a complete AF3 census.
+Protein and ncRNA UMAP derivatives lack intrinsic
+per-sequence join identifiers and must not be confused
+with directly joinable ESM-C vectors.
+Coverage and missingness are therefore explicitly
+retained as possible sources of ascertainment bias,
+rather than imputed as negative biological evidence.
+% FD12, FD13; FDA09; TASK_A_MODELING_ASSET_MANIFEST.tsv
+
 \subsubsection{Molecular measurements, annotations and missingness}
 \label{subsubsec:taska-priors}
 
