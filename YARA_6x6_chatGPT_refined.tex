@@ -90,14 +90,17 @@ composition. None of the 15 RNA pairs showed significant
 Thus, a raw identity near 50\% should not be taken as evidence of
 RNA homology in this panel.
 
-RNA secondary structures were predicted with RNAfold and compared
-using sequence-independent RNAforester structural alignments; each
-comparison was calibrated against 1,000 shuffled-and-refolded
-controls. Tsp1 and Eas1 had the strongest predicted structural
-similarity ($z=2.98$; Holm-adjusted $p=0.030$).
-This is evidence of similarity between \emph{predicted folds}, not a
-measurement of RNA structure or proof of shared RT recognition.
-Figure~\ref{fig:6x6_similarity} summarizes these three comparisons.
+RNAfold was used to predict each ncRNA's secondary structure, and
+RNAforester compared their base-pairing patterns despite differences in
+sequence length. To determine whether the predicted structures were
+unusually similar, each pair was compared with 1,000
+dinucleotide-preserving shuffled-and-refolded controls.
+Tsp1 and Eas1 showed the strongest structural similarity
+($z=2.98$; Holm-adjusted $p=0.030$).
+A positive $z$-score indicates greater similarity than expected under
+these controls, not experimentally verified structural homology or
+shared RT recognition. Figure~\ref{fig:6x6_similarity} summarizes
+the sequence and predicted-structure comparisons.
 
 % Analysis provenance: global RT alignments used Biopython PairwiseAligner
 % with BLOSUM62 (gap open -11, extend -1); RNA alignments used +2/-1 and
@@ -128,38 +131,28 @@ transcription, for example with T7 RNA polymerase
 \cite{shimizu2001,silverman2020,milligan1987,beckert2011}.
 A reconstituted PURE reaction and a crude-extract reaction are
 different systems; the experimental preparation must be specified
-when the protocol is finalized. RT-DNA output is a more direct
-endpoint for this question than genome editing, which additionally
-depends on cellular processes \cite{khan2025}.
+when the protocol is finalized (Fig.~\ref{fig:in_vitro_methods}).
+RT-DNA output is a more direct endpoint for this question than genome
+editing, which additionally depends on cellular processes \cite{khan2025}.
 
 The proposed full factorial experiment contains $6\times6=36$
-combinations: six genomic cognates (the diagonal in
-Table~\ref{tab:yara_matrix_design}) and 30 alternative pairings.
-Comparing ncRNAs within an RT row tests which RNAs that RT can use;
-comparing RTs within an ncRNA column tests the complementary question.
-The 30 alternatives are \emph{not} established inactive controls.
+combinations: six genomically associated (cognate) RT--ncRNA pairs
+and 30 alternative pairings. Comparing ncRNAs for one RT tests which
+RNAs it can use; comparing RTs for one ncRNA tests the complementary
+question. Alternative pairings are \emph{not} established inactive
+controls.
 
-\begin{table}[htbp]
+\begin{figure}[htbp]
   \centering
-  \small
-  \setlength{\tabcolsep}{6pt}
-  \begin{tabular}{@{}lcccccc@{}}
-    \toprule
-    RT $\backslash$ ncRNA & Kva1 & Tsp1 & Ebu1 & Cxx1 & Kva2 & Eas1 \\
-    \midrule
-    Kva1 & C & -- & -- & -- & -- & -- \\
-    Tsp1 & -- & C & -- & -- & -- & -- \\
-    Ebu1 & -- & -- & C & -- & -- & -- \\
-    Cxx1 & -- & -- & -- & C & -- & -- \\
-    Kva2 & -- & -- & -- & -- & C & -- \\
-    Eas1 & -- & -- & -- & -- & -- & C \\
-    \bottomrule
-  \end{tabular}
-  \caption{Design, \emph{not results}, of the proposed compatibility matrix.
-  C marks a genomically associated RT--ncRNA pair; dashes mark
-  alternative pairings. Neither symbol indicates measured activity.}
-  \label{tab:yara_matrix_design}
-\end{table}
+  \includegraphics[width=0.8\textwidth]{in_vitro_methods.png}
+  \caption[Cell-free protein expression and in vitro transcription]{%
+  General preparation routes: \textbf{(A)} cell-free protein expression
+  produces the RT; \textbf{(B)} in vitro transcription produces RNA
+  from a DNA template. The capped, polyadenylated mRNA pictured in
+  panel B is illustrative, \emph{not} the retron ncRNA; standard T7
+  transcription does not automatically add these modifications.}
+  \label{fig:in_vitro_methods}
+\end{figure}
 
 RT-DNA production would indicate functional compatibility under
 the tested conditions, but would not independently measure binding:
@@ -183,5 +176,6 @@ cognates, not experimentally verified functional specificity.
 % with independent replicates, normalization and controls is documented
 % in these sources. Previous notes question diagonal reproducibility.
 % Resolve this before introducing quantitative orthogonality claims.
-% The generic in_vitro_methods.png was intentionally not reused:
-% its depicted capped/polyadenylated RNA is not the retron ncRNA.
+% The generic in_vitro_methods.png is retained as a preparation schematic.
+% The caption explicitly distinguishes its capped/polyadenylated mRNA
+% illustration from the unmodified retron ncRNA preparation.
