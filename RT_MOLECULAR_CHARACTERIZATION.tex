@@ -223,21 +223,12 @@ ESMFold representatives yielded core scores 0.804--0.873 against
 deposited retron cores, extending the structural observation without
 turning predictions into experimental evidence. % N.STR.1-7
 
-\begin{figure}[htbp]
-\centering
-\fbox{\parbox[c][3.0cm][c]{0.87\textwidth}{\centering
-\textbf{FIG-1: awaiting verified artwork}\\
-Six-family, 20-chain RT-core TM matrix; median query-normalised
-TM score and number of chain pairs in every cell.\\
-Source: FD01\_rt\_core\_tm\_family\_matrix.tsv.}}
-\caption{Proposed structural comparison of the shared RT core,
-using deposited experimental chains only. Individual matrix entries
-must state the number of compared chain pairs, because some comprise
-a single pair; the matrix is query-normalised and need not be symmetric.
-This box is a placeholder.}
-\label{fig:taska-rt-core}
-\end{figure}
+% Supplemental exhibit candidate fig:taska-rt-core; source and claim retained in manuscript text.
 
+
+
+\subsection{Motifs, positional conservation and historical RT regions}
+\label{subsec:taska-motifs}
 
 \subsubsection{Reference-anchored RT-core sequence alignments}
 \label{subsubsec:taska-core-alignment}
@@ -271,8 +262,6 @@ The present box is a figure placeholder.}
 \label{fig:taska-reference-alignment}
 \end{figure}
 
-\subsection{Motifs, positional conservation and historical RT regions}
-\label{subsec:taska-motifs}
 
 Conserved motifs were used for annotation and for testing the
 transferability of published coordinates, rather than to declare
@@ -443,23 +432,11 @@ sequences placed stably across five seeds; no
 per-protein phylogenetic identity call was exported.
 % N.P1.8-12
 
-\begin{figure}[htbp]
-\centering
-\fbox{\parbox[c][3.0cm][c]{0.87\textwidth}{\centering
-\textbf{FIG-10: awaiting verified artwork}\\
-Retron and group-II-intron monophyly alongside their
-respective SH-aLRT/UFBoot support distributions.\\
-Sources: P1\_MONOPHYLY\_RETROVIRAL\_PRUNED.tsv; P1 tree summaries.}}
-\caption{Proposed phylogenetic sensitivity display. It must juxtapose
-the retron result with the independently labelled method control,
-show the joint support criterion and disclose the population-free
-reference composition. A clade observed under a sensitivity test is
-not evidence of biological classification accuracy.}
-\label{fig:taska-p1-phylogeny}
-\end{figure}
+% Supplemental exhibit candidate fig:taska-p1-phylogeny; source and claim retained in manuscript text.
 
 
-\subsection{Protein redundancy and RT-core clustering sensitivity}
+
+\subsubsection{Protein redundancy and RT-core clustering sensitivity}
 \label{subsec:taska-clustering}
 
 Whole-protein and RT-core clustering probe different aspects of sequence
@@ -565,19 +542,69 @@ architectural contrast. We therefore do not
 infer a universal protease fusion, nor an
 effector-loss frequency, for type XI. % N.XI.1-6
 
-\begin{figure}[htbp]
-\centering
-\fbox{\parbox[c][3.0cm][c]{0.87\textwidth}{\centering
-\textbf{FIG-4: awaiting verified artwork}\\
-Type-XI O3 length bands: observed Trypsin\_2 calls versus
-proportion with adequate physical length.\\
-Source: A5Q1\_XI\_length\_geometry.tsv / FD plan.}}
-\caption{Proposed length-geometry control for the type-XI
-protease analysis. The two series must show the same O3 bands
-and their own denominators. Detection is profile-dependent
-and must not be plotted as a validated biological absence rate.}
-\label{fig:taska-xi-length}
-\end{figure}
+% Supplemental exhibit candidate fig:taska-xi-length; source and claim retained in manuscript text.
+
+
+\subsubsection{Remote-homology resolution of the VII-A1 DUF3800 family}
+\label{subsec:taska-duf3800}
+
+An apparent contradiction in type VII-A1 motivated
+a separate pilot (P3). The expected
+\texttt{DUF3800} Pfam profile (PF12686)
+reached none of 221 candidate C-terminal
+modules at its curated gathering threshold;
+a weak profile match was therefore not
+sufficient to assert or reject the family.
+Pilot P3 constructed remote-homology probes
+and passed them through same-batch positive
+and negative controls. Nine of 16 VII-A1
+queries recruited sequences explicitly
+annotated as DUF3800-domain proteins
+with reported probabilities of 98.1--99.45\%,
+174--218 aligned columns and low pairwise
+sequence identity; none of 16 matched
+negative-control modules did so. Five
+of five domain-positive control queries
+recovered their expected fold families.
+% N.ARCH.11; N.P3.1-4
+
+This is positive \emph{sequence-family
+homology} evidence. It explains why
+the narrower Pfam gathering-threshold
+test may fail and supports the
+VII-A1--DUF3800 family assignment
+for the tested modules, but is not an
+experimental determination of fold.
+No experimental DUF3800 structure was
+available in the PDB70 snapshot used
+for the search (dated 19 March 2022).
+The best PDB70 response reached only
+43.3\% probability at 7.4\% query
+coverage, with far stronger performance
+in the positive controls. An RNase-H
+superfamily relationship remains a
+testable computational hypothesis
+based on a predicted/automatically
+annotated relative, not an assigned
+RNase H2 fold. % N.P3.3-5
+
+At the resource level, the v2 evidence
+columns distinguish 165 assigned,
+49 unresolved, and seven unqueried
+VII-A1 proteins, based in part on
+transfer within 30\%-identity module
+clusters. Thus, an individual protein's
+P3 value may reflect cluster-level
+inference rather than its own direct
+remote-homology search. Fifty-six of
+221 modules lack the diagnostic region,
+and their negative retrieval is best
+recorded as \texttt{DOMAIN\_UNRESOLVED},
+not as biological domain absence.
+% N.P3.6-7; limitations L.15-16
+
+% Supplemental exhibit candidate fig:taska-duf3800; source and claim retained in manuscript text.
+
 
 \subsection{Structural modules and experimentally characterised regions}
 \label{subsec:taska-structure}
@@ -674,93 +701,8 @@ was established by Task A.
 % N.EXP.3-8; N.NOT.7
 % CITATION CHECK: verify primary source and conditions for Ec86 Kd.
 
-\begin{figure}[htbp]
-\centering
-\fbox{\parbox[c][3.0cm][c]{0.87\textwidth}{\centering
-\textbf{FIG-5 / FIG-7: artwork selection pending}\\
-Domain-only structural similarity and Eco2 regional
-mature RNA--DNA product contacts.\\
-Sources: FD03\_domain\_only\_tm.tsv and
-FD04\_eco2\_region\_contacts.tsv.}}
-\caption{Reserved position for the priority structural figure,
-to be chosen from the verified domain-only fold comparison and
-the Eco2 mature-product contact profile. Any displayed contact
-must identify molecule and subunit and must not be labelled
-precursor ncRNA recognition. This is a placeholder.}
-\label{fig:taska-structural-evidence}
-\end{figure}
+% Supplemental exhibit candidate fig:taska-structural-evidence; source and claim retained in manuscript text.
 
-\subsection{Remote-homology resolution of the VII-A1 DUF3800 family}
-\label{subsec:taska-duf3800}
-
-An apparent contradiction in type VII-A1 motivated
-a separate pilot (P3). The expected
-\texttt{DUF3800} Pfam profile (PF12686)
-reached none of 221 candidate C-terminal
-modules at its curated gathering threshold;
-a weak profile match was therefore not
-sufficient to assert or reject the family.
-Pilot P3 constructed remote-homology probes
-and passed them through same-batch positive
-and negative controls. Nine of 16 VII-A1
-queries recruited sequences explicitly
-annotated as DUF3800-domain proteins
-with reported probabilities of 98.1--99.45\%,
-174--218 aligned columns and low pairwise
-sequence identity; none of 16 matched
-negative-control modules did so. Five
-of five domain-positive control queries
-recovered their expected fold families.
-% N.ARCH.11; N.P3.1-4
-
-This is positive \emph{sequence-family
-homology} evidence. It explains why
-the narrower Pfam gathering-threshold
-test may fail and supports the
-VII-A1--DUF3800 family assignment
-for the tested modules, but is not an
-experimental determination of fold.
-No experimental DUF3800 structure was
-available in the PDB70 snapshot used
-for the search (dated 19 March 2022).
-The best PDB70 response reached only
-43.3\% probability at 7.4\% query
-coverage, with far stronger performance
-in the positive controls. An RNase-H
-superfamily relationship remains a
-testable computational hypothesis
-based on a predicted/automatically
-annotated relative, not an assigned
-RNase H2 fold. % N.P3.3-5
-
-At the resource level, the v2 evidence
-columns distinguish 165 assigned,
-49 unresolved, and seven unqueried
-VII-A1 proteins, based in part on
-transfer within 30\%-identity module
-clusters. Thus, an individual protein's
-P3 value may reflect cluster-level
-inference rather than its own direct
-remote-homology search. Fifty-six of
-221 modules lack the diagnostic region,
-and their negative retrieval is best
-recorded as \texttt{DOMAIN\_UNRESOLVED},
-not as biological domain absence.
-% N.P3.6-7; limitations L.15-16
-
-\begin{figure}[htbp]
-\centering
-\fbox{\parbox[c][3.0cm][c]{0.87\textwidth}{\centering
-\textbf{FIG-11: awaiting verified artwork}\\
-DUF3800 remote-homology recruitment: 16 queries,
-16 negative controls, plus same-batch positive controls.\\
-Source: P3\_DUF3800\_SEQUENCE\_NEIGHBOURHOOD.tsv.}}
-\caption{Proposed family-level remote-homology result for
-type VII-A1, with explicitly matched controls. Successful
-DUF3800-sequence retrieval must not be plotted or described
-as an experimentally established DUF3800 fold.}
-\label{fig:taska-duf3800}
-\end{figure}
 
 \subsection{Evidence-qualified annotations and downstream selection}
 \label{subsec:taska-selection}
