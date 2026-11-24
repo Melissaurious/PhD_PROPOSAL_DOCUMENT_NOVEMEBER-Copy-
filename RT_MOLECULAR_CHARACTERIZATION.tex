@@ -64,108 +64,132 @@ indicating broad taxonomic representation but not
 \subsection{Protein records and nucleotide-level quality}
 \label{subsec:taska-quality}
 
-We first treated sequence quality as a testable alternative explanation for
-missing catalytic motifs and apparently divergent architectures. Exact
-amino-acid sequence identity, exact-substring containment in longer proteins,
-comparison to the annotated coding sequence (CDS), and literal sequence
-ambiguities were recorded separately. The canonical resource includes
-18,417 proteins flagged as exact fragments of a longer population sequence
-(23.53\%), 3,577 protein records not consistent with a CDS translation
-under the original annotation predicate, 2,846 sequences containing the
-literal character \texttt{U}, and 527 containing \texttt{X}; 3,369
-contain at least one of these characters. These flags describe submitted
-records, not confirmed biological truncation or selenocysteine incorporation.
-In 931 cases, the AlphaFold~3 (AF3) model sequence represents such
-characters as \texttt{UNK}, requiring sequence-aware structural joins.
-% N.QC.1-6
+Before interpreting molecular variation, we assessed whether the
+submitted amino-acid sequences were consistent with their available
+genomic records and whether apparent truncations might reflect
+incomplete coding-sequence predictions. Among the 78,287 distinct
+proteins, 18,417 (23.53\%) were exact subsequences of longer
+proteins in the collection, while 3,577 could not be matched to
+the translation of their annotated coding sequence under the
+original annotation check. Another 2,846 sequences contained the
+literal character \texttt{U} and 527 contained \texttt{X}, with
+3,369 containing either character. These are sequence-record
+and annotation properties: an exact subsequence is not necessarily
+a biologically truncated protein, and these characters do not
+demonstrate selenocysteine incorporation or a particular
+biological amino-acid substitution.
+% N.QC.1-5; E01-E02
 
-Pilot P2 extended the assessment to the parent nucleotide evidence rather
-than inferring protein quality from protein strings alone. It retrieved and
-independently translated genomic records, verified a stratified
-196-record audit byte-for-byte, and then classified the canonical population.
-Nucleotide-to-protein agreement was observed for 75,090 of 78,287
-canonical sequences (95.92\%), while 86 (0.11\%) exhibited a true
-back-translation mismatch. In 20,095 (25.67\%), an RT gene call ran
-into a contig or gene-call boundary. Such a boundary is not proof of an
-incorrect translated sequence. Indeed, 82.66\% of exact-substring
-fragments but only 6.85\% of V1 proteins were boundary-partial,
-so fragment status is heavily confounded with the extent of the
-available genomic and gene-call record rather than indicating
-biological degradation by itself. The following mutually exclusive quality
-partition gives the underlying resolution of these outcomes.
-% N.P2.2-10; FD16
+To distinguish discrepancies in the stored protein sequence
+from the amount of genomic sequence available, the amino-acid
+records were checked against their parent nucleotide sequences
+and independently translated. A stratified audit of 196
+records reproduced the corresponding sequence-level checks.
+The resulting classification separated consistent translations
+with adequate genomic coverage from consistent translations
+whose gene predictions reached a sequence boundary, as well as
+genuinely untestable or discordant records
+(Table~\ref{tab:taska-nucleotide-quality}).
+% N.P2.2-10; E24; FD16. Separate nonexclusive NT_VERIFIED
+% = 75,090/78,287, not the 54,678+20,061 exclusive-class sum.
 
 \begin{table}[htbp]
 \centering
 \small
 \begin{tabular}{@{}lrp{6.7cm}@{}}
 \toprule
-P2 nucleotide-quality class & Proteins & Interpretation\\
+Nucleotide-level evidence & Proteins & Interpretation\\
 \midrule
-Verified, clean & 54,678 & Translation verified without a flagged boundary\\
-Verified, boundary-partial & 20,061 & Correct translation; completeness uncertain\\
-Untestable on record extent & 1,820 & Available genomic window insufficient\\
-In-frame stops & 1,291 & Stop interruption in the recorded CDS\\
-No gene call (partition class) & 351 & No testable gene call in this exclusive partition\\
-True translation mismatch & 86 & Nucleotide/protein inconsistency\\
+Consistent translation, no boundary flag & 54,678 &
+The available coding sequence supports the stored protein.\\
+Consistent translation, boundary-partial & 20,061 &
+Translation is consistent, but full-length completeness is uncertain.\\
+Insufficient genomic sequence to assess & 1,820 &
+The available record does not permit a decisive test.\\
+In-frame stop in coding sequence & 1,291 &
+The recorded coding sequence contains an internal termination signal.\\
+No assessable gene prediction & 351 &
+A comparable coding sequence could not be established for this class.\\
+True nucleotide--protein mismatch & 86 &
+The recorded protein differs from the tested translation.\\
 \midrule
-Total & 78,287 & Canonical exact-protein denominator\\
+Total & 78,287 & Distinct canonical proteins\\
 \bottomrule
 \end{tabular}
-\caption{Mutually exclusive nucleotide-quality classes for the canonical
-population (N.P2.10; FD16\_nt\_quality\_partition.tsv). The separate
-N.P2.9 count of 3,513 proteins with no Prodigal RT CDS in \emph{any}
-record uses a different, non-exclusive predicate and must not replace the
-351 shown here. The six underlying P2 Boolean features
-are not mutually exclusive, and the reported totals for these
-flags must not be summed to recreate the partition.}
+\caption{Mutually exclusive nucleotide-evidence classes for the
+accepted protein population. The table reports one final class per
+protein; separate quality flags can overlap and are not additive.
+A gene prediction ending at the available sequence boundary
+does not, by itself, establish an incorrect protein sequence.}
 \label{tab:taska-nucleotide-quality}
 \end{table}
 
-Nucleotide evidence changes the biological interpretation of the initial
-flags. All audited occurrences of \texttt{U} that could be resolved fall
-on in-frame stops, and no \texttt{U}-bearing protein back-translates
-cleanly among the 2,846 proteins carrying that character. In contrast,
-523 of 527 \texttt{X}-bearing proteins translate consistently without
-a masked stop. Thus, \texttt{U} is not treated as a confirmed
-selenocysteine in this resource; unresolved instances require larger
-genomic windows, not an assumed amino-acid reassignment. A targeted
-audit of ten catalytic-DD-variant clusters found no record defect; the
-370 proteins with non-canonical but assessable DD residues cannot
-be dismissed as translation artefacts. Nonetheless, in-frame stops may
-reflect pseudogenisation or assembly error, which these data alone
-cannot distinguish. % N.P2.11-20
+The dominant uncertainty was sequence completeness rather than
+disagreement between nucleotide and amino-acid records.
+Across all quality flags, 20,095 proteins (25.67\%)
+were associated with a coding-sequence or contig boundary;
+20,061 of these fall in the verified boundary-partial
+class of the mutually exclusive table. By contrast,
+only 86 proteins (0.11\%) were identified as true
+translation mismatches. This distinction matters:
+boundary-partial proteins can retain informative
+catalytic or domain sequences, but their full
+length and terminal extensions cannot be assumed.
+We retain them with explicit quality information
+for diversity analyses and account for their
+uncertain completeness when interpreting lengths,
+protein regions and structures. The present
+assessment did not reconstruct complete protein
+sequences for all boundary-partial cases;
+resolving them would require expanded genomic
+context or revised gene predictions.
+% N.P2.4-10, N.P2.21; completion assessment section D
+
+The character \texttt{U} did not provide evidence
+of genetically encoded selenocysteine in the
+assessable records: its resolved occurrences
+corresponded to in-frame stops, whereas
+523 of the 527 \texttt{X}-containing proteins
+translated consistently without a masked stop.
+Likewise, 1,291 proteins with verified
+in-frame stops require separate consideration
+for structure-dependent analyses; the cause
+of those stops cannot be distinguished from
+pseudogenisation or sequencing/assembly error
+using these records alone. Finally, an audit
+of ten clusters containing non-canonical
+catalytic aspartates found no nucleotide-record
+defect. Those residue variants are examined
+with the complete catalytic motif in
+Section~\ref{subsec:taska-core}, rather
+than being dismissed as sequence errors.
+% N.P2.11-21; N.RT.4
 
 \begin{figure}[htbp]
 \centering
 \fbox{\parbox[c][3.0cm][c]{0.87\textwidth}{\centering
-\textbf{FIG-9: awaiting verified artwork}\\
-Canonical P2 quality partition: clean, boundary-partial, record-extent
-untestable, in-frame stops, no gene call, true mismatch.\\
-Source: FD16\_nt\_quality\_partition.tsv.}}
-\caption{Proposed nucleotide-quality partition of the canonical
-78,287 proteins. The figure will use mutually exclusive P2 categories
-rather than overlapping initial protein-string flags. The current box
-is an artwork placeholder, not a plotted result.}
+\textbf{Nucleotide-evidence partition: artwork pending}\\
+Display six mutually exclusive quality classes,
+the 78,287-protein denominator and boundary
+uncertainty distinct from translation error.}}
+\caption{Distribution of nucleotide-level quality evidence
+for the 78,287 distinct proteins. The plotted classes are
+mutually exclusive and sum to the canonical population;
+overlapping quality flags are not added to this display.
+Placeholder for the final source-derived figure.}
 \label{fig:taska-nt-quality}
 \end{figure}
+% Figure source: FD16_nt_quality_partition.tsv; quality register N.P2.
 
-Experimental-reference retention is assessed separately
-from population sequence quality. The V4 view
-contains only four exact canonical chain-matched
-sequences (two 30\%-identity clusters), while the
-informative Eco2 and Ec86 structural examples are
-external to the canonical register. A missing exact
-reference match therefore cannot be scored as a
-failed retron-identity prediction, nor can
-sequence-quality classes be interpreted as
-experimentally validated activity classes.
-The published-reference retention crosswalk
-requires its own per-reference denominator
-and is retained as a complementary
-supplementary audit rather than pooled
-with the 78,287-protein P2 partition.
-% N.ELIG.5-6, N.EXP.1-2; FDA06; experimental reference audit
+Experimental reference correspondence is considered
+separately from these sequence-quality classifications.
+An exact match to a deposited structure is useful for
+reference mapping but is not a criterion that most
+proteins in a computational collection can be expected
+to satisfy. Its limited coverage and implications
+for downstream analysis are discussed in
+Section~\ref{subsec:taska-selection}.
+% N.EXP.1-2; FDA06
 
 \subsection{Generic RT-domain evidence and catalytic conservation}
 \label{subsec:taska-core}
