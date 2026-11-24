@@ -91,7 +91,7 @@ The same RT sequence may occur in several genomic contexts with different neighb
 
 Public genomes are unevenly sampled. Technical duplication, genuinely distinct occurrences of identical proteins and disproportionately sequenced taxa can all increase observation counts without increasing the number of independent evolutionary lineages.
 
-Within the NCBI-associated subset with species assignments, the ten species with the most observations contribute 66.21\% of 2,253,802 distinct prediction records but only 17.21\% of 412,555 exact RT-associated protein sequences (Table~\ref{tab:rt-deposition}). This contrast quantifies the impact of deposition on record-level representation.
+Within the NCBI-associated subset with species assignments, the ten species with the most observations account for 66.21\% of 2,253,802 distinct prediction records, but only 17.21\% of 412,555 exact RT-associated protein sequences (Table~\ref{tab:rt-deposition}). The first percentage measures concentration of genomic records; the second is an upper-bound share of unique protein sequences because some are also observed in other species. The contrast highlights deposition bias rather than species-level RT prevalence.
 
 \begin{table}[htbp]
 \centering
@@ -189,7 +189,7 @@ RVT-DGRs & 76,111 & 359 & 316--404\\
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.98\linewidth]{OVERLEAF_FIGURES_2026-11-23/figures/F04D_violin_boxplot_FINAL_v01.png}
-\caption[Protein length distributions across RT family labels]{Distribution of predicted protein lengths for exact amino-acid sequences within the displayed RT family groups. Each family is summarized by its observed sequence count, median and quantiles; unresolved mixed-family annotations are not interpreted as a separate molecular family. Extreme lengths may reflect biological variation or incomplete or atypical gene predictions and are not independently verified protein-domain boundaries.}
+\caption[Protein length distributions across RT family labels]{Predicted amino-acid lengths of exact RT-associated sequences by family label. The width of each shaded violin shows smoothed within-family length density, not total protein abundance. The inner box spans the first to third quartiles (25th--75th percentiles, Q1--Q3), its marker shows the median (50th percentile), and the outer whiskers cover the 5th--95th percentiles. Counts of exact proteins are displayed separately. Mixed annotations do not define an additional molecular family, and atypical lengths may reflect incomplete gene predictions rather than confirmed domain boundaries.}
 \label{fig:f04d}
 \end{figure}
 
@@ -306,7 +306,7 @@ Across all 21 models, including the two non-defence retron-like outgroups, 333,5
 % sections 5.1--5.3. Coverage is 19-model included / 563,072 searchable
 % physical loci. RNA length: 13,663 distinct oriented included 19-model
 % RNA sequences, median 170 nt, Q1--Q3 143--213 nt.
-Of 563,701 retron-labelled physical loci, 563,072 had a valid genomic window for RNA-model searching. Among searchable loci, 242,242 (43.02\%) gave no reported model match; for 629 loci, the extracted genomic context did not define a usable search window. Those 629 are technically unsearchable, not RNA-negative, and missing model matches in searchable contexts do not establish biological RNA absence.
+Of 563,701 retron-labelled physical loci, 563,072 had a valid genomic sequence window for RNA-model searching. Among searchable loci, 242,242 (43.02\%) gave no reported RNA-model match. The other 629 could not be searched because their genomic context was absent or their recorded extraction coordinates formed an inverted interval. They are missing-data cases, not candidate-negative loci; the technical status does not itself establish contig-edge truncation as the cause. A searchable locus without a model hit may still contain an RNA too divergent for the reference models.
 
 RNA-model-aligned candidate interval lengths vary (Figure~\ref{fig:f18}), but the 333,529 included and borderline observations can overlap and largely reflect model alignment spans rather than distinct mature transcripts.
 
@@ -341,7 +341,7 @@ RNA orientation, relative position, separation and neighbouring coding sequences
 
 \subsection{Genomic arrangements in published retron references}
 
-The Khan and Buffington reference collections \cite{khan2025,buffington2025} provide 268 reconstructed RNA placements. Published RNA intervals were located in genomic sequence context and assessed relative to RT coding-sequence anchors. The architectural comparison retains 240 placements from 208 published systems; 28 placements with conflicting RT-anchor assignments, unresolved placement or unavailable genomic records were excluded from biological interpretation. Recovering a genomic reference position is not an experimental functional validation.
+The Khan and Buffington collections \cite{khan2025,buffington2025} provide 268 reconstructed RNA placements. Their reported RNA intervals were located in genomic sequence context and checked against RT coding-sequence anchors; this comparison reconstructs published coordinates rather than measuring recovery by our discovery pipeline. Architectural analyses retain 240 placements from 208 published systems. Of the 28 excluded placements, 13 have conflicting published RT assignments, nine have unresolved mappings and six lack a usable genomic record. For several Buffington entries, the questionable RT identifier originates in the published table rather than our anchor selection. Khan's RT-DNA experiments and Buffington's retron-engineering experiments also represent different endpoints; not every reference entry is a functionally validated native RT--ncRNA pair.
 
 Among the 240 anchor-supported RNA placements, 183 (76.25\%) are upstream of their associated RT, 51 (21.25\%) overlap the annotated RT interval and six (2.50\%) are downstream. All 240 share the same strand orientation as their associated RT. Adjacent, co-oriented arrangements predominate, although the reference collections also contain overlapping and more distant RNA intervals.
 
@@ -379,7 +379,7 @@ CDS lies fully between RNA and RT & 233 & 3 & 4 \\
 \end{tabularx}
 \end{table}
 
-Khan's RNA intervals derive from the published RNA sequence, whereas Buffington's refer to the reported \emph{msr--msd} region. Different endpoints affect measured RNA--RT distances and whether intervals overlap, so apparent differences between collections may partly reflect the published interval definitions rather than different biology.
+Khan reports RNA sequence intervals whereas Buffington reports \emph{msr--msd} coordinates. These are not necessarily equivalent RNA boundaries, so the corresponding RNA--RT separation measurements cannot be interpreted as a directly comparable biological distance distribution.
 
 % Evidence: Q16.cds_both_conventions, A05_reference_cds_both_conventions.tsv;
 % 240 dim1-verified reference placements. Khan 257/290/1609 examples validated
@@ -402,9 +402,8 @@ Intervening-CDS counts depend on whether a gene touching the RNA--RT interval is
 
 
  
-Published systems also demonstrate that less common arrangements are not necessarily functionally inactive. In the Khan reference collection, systems \textit{Colwellia psychrerythraea}
-(fig|\allowbreak{}28229.4.peg.\allowbreak{}4229) and \textit{Klebsiella pneumoniae}
-(fig|\allowbreak{}573.14856.peg.\allowbreak{}3852) have reported RT-DNA production and RNA--RT separations of 961 and 976 bp, respectively \cite{khan2025}. A coding sequence assigned a nucleoside-deoxyribosyl transferase (NDT) role by profile homology occupies most of each intervening region, but overlaps the predicted RT gene boundary by 14 bp. It is therefore counted as intervening under the any-overlap convention rather than the fully-contained convention; its enzymatic function has not been established experimentally. Clostridium chromiireducens (fig|225345.3.peg.1103) provides a contrasting example: its candidate RNA lies 163 bp downstream of the RT without an intervening annotated coding sequence, and RT-DNA production was reported. These individual observations support the plausibility of different genomic arrangements but do not establish functional activity for other predicted loci with similar organization.
+% Experimental-readout verification needed: check the Khan supplementary assay rows for systems 257, 290 and 1609 before assigning RT-DNA positive or negative outcomes to these named examples.
+Published references illustrate configurations beyond short, upstream RNA--RT intervals. Khan system 257, \textit{Colwellia psychrerythraea} (fig|\allowbreak{}28229.4.peg.\allowbreak{}4229), has a reported RNA--RT separation of 961 bp, but its genomic window is clipped at a contig end and is excluded from the 240-placement architectural subset. System 290, \textit{Klebsiella pneumoniae} (fig|\allowbreak{}573.14856.peg.\allowbreak{}3852), has a 976-bp RNA--RT separation with an intervening CDS matching an NDT profile. The predicted CDS overlaps the RT gene boundary by 14 bp, so it is intervening under the any-overlap but not the fully-contained counting convention. In system 1609, \textit{Clostridium chromiireducens} (fig|225345.3.peg.1103), a candidate RNA lies 163 bp downstream of the RT without an intervening annotated CDS \cite{khan2025}. These genomic configurations do not, on their own, establish the individual systems' RT-DNA readouts.
 
 
 \subsection{Architectural diversity in the mined collection}
