@@ -68,12 +68,21 @@ clusters at 30\% sequence identity. Sequence-level measurements are not
 independent evolutionary observations, so cluster representation is noted
 where informative. The analyses below use different \emph{eligible} populations,
 not a sequential series of filters (\cref{tab:rtmol:coverage}).
-The canonical sequence population was retained: eligibility thresholds
-defined which proteins could be \emph{assessed by each method}, not which
-proteins were permitted to remain in the collection. For example,
-proteins without alignable catalytic states remain unassessable rather
-than becoming negative calls, and only extensions at least 30 amino acids
-long entered the corresponding C-terminal domain search.
+No validated independent binary \emph{true retron} versus
+\emph{not retron} filter was applied. Molecular evidence
+for an RT-like catalytic core, retron-lineage association,
+genomic system annotation, analytical eligibility and
+experimentally demonstrated retron activity are
+different conclusions. In particular, a system label
+does not establish recognition of a cognate RNA partner.
+
+The canonical population was retained: analysis
+thresholds define where measurements can be interpreted,
+not which proteins pass a retron-identity test.
+Unassessable catalytic positions, unsearched extensions
+and missing structures are not biological negatives.
+The evidence tiers and eligibility views are distinguished
+below (\cref{tab:rtmol:tiers-views}).
 % [N.POP.1] [N.POP.3]
 
 \begin{table}[tbp]
@@ -131,6 +140,66 @@ retroactively to the accepted resource.
 % were applied globally to accepted proteins. Stop-interrupted
 % proteins occur in 923 clusters, but entire loss is 553 clusters.
 % Detailed nucleotide-quality categories remain in accepted registers.
+
+
+\subsection{Molecular evidence and analysis eligibility}
+\label{rtmol:sub:evidence}
+
+Evidence tiers describe the available type of molecular
+support; V1--V4 views specify analytical uses
+(\cref{tab:rtmol:tiers-views}). Neither is a validated
+retron/not-retron classifier. Tier~2 is a curated
+architecture-profile result, not experimental evidence
+of retron function; Tier~4 indicates incomplete
+assessability rather than a negative identity call.
+
+\begin{table}[tbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lrrX@{}}
+\toprule
+\textbf{Tier or view} & \textbf{Proteins} &
+\textbf{Clusters} & \textbf{Interpretation}\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Molecular evidence tiers}}\\
+Tier 1 & 4 & 2 & Experimental chain-exact retron RT support\\
+Tier 2 & 2,520 & 56 & Curated architecture-profile evidence\\
+Tier 3 & 51,706 & 3,116 & Generic RT evidence; lineage unresolved\\
+Tier 4 & 21,358 & 3,303 & Not assessable with the available profiles\\
+Tier 5 & 2,699 & 157 & Annotated non-RT accessory protein\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Eligibility and reference views}}\\
+V1: model-ready & 50,653 & 1,824 & Zero eligibility reason codes\\
+V2: discovery-retained & 24,931 & 4,428 &
+  Divergent or incomplete candidates retained\\
+V3: accessory role & 2,699 & 157 & Separate from RT modelling\\
+V4: experimental reference & 4 & 2 &
+  Exact experimental structural match\\
+\bottomrule
+\end{tabularx}
+\caption[Evidence tiers and analysis-eligibility views]{%
+Numbers refer to canonical proteins. The tiers are
+priority-assigned evidence classes and the views
+define different analysis sets; neither validates
+retron identity. Cluster counts are not additive,
+because a sequence cluster can span multiple
+classes. The four views contain 6,411 summed
+cluster incidences, but only 5,598 distinct
+clusters exist in the canonical population.}
+\label{tab:rtmol:tiers-views}
+\end{table}
+% [N.TIER.1-5] [N.ELIG.1-6] [CL-30]
+% V1 zero reason codes does not certify gene completeness.
+
+V1 covers 50,653 proteins yet only 1,824 of 5,598
+sequence clusters; choosing it alone would leave
+3,774 clusters without representation. V2 retains
+24,931 proteins across 4,428 clusters, preserving
+divergent and incomplete candidates rather than
+discarding them because a particular measurement
+was unavailable. The appropriate view depends
+on the biological question, not on a binary
+claim that one view contains the true retrons.
+% [N.ELIG.1-6]
 
 \section{Molecular evidence for reverse-transcriptase identity}
 \label{rtmol:sec:rt}
