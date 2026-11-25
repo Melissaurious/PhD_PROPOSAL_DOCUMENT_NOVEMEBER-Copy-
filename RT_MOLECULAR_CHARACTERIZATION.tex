@@ -324,25 +324,105 @@ sequence coordinates but does not define experimentally verified
 fingers, palm and thumb domains.
 % [A.N.DEN.3] ACCEPTED [CL-15]
 
-Of the historical RT0--RT7 motifs, the RT5 catalytic \texttt{YADD}
-landmark can be located reproducibly. Two additional retron
-landmarks described for Ec86---region X (near profile states
-60--64) and the region-Y \emph{anchor} (near states 200--202)---can
-also be approximately localized. The region-Y anchor must not
-be confused with the larger, experimentally tested Ec86
-RNA-binding fragment. Some positions within the region-X
-window have alignment uncertainty.
+The numbered RT0--RT7 motifs were originally defined as
+conserved \emph{sequence blocks} within RTs, not eight
+independently folded domains. RT2a denotes an insertion
+or extended segment in historical RT comparisons.
+Group-II-intron maturases also possess a separately
+described domain~X, implicated in intron-RNA splicing;
+this is not the retron region X defined in Ec86
+(\cref{tab:rtmol:regions}). In the group-II-intron
+protein LtrA, the domain arrangement and its RNA
+substrate differ from the retron systems studied here.
+\cite{xiong1990,blocker2005}
+% Provenance: the deposited ALIGN_000044 source recovered for
+% Zimmerly (2001) is a group-II-intron alignment (66 ORFs),
+% NOT a universal RT0--RT7 coordinate map. The bibliography
+% entry zimmerly2001 contains placeholder metadata; do not cite.
 
-Other RT0--RT7/RT2a intervals and fingers, palm and thumb boundaries
-could not be transferred consistently across the diverse
-sequences. Their molecular regions are not thereby absent;
-rather, the historical coordinate definitions do not
-provide reliable universal residue masks. The usable output
-for downstream work is therefore a set of specific anchors
-and measured sequence intervals, not an invented
-residue-by-residue anatomical map.
-% [CL-13/14]; original historical-region sources require
-% bibliographic verification before final manuscript acceptance.
+\begin{table}[tbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}p{0.23\linewidth}X X@{}}
+\toprule
+\textbf{Historical name} & \textbf{Meaning in its source} &
+\textbf{Task A transferability}\\
+\midrule
+RT0--RT4, RT6--RT7, RT2a &
+  Historical conserved RT sequence blocks and an insertion region &
+  Exact universal residue intervals not supported\\
+RT5 &
+  Catalytic sequence block including YADD &
+  Conserved catalytic anchor mapped to profile states 154--155\\
+Group-II maturase X &
+  Separate maturase region associated with intron splicing &
+  Not equivalent to retron region X; no retron-wide interval\\
+Retron region X &
+  Historical Ec86 sequence/recognition landmark &
+  Ec86 N105/A106/H109 near states 60--64; alignment caveat\\
+Retron region Y &
+  Ec86 reference anchor; later chimera and binding constructs &
+  V243/T244/G245 near states 200--202; larger constructs
+  are \emph{not} this motif anchor\\
+Fingers/palm/thumb &
+  Three-dimensional RT subdomain descriptions &
+  No validated universal residue mask from the tested conventions\\
+\bottomrule
+\end{tabularx}
+\caption[Historical RT-region concepts and supported landmarks]{%
+Historical motif names, experimental constructs and structural
+subdomains refer to different coordinate systems. Profile match
+states are not absolute protein residue positions. Lack of
+a transferable universal boundary does not demonstrate absence
+of the underlying structural region.}
+\label{tab:rtmol:regions}
+\end{table}
+% [N.NOT.6] [CL-13-15] [N.RT.14]; RT5 = Eco2 Y199-A200-D201-D202;
+% Ec86 region X 105/106/109, region Y 243/244/245.
+
+RT5/YADD and the two Ec86 landmarks are therefore
+positive outputs of the mapping work. However, region-X
+profile states 60 and 63 lack concordance between the
+two alignments, so residue-level transfer must remain
+qualified. The Ec86 region-Y anchor at 243--245
+must also be kept distinct from the experimentally
+tested chimera interval 230--320 and the purified
+RNA-binding fragment 255--320. The latter binds a
+defined synthetic recognition RNA in vitro and is
+not evidence that the entire region-Y interval can
+be projected onto every retron RT \cite{inouye2004}.
+
+Attempts to assign complete RT0--RT7/RT2a or
+fingers/palm/thumb masks were not reproducible across
+the historical references, alignments and structural
+conventions. The specialized \texttt{RVT\_thumb} and
+\texttt{RVT\_connect} profiles also rarely matched
+the full register (6 and 2 proteins, respectively);
+these are observations about particular detection
+models, not evidence that retron RTs lack a thumb.
+The full five-object sequence partition still
+quantifies inserted and extended \emph{intervals};
+the sequence content and biological role of those
+intervals need further work.
+% [CL-14/15]; two profile denominators = 78,292
+% (the full register, intentionally not a canonical rate).
+
+A separate motif audit examined reported retron
+sequence landmarks and controls. The region-X
+test had a passing control, whereas six other
+historical motif rows lacked negative controls;
+a proposed general PQG[GA] landmark was withdrawn.
+The redundancy-controlled family comparison is
+the appropriate basis for claims of differential
+prevalence, and these pilot motif observations
+do not establish a general retron-specific
+sequence signature. Similarly, the C-terminal
+\texttt{EGxxD} positional result below is
+descriptive because its own length- and
+composition-matched null has not been run.
+% [CL-16/17]; MOT-08 control passed; MOT-01..06
+% were never independently adjudicated; MOT-13 withdrawn;
+% R05 provides the controlled family comparison.
+% Do not quote unsupported enrichment folds as specificity.
 
 \subsection{Evidence for RT-fused domains}
 \label{rtmol:sec:arch}
