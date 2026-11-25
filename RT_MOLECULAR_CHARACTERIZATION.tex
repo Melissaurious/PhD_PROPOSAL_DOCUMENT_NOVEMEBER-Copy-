@@ -647,20 +647,59 @@ Ec86, the systems supplying much of the published molecular
 detail, are outside the canonical sequence population.
 % [N.EXP.1-2] [CL-19]
 
-Exact full-length ESMFold models were available for 6,172
-canonical proteins across 877 clusters, but \emph{not all were
-used in the structural comparisons}. The analyses were
-targeted: experimental RT chains from six families
-provided core-fold references, 15 predicted representatives
-were compared for divergent RT-core similarity, and
-selected fused-domain models (including 11 I-C representatives)
-were evaluated against reference folds. A provisional precomputed core-only
-comparison covers a subset of proteins and does not assess
-their effector domains. Because confidence in
-relative domain orientation could not be estimated from
-the available model metadata, these comparisons support
-specific fold hypotheses rather than complete, validated
-full-length architectures.
+The structural analyses address distinct subsets, not
+a population-wide fold validation. The experimental
+reference comparison included 20 deposited RT chains
+representing 19 distinct molecules from six families.
+Their core folds were broadly similar despite differing
+family identities (representative retron--retron
+TM-score 0.839; retron--retroviral 0.649).
+Fifteen selected ESMFold representatives from divergent
+RT groups also showed core-fold resemblance to
+experimental retron structures. This supports a
+conserved generic RT architecture rather than
+a retron-specific fold.
+% [N.STR.1-7] [TASK_A_COMPLETION_ASSESSMENT.md A]
+
+Exact full-length ESMFold models exist for 6,172
+canonical proteins in 877 sequence clusters, but
+only selected models were used in the targeted
+comparisons. Their existence is not evidence
+that their folds, confidence or RNA-binding
+surfaces have been validated. A separate
+\emph{precomputed}, provisionally reconciled
+5,256-by-5,256 TM-score matrix contains
+27,625,536 pairwise values for \emph{cropped RT
+cores}; its identifiers correspond to 3,713
+canonical proteins in 601 clusters. This
+matrix is informative for core structural
+diversity, but not for the C-terminal effector
+folds or RT--RNA binding specificity.
+% [N.STR.7-8] [CL-20-21] [A.N.EST.5] PROVISIONAL
+% Matrix has structural comparison entries that extend
+% beyond the canonical population; 5,256 is not 5,256
+% distinct canonical proteins.
+
+AlphaFold3 coverage must be reported separately:
+30,289 canonical proteins have an availability
+flag, whereas only 19 have an extracted model
+path and corresponding confidence summaries
+in the accepted snapshot. The available
+models therefore cannot be treated as a
+uniformly analysed structural population.
+Absence of predicted aligned error data
+prevents a PAE-based assessment of relative
+domain-orientation uncertainty, not a
+description of coordinates or local confidence
+where those are available. Additional
+predicted models may support future
+comparisons of putative molecular surfaces,
+insertions and domain arrangements once
+sequence identity, model completeness and
+confidence are evaluated for the actual
+subset being compared.
+% [N.AF3.1-2] [CL-29]; 19 usable extracted models;
+% do not inspect or modify the live AF3 tree.
 % [A.N.EST.1/3/4/6/8] [N.STR.1-8] [CL-20-21]
 % Experimental core reference: 20 chains, 19 distinct molecules, 6 families.
 % Structural coverage and individual panels are separate measures.
@@ -675,45 +714,64 @@ full-length architectures.
 \fbox{\parbox[c][1.05in][c]{0.87\linewidth}{\centering
 \small FA-11: structural evidence and coverage\\
 Approved scientific figure pending.}}
-\caption[Experimental and predicted structural representation]{%
-Sequence-exact experimental structural matches and exact
-predicted models, reported by unique protein and cluster.
-Neither a model flag nor a duplicated file is independent
-experimental evidence.}
+\caption[Experimental references and computational structure coverage]{%
+Experimental chain-exact matches, full-length ESMFold
+availability, core-only similarity comparisons and
+extracted AF3 models represent different populations and
+different kinds of evidence; none measures cognate
+RT--ncRNA recognition.}
 \label{rtmol:fig:estate}
 \end{figure}
 
 \subsection{Molecular observations relevant to RNA recognition}
 \label{rtmol:sub:eco2}
 
-Experimentally characterized Eco2 provides a contact
-reference, but its deposited contacts involve the
-\emph{processed RNA--DNA hybrid product}, not initial
-recognition of a precursor ncRNA. Residues 263--368
-make prominent product contacts outside the
-\texttt{RVT\_1} profile span. The TOPRIM domain has
-relatively few nucleic-acid contacts in these structures;
-this does not exclude binding in other states. A
-subunit-interface loop that includes R332 is consistent
-with an assembly-related effect of mutation, but does
-not prove that altered RNA recognition has no role.
+Experimental Eco2 is a fusion-bearing reference
+in which RT, TOPRIM and processed msDNA--msRNA
+assemble into a trimeric nucleoprotein complex
+\cite{wang2025}. Contact measurements across
+deposited states locate substantial
+\emph{processed RNA--DNA hybrid-product}
+contacts in RT residues 263--368, outside
+the \texttt{RVT\_1} profile span. The region
+therefore offers a biologically motivated
+candidate surface for future comparisons,
+but these contacts are not direct observations
+of initial precursor-ncRNA recognition.
+The TOPRIM domain has relatively few contacts
+to the product in these states, which does
+not rule out its independently studied
+nuclease-related activity or alternative
+reaction-state interactions. A subunit
+interface loop involving R332 is consistent
+with an assembly contribution, without
+uniquely assigning the effect of mutation
+to assembly rather than recognition.
 % [N.EXP.3-7] [CL-02/31]
 % CITATION TO VERIFY: Eco2 primary structural and mutational papers.
 
 Ec86 supplies a distinct biochemical observation:
-a purified 66-residue protein fragment binds a
-synthetic recognition-RNA fragment with a reported
-dissociation constant near $5\times10^{-8}$\,M.
+its purified 66-residue RT fragment (residues
+255--320) binds a synthetic 28-nucleotide
+recognition-RNA fragment containing the branching
+G and recognition stem--loop, with a reported
+dissociation constant near $5\times10^{-8}$\,M
+\cite{inouye2004}.
 This is not a measurement of selective binding by
 a complete native RT to an intact precursor RNA
 within the canonical collection.
 % [N.EXP.8] [CL-31]
-% CITATION TO VERIFY: original Ec86 fragment-binding work.
+% Verified bibliography key: inouye2004; primary substrate details checked.
 
 The structural findings therefore offer useful
 candidate molecular regions for subsequent testing,
 without establishing native partner specificity or
 productive RT--DNA synthesis in the analysed population.
+
+% FIGURE PROPOSAL (separate figure-review session):
+% Experimental Eco2 architecture + processed-product contacts
+% (RT 263--368 versus TOPRIM), and Ec86 255--320 fragment.
+% Distinguish product-bound from precursor-binding experiments.
 
 \section{Discussion and implications for RT--ncRNA correspondence}
 \label{rtmol:sec:integrated}
