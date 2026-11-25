@@ -562,175 +562,69 @@ productive RT--DNA synthesis in the analysed population.
 \section{Discussion and implications for RT--ncRNA correspondence}
 \label{rtmol:sec:integrated}
 
-\subsection{The ladder, rung by rung}
-\label{rtmol:sub:ladder}
+The principal molecular finding is a widely conserved RT-like
+catalytic architecture in assessable proteins. Evidence for
+\emph{retron-lineage} association is conditional on the limited
+independent reference set and does not establish validated
+family classification. Full-length domain analyses reveal
+architecture-dependent limitations of curated profiles,
+plausible fused-domain homologies and additional provisional
+candidate modules. Structural models add hypotheses about
+selected extension folds, whereas experimentally resolved
+molecular contacts apply to the characterized systems
+and reaction states in which they were measured.
 
-\textbf{Rung one is well supported} for the assessable majority: catalytic conservation at
-0.999 across 3,684 independent clusters, a shared core fold, and records that
-back-translate correctly for 95.92\% of the population. \textbf{Rung two is supported
-conditionally and remains unresolved at the bar this project set}, with the limiting factor
-identified as the reference estate rather than the analysis --- nine of twelve comparator
-families have no independent reference at all. \textbf{Rung three rests on one 66-residue
-fragment of one non-member system.} Rungs four and five are not addressed here.
-
-\subsection{Unresolved protein identities}
+\subsection{Unresolved identities and annotation limits}
 \label{rtmol:sub:unresolved}
 
-Two groups within the register are unresolved in different senses, and conflating them
-would be a mistake.
+Some retron-labelled anchors have an associated-protein
+role rather than a detected RT core. In particular, 2,699
+canonical proteins in 157 clusters lack an RT-core match
+and carry a non-RT accessory assignment. Their more
+specific phosphoribosyltransferase identity derives from
+the system annotation and is not independently established
+by biochemical data. Separately, 19,409 proteins have
+\emph{unresolved family-identity evidence}; this need
+not mean they lack an annotation-derived retron type.
+The alternative accessory-count predicates and unresolved
+flags are retained in the supporting register.
+% [N.PRT.1-3] [A.N.POP.7] ACCEPTED [CL-12/30/42]
 
-The first is resolved as to role and unresolved as to identity. \textbf{2,699 proteins in
-157 clusters carry a role assignment that is not a reverse transcriptase}; they are
-separately encoded accessory phosphoribosyltransferases of type-III systems, with a median
-length of 361 residues. % [N.PRT.3] [N.TIER.5] [CL-12]
-The role separation is independently supported --- no reverse-transcriptase core is
-detected in any of the 2,699 sequences or in any of their 157 clusters, and the clusters
-are perfectly unmixed with respect to role --- but \textbf{the phosphoribosyltransferase
-identity itself is inherited from the annotation database}, and the relevant curated
-profile families score zero across the whole register and cannot adjudicate it.
+A sensitivity, specificity or false-discovery estimate for
+retron protein identity would require an independently
+characterized test set with appropriate alternative RT
+families. The mining labels, tool consensus and related
+eligibility flags cannot provide such ground truth.
+Similarly, genomic co-occurrence and a system-RT label
+do not establish binding of a particular RNA, much
+less a selective cognate interaction or productive
+RT--DNA synthesis.
+% [N.NOT.1-2] [A.N.POP.6] ACCEPTED [CL-30/31]
 
-Three distinct predicates have been used for this set and give 2,699, 2,696 and 2,636; the
-last is a strict subset. % [N.PRT.1] [N.PRT.2] [N.PRT.3] [CL-42]
-They answer slightly different questions and are reported separately in the supplementary
-tables rather than reconciled into one figure.
-
-The second group is unresolved outright. \textbf{19,409 proteins cannot be assigned a
-retron type from the evidence available, and that is the correct value rather than a
-deficiency.} % [CL-30]
-An annotation resource that assigned every protein a type would be asserting more than its
-evidence supports.
-
-\subsection{Why no classification performance figure is reported}
-\label{rtmol:sub:noclassifier}
-
-No sensitivity, specificity, precision or false-discovery rate for retron identity appears
-in this chapter, and none is obtainable from these data. % [N.NOT.1] [CL-30]
-The reason is structural rather than practical: \textbf{no independent ground truth exists}.
-Every candidate label in the resource --- the type assignment, the family-identity summary,
-the support flags, the evidence tier, the eligibility view --- is either an annotation
-produced by the same instruments under test or a summary of what those instruments could
-assess. A model trained on any of them would model the annotation system, and its apparent
-accuracy would measure agreement with its own ancestry. A reported held-out recovery of
-0.9455 for family profiles is exactly that quantity and should not be read as classification
-performance. % [N.NOT.2]
-
-For the same reason an earlier reading of the clustering results is withdrawn. Agreement
-between sequence clusters and the reference classification was reported as a purity of
-1.0000, but purity increases monotonically with partition fineness and cannot compare
-partitions at different granularities; the chance-corrected agreement for the same
-comparison is 0.0013. % [CL-18]
-Where cluster-level agreement is discussed it uses chance-corrected measures against a
-permutation null.
-
-\subsection{Discussion}
-\label{rtmol:sub:discussion}
-
-Three things are worth drawing together.
-
-\textbf{Generic identity is easy and specific identity is hard, and this is a property of
-the reference estate.} Establishing that these proteins are reverse transcriptases is
-straightforward because the catalytic core is conserved and a well-built profile reaches
-most of the population. Establishing that they are \emph{retron} reverse transcriptases is
-hard for a reason that has nothing to do with the proteins: the comparator families against
-which the distinction would be drawn have almost no independently characterised members.
-Nine of twelve have none. Until that changes, the lineage question cannot be settled by
-better analysis of these sequences.
-
-\textbf{What an instrument fails to detect is a statement about the instrument.} The
-strongest methodological finding in this chapter is that two of the four asserted fusion
-classes are invisible to curated profile thresholds and visible to instruments designed to
-operate below them. Reporting the curated result alone would have described type VII-A1 as
-a type name asserting a domain nothing detects --- which profile--profile comparison
-contradicts --- and type I-C as a class whose defining fusion is essentially absent, which
-every other line of evidence contradicts. The practical lesson for annotation at this scale
-is that a gathering threshold is a statement about the reliability of a call, not about the
-existence of a domain.
-
-\textbf{Three refuted hypotheses are among the more useful results here.} The historical
-subdomain frames do not transfer, and discovering why --- the defining deposit turned out to
-describe a different family of elements --- is a cleaner outcome than a partial mapping
-would have been. The fusion repertoire is wider than four described families. And the
-structural evidence is not limited to a designed panel, though expanding it changes nothing
-about experimental support. Negative results reported as results are the main reason this
-chapter can be audited.
-
-\subsection{Implications for the ncRNA and genomic analyses}
+\subsection{Biological implications}
 \label{rtmol:sub:implications}
 
-Two constraints carry forward and should be read as boundaries on what the protein evidence
-can license.
+Task A supplies traceable protein sequences, interpretable
+catalytic and structural landmarks, candidate domain
+architectures and explicit uncertainty about their
+evolutionary assignments. It does not establish which
+precursor RNA an RT recognizes or whether natural or
+swapped pairs remain functional. The next steps are
+therefore to characterize the ncRNAs independently,
+establish defensible native genomic relationships and,
+ultimately, test precursor recognition and RT--DNA
+production across native and non-native pairs. Additional
+independent RT-family references, representative experimental
+structures and targeted domain biochemistry would help
+resolve the major molecular ambiguities.
 
-For the ncRNA work: \textbf{every nucleic-acid contact observed in a retron reverse
-transcriptase here is with the processed RNA--DNA hybrid}, so a contact map derived from
-Eco2 does not describe recognition of a precursor transcript, and the only precursor-binding
-measurement available is a purified fragment of a different, non-fusion system that is not
-a member of the population.
-
-For the genomic work: \textbf{co-occurrence is not partnership}. That the annotation
-database places 75,664 proteins in a retron system means a neighbouring RNA candidate was
-found; it is not evidence that any particular enzyme and any particular RNA function
-together. The protein evidence in this chapter supports the first two rungs of the ladder
-and is silent on the fourth.
-
-% =====================================================================================
-\subsection{Open scientific questions}
-\label{rtmol:sec:open}
-
-\subsubsection{What requires an experiment}
-\label{rtmol:sub:needexp}
-
-Seven items cannot be resolved by further computation on these data. In rough order of what
-each would change: a structure or binding measurement with a \emph{precursor} ncRNA in a
-fusion-bearing system, which is the load-bearing gap for all downstream RNA--protein
-modelling; an experimental structure for any DUF3800 protein, which is the root cause of
-every unresolved item in the type VII-A1 analysis; targeted biochemistry on the acidic site
-identified in those modules; an experimental structure for any of the atypical type XII
-proteins, 16 of 19 of which remain structurally untested; sequencing reads or a second
-assembly for the stop-interrupted loci; independently characterised references for the nine
-comparator families that have none; and family labels independent of the annotation
-instruments, which is the precondition for any classification performance figure.
-
-\subsubsection{What requires only computation}
-\label{rtmol:sub:needcomp}
-
-Two items are cheap and would change conclusions. Replacing the single outgroup reference
-that currently determines the monophyly result with an orientation set is the highest-value
-next step available, and the sequences are already held. Re-searching the retained
-profile--profile queries against a current structural database would resolve the DUF3800
-fold question if a structure has been deposited since the snapshot used, at a cost of
-seconds per query.
-
-\subsubsection{Exhibits not yet resolved}
-\label{rtmol:sub:placeholders}
-
-\begin{figure}[tbp]\centering
-  \fbox{\begin{minipage}{0.92\linewidth}\vspace{1.2em}\centering
-    \textbf{PLACEHOLDER --- FA-16}\\[0.4em]
-    \emph{Outcome of the type I-C TOPRIM sensitivity test.}\\[0.4em]
-    Status: \textbf{not run.} This exhibit would separate detector limit from real absence
-    for type I-C directly. It requires a positive control that must be recovered and a
-    length-matched negative control, and it is not to be drawn unless both behave.
-    \cref{rtmol:sub:nondetect} now carries much of what it was intended to settle.
-    \vspace{1.2em}\end{minipage}}
-  \caption[Placeholder: type I-C sensitivity test]{Placeholder for an exhibit whose
-    underlying test has not been run.}
-  \label{rtmol:fig:placeholder-e2}
-\end{figure}
-
-Supplementary exhibits covering record-quality classes, the historical region verdicts,
-the signature-database detail, the candidate modules, the structural estate by collection
-and the complete claim register are listed in the accompanying registers and are not
-reproduced here.
-
-% =====================================================================================
-% END OF DRAFT v1.
-% Known gaps, carried deliberately and listed in the correction log accompanying this file:
-%   - bibliography keys are not inserted; see TODO_CITATIONS.md. The draft names systems and
-%     families in prose rather than citing unverified keys.
-%   - \cref{rt-mining-characterization} and \cref{sec:gc:units} resolve only when compiled alongside the
-%     database chapter; a standalone preamble is provided for local compilation.
-%   - all Stage 4 preview figure calls are non-empirical placeholders until approved.
-%   - 12 of the numbers cited carry an [A.*] tag and depend on register-addendum rows that
-%     are proposed, not merged. 5 of those rows are PROVISIONAL and each such sentence
-%     states its qualifier inline.
-% =====================================================================================
+% FUTURE SUPPLEMENTARY MATERIAL — source-linked audit tables:
+% complete record-quality classes (incl. no-CDS, U/X and stop uncertainty);
+% detailed evolutionary reference design and placement diagnostics;
+% historical subdomain reconstruction; instrument-specific fusion output;
+% provisional additional modules and neighbour-domain census;
+% structure-multiset redundancy, model truncation and AF3 availability;
+% complete numerical register and correction ledger.
+% This revision does NOT claim those supplementary tables already exist.
+% FA-16 remains an UNRUN proposed experiment, not an empirical figure.
+% Bibliography TODOs remain unverified, not invented.
