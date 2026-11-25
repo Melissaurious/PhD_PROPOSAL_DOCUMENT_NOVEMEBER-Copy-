@@ -60,7 +60,9 @@ released variants, checkpoint arms and score scales, the seven scalar methods
 produced 18 native score matrices, representing 13 ranking-equivalent views.
 These are not 18 independent models or replicates. IPMiner was retrained
 with five seeds, whereas SeqMG-RPI was independently trained on one benchmark
-fold; their outputs are not author-checkpoint reproductions.
+fold; their outputs are not author-checkpoint reproductions. ProRB reports
+an energy estimate rather than an interaction probability; lower energy
+was treated as more favourable when deriving its ranking statistics.
 
 \begin{table}[tb]
 \centering
@@ -213,9 +215,10 @@ a distribution over RNA sequences given a protein:
 p_{\theta}(R\mid P).
 \label{eq:nov25dl_conditional}
 \end{equation}
-We investigated the guide-RNA model described in the
+We investigated the released guide-RNA component of the
 protein-conditioned CRISPR--Cas work of Ruffolo and colleagues
-\cite{ruffolo2025design}. Its generation-oriented objective
+\cite{ruffolo2025design} (referred to as the OpenCRISPR adaptation in
+this project). Its generation-oriented objective
 does not require an explicit set of non-interacting protein--RNA
 pairs during training. This is attractive when the retron collection
 contains genomic associations but lacks validated functional negatives.
