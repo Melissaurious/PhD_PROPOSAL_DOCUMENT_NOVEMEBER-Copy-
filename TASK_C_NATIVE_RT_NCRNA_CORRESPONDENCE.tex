@@ -135,3 +135,131 @@ their shared ancestry.
 % Corrected values: 70/169 over 68 traced systems (not 77);
 % geometry 166/166 and 109 upstream (not 167/167 and 110).
 % The original producer notes and corrections remain in the v1.1 handoff.
+
+\section{Controlled statistical RT--ncRNA correspondence}
+\label{sec:taskc:retrieval}
+
+\subsection{Question, comparisons and ascertainment}
+\label{sec:taskc:retrieval-design}
+
+The existence of co-observed sequences does not show that an RT distinguishes
+its own RNA from alternative candidate RNAs. We therefore tested a
+\emph{statistical retrieval} question: does RT sequence information help rank
+the co-observed RNA above decoy RNAs? Retrieval was summarized by the area
+under a receiver-operating-characteristic curve (AUC), where 0.5 represents
+chance discrimination. This measures ranking of a constructed candidate set,
+not physical interaction or RT--DNA synthesis.
+
+Each query RT was compared with its co-observed RNA and at least three
+decoys, using a five-nearest-neighbour sequence-similarity procedure.
+Decoys from the same host genus test whether a signal persists when
+the coarse taxonomic label is held fixed; a separate same-family pool
+offers greater coverage but weaker taxonomic control. \emph{Same genus}
+does not mean the same RT phylogeny, nor does it remove fine-scale
+ancestry within a genus. Repeated loci and closely related RTs
+were addressed through identity-based units and alternative
+weightings, not interpreted as independent evolutionary events.
+All observed and control scores are conditional on these
+candidate-selection rules.
+
+The genus field itself required validation. Among 2,425 RT
+50\%-identity representatives, 547 had a non-empty label that
+was not a usable genus. Correcting placeholders and misplaced
+higher-rank names reduced the eligible same-genus pool from
+563 to 284 queries; the two-sided ablation retained 274 queries.
+This restriction limits the representativeness of the controlled
+comparison and precludes carrying forward a previously published
+margin obtained with the uncorrected genus field.
+
+\subsection{Corrected retrieval results}
+\label{sec:taskc:retrieval-results}
+
+Two validated estimates address related but non-identical
+retrieval populations. On the validated subset of an inherited
+retrieval experiment, 1,520 queries contributed to a
+\emph{query-weighted} AUC of 0.5538 for the congruence score,
+versus 0.4900 for the random-score baseline, giving a margin
+of approximately +0.064. In the separately implemented
+two-sided analysis, 274 validated queries gave an AUC of
+0.6173 versus 0.5238 for its random control, a margin
+of +0.0935. The second result uses a different construction
+and query/identity-unit relationship. These margins are
+therefore reported \emph{separately}, not as endpoints of an
+uncertainty interval; the validated RT-unit-weighted result
+for the 1,520-query population has not been computed.
+
+The corrected 1,520-query source table also supplies a
+particularly important control. A length-only retrieval
+score (\texttt{knn\_length}) reaches AUC 0.5768, a margin
+of +0.0868 against the same 0.4900 random baseline:
+larger than the full congruence score's margin on
+\emph{the same population}. Thus the positive retrieval
+result cannot be attributed to a uniquely pair-specific
+molecular match. This comparison does not establish why
+the length-only control performs well.
+
+On the 274-query two-sided analysis, changing the RT
+representation from full sequence to 3-mer composition
+changed AUC by $-0.0015$ (95\% interval $-0.0362$ to
+$+0.0350$), whereas reducing the RT representation to
+length substantially degraded retrieval (difference
+$+0.1996$). Replacing the ncRNA full-sequence representation
+by length changed AUC by $+0.0554$ (95\% interval
+$+0.0055$ to $+0.1043$); replacing it by 3-mer
+composition changed AUC by $+0.0409$ (95\% interval
+$+0.0025$ to $+0.0800$). The magnitude of
+full-versus-3-mer improvement is analysis-design-sensitive.
+These findings show dependence on broad sequence
+properties but do not identify residue--nucleotide
+recognition determinants. The different length-control
+behaviours across designs remain unexplained and must
+not be combined as if they arose from one experiment.
+
+\subsection{A co-inherited protein as a retrieval comparator}
+\label{sec:taskc:retrieval-neighbour}
+
+To examine whether retrieval reflects a special RT--RNA
+relationship or shared history, the same comparison was
+repeated using a homologous neighbouring protein from
+the predicted RT operon as the query. The neighbour is
+a \emph{linked-history comparator}, not a demonstrated
+non-interacting negative control: it may itself have
+a biological role in the cassette.
+
+For full RNA sequences, the RT-minus-neighbour AUC
+difference was $-0.0817$ (95\% interval $-0.141$ to
+$-0.024$) in the narrowly sampled, same-genus arm,
+and $-0.0121$ (95\% interval approximately
+$-0.023$ to $-0.002$) in the larger same-family arm.
+The controlled arm has very few comparator groups;
+the family arm includes 1,047 queries over 36
+group arms but does not fix host genus. They are
+not pooled because their decoy pools estimate
+different quantities.
+
+The neighbour's ability to retrieve the co-observed
+RNA at least as well as the RT is consistent with
+shared cassette history contributing substantially
+to the ranking signal. It argues against reading
+this signal as evidence of a particular physical
+RT--RNA recognition mechanism, without excluding
+such a mechanism. Section~\ref{sec:taskc:congruence}
+tests this alternative using a distinct evolutionary
+comparison rather than another retrieval statistic.
+
+% MAIN FIGURE M3 — PLACEHOLDER ONLY, NOT YET RENDERED OR APPROVED.
+% Partner retrieval (not the MI null ladder). Separate 1,520-query
+% query-weighted and 274-query margins, and length-only +0.0868 on
+% the identical 1,520-query population. Do not mix pre-validation
+% taxonomy/centroid AUC rows with validated V61 pooled AUCs.
+% Figure sources: V61_c06_same_genus_validated.tsv,
+% P10_ablation_grid.tsv, M3_AUC_MARGIN_PROVENANCE.tsv.
+%
+% SECTION 2 producer evidence: D2, D3, S2 v1, primary reports F09 and
+% ADDENDUM_POST_AUDIT_2026-11-21; controls and numerical source tables
+% P10_ablation_contrasts.tsv, P10_ablation_grid.tsv, V61_*.
+% CAUTION for scientific reconciliation: S2 v1 reports 68 matched
+% same-genus queries / 4 group-arms in its prose, whereas the shipped
+% P10_ablation_contrasts.tsv row reads 52 / 3 groups for the -0.0817
+% contrast. The chapter does not silently choose either denominator.
+% Resolve this source discrepancy before a quantitative matched-arm table.
