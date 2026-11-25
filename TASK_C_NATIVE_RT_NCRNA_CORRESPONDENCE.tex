@@ -1,0 +1,137 @@
+% TASK C — Native RT--ncRNA correspondence
+% DRAFT, 2026-11-25. Evidence state: Task C v1.1 (ongoing, not final).
+% This is a single included chapter, not a standalone LaTeX document.
+% No new preamble or changes to Thesis.tex are required at drafting stage.
+% Separate Task B destination ncRNA_MOLECULAR_CHARACTERIZATION.tex left untouched.
+%
+% Primary writing inputs:
+% A_scientific_writing/01_manuscripts/S1_observed_correspondence_and_experimental_reference_v2.md
+% A_scientific_writing/02_dossiers/D8_experimental_reference_correspondence_v2.md
+% A_scientific_writing/04_corrections/R17_DENOMINATOR_RESOLUTION.md
+% A_scientific_writing/04_corrections/SUPERSEDED_CLAIMS_v2.md
+% Task C v1.1 HANDOFF_SCIENTIFIC_STATUS.md
+% Key source tables: MESTRE_EXPERIMENTAL_RECONCILIATION.tsv,
+% M04_KHAN_Q6_SUPPORT.tsv, M01_TRACED_NCRNA_MOLECULES.tsv.
+% Scientific wording and denominators remain subject to thesis review.
+%
+% Scope: do not duplicate the database chapter's RNA inventory, arrangement
+% census, or the Task A protein characterization. Figure placeholders are
+% comments pending approved figure files, captions, and source manifests.
+
+\chapter{Genomic and evolutionary evidence for native retron RT--ncRNA correspondence}
+\label{ch:taskc-native}
+
+The preceding database and protein-characterization chapters describe the
+genomic mining resource and evidence for retron-associated RT identity
+(\cref{rt-mining-characterization,ch:rtmol}). Separate RNA characterization
+addresses the identity of candidate non-coding RNAs. Here we ask a different
+question: what evidence connects an RT to a particular ncRNA in its native
+genomic context? We distinguish observed co-location, statistical
+correspondence, shared evolutionary history, molecular recognition and
+productive RT--DNA synthesis. Genomic and comparative analyses can investigate
+the first three, but cannot by themselves establish the last two.
+
+\section{Observed associations and experimental-reference grounding}
+\label{sec:taskc:observed}
+
+\subsection{Definition and observational scope}
+\label{sec:taskc:observed-scope}
+
+The database chapter documents candidate-RNA discovery, co-detection and
+position relative to RT-associated coding sequences
+(\cref{subsec:rt-rna-inventory,subsec:rt-genomic-organization}). Task C begins
+from these observations rather than repeating their arrangement census.
+A \emph{candidate association} means that the annotated protein anchor and a
+covariance-model-detected RNA sequence are co-observed in genomic context; it
+does not designate a validated cognate molecular pair.
+
+The sequence-indexed Task C resource contains 43,255 distinct protein-anchor
+and RNA-sequence combinations. These are not interchangeable with its 29,759
+arrangement-eligible pair records or the 306,553 retron-model RNA placements
+over 302,227 loci; the exact joins needed to establish nesting between those
+resources remain unresolved. The 43,255 combinations are heterogeneous:
+9,306 involve one of the two outgroup RNA models, while 1,285 are anchored on
+an accessory phosphoribosyltransferase, not an RT. These provenance strata
+may overlap and must not be subtracted as disjoint populations. No
+combination is independently validated by this resource as a native
+functional RT--RNA partnership.
+
+\subsection{Correspondence to experimentally assayed molecules}
+\label{sec:taskc:reference}
+
+We investigated which genomic candidates could be connected to published
+retron experiments in the Khan and Buffington reference catalogues
+\cite{khan2025,buffington2025}. Two distinct approaches were retained:
+an accession-and-coordinate crosswalk and a separate exact-sequence
+comparison. The sequence comparison required the published RT amino-acid
+sequence and the published ncRNA sequence to occur together in one
+candidate association. Matching the RNA alone was insufficient to attach
+an RT-specific experimental measurement.
+
+Twelve published ncRNA sequences were byte-identical to accepted RNA
+candidates. Of these, ten additionally had the assayed RT protein
+co-observed with the exact matching RNA. Thus, 12 counts exact RNA
+correspondences, whereas ten counts exact RT--RNA sequence
+correspondences. Neither demonstrates that the complete experimental
+construct is identical to the genomic candidate or that the genomic
+pair is functional in its native host. The ten represent only 0.023\%
+of the 43,255 candidate combinations, and are an ascertained
+experimental-reference subset rather than an appropriate basis for
+calibrating corpus-wide partner predictions.
+
+Experimental outcomes were retained at the level of their published
+assay constructs. Among the ten exact-sequence correspondences,
+RT--DNA production was detected in six, measured as zero in two
+and not reported in two; human editing was positive in five,
+measured as zero in two and undetermined in three
+\cite{khan2025}. Bacterial and phage editing outcomes are
+undetermined for all ten in the available local source. These
+endpoints are not interchangeable, and they were not transferred
+to genomic candidates by RNA-sequence identity alone. No direct
+biochemical RT--ncRNA product endpoint is available in the local
+reference material used here.
+
+% MAIN FIGURE M1 — PLACEHOLDER ONLY, NOT YET RENDERED OR APPROVED.
+% Show the observational claim ladder and the 12 exact RNA vs 10 exact
+% co-observed RT--RNA sequences; show assay endpoint states separately.
+% These are distinct counting units, NOT successive funnel stages.
+% Insert approved vector PDF, scientific caption, and
+% \label{fig:taskc:experimental-reference} after provenance verification.
+
+\subsection{Limits of reference recovery and RNA-model detection}
+\label{sec:taskc:reference-limits}
+
+Failure to recover a published system from the accepted candidate resource
+is not a biological disagreement. Of 173 non-reaching published-reference
+placements, 161 were blocked by source-accession availability, seven by
+candidate-interval limitations, and five had neither reported molecule
+represented in the release; none was classified as verified biological
+disagreement. This attribution is at the 173-placement grain and must
+not be merged with the separate 175-reference-row accounting.
+
+The RNA detection instrument adds a distinct limitation. Of 169
+Khan-panel ncRNAs located independently by exact sequence containment
+in recovered genomic windows, 70 (41.4\%), representing 68 distinct
+traced RT systems, had no covariance-model call of any kind at the
+traced RT. This calculation is restricted to the Khan-panel
+recovery route; the 105 Buffington entries were not testable by
+that route. Exact containment identifies the published sequence
+without using a covariance model, and thus reveals an RNA-side
+detection limitation without implying biological absence.
+The model library lacks curated GA, TC and NC thresholds, has unequal
+reference-seed depths, and searches only the stored per-locus DNA
+interval. None of those observations permits treating a
+non-detection as proof that the RNA does not exist.
+
+The experimental references therefore ground some molecular
+identities and published readouts, but do not create validated
+labels for all candidate RT--ncRNA associations. We next test
+whether co-observed RT and RNA sequences show statistical
+correspondence, while explicitly controlling and qualifying
+their shared ancestry.
+
+% SECTION 1 provenance: S1 v2 §§1.M, 1.R.4--1.R.7;
+% D8 v2; R17 source-table join; HANDOFF_SCIENTIFIC_STATUS §§2--5.
+% Corrected values: 70/169 over 68 traced systems (not 77);
+% geometry 166/166 and 109 upstream (not 167/167 and 110).
+% The original producer notes and corrections remain in the v1.1 handoff.
