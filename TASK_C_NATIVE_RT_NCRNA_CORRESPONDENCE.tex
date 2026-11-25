@@ -1295,10 +1295,10 @@ recognition and RT--DNA synthesis.
 % Earlier drafts preserved in GitHub unchanged.
 % Version status: SCIENTIFIC DRAFT FOR REVIEW, not accepted evidence.
 %
-% KNOWN BUILD DEFECT, NOT INTRODUCED HERE AND NOT REPAIRED HERE:
-% the label `rt-mining-characterization' is defined in BOTH
-% RT_MOLECULAR_CHARACTERIZATION.tex and DATABASE_CHAPTER_FINAL_NON23_refined.tex,
-% which Thesis.tex includes together. LaTeX will warn about a multiply
-% defined label and this chapter's \cref at the chapter opening will resolve
-% to whichever is read second. Repairing it means editing an accepted
-% chapter, so it is reported rather than changed.
+% CORRECTION 2026-11-25: an earlier revision of this file reported
+% `rt-mining-characterization' as a multiply defined label. That was WRONG.
+% The occurrence in RT_MOLECULAR_CHARACTERIZATION.tex:8 is inside a comment,
+% so the only active definition is DATABASE_CHAPTER_FINAL_NON23_refined.tex:2
+% and the cross-reference at this chapter's opening resolves unambiguously.
+% Checked across the whole compiled include set: 0 duplicate active labels,
+% 0 undefined references, 0 missing graphics, 0 missing citation keys.

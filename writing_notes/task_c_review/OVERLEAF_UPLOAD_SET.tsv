@@ -1,0 +1,32 @@
+path	kind	note	bytes	sha256_16
+Thesis.tex	root	master document, preamble and include list	8856	3c59b2d83d20a71f
+References.bib	bib	bibliography (IEEEtran)	59561	702b470db3e8aa8b
+Abstract.tex	include	chapter / front matter included by Thesis.tex	5499	d38c7d51a39d4e4d
+Acknowledgment.tex	include	chapter / front matter included by Thesis.tex	333	b4338df6c7e2e841
+Lists.tex	include	chapter / front matter included by Thesis.tex	1522	6782745d1d2a03a2
+CONDENSED_BACKGROUND_THEORY.tex	include	chapter / front matter included by Thesis.tex	26274	e5c664e36adf9456
+DATABASE_CHAPTER_FINAL_NON23_refined.tex	include	chapter / front matter included by Thesis.tex	47494	e445b8bc651b1aee
+RT_MOLECULAR_CHARACTERIZATION.tex	include	chapter / front matter included by Thesis.tex	41957	b19329435626554d
+TASK_C_NATIVE_RT_NCRNA_CORRESPONDENCE.tex	include	chapter / front matter included by Thesis.tex	59773	1cb15a2175dfe7f3
+Conclusion.tex	include	chapter / front matter included by Thesis.tex	925	79f572d73458c25d
+Appendix_A.tex	include	chapter / front matter included by Thesis.tex	4273	7057beb5166cac91
+Appendix_B.tex	include	chapter / front matter included by Thesis.tex	135	e157d597eee6e079
+Papers.tex	include	chapter / front matter included by Thesis.tex	24	3b2062498a8e395c
+MESTRE_tree_and_retron_operons.png	graphic	referenced by \includegraphics	371831	5ec9a4b211237dbc
+ORCID.png	graphic	referenced by \includegraphics	27831	dce3e1058d1376fc
+OVERLEAF_FIGURES_2026-11-23/figures/F01_melissa_preferred_v01.png	graphic	referenced by \includegraphics	250430	d93fd13812c605fd
+OVERLEAF_FIGURES_2026-11-23/figures/F02_melissa_preferred_v01.png	graphic	referenced by \includegraphics	402535	9609e6b101f64667
+OVERLEAF_FIGURES_2026-11-23/figures/F03_melissa_preferred_FINAL_v01.png	graphic	referenced by \includegraphics	594375	5a7dda1704c765b2
+OVERLEAF_FIGURES_2026-11-23/figures/F04D_violin_boxplot_FINAL_v01.png	graphic	referenced by \includegraphics	1384071	89e08193e0b345ee
+OVERLEAF_FIGURES_2026-11-23/figures/F09_two_venns_comparative_FINAL_v01.png	graphic	referenced by \includegraphics	1300585	531f68a69a590499
+OVERLEAF_FIGURES_2026-11-23/figures/F15_melissa_preferred_v01.png	graphic	referenced by \includegraphics	627659	d5d1f403732bf259
+OVERLEAF_FIGURES_2026-11-23/figures/F18D_violin_boxplot_FINAL_v01.png	graphic	referenced by \includegraphics	828537	f711c89a55c734a9
+OVERLEAF_FIGURES_2026-11-23/figures/G1R2_cm_family_geometry_21models_v01.png	graphic	referenced by \includegraphics	746721	cb4c53244f249c41
+OVERLEAF_FIGURES_2026-11-23/figures/G2B_separation_bins_heatmap_v01.png	graphic	referenced by \includegraphics	477429	1e1b4ede901fe12d
+OVERLEAF_FIGURES_2026-11-23/figures/N23_retron_only_multiplicity_v01.png	graphic	referenced by \includegraphics	260694	92f6348277224a6c
+OVERLEAF_FIGURES_2026-11-23/figures/R1A3_schematic_AI_audited_custom_v01.png	graphic	referenced by \includegraphics	917048	31b7d299826323c8
+ec86_RT_structure.png	graphic	referenced by \includegraphics	1178394	5cf23b60c97cbce4
+figures_task_c/drafts/fig1_retrieval_controls.pdf	graphic	referenced by \includegraphics	24858	09c04e7661f58c51
+figures_task_c/drafts/fig2_congruence_comparator.pdf	graphic	referenced by \includegraphics	34500	ef52f100f974d018
+figures_task_c/drafts/fig3_mi_null_ladder.pdf	graphic	referenced by \includegraphics	29090	75ac6f8aa2337762
+retron_architecture.png	graphic	referenced by \includegraphics	1037065	10504fd4b7428d7b

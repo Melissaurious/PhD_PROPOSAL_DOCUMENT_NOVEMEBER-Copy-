@@ -55,17 +55,22 @@ the text block on the first attempt. Figures and captions were cut until each fi
 This is an estimate, not a render. **The float placement still needs to be checked
 against a real PDF**, and it is the first thing to look at when a build is possible.
 
-## A pre-existing build defect, reported rather than repaired
+## Correction: the "duplicate label" I previously reported does not exist
 
-`rt-mining-characterization` is defined as a `\label` in **both**
-`RT_MOLECULAR_CHARACTERIZATION.tex` and `DATABASE_CHAPTER_FINAL_NON23_refined.tex`,
-and `Thesis.tex` includes both. LaTeX will emit a multiply-defined-label warning, and
-this chapter's `\cref` at its opening will resolve to whichever file is read second.
+An earlier version of this note reported `rt-mining-characterization` as defined in two
+included chapters. **That was wrong.** The occurrence in
+`RT_MOLECULAR_CHARACTERIZATION.tex:8` is inside a LaTeX comment, so the only active
+definition is `DATABASE_CHAPTER_FINAL_NON23_refined.tex:2`, and the cross-reference
+resolves unambiguously. No change to any accepted chapter is needed for it.
 
-It was **not** fixed here: repairing it means editing an accepted chapter that belongs
-to another work stream, which the brief forbids without review. It is recorded in the
-chapter's own trailing comment as well, so it cannot be lost. Whoever owns those two
-chapters should rename one label.
+A label-wide sweep of the compiled include set, with comments stripped, returns:
+
+| check | result |
+|---|---|
+| duplicate **active** labels | **0** (8 further apparent duplicates are also commented-out lines) |
+| undefined references | **0** (the only candidate, `tab:units`, sits inside a comment in `Conclusion.tex:28`) |
+| missing graphics | **0** of 18 referenced |
+| missing citation keys | **0** of 36 used |
 
 ## To build, when a TeX distribution is available
 
