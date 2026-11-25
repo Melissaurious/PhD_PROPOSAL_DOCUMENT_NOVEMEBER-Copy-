@@ -427,10 +427,21 @@ composition-matched null has not been run.
 \subsection{Evidence for RT-fused domains}
 \label{rtmol:sec:arch}
 
-Four retron types are annotated as containing a domain fused
-to their RT: I-C (TOPRIM), XI (trypsin-like protease), XII
-(TIR) and VII-A1 (DUF3800). The curated-profile calls differ
-substantially among these classes (\cref{tab:rtmol:fusions}).
+Mestre et al.\ (2020) described four candidate RT-fused
+domain architectures: type I-C TOPRIM, type XI
+trypsin-like protease, type XII TIR and type VII-A1
+DUF3800. These are biological \emph{architecture
+hypotheses associated with retron-annotated systems},
+not diagnostic markers that are exclusive to retrons.
+The type labels originate from the retron classification
+and are not themselves independent verification
+of the associated domain or of retron function.
+Our analyses asked whether those architecture
+assignments were supported by independently
+interpretable sequence, remote-homology or
+structural evidence (\cref{tab:rtmol:fusions}).
+% REFERENCE TODO: mestre2020 occurs SIX times in References.bib;
+% verify/reconcile before inserting an active cite key.
 These domain families have been reported in retron-associated
 systems and indicate that retron RTs can be coupled to
 different potential effector functions. TOPRIM is associated
@@ -482,6 +493,39 @@ clusters; those cluster counts must not be summed.}
 % [A.N.ARCH.16/17/19/20] CORRECTED [E-01/02/03]
 % FA-03 extraction from old FDA07 is stale; figure remains pending.
 
+The full-length Pfam library independently recovers
+domain-family evidence for many type XI and XII
+proteins but rarely detects TOPRIM in I-C or
+DUF3800 in VII-A1. Multiple InterPro member
+databases add annotation-level concordance for
+trypsin and TIR, although some share reference
+knowledge or related models. Thus disagreement
+among instruments is partly a question of
+sequence divergence and profile sensitivity,
+not automatically a disagreement about whether
+a protein extension exists.
+% [CL-39] Full-length library denominators use a
+% different exact-sequence bridge than the O3>=30 panel;
+% detailed counts and versions belong in Methods/Supplement.
+
+Selected predicted C-terminal domains were then
+compared with experimental fold references. Of
+the representatives examined, 11 of 11 I-C models
+resembled the Eco2 TOPRIM fold, 6 of 9 XI models
+were assigned a trypsin-like fold, and 6 of 7
+\emph{canonical} XII models resembled the TIR
+reference. None of three VII-A1 models supported
+a fold assignment. These are representative
+\emph{computational predictions}, not assays of
+catalysis or population-wide validation. The
+three separately selected atypical XII models
+must not be pooled with the seven canonical XII
+models without changing the denominator.
+% [N.STR.8-12] [CL-35] [N.STR.18] PROVISIONAL
+% pooled XII = 6/10; not used as the canonical result.
+% Models pooled ESMFold and AF3: predictor agreement
+% is not independent experimental evidence.
+
 \begin{figure}[tbp]\centering
 \fbox{\parbox[c][1.05in][c]{0.87\linewidth}{\centering
 \small FA-03: fusion evidence across instruments\\
@@ -494,7 +538,12 @@ types differ between instruments and are not directly additive.}
 \end{figure}
 
 The very low curated TOPRIM detection in I-C is most
-consistent with limited model sensitivity. All 11 selected
+consistent with limited profile sensitivity, rather
+than showing that the protein extensions lack TOPRIM.
+Experimental Eco2 provides an independent TOPRIM
+architecture and evidence of nuclease-related
+effector activity in that particular retron
+system \cite{wang2025}. All 11 selected
 I-C representatives tested by predicted-structure comparison
 resembled the experimentally characterized Eco2 TOPRIM fold,
 with reference controls; the observation does not establish a
@@ -506,9 +555,13 @@ DUF3800-annotated sequences for nine of 16 query profiles
 and none of 16 controls. This supports DUF3800
 \emph{family association} in the tested representatives,
 despite no curated call, but does not determine a fold
-or biochemical function. The 221 modules represent only
-13 clusters at 30\% identity, and a deposited experimental
-DUF3800 structure was absent from the reference snapshot.
+or biochemical function. The 221 examined modules represent
+only 13 clusters at 30\% identity. The absence
+of an experimental DUF3800 fold reference in the
+dated PDB70 search snapshot bounds the structural
+non-assignment; it does not imply that DUF3800
+has no fold or that later reference structures
+could not alter the result.
 % [N.P3.1/3/5] [A.N.P3.8] CORRECTED [CL-32/33]
 
 Taken together, these comparisons support \emph{variation in
@@ -547,10 +600,12 @@ extension, close to the motif position in Eco2 (112),
 whose experimentally assigned TOPRIM boundary is at
 offset 107. In the five most populated non-fusion
 types, the corresponding medians are 36--46 residues.
-This is a descriptive within-dataset positional contrast:
-no sequence-length- and composition-matched null exists,
-and a short motif does not independently establish a
-TOPRIM fold. % [N.ARCH.2-6] [CL-36]
+This is a descriptive within-dataset positional contrast
+consistent with a distinctive architecture in the
+annotated fusion classes. However, no length- and
+composition-matched sequence null was evaluated, and
+a short motif by itself does not establish a TOPRIM
+fold, catalytic activity or retron specificity. % [N.ARCH.2-6] [CL-36]
 
 \begin{figure}[tbp]\centering
 \fbox{\parbox[c][1.05in][c]{0.87\linewidth}{\centering
