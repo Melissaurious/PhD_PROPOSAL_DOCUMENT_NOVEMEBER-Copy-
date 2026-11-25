@@ -135,11 +135,10 @@ Reproducible database versions, thresholds, selection predicates and
 source tables remain documented in the Task A methods and numerical registers.
 % METHODS: METHODS_DATABASES_REGISTER.tsv; no new analysis run here.
 
-Record-quality checks confirmed the stored translation in 75,090
-proteins; partial gene boundaries were more common than true translation
-mismatches (\cref{tab:rtmol:coverage}). These findings were recorded
-as quality flags, not used to remove proteins from the frozen
-canonical collection. The only proposed sequence-quality exclusion
+Nucleotide-record checks found that partial gene boundaries
+were substantially more common than translation mismatches
+(\cref{tab:rtmol:coverage}). These quality flags did not
+remove any protein from the frozen canonical collection. The only proposed sequence-quality exclusion
 for \emph{future} structure-prediction and evaluation sets concerns
 the 1,291 proteins with in-frame stops; applying it would lose 553
 sequence clusters. That proposed restriction was not applied
@@ -467,9 +466,9 @@ targeted: experimental RT chains from six families
 provided core-fold references, 15 predicted representatives
 were compared for divergent RT-core similarity, and
 selected fused-domain models (including 11 I-C representatives)
-were evaluated against reference folds. A separate precomputed
-core-only comparison covered a subset of proteins and did
-not assess their effector domains. Because confidence in
+were evaluated against reference folds. A provisional precomputed core-only
+comparison covers a subset of proteins and does not assess
+their effector domains. Because confidence in
 relative domain orientation could not be estimated from
 the available model metadata, these comparisons support
 specific fold hypotheses rather than complete, validated
