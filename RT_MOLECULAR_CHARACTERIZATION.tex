@@ -125,83 +125,93 @@ native RT--ncRNA recognition and functional compatibility.
 % The former introduction figure is NOT treated as approved and is not
 % inserted here. Retain the figure identifier for the separate figure pass.
 
-\section{Materials, analytical populations and protein-record quality}
+\section{Materials and analytical scope}
 \label{rtmol:sec:pop}
 
-\subsection{Populations and denominators}
+\subsection{Analysis populations and methods}
 \label{rtmol:sub:denominators}
 
-The register holds 78,292 distinct protein sequences; 78,287 of these are canonical and
-are the default denominator throughout this chapter, with the full register reported
-beside it wherever the difference matters. % [N.POP.1] [N.POP.2]
-The database chapter reports the same 78,287 exact anchored proteins for the retron label
-(\cref{sec:gc:units}) and does not use the figure 78,292; the five additional rows are
-register entries outside the canonical set, and the two chapters refer to the same
-proteins.
+We analyse the 78,287 canonical, distinct retron-labelled amino-acid sequences
+established in the preceding chapter (\cref{sec:gc:units}), representing 5,598
+clusters at 30\% sequence identity. Sequence-level measurements are not
+independent evolutionary observations, so cluster representation is noted
+where informative. The analyses below use different \emph{eligible} populations,
+not a sequential series of filters (\cref{tab:rtmol:coverage}).
+% [N.POP.1] [N.POP.3]
 
-Many results in this chapter are conditional on a protein being assessable by the
-instrument in question, and those conditional denominators are substantially smaller than
-the population. The most consequential is the C-terminal extension: the domain scan that
-produced the fusion calls was run only on proteins whose extension reached 30 residues,
-which is 63,538 canonical proteins; the remaining 14,749 were never searched. % [N.ARCH.1] [A.N.ARCH.24] [CL-10]
-Reporting a fusion rate against 78,287 rather than 63,538 understates it by a quarter, and
-both figures appear in the literature of this project. Every rate below names its
-denominator.
+\begin{table}[tbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}Xrrp{0.37\linewidth}@{}}
+\toprule
+\textbf{Analysis or evidence class} & \textbf{Proteins} &
+\textbf{Clusters} & \textbf{Interpretation}\\
+\midrule
+Canonical retron-labelled sequences & 78,287 & 5,598 & Starting analytical population\\
+Translation verified against nucleotide record & 75,090 & 3,921 & Concordant protein--gene translation\\
+RT catalytic pair assessable & 67,821 & 3,684 & Both \texttt{RVT\_1} positions can be evaluated\\
+Both catalytic aspartates intact & 67,451 & 3,621 & Subset of assessable proteins\\
+C-terminal extension eligible for domain scan & 63,538 & -- & At least 30 residues; 14,749 unsearched\\
+Four labelled fusion classes & 19,521 & 1,278 & Distinct cluster union across four labels\\
+Eligible within fusion classes & 16,011 & -- & 3,510 labelled proteins not searched\\
+Exact full-length ESMFold model & 6,172 & 877 & Computational structure available\\
+Exact experimental RT-chain match & 4 & 2 & Sequence-exact deposited structure\\
+\bottomrule
+\end{tabularx}
+\caption[Task A analytical populations and eligibility]{%
+Non-exclusive evidence and eligibility sets. These rows are \emph{not a
+filtering funnel}. The denominators vary by analysis; a dash indicates
+that no separately verified cluster count is reported for the subset.
+An unassessable motif, unsearched domain or unavailable structure is
+not evidence of biological absence.}
+\label{tab:rtmol:coverage}
+\end{table}
+% [N.P2.4] [N.RT.1/3] [A.N.ARCH.19/20] [A.N.EST.1] [N.EXP.1]
+% Addendum statuses: A.N.ARCH.19/20 CORRECTED, A.N.EST.1 ACCEPTED.
 
-\subsection{The records are the translations of their own genes}
+Protein sequences were checked against translations from their own nucleotide
+records. RT profiles defined catalytic match states; controlled comparisons
+with reference RT families assessed evolutionary association; domain-profile,
+remote-homology and structural comparisons examined molecular extensions.
+We distinguished experimental observations from predicted folds, and
+computational annotations from independent functional evidence.
+Reproducible database versions, thresholds, selection predicates and
+source tables remain documented in the Task A methods and numerical registers.
+% METHODS: METHODS_DATABASES_REGISTER.tsv; no new analysis run here.
+
+\subsection{Record integrity}
 \label{rtmol:sub:nt}
 
-A protein sequence in a database is a claim about a genome, and claims of that kind fail
-quietly. Each canonical protein was therefore compared against the translation of the
-coding sequence in its own parent nucleotide record.
+Most sequences agree with their parent nucleotide records
+(\cref{tab:rtmol:quality}). Boundary-partial gene calls are common
+but do not by themselves imply translation error. The classes overlap,
+and quality uncertainty is reported separately from RT identity.
 
-\textbf{95.92\% of the population --- 75,090 proteins in 3,921 clusters --- back-translates
-correctly.} % [N.P2.4] [CL-26]
-True translation mismatch affects 86 proteins, 0.11\%, spread across 80 clusters, and
-falls to one in 50,653 among the proteins that meet the strictest selection criteria. % [N.P2.6]
-These 86 are listed individually in the supplementary uncertainty register rather than
-reported as a percentage, because 0.11\% invites rounding to nothing.
+\begin{table}[tbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}XrrX@{}}
+\toprule
+\textbf{Observation} & \textbf{Proteins} &
+\textbf{Clusters} & \textbf{Meaning}\\
+\midrule
+Concordant back-translation & 75,090 & 3,921 & Record traceability\\
+Gene call intersects record boundary & 20,095 & 2,251 & Assembly or gene-window partiality\\
+In-frame stop codon & 1,291 & 923 & Unsuitable for some full-length analyses\\
+True translation mismatch & 86 & 80 & Sequence uncertainty requiring review\\
+\bottomrule
+\end{tabularx}
+\caption[Nucleotide-record integrity of retron-labelled sequences]{%
+Overlapping quality observations among 78,287 canonical proteins.
+Excluding all 1,291 stop-interrupted sequences would remove 553 of
+the 5,598 sequence-identity clusters, illustrating why protein-level
+quality filters may disproportionately reduce molecular diversity.
+The available records do not distinguish pseudogenization from
+sequencing or assembly error.}
+\label{tab:rtmol:quality}
+\end{table}
+% [N.P2.4-9] [N.V2.1] [CL-26-27]
+% Secondary details (1,820 stop-unassessable; 3,513 with no gene call;
+% X/U backtranslation behavior) remain in the accepted uncertainty register.
 
-The dominant quality signal is not a sequence defect at all. \textbf{20,095 proteins
-(25.67\%, 2,251 clusters) have a gene call that runs off the end of a contig or of the
-gene-call window.} % [N.P2.5]
-That is a boundary property of the assembly rather than a defect in the protein, and it
-is the single most common thing wrong with a record in this population. In-frame stop
-codons occur in the coding sequence of 1,291 proteins (1.65\%, 923 clusters); % [N.P2.7]
-a further 1,820 are untestable because the record does not extend far enough, and 3,513
-have no gene call in any record. % [N.P2.8] [N.P2.9]
-
-Two residue-level observations distinguish superficially similar cases. No protein
-containing the character \texttt{U} back-translates cleanly --- 0 of 2,846 --- whereas 523
-of 527 containing \texttt{X} do. % [N.P2.13] [N.P2.14]
-The first is a systematic artefact of positions sitting on stop codons; the second is
-ordinary sequence ambiguity. They should not be filtered together.
-
-\subsection{What each exclusion costs}
-\label{rtmol:sub:cost}
-
-Quality filters are usually reported as the number of proteins removed, which is the least
-informative way to describe them. The relevant cost is sequence diversity. Excluding the
-1,291 proteins with in-frame stops removes 553 of 5,598 clusters --- \textbf{9.9\% of the
-population's diversity for 1.65\% of its proteins} --- while removing none of the proteins
-that pass the strictest selection view. % [N.V2.1] [CL-27]
-That asymmetry is the argument for excluding them from structural work, where a defective
-sequence is actively harmful, and retaining them elsewhere.
-
-One limit here is not a matter of effort. \textbf{Pseudogenisation cannot be distinguished
-from sequencing error for the stop-interrupted proteins} using the frozen records alone;
-separating them needs sequencing reads or a second independent assembly, which is an
-experiment rather than a computation. % [CL-27]
-
-Finally, a result that is easy to over-read: of the 370 proteins carrying a non-canonical
-residue at a catalytic position, ten clusters were audited in detail and \emph{none}
-showed a record defect. % [N.RT.4] [CL-26]
-A record artefact is therefore an unlikely explanation for the audited subset. Ten of
-their 150 clusters were examined, so this does not establish that all 370 variants are
-free of sequence artefacts, and the claim made in \cref{rtmol:sec:rt} is correspondingly
-narrow.
-
-% =====================================================================================
 \section{Molecular evidence for reverse-transcriptase identity}
 \label{rtmol:sec:rt}
 
