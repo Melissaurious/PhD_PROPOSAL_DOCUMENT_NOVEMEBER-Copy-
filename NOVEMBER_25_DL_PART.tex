@@ -1223,27 +1223,80 @@ that the in-family partner preference observed for familiar retron
 families was substantially weaker when a family had not been observed
 during retron training.
 
+\begin{table}[tb]
+\centering
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Family excluded from training & Excluded-family RT-choice & Group-matched control \\
+\midrule
+TypeIB1 & $0.6017\pm0.0217$ & $0.7419\pm0.0084$ \\
+TypeIIIA3 & $0.5363\pm0.0274$ & $0.6115\pm0.0185$ \\
+TypeIV & $0.5020\pm0.0380$ & $0.7136\pm0.0348$ \\
+TypeXIII\_Mx65 & $0.6474\pm0.0161$ & $0.7391\pm0.0241$ \\
+\bottomrule
+\end{tabular}
+\caption{Within-family RT-choice 2AFC after withholding each
+of four retron families in separate retraining experiments.
+Mean and standard deviation across three seeds per arm.
+The excluded-family and corresponding group-matched
+training-removal condition were evaluated on the same
+family-specific held-out loci. The pooled in-domain
+400-locus result is not a matched control. The original
+split files were content-audited but their generator
+was not retained in the source work.}
+\label{tab:dl_conditional_lofo}
+\end{table}
+
+These matched controls are important because withholding a
+family necessarily removes some training records. The controls
+remove a comparable number of genomic groups without
+eliminating the evaluation family. All four family-excluded
+conditions yielded lower within-family retrieval than
+their respective controls. This supports a generalisation
+limitation for the four examined families, but does not
+establish that the model cannot work for every unseen
+family. It does not distinguish family-specific sequence
+memorisation from a broader limitation caused by
+the small number of evolutionarily distinct families
+represented in training. The held-out-family matrices
+also use different loci from the in-domain 400-locus
+evaluation, so their accuracies should not be
+subtracted from 0.8081.
+
 \subsection{Exploratory objectives and structural supervision}
 \label{subsec:dl_study_b_exploratory}
 
-% We also investigated whether changing the training objective improved
-% partner discrimination. An auxiliary RNA secondary-structure task,
-% defined using three per-position dot-bracket classes, was learned by
-% the model but did not improve RT-choice 2AFC in the evaluated sample:
-% the pooled change was $-0.0010$ across six auxiliary-task runs compared
-% with five primary-model runs. This tests one auxiliary structure
-% representation and readout, rather than the potential contribution
-% of RNA structural information more generally.
+An exploratory auxiliary task asked the model to
+predict three RNA secondary-structure classes
+from dot-bracket annotations. The model
+learned this task but did not improve
+pooled RT-choice retrieval (reported change
+$-0.0010$). This tests one representation and
+evaluation regime, not the potential importance
+of RNA secondary structure for retron
+function. The more informative same-family
+readout was not established for this arm.
 
-% A contrastive variant with two sampled alternatives increased the
-% mean cognate-versus-alternative score separation but reduced RT-choice
-% 2AFC from 0.9532 to 0.9072 at a matched 40-epoch, final-checkpoint
-% comparison. Its validation language-model loss also increased from
-% approximately 1.176 to 1.699. This comparison measures the complete
-% training recipe at that checkpoint, not the benefit of a converged
-% contrastive objective. Together, these experiments illustrate why
-% larger score separation does not necessarily improve correct partner
-% ranking.
+In another exploratory condition, contrastive
+training with two sampled alternatives
+increased the separation between cognate
+and alternative likelihoods, but lowered
+pooled RT-choice accuracy from 0.9532 to
+0.9072 at the matched 40-epoch final
+checkpoint. Its validation language-model
+loss increased from approximately 1.176
+to 1.699. This comparison changed
+the whole training recipe; it does not
+test a converged contrastive objective
+in isolation. Both explorations are
+therefore recorded without claiming that
+structure or contrastive training is
+generally unhelpful.
+
+% FIGURE: No main-text exploratory arm figure is requested at present.
+% Proposed follow-up, subject to approval: same-family retrieval using
+% the already archived checkpoints and consistent control definition.
 
 \subsection{Interpretation and generalisation limits}
 \label{subsec:dl_study_b_interpretation}
