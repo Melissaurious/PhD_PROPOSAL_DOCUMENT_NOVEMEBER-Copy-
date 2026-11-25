@@ -1,0 +1,265 @@
+% NOVEMBER_25_DL_PART.tex
+% Working thesis draft, 25 November 2026.
+% Concise section for \input{}; intentionally no preamble.
+% Based on DL_CHAPTER_DRAFT.md and the existing STUDY_B.tex.
+% Editorial policy: retain only analyses with a clear biological question.
+% No claim that Study A and Study B scores can be compared quantitatively.
+% Figure suggestions remain comments to avoid broken compilation.
+
+\section{Exploring deep-learning approaches to retron RT--ncRNA correspondence}
+\label{sec:nov25_dl}
+
+\subsection{Scientific motivation: from genomic partners to molecular specificity}
+\label{subsec:nov25_dl_motivation}
+
+A long-term objective of this project is to understand why a retron reverse
+transcriptase (RT) functions with some non-coding RNAs (ncRNAs) but not others.
+This includes the possibility of identifying \emph{orthogonal} systems:
+RT--ncRNA pairs that support the intended activity while showing little
+cross-reactivity with components of other systems. Eventually, these insights
+could inform the design of new pairs. Before attempting this, I investigated
+what existing protein--RNA deep-learning methods can tell us about native
+retron correspondence and partner preference.
+
+The biological questions must be kept separate. Two sequences found together
+in a genome provide evidence of \emph{genomic association}; predicting that
+they bind addresses \emph{physical interaction}; and a functional retron
+requires \emph{productive RT-DNA synthesis}. Demonstrating selectivity further
+requires testing alternative partners, not only the native pair. Neither
+computational study below directly measures these biochemical outcomes.
+Instead, I asked what the models learn from RT and RNA sequences, what
+their scores mean, and which limitations matter for future specificity studies.
+
+\subsection{What different protein--RNA models are trained to predict}
+\label{subsec:nov25_dl_model_tasks}
+
+Protein--RNA methods do not all predict the same biological quantity.
+Table~\ref{tab:nov25_dl_tasks} distinguishes their training questions and
+outputs. For example, an interaction-class probability does not measure the
+amount of RT-DNA that would be produced, and the likelihood of an RNA sequence
+does not tell us whether the conditioning protein recognises it selectively.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{0.20\textwidth}p{0.27\textwidth}X@{}}
+\toprule
+\textbf{Task} & \textbf{Typical training information} & \textbf{Output: what it does and does not mean} \\
+\midrule
+Binary interaction prediction &
+Pairs labelled interacting or non-interacting, often with re-paired examples as negatives &
+An interaction-class score or probability for that training problem; not direct evidence of retron specificity \\
+Affinity or energy prediction &
+Measured properties of protein--RNA complexes &
+An estimated binding property; not a direct test of productive RT-DNA synthesis \\
+Contact or interface prediction &
+Residue--nucleotide contacts or interface annotations &
+Predicted molecular positions; not a functional readout \\
+Protein-conditioned RNA modelling &
+Observed protein--RNA sequences; no required class of inactive pairs &
+How likely an RNA sequence is given a protein; not the probability that the pair functions \\
+\bottomrule
+\end{tabularx}
+\caption{The computational question determines the meaning of each
+protein--RNA model output. Scores across these different tasks are not on
+a common biological or numerical scale.}
+\label{tab:nov25_dl_tasks}
+\end{table}
+
+The models also differ in how they combine the molecules. Some calculate a
+representation of the RT and a representation of the RNA independently and
+merge them near the final prediction step (\emph{late fusion}). Others let
+positions in one sequence attend to the other. These architectures may
+represent partner information differently, but neither guarantees that a
+prediction reflects genuine molecular recognition.
+
+\subsection{Study A: evaluating the behaviour of existing predictors}
+\label{subsec:nov25_dl_study_a}
+
+\subsubsection{A six-system panel and the questions it can answer}
+
+Six retron RTs and their six associated ncRNAs were combined into a complete
+$6\times6$ panel of 36 sequence pairs. Six cells are the genomic associations.
+The other 30 combinations have no measured functional outcome and must not be
+called negative examples. The panel is therefore a way to compare
+\emph{model behaviour on the same sequences}, not a benchmark that identifies
+the most accurate predictor of functional retron compatibility.
+
+\subsubsection{Does the score really depend on the particular pair?}
+
+A model might favour one RNA with every RT. In that case its scores can
+differ between pairs without capturing the selectivity we want to understand.
+I investigated this by separating the variation in each score matrix into
+an RT contribution, an RNA contribution and a remaining pair-specific part.
+Most examined outputs were strongly influenced by the identity of one
+molecule rather than by the combination. A complementary check asked whether
+changing the RT changed the \emph{ordering} of candidate RNAs. In seven of
+thirteen distinct scoring views, exactly the same RNA ranked first for all
+six RTs.
+
+This result is biologically relevant because a general preference for an
+RNA is not evidence that an RT recognises that RNA specifically. The
+relative sizes of score-variation components depend on the output scale
+(for example, probability versus log-odds), so a large pair-specific
+component cannot by itself be called recognition. The ranking comparison
+provides a more intuitive check of whether partner preferences change.
+
+% SUGGESTED MAIN FIGURE 1: a simplified view of CH2_variance_components
+% alongside one example of a shared RNA ranking across RTs. Explain the
+% RT, RNA and residual components in the caption; do not show every scale.
+
+\subsubsection{Do the methods retrieve the genomic partners?}
+
+For each RT I ranked the six ncRNAs and checked whether its native genomic
+partner came first. An important reference is a model that scores RTs and
+RNAs independently. Such a model gives all RTs the same RNA ranking and
+therefore retrieves one of the six genomic partners at rank one: $1/6$
+or 16.7\%, even without pair-specific recognition. Eight of the thirteen
+distinct scoring views achieved exactly that fraction.
+
+One released variant gave a stronger apparent result, but it did not provide
+compelling evidence after accounting for the multiple model views examined
+and rearrangements of the genomic partner labels. Its stronger alignment also
+did not reproduce across the other released variants of the same method.
+Accordingly, I do not claim that any of these methods has been validated as
+a retron-specificity predictor. More importantly, a method ranking a
+non-native partner highly is not necessarily wrong: the corresponding
+functional experiment has not been performed.
+
+% SECONDARY STUDY A MATERIAL, not a required main-text result:
+% - Rank of the genomic assignment among the 720 possible one-to-one
+%   assignments (a computational diagnostic, NOT a biological exclusivity rule).
+% - Scale-transformation controls; fold/seed/variant checks; attention padding.
+% - Partner-swap inspection of internal tensors. Four late-fusion methods
+%   encode each molecule independently; pair information enters only later.
+% Keep these analyses in supplementary material unless a figure or paragraph
+% is necessary to explain the biological conclusion.
+
+\subsection{Study B: protein-conditioned RNA modelling with OpenCRISPR}
+\label{subsec:nov25_dl_study_b}
+
+\subsubsection{Why try conditional generation instead?}
+
+Study A primarily examined predictions for a supplied protein--RNA pair.
+For retrons, an alternative is to ask how expected an RNA sequence is when
+a particular RT is supplied. I explored this question by adapting the
+protein-conditioned guide-RNA generation architecture from the OpenCRISPR
+framework~\cite{ruffolo2025design}. The model estimates
+$p_\theta(\mathrm{RNA}\mid\mathrm{RT})$. Its negative log-likelihood (NLL)
+is smaller when an RNA sequence is more expected under the given protein.
+
+Unlike a binary interaction classifier, the conditional sequence objective
+can be trained using observed genomic RT--ncRNA associations without
+inventing inactive RT--ncRNA pairs. This matters because untested
+non-native pairings are not validated negatives. However, this training
+advantage must not be confused with learning orthogonality: a low
+conditional NLL is not a probability of productive activity, and the
+model has not been trained on measured cross-reactivity.
+
+\subsubsection{Adaptation and experimental design}
+
+I adapted the released architecture to retron RT proteins and associated
+ncRNA sequences. A frozen ESM-2 encoder represented the RT; an RNA decoder
+used cross-attention to condition nucleotide predictions on that protein.
+The primary dataset contained 12,720 genomically associated RT--ncRNA
+records, split by genomic groups into training, validation and test sets.
+Because the training corpus lacked consistently annotated \emph{msr}/\emph{msd}
+boundaries, the ncRNA was represented as a single sequence segment. Explicit
+RNA secondary structure was not supplied to the primary model.
+
+I prioritised three checks: whether the original CRISPR-trained weights
+helped retron RNA modelling; whether changing the RT changed the model's
+likelihood and partner ranking; and whether the learned preference
+generalised to retron families absent from training.
+
+\subsubsection{Conditioning and correspondence within known families}
+
+Fine-tuning from the released checkpoint reached a lower mean validation
+NLL than training the same architecture from scratch (1.176 versus
+1.258 nats per token, five seeds per condition). This demonstrates a
+benefit of the starting weights for sequence modelling, but not functional
+recognition. In a separate conditioning control, mean NLL was 1.2115
+for the genomic RT, 1.2727 for a substituted RT from the same family,
+and 1.5550 for a substituted RT from a different family. Thus the RNA
+likelihood changed when the supplied protein changed.
+
+The most informative correspondence test compared candidates from the
+\emph{same retron family}: family identity alone cannot choose between
+them. On a 400-locus held-out evaluation, when one ncRNA was fixed
+and the model chose between two RTs (\emph{RT-choice}), it ranked the
+genomically associated RT more favourably in 80.8\% of comparisons.
+This rose to 98.4\% when alternatives came from different families,
+an easier task. In the reverse direction, with one RT fixed and two
+same-family RNA candidates (\emph{RNA-choice}), the result was 60.4\%.
+These two directions must be named separately; both describe ranking of
+genomic associations, not productive RT-DNA synthesis.
+
+\subsubsection{What happens in retron families absent from training?}
+
+I next tested four retron families that were removed entirely from
+training, comparing each with controls in which comparable numbers of
+training groups were removed but the family remained represented.
+Within-family RT-choice on the removed families ranged from
+50.2--64.7\%, versus 61.2--74.2\% in the matched controls, evaluated
+on the same removed-family loci. The performance for familiar families
+therefore does not simply transfer to these four unobserved families.
+This is a limitation of the tested model and data, not proof that no
+conditional architecture can generalise to an unseen retron family.
+
+% SUGGESTED MAIN FIGURE 2: the within-family RT-choice result
+% (Study B Figure C3) together with the four family-removal versus
+% matched-control comparisons (Figure C4), if the two fit legibly.
+% If space is limited, show the family-removal comparison and retain
+% 80.8% as a numerical finding in the text.
+
+\subsubsection{Limits for structural recognition and sequence design}
+
+The model learned from genomic associations, not biochemical activity.
+Its RNA inputs were covariance-model alignment spans that may omit
+important precursor sequence, and its primary training did not include
+explicit RNA structural annotations. Holding out a genomic locus is
+not the same as holding out its entire retron family. The six-system
+Study A panel is also not an independent Study B evaluation: four of
+its six systems have exact or closely related training examples.
+Finally, differences in sequence composition or evolutionary
+relatedness may contribute to apparent correspondence. Exploratory
+structural and alternative-objective experiments do not yet establish
+which molecular information is necessary for selective recognition.
+
+\subsection{What these studies contribute to specificity and design}
+\label{subsec:nov25_dl_synthesis}
+
+Together, the studies clarify both opportunities and limitations.
+Study A showed why generic protein--RNA scores should not be equated
+with pair-specific recognition. Study B showed that a conditional
+sequence model can recover aspects of genomic RT--ncRNA correspondence
+within families represented in training, but that this signal is weaker
+for the four families excluded from retron training. Their objectives
+and evaluation sets are different, so I do not compare their scores
+as though one approach has been shown to outperform the other.
+
+The essential next experimental step is a functional cross-pairing
+matrix: measure RT-DNA production for native and non-native RT--ncRNA
+combinations under comparable conditions. Such measurements would
+distinguish inactive alternatives from productive but promiscuous
+pairs, and allow specificity and orthogonality to be defined from
+observed activity. Better annotation of full ncRNA boundaries,
+\emph{msr}/\emph{msd} elements and relevant RNA and RT structural
+features could then improve what future models receive as input.
+Family- and homology-aware evaluations, as well as matched sequence
+controls, will be necessary before claiming transfer to novel systems.
+
+Conditional generation may ultimately help \emph{propose} new ncRNAs
+for a chosen RT. Whether a proposed pair is active, selective or
+orthogonal will still need experimental testing. For this thesis,
+the contribution of the two computational studies is to identify
+which questions current methods can address and what evidence is
+required before proceeding to functional prediction or design.
+
+% NEXT PASS:
+% - Check bibliographic entries for Study A models; do not invent cite keys.
+% - Select at most two main figures (one for Study A, one for Study B).
+% - Keep additional parameter settings, score-scale checks, checkpoint
+%   comparisons, null simulations and exploratory arms supplementary.
+% - Avoid simultaneously including this file and older Study A / Study B
+%   sections in the master document: they overlap substantially.
