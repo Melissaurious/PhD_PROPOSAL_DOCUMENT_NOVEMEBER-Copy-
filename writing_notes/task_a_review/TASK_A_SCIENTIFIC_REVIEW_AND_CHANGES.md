@@ -424,3 +424,123 @@ validation: path existence, label and reference resolution, citation-key definit
 brace and environment balance, column-count arithmetic, and package availability in the
 preamble. First compilation should be done in Overleaf, where the figures will also be
 visible at final size for the first time.
+
+---
+---
+
+# Round 2 — PR #25 final refinement
+
+**2026-11-25, same branch.** Author's instruction: fix the three label collisions from
+versioned copies, soften the ~150-column causal claim, correct the "≥ 0.65" threshold,
+keep `FA-01` out and `FA-16` absent, preserve the addendum's per-row statuses, check
+captions against the corrected text, and revalidate.
+
+## R2-1 · Label collisions repaired — `FA-02`, `FA-08`, `FA-18`
+
+Repaired by **`make_figures_v2_labelfix.py`**, a versioned copy that imports
+`make_previews_v1.py` **read-only**. The v1 script's sha256 is unchanged and identical to
+the copy in the Stage 4 review package. **No data, arithmetic, encoding, colour or
+denominator was touched**; every value is read from the same accepted extract. The
+superseded `_v1.png` assets are kept in `figures_task_a/drafts/` for comparison.
+
+| figure | defect | repair |
+|---|---|---|
+| `FA-02` | both catalytic callouts used `xytext=(s-46, 0.60)`, so states 154 and 155 were drawn one x-unit apart at identical height and overprinted | separate vertical offsets (0.78 / 0.44) plus a translucent backing box so all three callouts stay legible over the curve |
+| `FA-08` | the "meets the declared joint criterion" text sat on two data markers; panel B's long tick labels overran into panel A | the criterion becomes a **legend key**; panel spacing `wspace` 0.42 → 0.62 |
+| `FA-18` | the red Eco2 callout sat at `y=-1.05`, below the axes, overprinting the `10³` tick label | moved inside the axes to the empty top-left, with headroom added via `set_ylim` |
+
+**A placement bug was found and fixed during the repair.** Moving `FA-08`'s criterion text
+into the legend made the legend taller, and the legend then covered real measurements.
+Rather than eyeball it, the script now computes the legend's bounding box, transforms every
+plotted point into display coordinates and **asserts that none is covered**, searching the
+corners in turn. Every in-axes corner was occupied — lower-left hides the control point at
+(42.4, 28), upper-left hides four retron points — so the legend was moved to its own band
+below the axes, and the footnote dropped to clear it. A legend that hides a data point is
+silent data loss, so this is now checked rather than assumed.
+
+The `RT_Ec107-like` row in `FA-18` shows a very thin interquartile box. That is **correct**:
+its p25 and p75 are 41 and 43, a two-residue IQR. Not a defect.
+
+## R2-2 · "At least 0.65" was false — corrected
+
+- **Original (mine, round 1).** *"Every family tested shares the RT core fold at a median
+  query-normalised TM-score of at least 0.65."*
+- **Problem.** The retron–retroviral median is **0.6491**, which is below 0.65. The claim
+  was false as a strict threshold.
+- **Correction.** Restated without a threshold: *"with median query-normalised TM-scores
+  spanning a narrow band from 0.649 to 0.839… and retron to retroviral 0.649, the most
+  distant comparison tested."* The scientific interpretation — the core fold is generic and
+  therefore cannot establish *retron* — is unchanged and now rests on the observed band
+  rather than on a bound that does not hold.
+- **Note for the registers.** `N.STR.6`'s own note carries the same loose wording, *"every
+  RT family tested shares the core fold at TM >= 0.65, retroviral included."* The chapter no
+  longer repeats it. **See S-1 below.**
+
+## R2-3 · The ~150-column explanation is plausible, not demonstrated
+
+- **Original (mine, round 1).** *"…the limitation is the resolution available in roughly 150
+  RT-core alignment columns rather than anything specific to retrons."*
+- **Problem.** The control being recovered *less* reliably than the subject demonstrates
+  that the limitation is **not retron-specific**. It does not isolate column count as the
+  cause. I over-claimed; the baseline chapter had been more careful, saying *"without
+  uniquely attributing that limitation to the number of aligned columns."*
+- **Correction.** *"…the limitation is not specific to retrons. Limited information in the
+  roughly 150 reliably homologous RT-core columns is a plausible explanation for it, but
+  this design does not isolate that cause: alignment and masking choices, the small number
+  of reference units, and substitution-model fit are not separated from column count by the
+  experiments performed."* The `FA-08` caption and the figure's own footnote were changed to
+  match.
+- **Note for the registers.** `FD19`'s header asserts *"SO THE LIMIT IS THE RESOLUTION OF
+  ~150 RT-CORE COLUMNS."* Same over-attribution, in an accepted extract. **See S-2.**
+
+## R2-4 · `FA-08` now states that its ten trees are the pruned set
+
+Checked against the extract: `FD19_p1_monophyly_support.tsv` derives from
+`P1_MONOPHYLY_RETROVIRAL_PRUNED.tsv` and its header says the unpruned result lives in a
+different table and *"must be reported alongside."* **The figure contains only pruned
+analyses and cannot distinguish the two** — the unpruned rows are not in it.
+
+Both the caption and the figure footnote now say so explicitly, and the caption carries the
+unpruned numbers from the text (4 of 5 under one composition, 0 of 5 under the other).
+
+Those numbers were re-verified directly against the source table
+`TASK_A_P1_PHYLOGENY_v1/tables/P1_FAMILY_MONOPHYLY.tsv`: unpruned retron `is_clade` is
+**yes/yes/no/yes/yes** across RC_A (4 of 5) and **no** on all five RC_B trees (0 of 5).
+Confirmed, not inferred.
+
+## R2-5 · Items confirmed unchanged
+
+- **`FA-01`** — still not placed; zero active `\includegraphics`, three mentions all inside
+  comments, with the ready-to-paste block retained.
+- **`FA-16`** — absent; one comment recording that it remains an unrun proposed experiment.
+- **Addendum statuses** — all 13 `[A.*]` annotations retain their per-row evidence status
+  (`ACCEPTED` / `CORRECTED` / `PROVISIONAL`), including the two carried on a continuation
+  comment under `tab:rtmol:coverage`. Nothing was flattened to a single status.
+- **`References.bib`**, `Thesis.tex` and all other chapters — untouched in this round.
+
+## R2-6 · Final static validation
+
+| check | result |
+|---|---|
+| PNG paths | 6 of 6 exist; **all PNG, zero PDF references** |
+| figure environments | 6/6 each have graphic + caption + label |
+| labels | 32, all unique; all six figure labels unchanged since the baseline |
+| references | 0 unresolved in-chapter; both cross-chapter targets defined in the included database chapter |
+| citations | 6 keys, all defined |
+| structure | braces depth 0; figure 6/6, table 4/4, tabularx 4/4; **0 leftover placeholders** |
+| corrected statements | false "≥ 0.65" **absent**; "0.649 to 0.839" present; "plausible explanation" present; pruned-set wording present in the `FA-08` caption |
+| numeric audit | **165 distinct tokens, 0 unresolved** against register + addendum + verified derivations |
+| resolution | every placed figure 338–495 dpi at `width=\textwidth` |
+
+**Still no LaTeX toolchain on Borg.** Not compiled; first compile in Overleaf.
+
+---
+
+## Open items needing a scientific decision (round 2)
+
+| # | item |
+|---|---|
+| **S-1** | **`N.STR.6`'s note says "TM ≥ 0.65, retroviral included", which is false for 0.6491.** The chapter no longer repeats it, but the accepted register still carries it. Correct the register note, or leave it and rely on the chapter's wording? |
+| **S-2** | **`FD19`'s header asserts the ~150-column cause** that we have just softened in the chapter. Same question: amend the accepted extract header, or leave the divergence documented here? |
+| **S-3** | **A pruned-vs-unpruned panel for `FA-08` is feasible with no new analysis.** `P1_FAMILY_MONOPHYLY.tsv` already holds the unpruned verdicts and support values. Showing both side by side would make the chapter's most important qualification visible rather than textual. It needs a **new figure-data extract** from that existing table — a data-extraction step, not a new computation — which this round did not authorise. |
+| **S-4** | Carried from round 1 and still open: the Ec86 substrate length (**Q-3**), the `mestre2020` dedupe and the unaudited 20 other duplicate keys (**Q-4**), and whether to merge the addendum so the 12 `[A.*]` sentences lose their qualifier burden (**Q-5**). |

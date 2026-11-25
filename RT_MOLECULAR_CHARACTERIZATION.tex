@@ -278,13 +278,15 @@ architecture, not experimentally verified activity of each protein.
 % different counting unit: rvt1_state versus rt_sequence.
 
 \begin{figure}[tbp]\centering
-\includegraphics[width=\textwidth]{figures_task_a/drafts/FA-02_v1.png}
+\includegraphics[width=\textwidth]{figures_task_a/drafts/FA-02_v2.png}
 \caption[Conservation and assessability of RT catalytic positions]{%
 \textbf{Residue conservation across the 205-state \texttt{RVT\_1} frame,
 with the frame's own limits drawn on it.} Upper panel: modal-residue
 fraction at each match state, measured over the proteins assessable
-\emph{at that state}, so each state carries its own denominator
-(state 154, 67,891; state 155, 67,826). Lower panel: Shannon entropy
+\emph{at that state}, so each state carries its own denominator: the
+catalytic aspartates are conserved at 0.9992 over 67,891 proteins at
+state 154 and 0.9953 over 67,826 at state 155, and the non-catalytic
+aspartate at state 74 at 0.9990 over 66,991. Lower panel: Shannon entropy
 at the same states. Grey hairlines mark the 23 of 205 columns that fail
 concordance between two independently constructed alignments. The frame
 spans 58.4\% of Eco2's experimentally defined RT domain, and the region
@@ -360,28 +362,37 @@ control formed a clade in six trees and passed the same
 criterion in none, with UFBoot median 65.5. Because the control
 has independently curated labels, 15 independent clusters and 50
 genera and is still recovered \emph{less} reliably than the
-subject, the limitation is the resolution available in roughly
-150 RT-core alignment columns rather than anything specific to
-retrons. The retron result must not be read as stronger than
-its own control.
+subject, the limitation is \emph{not specific to retrons}.
+Limited information in the roughly 150 reliably homologous
+RT-core columns is a plausible explanation for it, but this
+design does not isolate that cause: alignment and masking
+choices, the small number of reference units, and
+substitution-model fit are not separated from column count by
+the experiments performed. The retron result must not be read
+as stronger than its own control.
 % [N.P1.5-7] [CL-04]
 % CORRECTED 2026-11-25: "clade in all ten" is N.P1.5, the sensitivity test
 % with the retroviral reference PRUNED. N.P1.5 requires the unpruned result
 % (4/5 RC_A, 0/5 RC_B, obstructed by MMLV in 5/5) to be reported alongside.
 
 \begin{figure}[tbp]\centering
-\includegraphics[width=\textwidth]{figures_task_a/drafts/FA-08_v1.png}
+\includegraphics[width=\textwidth]{figures_task_a/drafts/FA-08_v2.png}
 \caption[Conditional retron-lineage evidence and method control]{%
 \textbf{The lineage result shown beside the control that calibrates it,
 and beside the comparators that do not exist.} Panel A: branch support
 for the decisive split in each of ten trees spanning two alignments,
 three masks and two reference compositions; dashed lines mark the
 prespecified joint criterion (SH-aLRT $\geq$ 80 and UFBoot $\geq$ 95).
-Filled circles meet both thresholds. The retron subject meets them in
-two of ten trees and the group-II-intron method control in none, so the
-control is recovered \emph{less} reliably than the subject and the limit
-is the information content of roughly 150 RT-core columns rather than
-anything specific to retrons. Panel B: independent 30\%-identity
+\emph{All ten trees are the declared sensitivity test with the single
+retroviral (MMLV) reference pruned.} The unpruned analyses are not part
+of this extract and are reported in the text, where the retron arm is a
+clade in four of five trees under one reference composition and none of
+five under the other. Filled circles meet both thresholds. The retron
+subject meets them in two of ten trees and the group-II-intron method
+control in none, so the control is recovered \emph{less} reliably than
+the subject and the limitation is not specific to retrons; limited
+information in roughly 150 RT-core columns is a plausible explanation
+rather than a demonstrated cause. Panel B: independent 30\%-identity
 clusters available per comparator family, against the declared minimum
 of ten. Nine of twelve families are explicit zeros, so no statement
 about retron versus those families is possible in either direction.
@@ -778,7 +789,7 @@ a short motif by itself does not establish a TOPRIM
 fold, catalytic activity or retron specificity. % [N.ARCH.2-6] [CL-36]
 
 \begin{figure}[tbp]\centering
-\includegraphics[width=\textwidth]{figures_task_a/drafts/FA-18_v1.png}
+\includegraphics[width=\textwidth]{figures_task_a/drafts/FA-18_v2.png}
 \caption[Position of an EGxxD-like extension motif]{%
 \textbf{Where the motif sits, not whether it is present.} Per-type
 distribution of the first \texttt{EGxxD} occurrence within the
@@ -831,12 +842,13 @@ The structural analyses address distinct subsets, not
 a population-wide fold validation. The experimental
 reference comparison included 20 deposited RT chains
 representing 19 distinct molecules from six families.
-Every family tested shares the RT core fold at a median
-query-normalised TM-score of at least 0.65: retron to
-retron 0.839, retron to diversity-generating retroelement
-0.779, retron to group II intron 0.749, retron to G2L4
-0.736, retron to defence-associated RT 0.687, and retron
-to retroviral 0.649. Fifteen selected ESMFold representatives from
+Every family tested shares the RT core fold, with median
+query-normalised TM-scores spanning a narrow band from
+0.649 to 0.839: retron to retron 0.839, retron to
+diversity-generating retroelement 0.779, retron to group II
+intron 0.749, retron to G2L4 0.736, retron to
+defence-associated RT 0.687, and retron to retroviral
+0.649, the most distant comparison tested. Fifteen selected ESMFold representatives from
 divergent RT groups, none with a deposited structure,
 reached core TM-scores of 0.804--0.873 against deposited
 retron cores.
