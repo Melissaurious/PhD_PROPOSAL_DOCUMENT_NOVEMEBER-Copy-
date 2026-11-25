@@ -544,3 +544,88 @@ Confirmed, not inferred.
 | **S-2** | **`FD19`'s header asserts the ~150-column cause** that we have just softened in the chapter. Same question: amend the accepted extract header, or leave the divergence documented here? |
 | **S-3** | **A pruned-vs-unpruned panel for `FA-08` is feasible with no new analysis.** `P1_FAMILY_MONOPHYLY.tsv` already holds the unpruned verdicts and support values. Showing both side by side would make the chapter's most important qualification visible rather than textual. It needs a **new figure-data extract** from that existing table — a data-extraction step, not a new computation — which this round did not authorise. |
 | **S-4** | Carried from round 1 and still open: the Ec86 substrate length (**Q-3**), the `mestre2020` dedupe and the unaudited 20 other duplicate keys (**Q-4**), and whether to merge the addendum so the 12 `[A.*]` sentences lose their qualifier burden (**Q-5**). |
+
+---
+---
+
+# Round 3 — source errata and FA-08_v3
+
+**2026-11-25, same branch.** Authorised: record formal errata for S-1 and S-2 without
+touching frozen registers, and build a pruned-vs-unpruned alternative for FA-08 from
+existing measurements. **The manuscript was deliberately not edited in this round.**
+
+## R3-1 · Source errata
+
+`TASK_A_SOURCE_ERRATA_2026-11-25.md` records `E-S1` (`N.STR.6`'s "TM ≥ 0.65", contradicted
+by its own value of 0.6491) and `E-S2` (`FD19`'s claim that ~150 columns explain the
+resolution limit). Measured values are preserved in both cases; only interpretation is
+corrected. A third entry, `E-S3`, records that `FD19` and the pruned table name *different*
+unpruned counterparts — both correct, and verified to agree on all 20 paired rows.
+
+Exact replacement text for the frozen sources is held, **unapplied**, in
+`TASK_A_SOURCE_ERRATA_PROPOSED_PATCHES_2026-11-25.md` as `P-S1`, `P-S2`, `P-S3`. All three
+are note- or comment-only; no value, column, row or schema would change.
+
+**New evidence found while writing `E-S2`.** The paired extract shows that, unpruned, the
+retron arm is a clade in **4 of 5 `RC_A`** trees and **0 of 5 `RC_B`** trees across the
+*same five alignment-and-mask configurations* — therefore at the *same column counts*.
+Reference composition alone flips the outcome, which is direct evidence from accepted data
+that column count cannot be the sole operative factor. This strengthens the erratum beyond
+a statement of principle.
+
+## R3-2 · `FD19b` — the paired extract
+
+`build_fd19b_extract.py` joins three existing accepted tables; **no new phylogenetics**.
+Join key `(composition, alignment_approach, mask, family_group)`.
+
+| check | result |
+|---|---|
+| pruned rows paired | **20 of 20** |
+| `n_target_taxa` agreement | 20 of 20 |
+| verdict agreement, `OBSTRUCTION` vs `FAMILY_MONOPHYLY` | 20 of 20 |
+| SH-aLRT and UFBoot agreement between the two unpruned tables | 20 of 20 |
+| **total correspondence problems** | **0** |
+| unpruned rows with no pruned counterpart | 5, all `RC_C_RETRON_ONLY`, verdict `NOT_TESTABLE_FAMILY_IS_ALL_TAXA` — correctly excluded |
+
+## R3-3 · `FA-08_v3`
+
+Three panels on one shared row axis, keeping apart what must stay apart: **A** clade
+recovery (topology only), **B** SH-aLRT, **C** UFBoot — the two support statistics are
+never merged into one "support" axis. `RC_A` and `RC_B` are separate blocks, never pooled.
+Retron and the group-II-intron control appear in every panel.
+
+What the figure shows, all from the extract:
+
+| | unpruned → pruned |
+|---|---|
+| retron clade, `RC_A` | 4/5 → 5/5 |
+| retron clade, `RC_B` | **0/5 → 5/5** |
+| retron joint criterion | 3/10 → **2/10** |
+| group II intron clade | 6/10 → **6/10**, unchanged |
+| group II intron joint criterion | 0/10 → 0/10 |
+
+Two findings worth the author's attention:
+
+1. **Pruning does not improve support.** In `RC_B` all five trees move from not-a-clade to
+   a clade with **every support value identical**, and the joint criterion is still met in
+   only one. Topology and support move independently, which is exactly why the figure
+   separates them.
+2. **The control is completely unaffected** by pruning, in all ten trees. The dependence is
+   specific to this reference, not a general consequence of removing a distant taxon.
+
+The figure footnote carries the governing caveat: **support was not re-estimated after
+pruning** — the pruned table carries the full tree's support for whichever split is closest,
+so a line between an open and a filled mark means the closest split *changed identity*. It
+also states that the ten trees are **not independent biological replicates**, that `RC_C` is
+excluded as `NOT_TESTABLE`, and that pruning an obstructing outgroup cannot establish
+monophyly. The title is descriptive by design.
+
+**`FA-08_v3` is not referenced by the manuscript.** `rtmol:fig:lineage` still points at
+`FA-08_v2`; `FA-08_v1` and `FA-08_v2` are both retained unmodified. Awaiting approval.
+
+## R3-4 · Decisions honoured
+
+`FA-01` still out · `FA-16` still absent · Ec86 substrate length **not** restored · the
+addendum **not** merged, all row-level `ACCEPTED`/`CORRECTED`/`PROVISIONAL` statuses intact ·
+`References.bib` **not modified**; the 21 duplicate keys remain recorded in Part 4 for a
+separate controlled audit.
