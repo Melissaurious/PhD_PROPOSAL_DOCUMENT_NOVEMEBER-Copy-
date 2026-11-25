@@ -482,124 +482,83 @@ with fused-domain frequencies and are kept in the
 genomic-context supporting material.
 % [A.N.CLB.1] ACCEPTED; [A.N.CLB.2] PROVISIONAL [CL-22].
 
-\section{Structural evidence and experimentally characterised molecular features}
+\section{Structural evidence and experimentally characterized molecular features}
 \label{rtmol:sec:struct}
 
-\subsection{Four proteins}
+\subsection{Experimental and predicted structural coverage}
 \label{rtmol:sub:four}
 
-\textbf{Four of the 78,287 canonical proteins, in two clusters, are sequence-identical to a
-deposited retron reverse-transcriptase chain: 0.0051\%.} % [N.EXP.1] [CL-19]
-That is the experimental structural evidence for this population in its entirety.
+Only four of the 78,287 canonical sequences, representing
+two clusters, are exact matches to deposited experimental
+retron RT chains. This is a measure of \emph{exact structural
+representation within the frozen collection}, not a count
+of every retron system studied experimentally. Eco2 and
+Ec86, the systems supplying much of the published molecular
+detail, are outside the canonical sequence population.
+% [N.EXP.1-2] [CL-19]
 
-Compounding it, the two systems that carry most of the published molecular detail on
-retron reverse transcriptases --- Eco2 and Ec86 --- \textbf{are not members of the
-population}. % [N.EXP.2]
-Their residue-level findings transfer to these proteins as hypotheses, not as
-measurements, and every use of them in this chapter is framed accordingly.
-
-\subsection{Predicted structures: availability is not support}
-\label{rtmol:sub:predicted}
-
-\begin{figure}[tbp]\centering
-  % Provisional FA-11 preview is NOT approved and is not included.
-  % Prior asset: FA-11_preview_v1.pdf
-  \fbox{\parbox[c][1.05in][c]{0.87\linewidth}{\centering\small FA-11: figure under scientific review.\\ No approved PDF asset supplied.}}
-  \caption[The structure estate, collapsed by counting unit]{%
-    The locally held structural estate, collapsed step by step with the counting unit named
-    at each. 44,608 readable files reduce to 20,501 sequence multisets, 20,280 distinct
-    chain sequences, 6,172 canonical proteins and 877 of 5,598 clusters. Only 1,194 of those
-    proteins occur in a single collection, so file-level counts overstate distinct proteins
-    by 2.87-fold. The ceilings listed are what the estate cannot support.}
-  \label{rtmol:fig:estate}
-\end{figure}
-
-H6 is refuted, though not in a way that changes the preceding paragraph.
-\textbf{6,172 canonical proteins have an exact full-length predicted model already computed
-and held locally, spanning 877 of 5,598 clusters}, and \textbf{4,132 of them --- 66.9\% ---
-carry no structural annotation of any kind in the resource}. % [A.N.EST.1] [A.N.EST.2] [CL-20]
-A precomputed all-against-all structural comparison of 27,625,536 pairs covers 3,713 of
-these proteins in 601 clusters. % [A.N.EST.5] [CL-21]
-The models and the comparison existed before this work and were simply unrecorded.
-
-Four ceilings bound what any of it supports, and they are more consequential than the
-coverage.
-
-\textbf{First, no predicted aligned error is available anywhere in the estate}, so there is
-\textbf{no confidence estimate for the relative placement of two domains in any model}. % [A.N.EST.8] [CL-20]
-This is not the same as saying nothing structural can be said: per-domain geometry,
-per-residue confidence and single-domain comparison all remain available, and the module
-assignments in \cref{rtmol:sub:nondetect} rest on exactly those. What is unavailable is
-inter-domain orientation with a confidence attached, which is precisely what a question
-about fusion geometry would require.
-
-\textbf{Second, duplication inflates file-level counts by 2.87-fold}: 17,714 files
-correspond to 6,172 distinct proteins, only 1,194 of which occur in a single collection,
-and one protein contributes 45 files. % [A.N.EST.3]
-Any file-weighted statistic is biased toward heavily duplicated proteins.
-
-\textbf{Third, 1,397 of 5,109 models in the largest collection are C-terminally truncated at
-exactly 398 residues} --- the wrong models for any question about a C-terminal fusion,
-which is the richest part of this chapter. % [A.N.EST.4]
-\textbf{And fourth, the structural comparison was computed over cropped core spans of
-66--341 residues}, so it is a comparison of reverse-transcriptase cores and is silent about
-fusions, non-core insertions and orientation. % [A.N.EST.5]
-
-A separate availability figure should be read with care. Models from a second prediction
-method are flagged as available for 30,289 proteins but extracted --- with a usable path
-and confidence values --- for 19. % [N.AF3.1] [CL-29]
-Coverage is also strongly biased by type, reaching 58.9\% of I-C proteins against 0.2\% of
-type XI and 0.7\% of type VII-A1, so it is nearly absent from exactly the fusion-bearing
-classes where a structural question would be most informative. % [N.AF3.2]
-No population-scale structural statement rests on it.
+Exact full-length precomputed ESMFold models exist for
+6,172 canonical proteins across 877 clusters. The much
+larger number of readable files is inflated by duplication,
+and some models have C-terminal truncations. No predicted
+aligned error (PAE) was available for assessment of
+inter-domain orientation. A precomputed comparison of
+core-cropped structures cannot establish effector-domain
+folds or their arrangement. These resources enable selected
+computational fold hypotheses, not experimental
+confirmation of full-length molecular architecture.
+% [A.N.EST.1/3/4/6/8] [CL-20-21]
+% Detailed estate: 44,608 readable files -> 20,501 sequence multisets
+% -> 20,280 distinct chain sequences; 1,397 of 5,109 models
+% truncated in one collection. [A.N.EST.5] PROVISIONAL:
+% 5,256-by-5,256 core comparison, not an effector analysis.
+% [N.AF3.1] 30,289 AF3 flags but only 19 extracted usable
+% models: flags must not be called usable structural evidence.
 
 \begin{figure}[tbp]\centering
-  % Provisional FA-17 preview is NOT approved and is not included.
-  % Prior asset: FA-17_preview_v1.pdf
-  \fbox{\parbox[c][1.05in][c]{0.87\linewidth}{\centering\small FA-17: figure under scientific review.\\ No approved PDF asset supplied.}}
-  \caption[Fold assignment of predicted C-terminal modules]{%
-    Fold assignment of the C-terminal modules of modelled representatives. \textbf{A},
-    target-normalised structural similarity to the assigned target; \textbf{B}, margin over
-    the next-best of four candidate targets. All 11 type I-C representatives are assigned
-    the TOPRIM fold of Eco2 although the curated profile reaches 2 of 7,898 searched
-    proteins in that class; no type VII-A1 representative is assigned, its best candidate
-    falling below any assignment margin. The Eco2 control recovers its own domain at 0.972.
-    Representatives are a designed selection rather than a random sample, the two prediction
-    methods are pooled and are not independent of one another, and a fold assigned to a
-    predicted model is a computational hypothesis. Type XII is 6 of 7 in the canonical
-    stratum and 6 of 10 when the atypical stratum is pooled; the stratum must be named.}
-  \label{rtmol:fig:folds}
+\fbox{\parbox[c][1.05in][c]{0.87\linewidth}{\centering
+\small FA-11: structural evidence and coverage\\
+Approved scientific figure pending.}}
+\caption[Experimental and predicted structural representation]{%
+Sequence-exact experimental structural matches and exact
+predicted models, reported by unique protein and cluster.
+Neither a model flag nor a duplicated file is independent
+experimental evidence.}
+\label{rtmol:fig:estate}
 \end{figure}
 
-\subsection{The one experimentally characterised contact anatomy}
+\subsection{Molecular observations relevant to RNA recognition}
 \label{rtmol:sub:eco2}
 
-Eco2 is the only system for which a contact anatomy is available, and 22 of 22 published
-residue-level claims about it were verified directly against the deposited coordinates. % [N.EXP.3]
-Three observations from it bear on this chapter. The region at residues 263--368 shows the
-highest same-subunit RNA contact, at a contact fraction of 0.377--0.415 --- and it lies
-outside the profile frame that establishes identity for the population. % [N.EXP.4] [CL-02]
-The TOPRIM domain, by contrast, has only 10.0--10.8\% of its residues within 5\,\AA{} of any
-nucleic acid, and inter-subunit RNA contact is zero: \textbf{TOPRIM is not the
-nucleic-acid-binding surface of this protein}. % [N.EXP.5]
-And a trimerisation loop contributing K328, D331, R332 and Y333 makes close contact with
-an adjacent subunit, at 1.97--4.61\,\AA{}, while sitting 5.9--12.2\,\AA{} from the RNA ---
-so the published defence loss on mutating R332 is an \emph{assembly} effect rather than a
-loss of RNA recognition. % [N.EXP.7]
+Experimentally characterized Eco2 provides a contact
+reference, but its deposited contacts involve the
+\emph{processed RNA--DNA hybrid product}, not initial
+recognition of a precursor ncRNA. Residues 263--368
+make prominent product contacts outside the
+\texttt{RVT\_1} profile span. The TOPRIM domain has
+relatively few nucleic-acid contacts in these structures;
+this does not exclude binding in other states. A
+subunit-interface loop that includes R332 is consistent
+with an assembly-related effect of mutation, but does
+not prove that altered RNA recognition has no role.
+% [N.EXP.3-7] [CL-02/31]
+% CITATION TO VERIFY: Eco2 primary structural and mutational papers.
 
-Two limits bound every use of this. Eco2 is not a member of the population. And
-\textbf{every contact observed in it is with the processed RNA--DNA hybrid product}, not
-with a precursor ncRNA --- so if the species of interest downstream is an unprocessed
-msr/msd transcript, this contact map does not describe its recognition. % [CL-31] [N.NOT.7]
-The only precursor-binding measurement available anywhere in this work is a purified
-66-residue fragment of Ec86, binding its cognate primer-template at a dissociation
-constant of approximately $5\times10^{-8}$\,M --- in a \emph{non-fusion} system that is
-also not a member of the population and has no positional analogue in a fusion-bearing
-protein. % [N.EXP.8]
-\textbf{That single measurement is the entire experimental basis for rung three of the
-ladder in \cref{rtmol:sec:intro}.}
+Ec86 supplies a distinct biochemical observation:
+a purified 66-residue protein fragment binds a
+synthetic recognition-RNA fragment with a reported
+dissociation constant near $5\times10^{-8}$\,M.
+This is not a measurement of selective binding by
+a complete native RT to an intact precursor RNA
+within the canonical collection.
+% [N.EXP.8] [CL-31]
+% CITATION TO VERIFY: original Ec86 fragment-binding work.
 
-% =====================================================================================
+The structural findings therefore offer useful
+candidate molecular regions for subsequent testing,
+without establishing native partner specificity or
+productive RT--DNA synthesis in the analysed population.
+
 \section{Discussion and implications for RT--ncRNA correspondence}
 \label{rtmol:sec:integrated}
 
