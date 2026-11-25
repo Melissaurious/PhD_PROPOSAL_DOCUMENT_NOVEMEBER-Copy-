@@ -61,7 +61,7 @@ prediction assigns positions on one or both molecules a propensity to form an in
 Conditional generative models instead estimate sequence distributions given some
 molecular context. These objectives provide different forms of evidence. In particular,
 a predicted contact or a high generic interaction probability does not by itself
-establish productive reverse transcription. the predictor evaluation therefore compares the
+establish productive reverse transcription. The predictor evaluation therefore compares the
 \emph{behaviour} of published outputs, not accuracy against
 their original labels, which are unavailable for this panel.
 
@@ -174,7 +174,7 @@ RPcontact & ESM-2 / ERNIE-RNA & Position-resolved cross-attention & Contact map 
 RPFace & Multiple gated protein / RNA views & Bidirectional cross-attention & Interface profiles \\
 \bottomrule
 \end{tabularx}
-\caption{The nine executed the predictor evaluation implementations, grouped by
+\caption{The nine executed protein--RNA prediction implementations, grouped by
 their representation and prediction outputs. They were not all trained for the same
 task. ProRB's energy score is reported in $\mathrm{kcal\,mol^{-1}}$, not probability;
 RPcontact and RPFace do not contribute a scalar pair-level score.}
@@ -200,7 +200,7 @@ RPFace & Graded interface-target cross-entropy & Released per-position profile p
 \bottomrule
 \end{tabularx}
 \caption{Learning objectives and relevant execution provenance
-for the the predictor evaluation implementations, based on the investigated publications and the recorded
+for the evaluated implementations, based on the investigated publications and the recorded
 code releases. A loss observed in a release is not automatically the loss used to
 produce a publication's results. Blank or partially reported training details were not
 inferred from the output score.}
@@ -636,7 +636,7 @@ Neither is independent validation of the genomic answer key.
 The six positives in this analysis are nominated
 \emph{genomic}
 associations. There are no verified RT-DNA readouts for the 30 alternative combinations
-in the the predictor evaluation data. Therefore, when a model ranks a noncognate RNA first, the result
+in the experimental-panel data. Therefore, when a model ranks a noncognate RNA first, the result
 establishes a departure from genomic retrieval, not a demonstrably unproductive or
 non-binding molecular pair.
 
