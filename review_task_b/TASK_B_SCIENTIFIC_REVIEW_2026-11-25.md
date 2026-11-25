@@ -283,3 +283,129 @@ Recorded so the next reviewer does not re-litigate them.
 - **`References.bib` is not modified**, so the duplicate-key defect is reported upward rather than
   patched inside a Task B branch.
 - **The original chapter is untouched.**
+
+---
+
+## 5 · Targeted corrections, round 2 (r7, 2026-11-25)
+
+Five issues raised on review of the working draft. All five were valid. Each is an
+**overclaim correction**: in every case the underlying measurement was right and the
+inference drawn from it reached further than the evidence does. Only
+`ncRNA_MOLECULAR_CHARACTERIZATION_REVIEW.tex` was edited; the original chapter, the
+branch, the source data and the corrected evidence registers are untouched.
+
+### R7-1 · CRITICAL · AUROC and prevalence do not establish an impossibility
+
+**Was:** *"The binding constraint is prevalence, not representation quality. A ranker
+with an area under the curve of 0.87 operating at 1:698 cannot produce 10\% precision."*
+
+**Defect.** Area under the ROC curve is an average over the entire curve; precision at
+a fixed recall depends on the curve's **shape at that one operating point**. Two
+classifiers with identical AUROC can have very different precision at recall 0.50. So
+AUROC 0.87 plus prevalence 1:698 does **not** entail that 10\% precision is
+unreachable. The sentence converted a measured shortfall into a claimed impossibility.
+
+**Now:** the observed result is reported, with the operating point made explicit by
+arithmetic from values already on the record (254 positives and 177{,}095 negatives in
+the test half, recall 0.50, the 0.10 target):
+
+| | true positives | false positives admitted | false-positive rate |
+|---|---|---|---|
+| target precision 0.10 | 127 | ~1{,}143 | **0.65\%** |
+| observed precision 0.0114 | 127 | ~11{,}013 | **6.22\%** |
+
+about ten-fold too high. The chapter now states the measured shortfall and adds
+explicitly that *"an area under the curve of 0.87 does not by itself make 10\%
+precision unreachable \ldots a differently shaped curve of the same area could in
+principle clear the bar. What is established here is the measured shortfall, not an
+impossibility."* No new analysis: this is arithmetic on the recorded operating point.
+
+### R7-2 · CRITICAL · ranking improvement is not demonstrated retron-specificity
+
+**Was:** *"\ldots cannot be separated with any data that exists --- which is why a clean
+replacement negative set is unobtainable rather than merely unavailable."* Section~6
+echoed this with *"not resolvable with any negative set that exists"*.
+
+**Defect.** Two overclaims in one sentence. First, the investigation surveyed the
+negatives available in this project; it did not and could not establish that no valid
+control exists anywhere. Second, the passage let an improvement in ranking stand in for
+a demonstration of retron-specific discrimination.
+
+**Now:** the two are separated explicitly. The representation **improves predictive
+ranking** over a length-and-GC ruler on every comparison attempted, and that
+improvement is real; it has **not** been shown to discriminate retron RNAs
+specifically, because no control set evaluated so far carries an unambiguous negative
+label. The scope claim is narrowed to *"within the data examined here"*, and the
+chapter now notes that a suitable set may well be constructible from sources not
+surveyed --- experimentally characterized non-retron RT-associated RNAs, or designed
+sequences. The S6 support is retitled **"Improved predictive ranking from sequence."**
+
+### R7-3 · MAJOR · reference-level evidence vs accepted-sequence annotation — **verified**
+
+**Question:** do the two systems with observed a1/a2 pairing have sequence-exact,
+coordinate-verified representations among the 23{,}133 accepted M3 sequences?
+
+**Verified against `T5_B2_template_label_per_rna.tsv`. The answer is yes, with a caveat
+that changes how it must be written.**
+
+| reference | retron | accepted RNA | length | correspondence | projection | template published $\rightarrow$ accepted |
+|---|---|---|---|---|---|---|
+| 1036 | Eco2 (Ec67) | `RNA_ae5c3b8e…` | 131 | `EXACT_SAME_ORIENTATION` | **IDENTICAL_FRAMES** | 51--117 $\rightarrow$ 51--117 |
+| 1550; 1550.1 | Eco1 (Ec86) | `RNA_af4df287…` | 167 | `ACCEPTED_IS_SUBSTRING_OF_PUBLISHED` | **ACCEPTED_INSIDE_PUBLISHED** | 72--156 $\rightarrow$ 71--155 |
+
+Both carry `VERIFIED_CORRESPONDENCE_COMPLETE_CONTAINMENT`; the two Ec86 references
+agree (`multiple_references_disagree = no`). Ec67 needs no coordinate shift. Ec86 is
+offset by one, so published position $p$ reads as accepted $p-1$, and the observed
+pairs become 6:162 to 11:157. **A consequence previously unstated:** the Ec86 accepted
+sequence spans published positions 2--168, so it omits the first nucleotide of the
+predicted a1 window and the last of the predicted a2 window. Every *observed* pair is
+contained; the *predicted* arms are not.
+
+**The caveat.** A verified correspondence means the observation **could** be projected,
+not that it was. The resource carries **zero accepted RNAs annotated from any deposit**,
+and **four** accepted sequences are merely *eligible* (those whose reference has any
+resolved ncRNA structure) against the **two** where a1/a2 pairs are actually observed.
+Section~\ref{ncrnamol:sec:architecture} now states all of this, and the T-4 cell reads
+*"2 verified, 0 annotated"* rather than *"2"*.
+
+### R7-4 · MAJOR · branch chemistry was pooled at the msr/msd junction
+
+**Was:** *"The branch site **is** the msr/msd junction, and it is now observed in two
+systems."* The same pooling appeared in the unresolved-claims list.
+
+**Defect.** The chapter is careful to separate Ec67's **modelled covalent 2$'$--5$'$
+linkage** (1.44--1.49\,\AA{}) from Ec86's **nonbonded close contact**
+(3.16--3.34\,\AA{}) where it discusses the branching guanosine --- and then silently
+merges them one section later, where the junction is the subject. "Observed in two
+systems" is exactly the formulation the branch-chemistry section forbids.
+
+**Now:** the distinction is carried wherever the junction is described, in the chapter
+and in `UNRESOLVED_CLAIMS_AND_APPROVALS.md`. The junction has been *seen* in two
+systems in two different senses, and a junction localized by a modelled bond is a
+different grade of evidence from one inferred from proximity. The chapter adds: *"in
+Ec86 what exists is not yet a measurement of the bond."*
+
+### R7-5 · MAJOR · sampled results were generalized to the whole collection
+
+**Defect.** Two results stated without their scope:
+
+1. *"A boundary-insensitive structural core therefore exists"* --- measured on **1{,}086
+   molecules, 4.7\% of the population, from 3 of 21 families.**
+2. *"Predicted folds recover most observed intramolecular pairs in native-context
+   deposits"* --- measured on **6 systems with deposited structures.**
+
+Both read as population statements in Section~6, which is where a reader looks for what
+was established.
+
+**Now:** every occurrence is scoped at the point of claim. The folding result is stated
+*"in the three families sampled"*, with the explicit addition that robustness is
+unmeasured for the other families and for the outgroup subgroup entirely; the recovery
+result is stated *"in the six retron systems with native-context deposits"*, adding that
+nothing is established about folding accuracy for systems without a deposited structure.
+Three T-4 cells were scoped to match.
+
+### What did **not** change
+
+No numerical value, coordinate, source table, figure or citation. All five corrections
+are to inference and scope, not to measurement. The chapter's structural validation
+re-runs clean (0 problems).

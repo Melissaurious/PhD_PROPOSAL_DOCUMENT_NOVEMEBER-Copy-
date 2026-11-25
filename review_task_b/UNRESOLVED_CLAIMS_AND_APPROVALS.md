@@ -31,17 +31,26 @@ The pre-committed gate fires on the point estimate (Δ = 0.1119) while its inter
 (0.0355–0.1961) straddles the gate. Compounding this, the only available
 provenance-matched negatives are **themselves detected by retron covariance models**
 (all 74; 12 by the outgroup models). Settling it needs a negative set that is
-simultaneously provenance-matched and biologically comparable. **No such set exists**,
-and the investigation showed why: non-retron RT families yield roughly one ncRNA per
+simultaneously provenance-matched, biologically comparable **and unambiguously
+labelled**. **No such set was found in the data surveyed here**, and the investigation
+showed why within that scope: non-retron RT families yield roughly one ncRNA per
 7,000–18,000 records, and the one large available pool is retron-model-detected.
-*Status: not resolvable with existing data.* (C-08)
+*Status: not resolved by the data surveyed. This is a statement about what was
+examined, not a proof that no valid control can be built — a suitable set may be
+constructible from sources this project did not survey, such as experimentally
+characterized non-retron RT-associated RNAs or designed sequences. What is
+established meanwhile is improved predictive ranking, not retron-specific
+discrimination.* (C-08)
 
 ### U-2 · The msr/msd boundary — `NOT MEASURED`, not undefined
 
 No msr coordinate exists for any molecule, in any family, anywhere in the project
 (21 of 21 families), and the only previously proposed derivation route was withdrawn.
-The branch site **is** the junction and is now observed in two systems, so this is an
-unmeasured quantity rather than an unobservable one. (C-27)
+The branch site **is** the junction and has now been seen in two systems — but as a
+**modelled covalent 2′–5′ linkage** (1.44–1.49 Å) in Ec67 and only as a **nonbonded
+close contact** (3.16–3.34 Å) in Ec86. These are different grades of evidence for the
+same landmark and must never be pooled. So this is an unmeasured quantity rather than
+an unobservable one — and in Ec86 it is not yet a measurement of the bond at all. (C-27)
 
 ### U-3 · Native transcript boundaries — `UNAVAILABLE BY CONSTRUCTION`
 

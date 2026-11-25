@@ -242,10 +242,18 @@ non-defence retrons rather than negatives; two more carry conflicting RT-family
 assignments. Their ``non-retron'' label derives from the annotation of the
 neighbouring reverse transcriptase, not from any property of the RNA. The
 comparison therefore asks whether a learned representation can separate retron
-ncRNA from RNA the same instrument also calls retron ncRNA. Provenance, biological
-difficulty and an ambiguous class label are superimposed and cannot be separated
-with any data that exists --- which is why a clean replacement negative set is
-unobtainable rather than merely unavailable.
+ncRNA from RNA the same instrument also calls retron ncRNA, under a class label that
+is itself uncertain. Provenance, biological difficulty and an ambiguous label are
+superimposed, and they cannot be separated \emph{within the data examined here};
+no attempt was made to search beyond it, and a negative set that is both
+provenance-matched and biologically comparable may well be constructible from
+sources this project did not survey --- for example from experimentally
+characterized non-retron RT-associated RNAs, or from designed sequences. The
+distinction that must be carried forward is therefore narrower than it may appear:
+the representation \emph{improves predictive ranking} over a length-and-GC ruler on
+every comparison attempted, and that improvement is real; it has \emph{not} been
+shown to discriminate retron RNAs specifically, because no control set evaluated so
+far carries an unambiguous negative label.
 
 \subsection{Discriminability is not identification}
 
@@ -262,10 +270,18 @@ improved precision by a factor of 1.45 (0.0114 against 0.0078), so the
 representation carries real and independent information; the combined result is
 nonetheless roughly nine-fold short of usable.
 
-The binding constraint is prevalence, not representation quality. A ranker with an
-area under the curve of 0.87 operating at 1:698 cannot produce 10\% precision.
-Recall is additionally conditional on the 58 of 68 reference molecules reachable in
-this collection. An earlier evaluation split by assembly rather than by molecule
+Low prevalence is what makes the target demanding, and the demand can be stated
+exactly rather than asserted. On this test half, recall 0.50 corresponds to 127 true
+positives; reaching 10\% precision alongside them would permit about 1{,}143 false
+positives among 177{,}095 negatives, a false-positive rate near 0.65\%. The observed
+operating point admits roughly 11{,}000, a rate near 6.2\% --- about ten-fold too
+high. It should be said plainly that an area under the curve of 0.87 does
+\emph{not} by itself make 10\% precision unreachable: the area is an average over
+the whole curve, whereas precision at a fixed recall depends on the curve's shape at
+that one operating point, and a differently shaped curve of the same area could in
+principle clear the bar. What is established here is the measured shortfall, not an
+impossibility. Recall is additionally conditional on the 58 of 68 reference molecules
+reachable in this collection. An earlier evaluation split by assembly rather than by molecule
 reported a precision of 0.581; because the 513 positives derive from only 58
 molecules with roughly nine near-identical copies each, that split left copies of
 the same molecule on both sides. The value is withdrawn, and its molecule-disjoint
@@ -391,8 +407,32 @@ coordinates by a stated geometric rule, inheriting no deposited annotation, so t
 structural observation is a genuine control on the homology transfer rather than a
 restatement of it.
 
-Two qualifications travel with this. The test exists for 2 of 175 references and 2
-of 23{,}133 RNAs. And for Ec67 the inference is close to circular, because the
+Both molecules do have a counterpart in the accepted population, and the
+correspondence was verified rather than assumed. Retron-Eco2 (Ec67, reference 1036)
+maps to a single accepted sequence of 131 nt under \texttt{EXACT\_SAME\_ORIENTATION}
+with \emph{identical frames}: published and accepted coordinates coincide, so the
+observed pairs at 10:122, 11:121 and 12:120 require no shift. Retron-Eco1 (Ec86,
+references 1550 and 1550.1) maps to a single accepted sequence of 167 nt that is an
+exact substring of the 169-nt published molecule, offset by one, so published
+position $p$ reads as accepted position $p-1$ and the observed pairs become
+6:162 to 11:157. Both carry
+\texttt{VERIFIED\_CORRESPONDENCE\_COMPLETE\_CONTAINMENT}, and the two Ec86
+references agree. A consequence of the Ec86 offset is worth recording: the accepted
+sequence spans published positions 2--168, so it omits the first nucleotide of the
+predicted a1 window and the last of the predicted a2 window --- every \emph{observed}
+pair is contained, but the predicted arms are not.
+
+The distinction between reference-level evidence and an accepted-sequence annotation
+must nevertheless be held firmly. A verified correspondence means the observation
+\emph{could} be projected onto the accepted sequence; it does not mean it was. The
+resource carries \textbf{zero accepted RNAs annotated from any deposit}, and four
+accepted sequences --- not two --- are merely \emph{eligible}, being those whose
+reference has a resolved ncRNA structure at all. Everything in this section is
+therefore evidence about named published references, not a label attached to any of
+the 23{,}133 catalogued sequences.
+
+Two further qualifications travel with this. The test exists for 2 of 175 references
+and 2 of 23{,}133 RNAs. And for Ec67 the inference is close to circular, because the
 model's build filename names Ec67 and its consensus length equals Ec67's published
 length; the Ec86 case, where consensus length (155) and published length (169)
 differ, is the genuine homology transfer. Ec67's terminal helix is also resolved in
@@ -481,8 +521,14 @@ structurally in 2 of 39, and are labelled as such.
 Second, there is no msr coordinate anywhere in the project, for any molecule, and no
 msr/msd split: the capability table records this for 21 of 21 families, and the only
 previously proposed route to deriving one was withdrawn. The boundary is not,
-however, unobservable. The branch site \emph{is} the msr/msd junction, and it is now
-observed in two systems --- so what was missing is a measurement, not a definition.
+however, unobservable. The branch site \emph{is} the msr/msd junction, and it has now
+been seen in two systems --- but in two different senses that must not be merged here
+any more than in Section~\ref{ncrnamol:sec:architecture}: as a \emph{modelled
+covalent} 2$'$--5$'$ linkage at 1.44--1.49\,\AA{} in Ec67, and only as a
+\emph{nonbonded close contact} at 3.16--3.34\,\AA{} in Ec86. A junction localized by
+a modelled bond and a junction inferred from proximity are different grades of
+evidence for the same landmark. What is missing is therefore a measurement, not a
+definition --- and in Ec86 what exists is not yet a measurement of the bond.
 
 Third, no accepted RNA and no panel reference has a native transcript boundary
 mapped into its own frame: 0 of 23{,}133 and 0 of 175. One bounded literature
@@ -554,7 +600,7 @@ features); abridged here to the features discussed in the text.}
 \toprule
 \textbf{Feature} & \textbf{Grade} & \textbf{Coverage, and the comparator or control} & \textbf{Assignable} \\
 \midrule
-a1/a2 --- observed base pairs & E1 & 2 molecules; Ec67 3 pairs, Ec86 6 pairs; read by geometric rule from coordinates & 2 \\
+a1/a2 --- observed base pairs & E1 & 2 molecules; Ec67 3 pairs, Ec86 6 pairs, read by geometric rule from coordinates. Both have a coordinate-verified accepted counterpart (Ec67 identical frames; Ec86 offset $-1$); 4 accepted RNAs are merely \emph{eligible} and \textbf{0} are annotated from any deposit & 2 verified, 0 annotated \\
 a1/a2 --- per-molecule positions & E2 & 39 anchored references by explicit alignment; structurally confirmed in 2 of 39 & 0 in release \\
 a1/a2 --- family consensus window & E3 & all 16{,}197 retron-family RNAs; family-constant, so it is family identity in disguise & no \\
 a1/a2 --- presence criterion (IR) & E4 & 81.3\% of published retron ncRNAs vs 9.6\% of 210{,}862 group II intron spans; AUROC 0.69 vs intergenic DNA & no \\
@@ -567,8 +613,8 @@ Observed RNA:DNA hybrid & E1 & 4 of 175 references & 4 \\
 msr region and msr/msd boundary & E5 & 0 of 23{,}133 and 0 of 175; no coordinate exists; junction observed in 2 systems & no \\
 Native transcript 5$'$/3$'$ end & E5 & 0 of 23{,}133 and 0 of 175; one bounded Se72 literature exception & no \\
 CM consensus structure --- completeness & E3 & 4 of 21 families; 32/51/44/64 pairs; incomplete in 2 of the 4 & family level \\
-Predicted secondary structure & E4 & 1{,}086 of 23{,}133 (4.7\%); robustness measured over extent and parameters & yes, as prediction \\
-Predicted fold vs observed pairs & E1/E4 & 14 native-context deposits of 6 systems; construct state decides comparability & no \\
+Predicted secondary structure & E4 & 1{,}086 of 23{,}133 (4.7\%), from 3 of 21 families; robustness measured over extent and parameters \textbf{within that sample only} & yes, as prediction \\
+Predicted fold vs observed pairs & E1/E4 & 14 native-context deposits of 6 systems \textbf{only}; construct state decides comparability; silent on systems without a deposit & no \\
 Chemical-probing structure & E1 & 1 system; no probing data exists for any other retron ncRNA & 1 system \\
 Functional validation & E5 & 0 of 23{,}133 by construction; sentinel, not blank & no \\
 \bottomrule
@@ -632,9 +678,13 @@ and replaced by the published alternative extent. Across 1{,}086 sampled RNAs of
 three families, 11{,}946 folds and 49{,}299 base-pair records, the median molecule
 retains 85.1\%, 77.6\% and 91.1\% of its predicted base pairs under a $\pm$50 nt
 change of extent, and 54.9--74.5\% under simultaneous perturbation of both extent and
-parameters. A boundary-insensitive structural core therefore exists even though no
-boundary is measured. Two de-redundancy units and eight taxonomic re-weighting
-schemes agree, so the figure is not an artefact of sequence redundancy.
+parameters. A boundary-insensitive structural core therefore exists \emph{in the
+three families sampled}, even though no boundary is measured. Two de-redundancy units
+and eight taxonomic re-weighting schemes agree, so the figure is not an artefact of
+sequence redundancy within that sample. It is not a population statement: the 1{,}086
+molecules are 4.7\% of the 23{,}133 accepted sequences and are drawn from three of
+21 families, so robustness is unmeasured for the remaining families and for the
+outgroup subgroup entirely.
 
 \subsection{Covariation at the rate the evidence can support}
 
@@ -908,11 +958,13 @@ equivalent. Ranking them is the chapter's main methodological conclusion.
 intervals and four resolved structures. Fully independent of the covariance models
 and currently unqualified. It is also the scarcest: 39 accepted RNAs can carry a
 measured label.
-\item \textbf{Comparative sequence discrimination} --- independent of the models by
-construction, since the positives are molecules the models cannot see, but its
-retron-specificity is \emph{unresolved} and, for the reasons given in
-Section~\ref{ncrnamol:sec:identity}, not resolvable with any negative set that
-exists.
+\item \textbf{Improved predictive ranking from sequence} --- independent of the
+models by construction, since the positives are molecules the models cannot see. It
+is a demonstrated improvement over a length-and-GC ruler, \emph{not} a demonstrated
+retron-specific discriminator: every negative set evaluated so far carries an
+ambiguous label, so retron-specificity remains unresolved rather than refuted, and a
+suitable control may exist outside the data examined here
+(Section~\ref{ncrnamol:sec:identity}).
 \item \textbf{Conserved architecture} --- covariation support at measured power in
 four families. The alignment is CM-guided; only the covariation signal is
 model-independent.
@@ -948,13 +1000,16 @@ molecule, and no native transcript boundary has been mapped for any accepted RNA
 panel reference. There is no universal retron RNA architecture: three experimental
 counterexamples contradict it, so an atypical candidate must be allowed to abstain.
 
-\textbf{What structure prediction and comparative analysis established.} A
-boundary-insensitive structural core exists, retaining three-quarters to
-nine-tenths of predicted pairs under a $\pm$50 nt change of extent. The covariance
-models' consensus structures covary at the rate their measured power predicts in all
-four families tested, and in two of them are demonstrably incomplete. Predicted folds
-recover most observed intramolecular pairs in native-context deposits, with construct
-state --- not the prediction --- determining whether such a comparison is meaningful.
+\textbf{What structure prediction and comparative analysis established.} In the
+three families sampled --- 1{,}086 molecules, 4.7\% of the population --- a
+boundary-insensitive structural core exists, retaining three-quarters to nine-tenths
+of predicted pairs under a $\pm$50 nt change of extent; robustness is unmeasured in
+the other families. The covariance models' consensus structures covary at the rate
+their measured power predicts in all four families tested, and in two of them are
+demonstrably incomplete. In the six retron systems with native-context deposits,
+predicted folds recover most observed intramolecular pairs, with construct state ---
+not the prediction --- determining whether such a comparison is meaningful; nothing
+is established about folding accuracy for systems without a deposited structure.
 Predicted structure tracks measured RT-DNA abundance in one system across 4{,}196
 variants.
 
@@ -972,13 +1027,17 @@ want of effort.
 
 \emph{Retron-specificity of sequence discrimination} is unresolved and underpowered.
 The pre-committed gate fires on the point estimate while its interval straddles the
-gate, and the only available provenance-matched negatives are themselves
-retron-model-detected. Settling it requires a negative set that is simultaneously
-provenance-matched and biologically comparable, which does not exist.
+gate, and every provenance-matched negative evaluated is itself retron-model-detected.
+What has been shown is improved ranking, not retron-specific discrimination. Settling
+it requires a negative set that is simultaneously provenance-matched, biologically
+comparable and unambiguously labelled; no such set was found in the data surveyed
+here, which is not the same as establishing that none can be built.
 
 \emph{The msr/msd boundary} has no coordinate for any molecule. It is now
-observable --- the branch site is the junction and has been seen in two systems ---
-so this is an unmeasured quantity rather than an undefined one.
+observable --- the branch site is the junction, seen as a modelled covalent linkage in
+Ec67 and only as a nonbonded contact in Ec86 --- so this is an unmeasured quantity
+rather than an undefined one, and the two observations remain different grades of
+evidence.
 
 \emph{Native transcript boundaries} are unmeasured for every accepted RNA and every
 panel reference. Closing this requires transcript-boundary mapping, which is outside
