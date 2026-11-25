@@ -1,8 +1,8 @@
 % =====================================================================================
 %  Task A - Molecular identity and protein architecture of retron-associated reverse
-%  transcriptases.  STAGE 4 BASELINE + SECTION 1 PROPOSED REVISION, integration branch 2026-11-25.
+%  transcriptases.  STAGE 4 BASELINE + CONCISE EVIDENCE-LED SCIENTIFIC REVISION, 2026-11-25.
 %
-%  REVIEW BRANCH ONLY. Accepted Borg resources and original producing files untouched.
+%  PROPOSED FOR REVIEW; no accepted Borg resources or data modified.
 %
 %  Refer to the actual database chapter included in Thesis.tex:
 %  DATABASE_CHAPTER_FINAL_NON23_refined.tex (\label{rt-mining-characterization}).
@@ -11,7 +11,7 @@
 %    % [N.xxx]  a row of OVERLEAF_TASK_A/03_TASK_A_WRITING_AUTHORITY/TASK_A_THESIS_NUMBER_REGISTER.tsv
 %    % [A.xxx]  a row of 01_evidence_inventory/PROPOSED_NUMBER_REGISTER_ADDENDUM_v2.tsv
 %               *** NOT YET MERGED INTO THE SOURCE REGISTER. 21 ACCEPTED, 7 CORRECTED,
-%                   5 PROVISIONAL. A sentence resting on a PROVISIONAL row says so. ***
+%                   5 PROVISIONAL. All provisional analyses remain explicitly qualified. ***
 %    % [CL-xx]  a row of 01_evidence_inventory/SCIENTIFIC_CLAIM_AND_CORRECTION_LEDGER.tsv,
 %               whose required_qualifier appears in the sentence itself, not only here.
 %    % [E-0x]   a correction recorded in 01_evidence_inventory/ERRATUM_2026-11-25_v1.md
@@ -28,102 +28,49 @@
 \section{Introduction and biological objectives}
 \label{rtmol:sec:intro}
 
-Retrons are prokaryotic genetic elements in which a reverse transcriptase
-(RT) acts on a structured non-coding RNA containing the \emph{msr} and
-\emph{msd} regions. In experimentally characterised systems, the RT uses this
-RNA as a template to produce multicopy single-stranded DNA (msDNA), which
-remains linked to an RNA moiety. Several retrons also function in defence
-against bacteriophages. Their RT--RNA components can be associated with
-additional proteins or with domains fused to the RT, creating molecular
-architectures that differ among retron types. These observations make the
-RT more than a convenient sequence marker: its catalytic properties and
-protein architecture are relevant to understanding how a retron system
-assembles and functions.
-% TODO CITE: Verify primary-paper bibliography keys for retron RNA/msDNA
-% biogenesis; Mestre et al. (2020) on predicted retron architectures;
-% Millman et al. (2020) and Bobonis et al. (2022) on antiphage defence.
+Retrons are prokaryotic systems in which a reverse
+transcriptase (RT) uses a structured non-coding RNA
+containing \emph{msr} and \emph{msd} regions to produce
+an RNA-linked DNA product. Several retrons contribute
+to antiphage defence, and their RTs may carry fused
+domains or act with separately encoded accessory
+proteins. Their molecular architecture is therefore
+relevant both to RT catalysis and to the organization
+of the wider retron system.
+% CITATION TO VERIFY: original msDNA biogenesis literature,
+% Mestre et al. (2020), Millman et al. (2020), Bobonis et al. (2022).
 
-The preceding database/mining analysis established a traceable collection
-of prokaryotic RT-associated genomic observations and distinguished repeated
-records, genomic occurrences and exact protein sequences
-(Section~\ref{sec:gc:units}). Within that resource, 78,287 canonical,
-exact amino-acid sequences carry a retron-associated mining label; they
-fall into 5,598 clusters at 30\% sequence identity. These are counts of
-\emph{annotated anchor sequences}, not of experimentally verified retron
-RTs, and the clusters are units of sequence redundancy rather than
-independently established evolutionary lineages. The molecular analysis must also distinguish RT candidates from
-associated proteins, including phosphoribosyltransferase-labelled sequences,
-that appear in retron-system annotation resources. The genomic inventory
-therefore provides the starting population for molecular investigation,
-but its labels cannot substitute for evidence about the identity of each
-protein.
-% NUMERICAL SOURCES: N.POP.1 (78,287 canonical exact sequences);
-% N.POP.3 (5,598 sequence-identity clusters). Both VERIFIED in frozen register.
-% CROSS-CHAPTER: sec:gc:units is defined in the live included database chapter.
+The preceding chapter describes how the genomic
+resource was assembled and how retron-associated
+sequences were annotated (\cref{rt-mining-characterization,sec:gc:units}).
+Here, the unit of analysis is the \emph{unique protein
+sequence}, rather than the genomic occurrence.
+A retron-associated mining label is not equivalent
+to independent evidence of RT activity, retron
+ancestry or native RNA partnership.
 
-An initial question is whether the retrieved sequences have the molecular
-features expected of reverse transcriptases. Conserved catalytic residues,
-RT-associated sequence profiles and structural similarity can support this
-interpretation, but they do not establish enzymatic activity in each
-protein. Nor do they, on their own, identify a \emph{retron} RT: related
-prokaryotic RT families share elements of the catalytic machinery and
-its overall fold. Establishing retron-lineage association consequently
-requires comparative evidence that does not merely reproduce the labels
-used during mining. Such comparisons must also acknowledge the limited
-availability of independently characterised representatives from other
-RT families. The questions of \emph{RT-like molecular identity} and
-\emph{retron-lineage association} are therefore considered separately
-throughout this chapter.
-% TODO CITE: Verify primary structural and biochemical references for
-% conserved RT catalysis and representative non-retron RT families.
+We ask three questions. Which catalytic and
+evolutionary features support RT-like molecular
+identity and retron-lineage association? What
+conserved regions and domain architectures can
+be recognized across the proteins? And what
+do available experimental structures and predicted
+models reveal, or fail to reveal, about molecular
+features relevant to RNA recognition?
 
-A second question concerns what lies outside the conserved RT core.
-The lengths and arrangements of protein extensions, the presence of
-candidate fused domains and the positions of conserved sequence motifs
-may reveal molecular differences that are obscured by core-only comparisons.
-Nevertheless, an inferred domain-family relationship is not proof of
-biochemical function, and a failure to detect a domain with a particular
-sequence profile is not proof that the corresponding structural region is
-absent. Similarly, historical RT-region names and boundaries cannot be
-transferred to divergent proteins without evidence that the coordinate
-systems correspond. Distinguishing observed sequence features from
-predicted structural and functional interpretations is therefore essential
-when describing retron protein architectures.
-% TODO CITE: Verify the original classification and historical RT-region
-% literature before inserting bibliography commands.
+These questions are examined using record-quality
+checks, RT sequence profiles, controlled comparisons
+with other RT families, domain analyses and
+experimental or predicted structures. Sequence
+homology, structural resemblance, binding and
+productive RT--DNA synthesis represent distinct
+levels of evidence. This chapter characterizes
+the protein component; candidate ncRNAs and
+native RT--ncRNA correspondence are treated
+separately in Tasks B and C.
 
-These molecular questions also define the limits of what can be learned
-about RT--ncRNA relationships from proteins alone. Genomic proximity to a
-candidate ncRNA does not demonstrate that the protein binds that RNA;
-binding does not necessarily establish selective recognition of a native
-partner; and neither observation alone demonstrates productive RT--DNA
-synthesis or antiphage defence. Moreover, contacts observed in a mature
-RNA--DNA product complex need not describe how the RT initially recognises
-the precursor RNA. This chapter accordingly addresses the molecular
-properties of the protein component, while the associated ncRNAs and the
-evidence for native RT--ncRNA correspondence are examined separately in
-Tasks B and C.
-% TODO CITE: Verify primary experimental sources on precursor-RNA binding,
-% mature retron RNA--DNA complexes and functional RT--DNA production.
-
-To address these questions, the analyses combine checks of protein-sequence
-integrity with profile-based examination of conserved RT features,
-comparisons against reference RT families, annotation of full-length domain
-architectures and assessment of available experimental and predicted
-structures. Each approach is interpreted within its own evidential scope:
-sequence homology supports molecular relatedness; phylogenetic comparisons
-test relationships conditional on their references; structural predictions
-propose possible folds; and experimental observations apply to the systems
-and molecular states actually studied. The following sections first define
-the analytical and methodological framework, then evaluate RT identity,
-evolutionary relationships, protein architecture and structural evidence,
-before discussing what these results can contribute to future studies of
-native RT--ncRNA recognition and functional compatibility.
-
-% FIGURE PLACEHOLDER — FA-01 (evidence classes / experimental structural
-% coverage): scientific placement and encoding remain under review.
-% The former introduction figure is NOT treated as approved and is not
-% inserted here. Retain the figure identifier for the separate figure pass.
+% FIGURE PLACEMENT TO REVIEW: FA-01 (evidence classes);
+% no approved figure is inserted at this stage.
 
 \section{Materials and analytical scope}
 \label{rtmol:sec:pop}
@@ -178,8 +125,7 @@ Reproducible database versions, thresholds, selection predicates and
 source tables remain documented in the Task A methods and numerical registers.
 % METHODS: METHODS_DATABASES_REGISTER.tsv; no new analysis run here.
 
-\subsection{Record integrity}
-\label{rtmol:sub:nt}
+% The record-integrity audit is summarized here, not a separate Results section.
 
 Most sequences agree with their parent nucleotide records
 (\cref{tab:rtmol:quality}). Boundary-partial gene calls are common
