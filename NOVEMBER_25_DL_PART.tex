@@ -1102,6 +1102,43 @@ within the same family. Protein-substitution and ablation controls, as
 well as leave-one-family-out retraining, were used to examine what the
 conditional scores contained.
 
+\subsection{How the two partner-choice questions were measured}
+\label{subsec:dl_conditional_choice_directions}
+
+The same conditional RNA model can be queried in two
+directions, but they answer different questions.
+\emph{RT-choice} holds the RNA fixed and asks which
+of two candidate RTs gives it the lower negative
+log-likelihood: which enzyme is the better
+computational match for this RNA?
+\emph{RNA-choice} holds the RT fixed and asks which
+of two candidate ncRNAs has the lower negative
+log-likelihood: which RNA is more probable
+given this enzyme? Although both use the
+same conditional scores, they do not
+measure an equivalent preference.
+Historical scripts also store score matrices
+in different row/column orientations, so
+we use these biological names rather than
+row-wise or column-wise descriptions.
+
+We summarized a two-candidate decision using
+two-alternative forced-choice (2AFC) accuracy:
+the fraction of comparisons in which the
+genomically associated partner has the
+more favourable score. The equal-choice
+reference is 0.5. We separated alternatives
+from \emph{different families} from those
+in the \emph{same family}, since a model
+can discriminate distant families without
+learning how to choose between members
+of one family. The 400-by-400 score matrix
+uses 400 held-out genomic loci; its many
+pairwise comparison cells reuse the same
+molecules and are not independent
+biological observations.
+
+
 \subsection{Conditional-likelihood results and genomic partner retrieval}
 \label{subsec:dl_study_b_results}
 
@@ -1121,6 +1158,21 @@ with 1.2727 for a substituted RT from the same retron family and 1.5550
 for an RT from a different family. This indicates that the model uses
 information from the supplied protein, although these likelihood
 differences need not correspond to molecular recognition.
+
+In that same 128-target control, the mean NLL
+was 1.7316 for an irrelevant non-RT protein,
+1.4129 for a non-retron RT, and 2.7599
+for a zeroed protein representation, compared
+with 1.2115 for the genomic partner.
+A zeroed embedding is an off-distribution
+computational control, not an experimentally
+validated non-interacting protein. These
+quantities should not be differenced against
+unconditional scores measured on another
+target population. The control establishes
+protein dependence of the model's RNA
+likelihood; the molecular basis remains unknown.
+
 
 The clearest correspondence result came from a $400\times400$
 matrix of held-out genomic loci (Table~\ref{tab:dl_study_b_retrieval}).
