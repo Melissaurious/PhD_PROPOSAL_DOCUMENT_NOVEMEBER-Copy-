@@ -1324,6 +1324,107 @@ better-defined RNA boundaries remain important for assessing
 designed RT--ncRNA combinations.
 
 
+\section{Implications for retron specificity, orthogonality and design}
+\label{sec:dl_joint_implications}
+
+The two investigations share a biological motivation but not
+a common output scale. The evaluation of published
+protein--RNA methods describes the structure of their
+scores on the experimental panel, while the retron-adapted
+conditional model estimates RNA sequence likelihood from
+genomic associations. Interaction probabilities, predicted
+binding energies and conditional sequence likelihoods
+cannot be directly compared to choose the most accurate
+functional retron predictor. None has been evaluated
+here against a complete matrix of measured
+RT-DNA synthesis.
+
+The first investigation demonstrates why an input
+containing both an RT and an ncRNA does not guarantee
+that the output captures a selective pairing effect.
+The second provides evidence that an RT-conditioned
+sequence model can favour genomic partners within
+families represented in retron training, but also
+reveals a significant limitation when four families
+were excluded from training. It remains possible
+that the learned preference reflects RNA sequence
+composition, RT evolutionary history or genomic
+co-inheritance rather than a molecularly
+specific recognition rule. The covariance-model
+RNA boundaries used for training may also omit
+sequence features needed for productive synthesis.
+
+The experimental objectives require further
+distinctions. \emph{Specificity} means that an RT
+preferentially performs a defined functional
+reaction with particular ncRNAs under comparable
+conditions. \emph{Promiscuity} means that more
+than one ncRNA can support that activity.
+\emph{Orthogonality} of a panel of systems
+requires high intended activities together
+with sufficiently low undesired cross-activity
+among its components. A genomic cognate
+ranking or high conditional likelihood alone
+demonstrates none of these biological endpoints.
+
+Accordingly, the most informative future
+experimental reference is a measured RT--ncRNA
+activity matrix: assay the genomically associated
+pairs and relevant alternative combinations
+under comparable conditions, with biological
+or technical replicates and controls suitable
+for RT-DNA synthesis. The selection should
+include both closely related systems and
+divergent systems so that fine-scale
+partner recognition can be distinguished
+from broad family identification.
+
+Two computational follow-ups are useful
+before drawing a design conclusion:
+decompose the stored conditional-score
+matrices into RT effects, ncRNA effects
+and pair-specific residuals, and investigate
+whether the within-family signal remains
+after accounting for evolutionary
+relatedness and closely related
+RNA sequences. These can sharpen the
+description of genomic correspondence.
+They would still not replace prospective
+functional validation of newly generated
+RNAs or RT--ncRNA combinations.
+
+\section{Conclusions}
+\label{sec:dl_overall_conclusions}
+
+Published protein--RNA prediction methods
+were investigated for their tasks, representations
+and partner-dependent outputs rather than
+ranked as validated retron compatibility
+predictors. The retron-conditioned model
+demonstrated preliminary genomic correspondence
+within familiar retron families, with
+a substantial limitation on four families
+unseen during retron training. Together
+these findings motivate pairing-aware
+computational controls and direct
+measurements of RT-DNA synthesis,
+which are prerequisites for defensible
+claims about specificity, orthogonality
+and retron design.
+
+% FIGURE REQUESTS
+% MAIN 1: Model representations/fusion and a selected experimental-panel
+% 6x6 score or rank illustration; annotate native scale, 6 genomic
+% associations and unknown RT-DNA function for 30 off-diagonals.
+% MAIN 2: Fixed-RNA RT-choice vs fixed-RT RNA-choice 2AFC,
+% same family/different family, with seed-level points.
+% MAIN 3: Four matched excluded-family comparisons (Table
+% tab:dl_conditional_lofo); use identical held-out loci per
+% family pair and annotate missing split-generator provenance.
+% SUPPLEMENT: full 18 native readings, scale-manufactured residuals,
+% partner-swap tensors, checkpoint stability, training-exposure
+% audit and exploratory arms (if justified by specific questions).
+
 % the conditional modelling analysis is a preliminary evidence-grounded section; add approved figures
 % and a joint chapter conclusion during later manuscript refinement.
 %
