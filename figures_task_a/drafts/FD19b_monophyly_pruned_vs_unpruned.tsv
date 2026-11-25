@@ -1,0 +1,40 @@
+# FD19b. PAIRED pruned-vs-unpruned family monophyly, for FA-08_v3. 2026-11-25.
+# NO NEW ANALYSIS: a join of three existing accepted tables in
+#   TASK_A_P1_PHYLOGENY_v1/tables/. Every value is carried over verbatim.
+#   pruned   = P1_MONOPHYLY_RETROVIRAL_PRUNED.tsv
+#   unpruned = P1_MONOPHYLY_OBSTRUCTION.tsv (schema-matched; the pruned
+#              table's header names it as the result standing alongside)
+#   verdicts and support independently re-confirmed against
+#              P1_FAMILY_MONOPHYLY.tsv - 0 disagreements.
+# UNIT: (tree configuration, reference composition, family group). 10 trees
+#   = 2 alignment approaches x (3 + 2) masks x 2 compositions, each scored
+#   for 2 family groups = 20 paired rows.
+# *** SUPPORT VALUES WERE NOT RE-ESTIMATED AFTER PRUNING. *** The pruned
+#   table carries the FULL TREE's support for whichever split is closest
+#   after pruning, so a support change between the columns means the closest
+#   split CHANGED IDENTITY, not that a branch was re-scored.
+# *** The ten trees are NOT independent biological replicates. *** They are
+#   re-analyses of one reference set under different method choices.
+# RC_C_RETRON_ONLY is excluded: a family that is the whole tree has no
+#   separating bipartition, so it is NOT_TESTABLE, not a negative result.
+composition	alignment_approach	mask	tree_config	family_group	role	n_target_taxa	unpruned_verdict	pruned_verdict	verdict_changed_by_pruning	unpruned_sh_alrt	pruned_sh_alrt	unpruned_ufboot	pruned_ufboot	unpruned_meets_joint	pruned_meets_joint	unpruned_min_taxa_to_move	pruned_min_taxa_to_move	unpruned_obstructing_taxa	pruned_taxa	n_taxa_after_prune
+RC_A_POPULATION_FREE	ALN1_PROFILE_ANCHORED	MASK_A	ALN1_PROFILE_ANCHORED / MASK_A	retron	SUBJECT	14	IS_A_CLADE	IS_A_CLADE	no	79.9	74.6	95.0	92.0	no	no	0	0		retroviral_e4a02ebe_STRUCT_PF	37
+RC_A_POPULATION_FREE	ALN1_PROFILE_ANCHORED	MASK_A	ALN1_PROFILE_ANCHORED / MASK_A	group_II_intron	METHOD_CONTROL	15	IS_A_CLADE	IS_A_CLADE	no	42.4	42.4	28.0	28.0	no	no	0	0		retroviral_e4a02ebe_STRUCT_PF	37
+RC_A_POPULATION_FREE	ALN1_PROFILE_ANCHORED	MASK_B	ALN1_PROFILE_ANCHORED / MASK_B	retron	SUBJECT	14	IS_A_CLADE	IS_A_CLADE	no	46.7	80.5	83.0	95.0	no	yes	0	0		retroviral_e4a02ebe_STRUCT_PF	37
+RC_A_POPULATION_FREE	ALN1_PROFILE_ANCHORED	MASK_B	ALN1_PROFILE_ANCHORED / MASK_B	group_II_intron	METHOD_CONTROL	15	NOT_A_CLADE	NOT_A_CLADE	no	94.5	94.5	46.0	46.0	no	no	2	2	DRT_13c58226_STRUCT_PF;DRT_83ba6b66_STRUCT_PF	retroviral_e4a02ebe_STRUCT_PF	37
+RC_A_POPULATION_FREE	ALN1_PROFILE_ANCHORED	MASK_C	ALN1_PROFILE_ANCHORED / MASK_C	retron	SUBJECT	14	NOT_A_CLADE	IS_A_CLADE	yes	98.8	98.8	85.0	85.0	no	no	1	0	retroviral_e4a02ebe_STRUCT_PF	retroviral_e4a02ebe_STRUCT_PF	37
+RC_A_POPULATION_FREE	ALN1_PROFILE_ANCHORED	MASK_C	ALN1_PROFILE_ANCHORED / MASK_C	group_II_intron	METHOD_CONTROL	15	NOT_A_CLADE	NOT_A_CLADE	no	19.1	19.1	37.0	37.0	no	no	1	1	DRT_83ba6b66_STRUCT_PF	retroviral_e4a02ebe_STRUCT_PF	37
+RC_A_POPULATION_FREE	ALN2_DE_NOVO	M_GATEARM	ALN2_DE_NOVO / M_GATEARM	retron	SUBJECT	14	IS_A_CLADE	IS_A_CLADE	no	95.6	70.8	96.0	94.0	yes	no	0	0		retroviral_e4a02ebe_STRUCT_PF	37
+RC_A_POPULATION_FREE	ALN2_DE_NOVO	M_GATEARM	ALN2_DE_NOVO / M_GATEARM	group_II_intron	METHOD_CONTROL	15	IS_A_CLADE	IS_A_CLADE	no	83.8	83.8	68.0	68.0	no	no	0	0		retroviral_e4a02ebe_STRUCT_PF	37
+RC_A_POPULATION_FREE	ALN2_DE_NOVO	trimal_gt08	ALN2_DE_NOVO / trimal_gt08	retron	SUBJECT	14	IS_A_CLADE	IS_A_CLADE	no	96.4	78.0	97.0	96.0	yes	no	0	0		retroviral_e4a02ebe_STRUCT_PF	37
+RC_A_POPULATION_FREE	ALN2_DE_NOVO	trimal_gt08	ALN2_DE_NOVO / trimal_gt08	group_II_intron	METHOD_CONTROL	15	IS_A_CLADE	IS_A_CLADE	no	91.2	91.2	70.0	70.0	no	no	0	0		retroviral_e4a02ebe_STRUCT_PF	37
+RC_B_FULL_INDEPENDENT	ALN1_PROFILE_ANCHORED	MASK_A	ALN1_PROFILE_ANCHORED / MASK_A	retron	SUBJECT	31	NOT_A_CLADE	IS_A_CLADE	yes	98.5	98.5	98.0	98.0	yes	yes	1	0	retroviral_e4a02ebe_STRUCT	retroviral_e4a02ebe_STRUCT	54
+RC_B_FULL_INDEPENDENT	ALN1_PROFILE_ANCHORED	MASK_A	ALN1_PROFILE_ANCHORED / MASK_A	group_II_intron	METHOD_CONTROL	15	NOT_A_CLADE	NOT_A_CLADE	no	47.5	47.5	59.0	59.0	no	no	1	1	DRT_83ba6b66_STRUCT	retroviral_e4a02ebe_STRUCT	54
+RC_B_FULL_INDEPENDENT	ALN1_PROFILE_ANCHORED	MASK_B	ALN1_PROFILE_ANCHORED / MASK_B	retron	SUBJECT	31	NOT_A_CLADE	IS_A_CLADE	yes	95.2	95.2	77.0	77.0	no	no	1	0	retroviral_e4a02ebe_STRUCT	retroviral_e4a02ebe_STRUCT	54
+RC_B_FULL_INDEPENDENT	ALN1_PROFILE_ANCHORED	MASK_B	ALN1_PROFILE_ANCHORED / MASK_B	group_II_intron	METHOD_CONTROL	15	NOT_A_CLADE	NOT_A_CLADE	no	93.5	93.5	67.0	67.0	no	no	1	1	DRT_83ba6b66_STRUCT	retroviral_e4a02ebe_STRUCT	54
+RC_B_FULL_INDEPENDENT	ALN1_PROFILE_ANCHORED	MASK_C	ALN1_PROFILE_ANCHORED / MASK_C	retron	SUBJECT	31	NOT_A_CLADE	IS_A_CLADE	yes	95.7	95.7	74.0	74.0	no	no	1	0	retroviral_e4a02ebe_STRUCT	retroviral_e4a02ebe_STRUCT	54
+RC_B_FULL_INDEPENDENT	ALN1_PROFILE_ANCHORED	MASK_C	ALN1_PROFILE_ANCHORED / MASK_C	group_II_intron	METHOD_CONTROL	15	IS_A_CLADE	IS_A_CLADE	no	66.0	66.0	64.0	64.0	no	no	0	0		retroviral_e4a02ebe_STRUCT	54
+RC_B_FULL_INDEPENDENT	ALN2_DE_NOVO	M_GATEARM	ALN2_DE_NOVO / M_GATEARM	retron	SUBJECT	31	NOT_A_CLADE	IS_A_CLADE	yes	98.9	98.9	92.0	92.0	no	no	1	0	retroviral_e4a02ebe_STRUCT	retroviral_e4a02ebe_STRUCT	54
+RC_B_FULL_INDEPENDENT	ALN2_DE_NOVO	M_GATEARM	ALN2_DE_NOVO / M_GATEARM	group_II_intron	METHOD_CONTROL	15	IS_A_CLADE	IS_A_CLADE	no	88.4	88.4	92.0	92.0	no	no	0	0		retroviral_e4a02ebe_STRUCT	54
+RC_B_FULL_INDEPENDENT	ALN2_DE_NOVO	trimal_gt08	ALN2_DE_NOVO / trimal_gt08	retron	SUBJECT	31	NOT_A_CLADE	IS_A_CLADE	yes	97.9	97.9	83.0	83.0	no	no	1	0	retroviral_e4a02ebe_STRUCT	retroviral_e4a02ebe_STRUCT	54
+RC_B_FULL_INDEPENDENT	ALN2_DE_NOVO	trimal_gt08	ALN2_DE_NOVO / trimal_gt08	group_II_intron	METHOD_CONTROL	15	IS_A_CLADE	IS_A_CLADE	no	92.5	92.5	85.0	85.0	no	no	0	0		retroviral_e4a02ebe_STRUCT	54
