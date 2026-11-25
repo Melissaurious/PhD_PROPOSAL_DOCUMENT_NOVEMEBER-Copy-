@@ -130,3 +130,271 @@ is carried by the association itself.
 % No statement transfers assay outcomes to genomic candidates.
 % RNA population-B structural support: CM-free LocARNA and
 % cross-model mapping; no transcription or RT pairing demonstrated.
+
+\section{Can RT sequences distinguish their associated ncRNAs?}
+\label{sec:taskc:retrieval}
+
+\subsection{Sequence-based retrieval of co-observed RNAs}
+\label{sec:taskc:retrieval-design}
+
+A natural association may carry information even when its molecular basis
+is not known. If closely related RTs tend to occur with related ncRNAs,
+the sequence of an RT may help distinguish its co-observed RNA from
+alternatives. The converse does not follow: successful prediction could
+arise because both molecules belong to the same inherited cassette
+lineage, without identifying a recognition surface or showing activity.
+
+To ask the narrower question, each RT was presented with the RNA
+observed beside it in the genome and alternative candidate RNAs
+(\emph{decoys}). The genomic RNA was designated the observational
+positive, not an experimentally proven binding partner. A
+nearest-neighbour procedure evaluated whether RT sequence similarity
+to reference RTs provided information about the sequence of the
+associated RNA, using at least three decoys per query. Performance was
+summarized by the area under the receiver-operating-characteristic
+curve (AUC): a value of 0.5 indicates chance ranking, and values
+above 0.5 indicate preferential ranking of the co-observed RNA.
+
+Decoy selection and alternative sequence descriptions distinguished
+possible sources of apparent correspondence. Decoys from the same
+host genus reduced coarse host-taxonomy differences, whereas a
+same-family pool increased the available comparisons but provided
+weaker taxonomic control. Random rankings tested the scoring
+baseline; the family-centroid control tested whether simply selecting
+a typical family RNA would suffice. Representing each molecule by
+its full sequence, short-sequence composition (3-mers) or length
+tested how much detailed sequence information was needed.
+Holding host genus fixed does \emph{not} hold the RT phylogeny
+or the history of the genomic cassette fixed.
+
+The validity of genus assignments was checked before interpreting
+the controlled experiment, because placeholders and higher-rank
+taxa had sometimes been recorded as genera. After filtering,
+the two relevant analyses retained 1,520 queries in the validated
+subset of the original retrieval design and 274 in a separate
+two-sided representation analysis. The former result is weighted
+by query, whereas the latter uses one query per retained
+identity-based unit; their estimates must not be interpreted as
+two bounds on one effect.
+
+\subsection{What information does retrieval use?}
+\label{sec:taskc:retrieval-results}
+
+Both designs indicated some statistical correspondence.
+In the validated 1,520-query experiment, the full-sequence
+congruence score gave AUC 0.5538 against a random baseline
+of 0.4900, a difference of approximately 0.064. In the
+separate 274-query design, the corresponding values were
+0.6173 and 0.5238, a difference of 0.0935. These modest
+positive results show that the candidate associations
+are not arbitrary under the tested decoy constructions;
+they do not measure recognition, binding or functionality.
+
+The sequence controls substantially qualify the interpretation.
+In the 1,520-query experiment, a length-only retrieval
+score achieved AUC 0.5768, exceeding the full-sequence
+score on the same population. In the separate
+274-query experiment, RT 3-mer composition performed
+similarly to the full RT representation, whereas RT
+length alone performed near chance. RNA length
+retained informative signal, but its effect relative
+to full RNA sequence depended on the precise
+retrieval design. The difference between the RNA
+and RT length results remains unexplained.
+
+Thus a positive AUC cannot be attributed to specific
+RT--RNA contacts. Length and short-word composition
+can track RNA family, RT lineage and evolutionary
+history. Furthermore, the true candidate is defined
+through genomic annotation and CM detection, so the
+test is not calibrated against independently validated
+molecular partnerships.
+
+% MAIN FIGURE M3 (not rendered): explanatory example of retrieval
+% and side-by-side controls. The two AUC differences must have their
+% distinct 1,520-query and 274-query weighting labels. Display the
+% validated 1,520-query length-only AUC 0.5768 and full AUC 0.5538
+% on the same panel. Do not combine with ancestry-aware MI nulls.
+% Sources: D2, S2 v1, M3_AUC_MARGIN_PROVENANCE.tsv;
+% V61_c06_same_genus_validated.tsv (pooled);
+% P10_ablation_grid.tsv, P10_ablation_contrasts.tsv.
+
+\section{Evolutionary correspondence and linked inheritance}
+\label{sec:taskc:congruence}
+
+\subsection{Does the RT share more evolutionary information with the RNA than a neighbouring protein does?}
+\label{sec:taskc:congruence-method}
+
+Correspondence between RT and ncRNA sequences could reflect
+selective molecular coadaptation. Equally, two components
+transmitted together can accumulate correlated sequence
+differences through shared ancestry. To distinguish an
+RT-specific relationship from this linked-history effect,
+we compared the evolutionary variation of the RT and
+ncRNA with that of a third molecule: a homologous
+protein encoded in the same genomic neighbourhood.
+
+The comparison used recurrent homologous neighbouring-protein
+groups identified among proteins adjacent to RTs.
+RTs, candidate RNAs and homologous neighbouring proteins
+were aligned within their respective molecular groups.
+For each comparator group, the three components were
+matched across the \emph{same} RT identity-cluster
+representatives, so that the RT--RNA and
+neighbour--RNA comparisons did not use different sets
+of genomic systems. The alignments were used to
+calculate pairwise sequence distances, which summarize
+how much homologous sequences differ between each
+pair of representative systems. This is a comparison
+of \emph{sequence-distance patterns}, not genomic-gene
+presence/absence or individual aligned sites.
+
+If the RT and RNA share an evolutionary trajectory,
+systems with similar RT sequences should generally
+have similar RNAs. The correlation between their
+pairwise-distance patterns measures that tendency.
+We calculated the corresponding correlation for a
+homologous neighbouring protein and the \emph{same}
+RNAs. A positive difference would indicate more
+congruence for the RT; a negative difference would
+indicate more congruence for the neighbour:
+\[
+\Delta r =
+  r(\mathrm{RT},\mathrm{RNA}) -
+  r(\mathrm{neighbour},\mathrm{RNA}).
+\]
+
+The neighbouring protein is a \emph{linked-history
+comparator}, not a proven non-interacting negative
+control. It could itself participate in retron
+biology. Predicted operon membership, assigned
+by the existing operon-delimitation procedure,
+was used to prioritize neighbours expected to be
+inherited with the RT; it does not demonstrate
+co-transcription. The design also required sufficient
+sequence divergence in all three components to
+avoid correlating nearly invariant alignments.
+
+Of 22 candidate comparator groups spanning nine
+RNA families, 19 met the divergence criteria.
+Fifteen groups, comprising 792 RT identity-cluster
+representatives, had neighbours predicted to lie
+in the same operon and formed the primary
+comparison. To prevent RNA families represented
+by several comparator groups from dominating
+the summary, the analysis was repeated with
+only one neighbouring-protein group per RNA
+family (nine groups; 579 representatives).
+These representatives and groups are not
+independent evolutionary events.
+
+\subsection{The evolutionary pattern is not unique to the RT}
+\label{sec:taskc:congruence-results}
+
+In the principal 15-group comparison, mean
+RT--RNA sequence-distance correlation was
+0.597, while mean neighbour--RNA correlation
+was 0.707. The group-level difference was
+$\Delta r=-0.110$ (95\% interval $-0.163$
+to $-0.066$). Fourteen of 15 groups had a
+negative point estimate. Importantly, this
+is not the number with statistically
+supported differences: nine groups supported
+a neighbour advantage, six were indeterminate,
+and none supported an RT advantage.
+
+The one-group-per-family sensitivity analysis
+gave the same direction ($\Delta r=-0.093$,
+95\% interval $-0.128$ to $-0.059$).
+A rank-based comparison likewise favoured
+the neighbour, making a trivial difference
+in the numerical scale of the two sequence
+distance distributions an unlikely explanation.
+
+The genomic relationship strengthened the
+interpretation. The neighbour's relative
+advantage increased with the fraction of
+its group assigned to the RT's predicted
+operon (slope of $\Delta r$ $=-0.235$,
+95\% interval $-0.466$ to $-0.090$).
+The smaller group of neighbours that were
+outside or only partly within the predicted
+operon did not show the same pattern.
+These are associations with \emph{predicted}
+operon organization; they are not direct
+observations of cassette transmission.
+
+\begin{figure}[tbp]
+\centering
+\fbox{\parbox[c][1.2in][c]{0.88\linewidth}{
+\centering\small
+M4: RT--RNA versus neighbouring-protein--RNA congruence\\
+Approved vector figure pending.
+}}
+\caption[RT--RNA evolutionary correspondence versus a linked-history comparator]{
+\textbf{Figure placeholder, not a rendered or approved analysis graphic.}
+The planned principal panel compares matched RT--RNA and
+neighbour--RNA distance congruence across 15 predicted in-operon
+comparator groups from nine RNA families. Negative $\Delta r$
+favours the neighbour. Individual point estimates (14 of 15
+negative) and support categories (zero RT-supported, nine
+neighbour-supported, six indeterminate) must be shown separately.
+Predicted operon membership does not establish co-transcription;
+the neighbour is a linked-history comparator rather than
+a proven non-interacting control.}
+\label{fig:taskc:m4-congruence}
+\end{figure}
+
+The comparison in \cref{fig:taskc:m4-congruence}
+indicates that an RT does not possess a
+distinguishable advantage in evolutionary
+congruence with its RNA over another protein
+associated with the same genomic history.
+Using the neighbour as a conditioning variable
+also removed much of the mean RT--RNA
+correlation, but the remaining partial
+correlation cannot be interpreted as
+molecular coadaptation: phylogenetic
+autocorrelation can inflate partial
+Mantel significance, and no single
+neighbour captures the complete history
+of a cassette.
+
+A conceptually distinct retrieval comparison
+provides corroboration. When the RT query
+was replaced by a homologous neighbouring
+protein, the neighbour ranked the co-observed
+RNA at least as well as the RT under both
+the narrowly controlled same-genus decoy
+pool (52 queries, three comparator groups)
+and the larger same-family pool
+(1,047 queries, 36 comparator groups).
+For full RNA sequences the RT-minus-neighbour
+AUC differences were $-0.0817$ and
+$-0.0121$, respectively. The small controlled
+sample is inconclusive alone; the larger
+sample does not fix host genus. These
+two estimates are not pooled.
+
+Together, distance congruence and retrieval
+support shared genomic inheritance as a
+substantial contributor to the observed
+RT--RNA relationship. They do \emph{not}
+establish whether vertical inheritance,
+horizontal transfer or finer RT-lineage
+structure is primarily responsible, nor
+exclude selective molecular coadaptation
+that these methods are unable to resolve.
+The next question is therefore what
+molecular and genomic components actually
+recur together.
+
+% D3 provenance: P06_comparator_groups.tsv,
+% P08_triangulation.tsv, P09_triangulation_meta.tsv.
+% MAFFT 7.525; MMseqs2 18.8cc5c; predicted operons from
+% delimit_operon (not measured transcription).
+% D2 / P10_ablation_contrasts.tsv controlled neighbour
+% arm is 52 queries / 3 families at delta=-0.0817.
+% S2 prose's 68/4 is NOT used for that table row.
+% M4 main must show 14/15 point signs separately from 0/9/6
+% support states; partial Mantel and gradients belong in S-M4b.
