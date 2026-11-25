@@ -1,0 +1,124 @@
+{
+  "date": "2026-11-25",
+  "driver": "build_github_assets_v1.py",
+  "figures": {
+    "FA-01": {
+      "files": [
+        {
+          "bytes": 17309,
+          "name": "FA-01_draft_v1.pdf",
+          "sha256": "aa8eea9bccc339f0b4bde400222c13b93450269244a65b173f279cc746b18dd5"
+        },
+        {
+          "bytes": 348771,
+          "name": "FA-01_draft_v1.png",
+          "sha256": "58045a523254d6f38fabffe9439fe78909c2065b554e64679abaca3ab1c1ba7e"
+        }
+      ],
+      "note": "4 experimentally supported proteins in 2 clusters"
+    },
+    "FA-02": {
+      "files": [
+        {
+          "bytes": 22268,
+          "name": "FA-02_draft_v1.pdf",
+          "sha256": "90c27f6591e28dcf1a575e04f753745b4f1029be57add8c7a00e72a755c571a2"
+        },
+        {
+          "bytes": 438872,
+          "name": "FA-02_draft_v1.png",
+          "sha256": "c99954dab4706ac23842078c79e5e2e61510f2b6103ef0b5ba176b845a0e19e7"
+        }
+      ],
+      "note": "match-state frame; absence of an assessment is coverage"
+    },
+    "FA-03": {
+      "files": [
+        {
+          "bytes": 25117,
+          "name": "FA-03_draft_v1.pdf",
+          "sha256": "8c138a5f7bb78d80f0e3fc07a2c4c6270c0ac2757da0d258821eafb1fb257faa"
+        },
+        {
+          "bytes": 382801,
+          "name": "FA-03_draft_v1.png",
+          "sha256": "1908051bb0b02d8b4bcdb4a700f57846d4c3ef7c8bc1c00b9d30708044921be8"
+        }
+      ],
+      "note": "XI is 1,551 (erratum E-01), not 1,554"
+    },
+    "FA-08": {
+      "files": [
+        {
+          "bytes": 21862,
+          "name": "FA-08_draft_v1.pdf",
+          "sha256": "81544708592d2c19d2f36839f905edee302face75fdab8ef7924913c539e3d75"
+        },
+        {
+          "bytes": 330252,
+          "name": "FA-08_draft_v1.png",
+          "sha256": "6bf529f8f118a4b52227d79ee33b6ebecaaf41446e40283190a3c9680adf8ba6"
+        }
+      ],
+      "note": "control plotted with equal prominence"
+    },
+    "FA-11": {
+      "files": [
+        {
+          "bytes": 22518,
+          "name": "FA-11_draft_v1.pdf",
+          "sha256": "000b535ffeca5e2731b2fe316e3abe7f818a5ea4cb144427f182443dc1a62e85"
+        },
+        {
+          "bytes": 217989,
+          "name": "FA-11_draft_v1.png",
+          "sha256": "18130e5a3ee976eaa667d5e33cfe954cde3305f3f9cc9e0c618a2a7ad230b243"
+        }
+      ],
+      "note": "availability is not support"
+    },
+    "FA-17": {
+      "files": [
+        {
+          "bytes": 31288,
+          "name": "FA-17_draft_v1.pdf",
+          "sha256": "c73dd3b4ccd75c0aed2db38500635bb95d51086205b4991d1651c8dd96b8f996"
+        },
+        {
+          "bytes": 396895,
+          "name": "FA-17_draft_v1.png",
+          "sha256": "830a039b70bdc984eb17dc75b57757fb914774badaff663240132da1be695985"
+        }
+      ],
+      "note": "representative unit; prediction, not experiment"
+    },
+    "FA-18": {
+      "files": [
+        {
+          "bytes": 20112,
+          "name": "FA-18_draft_v1.pdf",
+          "sha256": "823109c9c3f86fc3251b66e50c22945bbb49fdac29edc45616254bc39827311a"
+        },
+        {
+          "bytes": 364254,
+          "name": "FA-18_draft_v1.png",
+          "sha256": "ffe0f406118f023e9d25e2ecd5577b7c28e48ff609675d2d075da23819196b68"
+        }
+      ],
+      "note": "between-type position contrast; no matched null"
+    }
+  },
+  "outdir": "/home/borg/retron-rt-ncrna-compatibility-FINAL/REVIEW/TASK_A_THESIS_WORKSPACE_2026-11-25/04_figures/drafts/figures_task_a_v1",
+  "plot_script": "make_previews_v1.py",
+  "source_date_epoch": "1795996800",
+  "sources": {
+    "FA-01": "/home/borg/retron-rt-ncrna-compatibility-FINAL/REVIEW/OVERLEAF_TASK_A/05_VISUALS_AND_FEATURES/figure_data_thesis_FD/FD06_evidence_tiers.tsv",
+    "FA-02": "/home/borg/retron-rt-ncrna-compatibility-FINAL/REVIEW/OVERLEAF_TASK_A/05_VISUALS_AND_FEATURES/figure_data_thesis_FD/FD10_rvt1_state_conservation.tsv",
+    "FA-03": "recounts B-1/R-1/R-2 + S0H_s1_01_fulllength_fusion_by_label.tsv + P3 + FD03b (see FA03_DATA)",
+    "FA-08": "/home/borg/retron-rt-ncrna-compatibility-FINAL/REVIEW/OVERLEAF_TASK_A/05_VISUALS_AND_FEATURES/figure_data_thesis_FD/FD19_p1_monophyly_support.tsv + /home/borg/retron-rt-ncrna-compatibility-FINAL/REVIEW/OVERLEAF_TASK_A/05_VISUALS_AND_FEATURES/figure_data_thesis_FD/FD18_p1_reference_feasibility.tsv",
+    "FA-11": "/home/borg/retron-rt-ncrna-compatibility-FINAL/REVIEW/task_a_scientific_refinement_2026-11-25/STAGE0_v1/tables/S0B_population_matched_models.tsv",
+    "FA-17": "/home/borg/retron-rt-ncrna-compatibility-FINAL/REVIEW/OVERLEAF_TASK_A/05_VISUALS_AND_FEATURES/figure_data_thesis_FD/FD03b_fold_assignment_by_representative.tsv",
+    "FA-18": "/home/borg/retron-rt-ncrna-compatibility-FINAL/REVIEW/OVERLEAF_TASK_A/05_VISUALS_AND_FEATURES/figure_data_thesis_FD/FD02b_egxxd_offset_by_type_canonical.tsv"
+  },
+  "version": "v1"
+}
