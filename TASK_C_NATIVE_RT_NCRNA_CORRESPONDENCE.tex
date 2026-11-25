@@ -181,8 +181,14 @@ arise because both molecules belong to the same inherited cassette
 lineage, without identifying a recognition surface or showing activity.
 
 To ask the narrower question, each RT was presented with the RNA
-observed beside it in the genome and alternative candidate RNAs
-(\emph{decoys}). The genomic RNA was designated the observational
+observed beside it in the genome together with alternative
+candidate RNAs, here called \emph{decoys}. The decoys are not
+artificial or shuffled sequences: each is a real candidate ncRNA
+observed beside some other RT elsewhere in the collection. The
+task is therefore to pick the RNA that accompanies this RT out
+of a line-up of genuine retron-associated RNAs, which is a
+considerably harder and more meaningful test than
+distinguishing a retron RNA from arbitrary sequence. The genomic RNA was designated the observational
 positive, not an experimentally proven binding partner. A
 nearest-neighbour procedure evaluated whether RT sequence similarity
 to reference RTs provided information about the sequence of the
@@ -229,93 +235,67 @@ positive results show that the candidate associations
 are not arbitrary under the tested decoy constructions;
 they do not measure recognition, binding or functionality.
 
-The controls substantially qualify that reading
+The controls change what that margin can mean
 (\cref{fig:taskc:m3-controls}a). Every nearest-neighbour score
-uses the same RT sequence distances to choose a query's
-neighbours; what differs between them is how the candidate RNA
-is then described. Describing the RNA only by its \emph{length}
-gave AUC 0.5768, and by 3-mer composition 0.5661 --- both above
-the full-sequence score of 0.5538 --- while GC fraction alone
-reached 0.5242. A further control is of a different kind: the
-family centroid ranks each candidate purely by how typical it is
-of its RNA family, and consults the RT at no point, so it
-contains no information about which RNA belongs with which RT.
-It reached 0.5315. These are query-weighted values, and the
-distances between them should not be read as shares of one pool
-of information: AUC margins are not additive, and the ratio
-between any two of them moves with the weighting.
+selects a query's evidence using the same RT sequence distances;
+what differs between them is how the candidate RNA is then
+described. Describing the candidate only by its \emph{length}
+gave AUC 0.5768, and by its 3-mer composition 0.5661 --- both
+above the full-sequence score of 0.5538 --- while GC fraction
+alone reached 0.5242. A further control is of a different kind:
+the family centroid ranks each candidate purely by how typical
+it is of its RNA family and consults the RT at no point, so it
+can carry no information about which RNA belongs with which RT.
+It reached 0.5315.
 
-Because a single RT can contribute several queries, the
-comparison was repeated with each RT weighted once. The 1,520
-validated queries represent 772 RT 50\,\%-identity clusters.
-Weighting those clusters equally leaves the full-sequence margin
-essentially unchanged --- $+0.063$, against a separately
-recalculated randomised baseline of 0.4840, compared with
-$+0.064$ query-weighted --- so the central estimate is stable to
-the counting unit. The standing of the controls is not: under
-cluster weighting the family-centroid margin falls to about a
-third of the full-sequence margin while the length-only margin
-rises to nearly twice it. Any statement ranking these scores
-against one another must therefore name its weighting.
+Two conclusions follow, and a third does not. First, a
+description far coarser than the molecule --- in the limiting
+case a single number, its length --- identifies the co-observed
+partner at least as well as its complete sequence does. Second,
+a score that never looks at the RT performs comparably to one
+that does. Together these say that candidate RNAs differ
+systematically between retron families, and that an RT's
+relatives tend to occur with RNAs of the same kind; they do not
+say that the RT and its RNA carry information about each other
+\emph{specifically}. What does \emph{not} follow is that the RT
+contributes nothing. These scores are alternative descriptions
+of one ranking task rather than separable sources of
+information, their margins are not additive, and their order
+relative to one another depends on how queries are counted
+(\cref{sec:taskc:supp}).
 
-RNA length deserves particular attention, because it is the
-strongest single descriptor on this population under either
-weighting, and it achieves that while reducing the candidate to
-one number. This does not show that length is free of
-partner-level information: the score still selects its evidence
-through the query RT's sequence neighbourhood, and only the
-final description of the candidate is reduced to length. Nor is
-the reverse comparison consistent. In the separate 274-query
-experiment, RT 3-mer composition performed similarly to the full
-RT representation while RT length alone performed near chance.
-Why length should be so informative on the RNA side and so
-uninformative on the RT side is unresolved, and it is the
-central open question about this design rather than a detail.
+That counting matters less than it might. The 1,520 validated
+queries come from 772 distinct RT 50\,\%-identity clusters, and
+weighting each cluster once rather than each query leaves the
+full-sequence margin essentially unchanged. The central result
+is therefore not an artefact of RTs that happen to contribute
+many queries, although the standing of the controls relative to
+one another does shift, so any ranking of them must state its
+weighting.
 
-A further exploratory observation concerns where the
-full-sequence score succeeds. Across queries it tracks the
-family-centroid control closely (Pearson $r = 0.61$), and it
-exceeds chance only in the subsets where that control already
-does; on the 744 queries whose partner is atypical for its
-family it does not. This is descriptive and not a test: the
-subsets are defined using an observed score, the two scores are
-computed on a shared candidate set, and in that subset the
-randomised control itself departs from 0.5 by more than the
-tolerance set in advance, so no inference about residual
-information can rest on it. It is reported because the coupling
-is strong and has a mechanical explanation --- the full-sequence
-score averages over the partners of the nearest RTs, the
-centroid over the whole family --- and because it bounds how
-confidently the margin can be presented as partner-specific. It
-does not establish that the RT supplies no information beyond
-family typicality, and it is not equivalent to removing one
-score's contribution from the other.
+The full-sequence score and the centroid control also move
+together across queries, as though drawing on much the same
+property of the RNA. That pattern is descriptive, comes from an
+analysis not designed to test it, and cannot show that the RT
+adds nothing beyond family typicality (\cref{sec:taskc:supp}).
 
-Validating the host-genus labels was itself consequential
+Validating the host-genus labels mattered more than any of this
 (\cref{fig:taskc:m3-controls}b). Before placeholders and
-higher-rank taxa were removed, the full-sequence score led every
-control with a margin of 0.1151; after validation it fell by
-45\,\% and ranked third of six. No score was recomputed in that
-step. Validation removes queries and leaves every retained
-query's value untouched, so the change is a change of
-population, not a within-query correction of the scoring method.
-The removed queries scored markedly higher (0.677 against
-0.554), and the reason is visible in the design: a query whose
-recorded genus was a placeholder such as \emph{uncultured} drew
-its same-genus decoys from a block that is not a genus, so the
-taxonomic control the experiment claims was never in force for
-it. Those queries are removed rather than corrected.
+higher-rank taxa were removed the full-sequence score led every
+control, with a margin of 0.1151; afterwards it fell by 45\,\%
+and ranked third of six. No score was recomputed: a query whose
+recorded genus was a placeholder such as \emph{uncultured} had
+drawn its same-genus decoys from a block that is not a genus, so
+the taxonomic control the design claims was never in force for
+it, and such queries are removed rather than corrected.
 
-The pooled 274-query estimate also conceals substantial
-variation between RNA families
-(\cref{tab:taskc:retrieval-families}). Only two of seven
-families have a confidence interval excluding chance, and the
-one family that falls below its own randomised baseline is the
-outgroup RNA model --- the group included precisely because it
-is not expected to behave like a retron. That the control family
-behaves as a control is reassuring, but it also shows that the
-pooled figure is carried by two retron families rather than
-expressed uniformly across them.
+The pooled 274-query figure also conceals wide variation between
+RNA families (\cref{tab:taskc:retrieval-families}): only two of
+seven have an interval excluding chance, and the single family
+falling below its own randomised baseline is the outgroup RNA
+model, which is not expected to behave like a retron. The
+pooled result is carried by two retron families rather than
+shared evenly among them.
 
 \begin{table}[tbp]
 \centering
@@ -346,16 +326,14 @@ pooled by query  & 274 & 0.6173 & $+0.0935$ & ---\\
 \end{tabular}
 \end{table}
 
-Thus a positive AUC cannot be attributed to specific
-RT--RNA contacts. Length and short-word composition
-can track RNA family, RT lineage and evolutionary
-history. Furthermore, the true candidate is defined
-through genomic annotation and CM detection, so the
-test is not calibrated against independently validated
-molecular partnerships. The procedure is a descriptive
-comparison of ranking performance between sequence
-descriptions; it is not a validated predictor of
-molecular coevolution.
+A positive AUC therefore cannot be attributed to specific
+RT--RNA contacts: length and short-word composition track RNA
+family, RT lineage and shared history, and the true candidate is
+itself defined by genomic annotation and covariance-model
+detection rather than by any validated partnership. The
+procedure compares how well different sequence descriptions rank
+a co-observed molecule; it is not a predictor of molecular
+coevolution.
 
 \begin{figure}[tbp]
 \centering
@@ -679,76 +657,111 @@ when supported by conserved proximity and orientation, establish
 co-transcription.
 
 Comparisons of homologous content uncovered recurrent
-multi-protein configurations, but also showed that architecture
-recurrence and functional annotation have different evidential
-strengths. Two examples illustrate this without proposing
-new retron types (Table~\ref{tab:taskc:architecture-examples}).
+multi-protein configurations, and two of them are worth
+describing because they show how far such evidence reaches.
+
+These two are set out in
+\cref{tab:taskc:architecture-examples}. The first is associated
+with Type XIII systems. Two
+protein-coding genes recur beside the RT in a fixed order and on
+the same strand as one another: a large protein of about 930
+residues, then a SWIM-domain protein, then the RT itself. The
+arrangement is seen in 928 distinct genomic windows of one RNA
+covariance-model family, and the candidate RNA of those systems
+lies on the opposite strand. The second is associated with Type
+V systems: a four-gene interval recurring in 216 windows across
+three valid genera, again within a single RNA family.
+
+The domain names attached to these components describe families
+characterised in other organisms, not functions demonstrated
+here \cite{mistry2021pfam}. SWIM domains are small zinc-binding
+modules, named for their occurrence in SWI2/SNF2 and MuDR
+proteins, that mediate protein and nucleic-acid interactions
+elsewhere. WGR modules bind nucleic acids in poly(ADP-ribose)
+polymerases, and HEAT repeats form $\alpha$-helical solenoids
+that act as protein-interaction scaffolds. Cold-shock domains
+adopt an OB fold that binds single-stranded nucleic acid and
+acts as an RNA chaperone in other bacteria. NikA-like proteins
+are the periplasmic substrate-binding component of nickel ABC
+transporters. Several of these are therefore nucleic-acid-binding
+modules, which is suggestive and nothing more: none has been
+shown to act in a retron.
+
+The evidential standing of the four assignments differs, and the
+difference is informative. The SWIM assignment is carried by the
+proteins that actually occupy the slot, 165 of 165 of which pass
+the profile under every threshold convention tested. The
+cold-shock assignment is likewise a property of the occupants.
+The 930-residue protein has \emph{no} curated annotation; a
+reciprocal remote-homology search places it with the WGR--HEAT
+family, which is why it is described as WGR--HEAT-like rather
+than named for either domain. The NikA-like profile matches its
+occupants but none of them matches any retron-specific profile.
 
 \begin{table}[tbp]
 \centering
 \footnotesize
-\caption[Selected recurrent neighbouring-protein configurations]{
-Examples of conserved neighbouring-protein content in annotated
-retron-associated regions. Windows count distinct stored genomic
-contexts rather than independently demonstrated transmission events.
-Domain and remote-homology assignments do not establish effector
-function or RT--RNA molecular recognition.}
+\caption[How far the evidence reaches for two recurrent modules]{
+\textbf{Two recurrent neighbouring-protein modules, and how far
+the evidence for each reaches.} Each row is a stronger claim
+than the one above it. Windows count distinct stored genomic
+contexts, not independently transmitted events, and no operon
+prediction in this record is a measurement of transcription.
+Neither module reaches the final rung.}
 \label{tab:taskc:architecture-examples}
-\begin{tabularx}{\linewidth}{@{}p{0.18\linewidth}p{0.23\linewidth}X@{}}
+\begin{tabularx}{\linewidth}{@{}p{0.30\linewidth}XX@{}}
 \toprule
-\textbf{Context} & \textbf{Observed recurrence} &
-\textbf{Molecular evidence and limit}\\
+& \textbf{Type XIII-associated,} \newline two genes beside the RT
+& \textbf{Type V-associated,} \newline four-gene interval\\
 \midrule
-Type XIII-associated
-two-protein interval &
-928 distinct windows,
-one RNA CM family &
-A SWIM-domain homolog group and a divergent
-WGR--HEAT-like homolog group recur in corresponding positions.
-The latter has remote-homology support but no curated domain
-assignment; neither has validated retron accessory function.
-The associated opposite-strand candidate RNA has comparative
-structural support, but not demonstrated transcription or
-RT association.\\
+The arrangement recurs & 928 windows & 216 windows\\
 \addlinespace
-Type V-associated
-four-protein interval &
-216 distinct windows,
-three valid genera and
-one RNA CM family &
-Recurrent content includes CSD-like and NikA-like homolog groups
-and two unresolved groups. The observed content is dominated
-by one cassette lineage and does not establish a widely
-conserved four-protein retron architecture or new retron type.\\
+The same positions hold homologous proteins & 264 and 165
+proteins & 6, 10, 8 and 32 proteins\\
+\addlinespace
+Recurrence is not one lineage & partly: 14 genera, largest exact
+pair 6\,\% of windows, but one RNA family & no: 3 genera, largest
+exact four-gene set 40\,\% of windows, one RNA family\\
+\addlinespace
+Occupants carry a domain assignment & 1 of 2 slots & 2 of 4
+slots\\
+\addlinespace
+The candidate RNA is resolved & opposite strand, structurally
+supported & 883 of 883 same-strand\\
+\addlinespace
+Co-transcription or function is demonstrated & \textbf{no} &
+\textbf{no}\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-In the Type XIII-associated example, the two adjacent protein
-groups can be recognized as homologous components of a
-recurrent \emph{genomic configuration}. The SWIM-domain
-assignment is supported at the proteins that actually
-occupy the module position; the other protein has reciprocal
-remote homology to a WGR--HEAT-like family but no validated
-biochemical role. The same RNA family includes divergent
-structured homologues, identified with comparative
-structural controls independent of the original covariance
-model. Its antisense and relatively distal genomic position
-remain unresolved with respect to RT function. Consequently,
-neither the conserved protein content nor the RNA structure
-demonstrates a functional three-component complex.
+Read down that table, the two modules fail at different points.
+The Type XIII module recurs across 14 genera with no single
+exact gene pair accounting for more than a few per cent of its
+windows, so its recurrence is not the signature of one
+propagated cassette; but only one of its two proteins carries a
+domain assignment its own occupants support. The Type V interval
+has better annotation coverage and a cleanly resolved RNA, but
+40\,\% of its windows carry one identical four-gene set, so it
+largely records one lineage observed many times. Neither reaches
+a demonstration of co-transcription or function.
 
-In contrast, the four-protein Type V-associated interval
-has recurrent homologous content but restricted
-phylogenetic breadth and pronounced representation by
-one cassette lineage. This illustrates why hundreds of
-genomic observations cannot by themselves establish
-independent conservation across retron lineages.
-Neither example validates a new molecular retron class.
-Across larger, more diverse RT families, no single
-candidate neighbouring-protein homolog group was
-universally retained, and highly recurrent groups
-often encode general housekeeping functions.
+One limitation applies to both and should be stated plainly:
+these two modules were not discovered by the unbiased survey
+reported above. The 90 neighbouring-protein groups analysed
+there were selected by recurrence across distinct windows, and
+these groups were carried into the comparison separately,
+because they had been identified as candidate modules in earlier
+work. Their conservation was afterwards measured in a cohort
+assembled without reference to RNA detection, which is genuine
+corroboration rather than restatement, but they are not a result
+of the systematic screen and must not be counted as one.
+
+Across larger and more diverse RT families, no single candidate
+neighbouring-protein homolog group was universally retained, and
+the most recurrent groups often encode general housekeeping
+functions. Neither example supports a new molecular retron
+class.
 
 \subsection{Do natural RNA differences accompany changes in neighbouring proteins?}
 \label{sec:taskc:natural-contrasts}
@@ -757,10 +770,14 @@ Natural sequence differences offer a way to ask whether
 different candidate RNAs require different associated
 protein content. Of particular interest are genomic
 systems encoding the \emph{same exact RT sequence}
-but different accepted ncRNA sequences: keeping the RT
-unchanged removes one source of molecular variation,
-although it does not remove shared ancestry, assembly
-effects or RNA-boundary errors.
+but different accepted ncRNA sequences. The database
+chapter establishes that such systems exist and how
+common they are (\cref{subsec:rt-rna-multiplicity});
+the question here is a different one --- whether the
+proteins encoded around them change as well. Keeping
+the RT unchanged removes one source of molecular
+variation, although it does not remove shared
+ancestry, assembly effects or RNA-boundary errors.
 
 To compare these systems, the analysis used an RT-centred
 genomic population defined independently of whether an
@@ -863,13 +880,45 @@ molecular contact.
 
 We investigated that distinction through complementary
 analyses of natural RNA differences, alignment-column
-mutual information (MI) and changes reconstructed on RT
-phylogenetic trees. MI measures how much knowing the
-state at one RT amino-acid position reduces uncertainty
-about a nucleotide position in the associated RNA.
-Without an ancestry-aware control, shared inheritance
-can produce high MI even when the molecular sites
-have no specific evolutionary constraint.
+mutual information and changes reconstructed on RT
+phylogenetic trees.
+
+It is worth stating concretely what mutual information
+measures, because everything that follows depends on it.
+Suppose that across many retron systems one position in the RT
+alignment usually carries a particular amino acid, and that in
+the systems where it carries a different one, a particular
+position in the RNA alignment also tends to differ. Knowing the
+amino acid would then tell us something about the nucleotide,
+and mutual information (MI) quantifies how much. It is a measure of
+statistical dependence between two alignment columns and
+nothing more: it is symmetric, so it cannot say which molecule
+constrains which, and it cannot distinguish a dependence
+produced by physical contact from one produced by common
+descent.
+
+Common descent is the difficulty, and it is not a small one. If
+the systems carrying the unusual amino acid are simply close
+relatives, they will also have inherited whatever nucleotide
+their shared ancestor carried at the RNA position, and the two
+columns will appear dependent although nothing links them
+functionally. Substantial mutual information is therefore
+expected even when the two molecules evolve independently. The
+question is never whether dependence exists, but whether it
+exceeds what relatedness alone would produce.
+
+Answering that requires a comparison in which the relatedness
+is kept and only the pairing is destroyed. Each control below
+reassigns the observed RNAs among the RT systems under a
+restriction --- the reassignment may happen anywhere, or only
+among systems from the same host genus, or only among systems
+whose RTs are at least 80\,\% or 95\,\% identical. Each
+restriction preserves a different kind and amount of shared
+history, and what survives a given control is the dependence
+that the preserved relationship cannot account for. This also
+means the controls are conservative in one direction: a control
+that preserves very close RT relatedness will also preserve any
+genuine coupling confined to close relatives.
 
 These tests used only RT and RNA sequences that were
 actually co-observed at a genomic locus. A stringent
@@ -1112,6 +1161,8 @@ An equally important limit is biological
 rather than statistical. The RT
 representation contains only the
 191 conserved profile match states.
+As the protein-characterization
+chapter sets out (\cref{rtmol:sub:eco2}),
 Ec86 provides experimental evidence
 of RNA binding by an RT fragment
 covering residues 255--320, commonly
@@ -1157,129 +1208,148 @@ constraints.
 \section{Discussion: what native correspondence means biologically}
 \label{sec:taskc:discussion}
 
-The preceding analyses establish an important distinction
-between \emph{evolutionary correspondence} and
-\emph{specific molecular recognition}. In the sampled
-genomes, an RT's sequence contains some information
-about the candidate RNA found with it. However, most
-of that information can be recovered without knowing
-which RNA belongs to which RT at all --- by choosing
-a typical RNA of the family, or by coarse
-descriptors such as length --- and the remainder is
-matched or exceeded by a homologous neighbouring
-protein. The evolutionary congruence
-result is especially informative: the RT does
-not show greater agreement with the RNA than
-a protein sharing its genomic context,
-and this remains true when the analysis is
-restricted to one comparator per RNA family.
+This chapter set out to separate four things that a genomic
+survey presents together: whether the two molecules of a retron
+have been correctly identified, whether their pairing carries
+statistical information, whether that information reflects
+shared inheritance, and whether anything in it demonstrates
+molecular recognition. They are worth separating because only
+the last would license the word \emph{cognate}, and the
+evidence supports each to a different degree.
 
-A natural interpretation is that RTs, ncRNAs
-and some neighbouring proteins inherit part
-of their evolutionary history as genomic
-cassettes. Such linked inheritance maintains
-associations among molecular components
-without requiring every correlated substitution
-to be a direct response to changing recognition
-specificity.
+\textbf{Molecular identity is largely secure, and its failures
+are specific rather than general.} An RT-like gene is not
+automatically a retron RT --- in some merged annotations the
+anchor protein is an accessory phosphoribosyltransferase --- and
+a candidate RNA identified by covariance-model homology is a
+molecule related to a reference family, not a demonstrated
+transcript. Those limits are known and bounded. They do not
+undermine the comparisons that follow; they define which
+sequences may enter them.
 
-Two results narrow this interpretation, though they
-are not independent confirmations of one another. The
-comparator advantage scales with predicted operon
-membership and is not detectable outside it. And at
-the level of individual sites, preserving host
-taxonomy leaves most of the apparent coupling intact
-while preserving RT relatedness removes nearly all of
-it, so the correspondence follows the history of the
-retron element rather than that of its host. Host
-ancestry is thereby largely excluded as the carrier
-of these patterns. The two analyses differ in
-question, in method and in counting unit, but four of
-the five groups in the site-level analysis carry
-RNA-family labels that also appear among the nine
-families of the comparator analysis, and whether they
-rest on the same underlying observations cannot be
-settled from the retained tables, which record group
-sizes but not group membership. Their agreement
-therefore bounds the risk that either is an artefact
-of its own method; it does not make them independent
-samples. What remains inseparable is
-shared RT lineage from shared cassette history: the
-analyses here cannot distinguish stable vertical
-transmission of a cassette from horizontal transfer
-of the same cassette. Nor
-does it imply that selective molecular
-recognition does not operate within
-these inherited combinations.
+\textbf{The association carries statistical information, but
+little of it is specific to the pairing.} An RT's sequence does
+help rank the RNA found beside it above other genuine retron
+RNAs. The margin is modest, and descriptions of the candidate
+far coarser than its sequence --- its length, its nucleotide
+composition --- do as well or better, as does a score that
+never consults the RT at all. What the experiment establishes
+is that retron families differ systematically in their RNAs and
+that related RTs occur with related RNAs. That is a real
+property of the collection, and it is not evidence that the two
+sequences encode information about each other.
 
-The genomic comparisons add an important
-qualification. Conserved gene order is
-not equivalent to conserved molecular
-content, and conserved homologous content
-does not itself prove an accessory
-protein's biochemical role. Natural
-RT--RNA differences that might separate
-component recognition from linked
-inheritance are scarce at independent,
-molecularly well-resolved comparisons.
-Site-level analyses similarly show
-that most apparent amino-acid--nucleotide
-dependence can be reproduced by fine RT
-ancestry in the tested alignment;
-the experimentally supported Ec86
-RNA-binding region is not included
-in that alignment. Neither result
-warrants a general conclusion that
-molecular coadaptation is absent.
+\textbf{Shared inheritance accounts for most of what remains,
+and the evidence for that is the chapter's strongest.} A
+protein encoded next to the RT tracks the ncRNA's evolution at
+least as well as the RT does, across 15 comparator groups and
+nine RNA families, and conditioning on that neighbour removes
+most of the RT--RNA congruence while the reverse does not hold.
+The neighbour's advantage is confined to neighbours predicted
+to share the RT's transcriptional unit. At the level of
+individual alignment positions the same conclusion arrives by a
+different route: preserving host taxonomy leaves most of the
+apparent amino-acid--nucleotide dependence standing, whereas
+preserving fine RT relatedness removes almost all of it. The
+correspondence therefore follows the history of the retron
+element rather than that of its host --- an inference the two
+analyses support jointly, though they examine overlapping
+families and are not independent replications of one another.
+What they cannot separate is shared RT ancestry from shared
+cassette history, nor vertical transmission of a cassette from
+horizontal transfer of the same cassette.
 
-These findings change the interpretation
-of a candidate native partner: its
-co-occurrence and evolutionary congruence
-support a history of association but
-are not independent demonstrations of
-functional compatibility or orthogonality.
-A natural pair may be retained through
-cassette transmission and still require
-precise sequence or structural features
-for RT--DNA synthesis. Those mechanisms
-remain compatible with the completed
-comparative evidence.
+\textbf{Molecular recognition is neither demonstrated nor
+excluded, and the reason is as much instrumental as
+biological.} No site-level analysis here found coordinated
+substitution beyond what relatedness predicts. But the RT
+positions compared were the conserved core of a profile
+alignment, and the one region for which experimental evidence
+of RNA binding exists in \emph{Escherichia coli} Ec86 --- the
+fragment spanning residues 255 to 320 --- lies entirely outside
+it. A test that cannot see the only surface known to bind RNA
+cannot report its absence. The same applies to the quantity of
+evidence: the sequences that pass a stringent comparability
+gate collapse to a few hundred RT clusters, which is too few to
+support a model of site-to-site coupling, and the most
+favourable group available for such a model is an outgroup
+rather than a retron.
 
-The unresolved questions are now more
-specific. First, which RT recognition
-regions and RNA structural elements
-carry informative variation beyond
-the conserved RT-core profile and
-CM-selected RNA boundaries? Second,
-which naturally sampled combinations
-contain an interpretable RNA difference
-at a comparable RT and in a genuinely
-different genomic background, rather
-than an annotation-boundary change
-or another copy of the same cassette?
-Third, can separate evolutionary histories
-of RT, RNA and neighbouring genes
-distinguish cassette transmission
-from component-specific constraint
-where the available trees and molecular
-alignments are sufficiently supported?
-The present evidence identifies these
-questions but does not claim that the
-corresponding analyses or experiments
-have been completed.
+What this changes, practically, is the status of a candidate
+native pair. Co-occurrence and evolutionary congruence support
+a history of association; they are not independent evidence of
+functional compatibility, and they cannot be used to call one
+RNA the cognate partner of one RT or to call another
+orthogonal. A pair may be retained through cassette
+transmission and still depend on precise sequence or structural
+features for RT--DNA synthesis; nothing here argues otherwise.
+The sharpest remaining gap is the one the Ec86 fragment
+exposes: the molecular regions most likely to carry recognition
+are the regions these comparative methods did not examine.
 
-In summary, native retron RT--ncRNA
-correspondence is observable at
-genomic and evolutionary scales.
-The central comparative finding
-is that much of its evolutionary
-signal is shared with neighbouring
-proteins and is consistent with
-linked cassette inheritance.
-What remains to be established
-is the molecular specificity
-underlying functional RT--RNA
-recognition and RT--DNA synthesis.
+\section{Supplementary methods and sensitivity analyses}
+\label{sec:taskc:supp}
+
+This section holds the secondary analyses that qualify
+\cref{sec:taskc:retrieval-results} but would interrupt it. All
+are exploratory, and all were computed from the stored per-query
+scores of the retrieval experiment; no model was refitted and no
+retrieval was re-run.
+
+\subsection*{Counting unit and weighting}
+
+Each query is one RT paired against its own candidate line-up,
+and a single RT can supply several queries. The 1,520 validated
+queries come from 772 distinct RT 50\,\%-identity clusters, a
+mean of 1.97 queries per cluster. Averaging within cluster and
+then over clusters, rather than over queries, changes the
+randomised baseline from 0.4900 to 0.4840 and leaves the
+full-sequence margin at $+0.063$ against $+0.064$ --- unchanged
+for practical purposes. The controls move more: under cluster
+weighting the family-centroid margin falls to roughly a third of
+the full-sequence margin, having been about two-thirds of it
+under query weighting, while the length-only margin rises from
+somewhat above the full-sequence margin to roughly twice it.
+Because these ratios move with an arbitrary counting choice,
+they are reported as comparisons and never as fractions of a
+shared pool of information: areas under a curve are not additive
+quantities.
+
+\subsection*{Why the centroid-conditional pattern is descriptive}
+
+Across the validated queries the full-sequence score and the
+family-centroid control correlate at $r = 0.61$, and when
+queries are divided by how well the centroid control performs,
+the full-sequence score exceeds its randomised baseline in the
+subsets where the centroid control succeeds but not in the
+subset where it fails. Three features prevent this from being
+read as a test of whether the RT contributes beyond family
+typicality. The subsets are defined using an observed score
+rather than an external criterion. Both scores are computed over
+the same candidate line-up, so they share its sampling. And in
+the subset where the centroid control fails, the randomised
+score itself sits further from 0.5 than the tolerance fixed
+before the analysis, which means that subset is not a clean
+comparison. The pattern is consistent with the two scores
+reflecting much the same property of the RNA --- which their
+definitions make plausible, since one averages over the partners
+of an RT's nearest relatives and the other over the whole family
+--- but it does not establish it.
+
+A direct test would require re-ranking each candidate line-up
+after removing the centroid score's contribution from the
+full-sequence score. That operation needs the per-candidate
+scores, which were not retained, and so is left as a bounded
+follow-up rather than reported here.
+
+\subsection*{Genus validation as a population filter}
+
+Validation removed 1,453 of 2,973 same-genus queries and
+recomputed nothing. The removed queries scored markedly higher
+on the full-sequence score than the retained ones (0.677 against
+0.554), and their randomised baselines also differ (0.508
+against 0.490), confirming that the two sets are different
+populations rather than one population rescored.
 
 % MANUSCRIPT REVIEW RECORD
 % This draft intentionally excludes chronological script history,

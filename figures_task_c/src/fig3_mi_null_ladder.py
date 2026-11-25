@@ -42,10 +42,13 @@ for r in rows:
     if g not in seen:
         seen.add(g); groups.append(g)
 MK = ["o", "s", "^", "D", "v"]
+PRETTY = {"OutgroupA": "Outgroup A", "TypeXIIIB_Ne144": "Type XIII-B",
+          "TypeIA_IIAI": "Type I-A/II-A1", "TypeIB1": "Type I-B1",
+          "TypeIIIA2": "Type III-A2"}
 
-fig = plt.figure(figsize=(TEXT_W, 132 * MM))
-gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 0.44], wspace=0.085,
-                      left=0.125, right=0.985, top=0.895, bottom=0.285)
+fig = plt.figure(figsize=(TEXT_W, 136 * MM))
+gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 0.30], wspace=0.075,
+                      left=0.165, right=0.985, top=0.895, bottom=0.300)
 
 ax = fig.add_subplot(gs[0])
 xs = range(len(RUNGS))
@@ -57,7 +60,7 @@ for gi, g in enumerate(groups):
     col, mk = CAT[gi % len(CAT)], MK[gi % len(MK)]
     ax.plot(list(xs), ys, "-", color=col, lw=1.3, marker=mk, ms=4.4,
             mec=SURFACE, mew=0.7, zorder=3, clip_on=False,
-            label=g.split("__")[0])
+            label=PRETTY.get(g.split("__")[0], g.split("__")[0]))
 
 ax.set_yscale("log")
 ax.set_ylim(1.5e-4, 1.6)
@@ -65,7 +68,9 @@ ax.set_xlim(-0.25, len(RUNGS) - 0.78)
 ax.set_xticks(list(xs))
 ax.set_xticklabels([lab for _, lab in RUNGS], linespacing=1.3)
 ax.set_xlabel("evolutionary relationship preserved by the permutation", labelpad=6)
-ax.set_ylabel("residual fraction of mean MI")
+ax.set_ylabel("residual fraction of mean MI\n"
+              "(lower = the preserved relationship explains more)",
+              linespacing=1.5)
 ax.set_yticks([1e-3, 1e-2, 1e-1, 1.0])
 ax.set_yticklabels(["0.1 %", "1 %", "10 %", "100 %"])
 ax.set_axisbelow(True)
@@ -104,14 +109,15 @@ ax2.set_yscale("log")
 ax2.set_ylim(1.5e-4, 1.6)   # identical to panel (a): same quantity, same scale
 ax2.set_xlim(-0.6, len(WINDOW) - 0.4)
 ax2.set_xticks(range(len(WINDOW)))
-ax2.set_xticklabels(["hash", "J.90", "J.50", "J.10"], fontsize=8.0)
-ax2.set_xlabel("genomic window block", labelpad=6)
+ax2.set_xticklabels(["hash", "J.90", "J.50", "J.10"], fontsize=8.0,
+                    rotation=90)
+ax2.set_xlabel("window\nblock", labelpad=6, fontsize=8.4, linespacing=1.3)
 ax2.set_yticks([1e-3, 1e-2, 1e-1, 1.0])
 ax2.set_yticklabels([])
 ax2.set_axisbelow(True)
 ax2.yaxis.grid(True, color="#ededed", linewidth=0.5)
 ax2.set_facecolor("#fafafa")
-ax2.set_title("(b)  Degenerate", loc="left", pad=7, color=INK)
+ax2.set_title("(b)  Degenerate", loc="left", pad=7, color=INK, fontsize=9.0)
 wrows = [r for r in rows if r["null"] in WINDOW]
 nd = sum(1 for r in wrows if f(r["p_mi_mean"]) == 1.0)
 fig.text(0.5, 0.030,
@@ -120,7 +126,7 @@ fig.text(0.5, 0.030,
          "almost every candidate occupies its own block, so the permutation has nothing\n"
          "to exchange and a zero residual is a property of the blocking, not a result.\n"
          "J.90 / J.50 / J.10 are window-cluster Jaccard thresholds.",
-         ha="center", va="bottom", fontsize=7.6, color=INK2, linespacing=1.45)
+         ha="center", va="bottom", fontsize=8.0, color=INK2, linespacing=1.45)
 
 save(fig, "fig3_mi_null_ladder", [("mi_null_ladder", SRC)],
      "Ancestry-preserving MI null ladder: host genus versus fine RT relatedness.")

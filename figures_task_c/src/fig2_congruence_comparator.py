@@ -79,7 +79,7 @@ ax.annotate("RT more congruent $\\rightarrow$", (0.012, 3.66),
 ax.annotate("upper mark of each pair: correlation scale   ·   "
             "lower mark: rank scale",
             (0.5, 1.055), xycoords="axes fraction", ha="center",
-            va="bottom", fontsize=7.8, color=MUTED, style="italic")
+            va="bottom", fontsize=8.0, color=MUTED, style="italic")
 
 # --------------------------------------------------------------- panel (b)
 ax2 = fig.add_subplot(gs[1])
@@ -88,6 +88,11 @@ elig = [g for g in groups
         and not g["verdict"].startswith("UNMEASURABLE")]
 ino = sorted([g for g in elig if f(g["frac_in_operon"]) >= 0.80],
              key=lambda g: f(g["delta_r"]))
+PRETTY = {"TypeIC1_IC2": "Type I-C1/I-C2", "Ec107_like": "Ec107-like",
+          "TypeIIIA3": "Type III-A3", "TypeIB2": "Type I-B2",
+          "TypeXIIIB_Ne144": "Type XIII-B", "TypeIA_IIAI": "Type I-A/II-A1",
+          "TypeIIIA2": "Type III-A2", "TypeIIIA1": "Type III-A1",
+          "TypeIB1": "Type I-B1"}
 VCOL = {"NEIGHBOUR_EXCEEDS_RT": BLUE, "RT_EXCEEDS_NEIGHBOUR": VERM,
         "INDISTINGUISHABLE_FROM_CO_INHERITANCE": NEUTRAL,
         "INCONCLUSIVE_LOW_N": NEUTRAL}
@@ -105,16 +110,24 @@ ax2.annotate(f"stratum mean {pooled:+.3f}", (pooled, -1.55),
              va="center", fontsize=8.0, color=BLUE)
 ax2.set_yticks([])
 ax2.set_ylim(-2.35, len(ino) + 2.7)
-ax2.set_xlim(-0.80, 0.235)
+ax2.set_xlim(-0.80, 0.265)
 ax2.set_xlabel("$\\Delta r$  per comparator group")
 grid_x(ax2)
 ax2.set_title("(b)  The 15 predicted in-operon groups individually",
               loc="left", pad=6, color=INK)
 npos = sum(1 for g in ino if f(g["delta_r"]) > 0)
+_top = ino[-1]
 ax2.annotate(f"{len(ino)-npos} of {len(ino)} point estimates are negative;\n"
-             "support is a separate question — see (c).",
+             "support is a separate question — see (c).\n"
+             "Most negative: "
+             + ", ".join(PRETTY.get(ino[i]["family"], ino[i]["family"])
+                         + f" ({ino[i]['n_tips']})" for i in (0, 1)) + ",\n"
+             + PRETTY.get(ino[2]["family"], ino[2]["family"])
+             + f" ({ino[2]['n_tips']}) tips.\n"
+             "Only positive: " + PRETTY.get(_top["family"], _top["family"])
+             + f" ({_top['n_tips']} tips).",
              (0.012, 0.985), xycoords="axes fraction", fontsize=8.0,
-             color=INK2, ha="left", va="top", linespacing=1.35)
+             color=INK2, ha="left", va="top", linespacing=1.4)
 
 # --------------------------------------------------------------- panel (c)
 ax3 = fig.add_subplot(gs[2])

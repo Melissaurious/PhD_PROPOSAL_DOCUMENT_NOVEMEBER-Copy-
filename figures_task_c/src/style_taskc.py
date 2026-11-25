@@ -56,6 +56,7 @@ plt.rcParams.update({
     "legend.frameon": False,
     "figure.facecolor": SURFACE, "axes.facecolor": SURFACE,
     "savefig.facecolor": SURFACE,
+    "mathtext.fontset": "dejavuserif",       # math must match the serif body type
     "pdf.fonttype": 42, "ps.fonttype": 42,   # embed as TrueType, not Type 3
     "lines.linewidth": 1.4, "lines.markersize": 4.2,
 })
