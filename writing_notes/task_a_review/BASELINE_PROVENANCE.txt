@@ -1,0 +1,14 @@
+Task A molecular chapter - unchanged baseline copy
+==================================================
+captured      : 2026-11-25
+branch        : task-a/png-previews-2026-11-25
+commit SHA    : 0fa616e3b5103592a62f80f08da294b031502aa5
+commit subject: Merge overleaf-2026-11-25-0806 into main
+source file   : RT_MOLECULAR_CHARACTERIZATION.tex
+baseline file : RT_MOLECULAR_CHARACTERIZATION__BASELINE_2026-11-25__0fa616e.tex
+sha256 (baseline) : b19329435626554dead6b6fe163db705e913a8e069428ae3256385f5057b78b5
+lines / bytes : 919 / 41957
+
+REFERENCE ONLY. This file is NOT \include'd by Thesis.tex and must not be.
+It exists so every edit to the live chapter can be diffed against the state
+that was on the branch before this review began.
