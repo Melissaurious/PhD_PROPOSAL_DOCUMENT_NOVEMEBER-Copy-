@@ -317,307 +317,171 @@ under the adopted support criterion. No retron-classifier
 sensitivity, specificity or false-discovery rate can be
 inferred from this reference design.
 
-\section{Molecular regions and diversity of protein architectures}
+\section{Molecular regions and protein-architecture diversity}
 \label{rtmol:sec:regions}
 
-\subsection{An exhaustive partition}
+\subsection{Conserved landmarks and limits of boundary transfer}
 \label{rtmol:sub:partition}
 
-Every canonical protein is partitioned, without remainder, into five objects: the region
-matching the profile, two internal insertions, an N-terminal extension and a C-terminal
-extension. The arithmetic is verified for all 78,287 proteins at zero failures, and the
-residue frame for the core is defined by the partition rather than by the profile
-envelope. % [A.N.DEN.3] [CL-15]
-This matters because \textbf{match-state coordinates are not residue coordinates}: the
-profile envelope is expressed in the 205-state frame and mixing it with residue
-coordinates from any domain search produces silently wrong answers.
+Each canonical protein can be represented by a matched RT core,
+two internal insertions and N- and C-terminal extensions.
+This exhaustive five-object partition supplies operational
+sequence coordinates but does not define experimentally verified
+fingers, palm and thumb domains.
+% [A.N.DEN.3] ACCEPTED [CL-15]
 
-One convention must be declared with any statistic on the N-terminal object. All 5,281
-proteins in which no domain scores positively book their entire length to that object, so
-a mean or median over the full register is meaningless; such statistics run over
-72,111 proteins. % [A.N.DEN.2] [CL-15]
-The arithmetic control balances either way, which is why this was not caught earlier.
+The catalytic \texttt{YADD} landmark and two regions described
+for Ec86 have identifiable profile anchors (approximately states
+60--64 and 200--202). By contrast, universal residue boundaries
+for historical RT0--RT7/RT2a and fingers/palm/thumb regions could
+not be transferred reliably by the tested methods. Failure
+to detect a region using a particular profile is not evidence
+that the region is physically absent.
+% [CL-13/14]; original historical-region sources require
+% bibliographic verification before final manuscript acceptance.
 
-The extents of insertions and extensions are therefore characterised for every protein.
-Their \emph{sequence content} is not, and the distinction should be preserved in any
-description of this resource.
-
-\subsection{Three landmarks transfer; the historical block frames do not}
-\label{rtmol:sub:historical}
-
-Three historical landmarks map cleanly onto the profile frame and their anchors are
-already columns of the resource: the \texttt{YADD} motif, a region defined in Ec86 by three
-residues falling at states 60--64, and a second anchored at states 200--202. % [CL-13]
-
-The seven-way RT0--RT7 partition of the reverse-transcriptase domain, inherited from the
-early literature on these enzymes, does not transfer. \textbf{No source available to this
-work defines its boundaries residue by residue}, and three independent routes to
-reconstructing them fail. % [N.NOT.6] [CL-13]
-The withdrawal was then confirmed from an unexpected direction: the sequence alignment
-deposit that was supposed to define the frame was located and recovered, and proved to be
-a group II intron alignment of 66 open reading frames carrying no RT0--RT7 labels at all,
-whose single reference protein is itself a group II intron reverse transcriptase.
-
-A canonical fingers, palm and thumb mask does not transfer either. Three published
-conventions exist, none has a majority, and two of them agree on only 236 of 374 residues. % [CL-14]
-The one transferable instrument --- a profile model of the thumb subdomain --- reaches
-6 of 78,292 proteins, with a model of the connection subdomain reaching 2. % [CL-14]
-
-Two cautions attach to these negatives, and they are the reason the results are stated as
-they are. \textbf{A boundary that does not transfer by the methods tested is not evidence
-that the structural region does not exist}; the polymerase fold has a thumb, and these
-proteins adopt that fold. What is unavailable is a defensible way to draw its boundaries
-on a retron sequence. Likewise the profile result is \textbf{a detection result about two
-models}: a profile built largely on other reverse-transcriptase families failing to reach
-these sequences is consistent with a divergent thumb as readily as with a missing one, and
-no instrument available here separates the two. No region intervals are drawn anywhere in
-this chapter, because drawing them would manufacture precisely the boundaries this section
-shows cannot be defended.
-
-% =====================================================================================
-\subsection{Full-length architecture and RT-fused domains}
+\subsection{Evidence for RT-fused domains}
 \label{rtmol:sec:arch}
 
-This is the richest body of molecular evidence in the chapter, and the one where the
-choice of instrument most strongly determines the answer.
+Four retron types are annotated as containing a domain fused
+to their RT: I-C (TOPRIM), XI (trypsin-like protease), XII
+(TIR) and VII-A1 (DUF3800). The curated-profile calls differ
+substantially among these classes (\cref{tab:rtmol:fusions}).
+All detection counts are restricted to proteins whose
+C-terminal extension was at least 30 residues long;
+the unsearched remainder is not evidence of domain absence.
+% [A.N.ARCH.19/20] CORRECTED [CL-10]
 
-\subsubsection{What is asserted, and over what denominators}
-\label{rtmol:sub:asserted}
-
-The reference classification asserts that four retron types carry a specific effector
-domain fused into the same polypeptide as the reverse transcriptase: a TOPRIM domain in
-type I-C, a trypsin-like protease in type XI, a TIR domain in type XII, and a DUF3800
-domain in type VII-A1. In the canonical population these labels cover 10,302, 6,497, 2,432
-and 290 proteins respectively, in 468, 633, 247 and 45 clusters --- \textbf{19,521 proteins
-in 1,278 distinct clusters}, so roughly three quarters of the population carries no fusion
-type label at all. % [A.N.ARCH.19]
-
-Each class has three defensible denominators and they differ substantially: the labelled
-set, the subset whose C-terminal extension was long enough to be searched, and the subset
-reachable by a given instrument. At the declared 30-residue gate the searched subsets are
-7,898, 5,967, 1,879 and 267 --- \textbf{16,011 of the 19,521 labelled proteins, leaving
-3,510 never searched}. % [A.N.ARCH.20] [E-02]
-Those 3,510 are not negatives. They are 18\% of the labelled set, more than the entire
-type XII label, and a rate computed as though they had been searched and found empty would
-be wrong by that margin.
-
-\subsubsection{The curated-profile reading}
-\label{rtmol:sub:pfam}
-
-Searching the C-terminal extension with a six-model panel at each model's curated gathering
-threshold gives a clean split. \textbf{Type XII TIR is detected in 1,023 of 1,879 searched
-proteins (54.44\%) and type XI trypsin in 1,551 of 5,967 (25.99\%); type I-C TOPRIM reaches
-2 of 7,898 and type VII-A1 DUF3800 reaches 0 of 267.} % [A.N.ARCH.16] [A.N.ARCH.17] [N.ARCH.10] [CL-08] [CL-37] [E-01]
-
-The type XI figure requires a note. A value of 1,554 has circulated for it; the predicate
-that produces that table's own cluster count and every cell of its neighbouring row gives
-\textbf{1,551, in 46 of 633 clusters}, and the discrepancy of three proteins is confined to
-a single cell. The corrected value is used throughout and the correction is recorded in the
-erratum accompanying this chapter. % [E-01] [CL-37]
-Six further type XI proteins carry a TIR domain rather than a protease, so any-effector
-detection in that class is 1,557. % [A.N.ARCH.18]
-
-Running the complete profile library over the full length of each protein, rather than a
-six-model panel over the extension alone, reproduces the pattern within two to three
-percentage points on the detected classes and returns the same 2 and the same 0 on the
-others. % [A.N.ARCH.21]
-The two non-detections are therefore not an artefact of the panel or of the region searched.
-
-\subsubsection{The two non-detections are not what they appear to be}
-\label{rtmol:sub:nondetect}
+\begin{table}[tbp]
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}llrrrX@{}}
+\toprule
+\textbf{Class} & \textbf{Domain} & \textbf{Labelled} &
+\textbf{Searched} & \textbf{Pfam GA hit} &
+\textbf{Interpretation}\\
+\midrule
+I-C & TOPRIM & 10,302 & 7,898 & 2 &
+Other evidence supports a fold hypothesis in tested representatives\\
+XI & Trypsin & 6,497 & 5,967 & 1,551 &
+25.99\% of searched sequences; 46 clusters with curated hits\\
+XII & TIR & 2,432 & 1,879 & 1,023 &
+54.44\% of searched sequences\\
+VII-A1 & DUF3800 & 290 & 267 & 0 &
+Remote homology, not curated profile detection\\
+\midrule
+\textbf{Total} & & \textbf{19,521} & \textbf{16,011} & -- &
+3,510 labelled proteins were not searched\\
+\bottomrule
+\end{tabularx}
+\caption[RT fusion classes and their curated-profile detection]{%
+Counts of exact canonical proteins, with Pfam gathering-threshold
+detections over \emph{searched} C-terminal extensions rather than
+the complete labelled population. The corrected type-XI hit count
+is 1,551 (not the superseded 1,554), and the corrected XII count
+is 1,023 (not the superseded zero). Across labels, 1,393
+cluster incidences represent 1,278 distinct 30\%-identity
+clusters; those cluster counts must not be summed.}
+\label{tab:rtmol:fusions}
+\end{table}
+% [A.N.ARCH.16/17/19/20] CORRECTED [E-01/02/03]
+% FA-03 extraction from old FDA07 is stale; figure remains pending.
 
 \begin{figure}[tbp]\centering
-  % Provisional FA-03 preview is NOT approved and is not included.
-  % Prior asset: FA-03_preview_v1.pdf
-  \fbox{\parbox[c][1.05in][c]{0.87\linewidth}{\centering\small FA-03: figure under scientific review.\\ No approved PDF asset supplied.}}
-  \caption[The four asserted fusion classes across five instruments]{%
-    The four asserted reverse-transcriptase-fused effector classes, tested by five
-    instruments. Each cell gives the count over the denominator that instrument actually
-    searched; the five columns use four different counting units and share no numeric
-    scale. Detection at a curated gathering threshold tracks the breadth of the curated
-    model rather than the presence of the domain. Agreement across member databases is
-    annotation-level concordance, not independent biochemical validation. A fold assigned
-    to a predicted model is a computational hypothesis. No cell in this figure is
-    experimental evidence.}
-  \label{rtmol:fig:instruments}
+\fbox{\parbox[c][1.05in][c]{0.87\linewidth}{\centering
+\small FA-03: fusion evidence across instruments\\
+Approved scientific figure pending.}}
+\caption[Evidence for four annotated fusion classes]{%
+Comparison of curated sequence-profile calls, remote homology,
+and predicted structural resemblance. Denominators and evidence
+types differ between instruments and are not directly additive.}
+\label{rtmol:fig:instruments}
 \end{figure}
 
-A profile that does not reach a sequence has not shown that the domain is absent; it has
-shown that the model does not reach it. For both undetected classes, instruments operating
-at lower sequence identity or in structure space give a different answer, and
-Figure~\ref{rtmol:fig:instruments} sets the five instruments side by side.
+The very low curated TOPRIM detection in I-C is most
+consistent with limited model sensitivity. All 11 selected
+I-C representatives tested by predicted-structure comparison
+resembled the experimentally characterized Eco2 TOPRIM fold,
+with reference controls; the observation does not establish a
+functional TOPRIM domain in every labelled I-C protein.
+% [N.STR.8/14/17] [CL-34]
 
-\paragraph{Type VII-A1: the family is supported, the fold is not.}
-Profile--profile comparison of the VII-A1 C-terminal modules against a large sequence
-database recruits proteins explicitly annotated as DUF3800-containing for \textbf{9 of 16
-query profiles, at 98.12--99.45\% probability over 174--218 aligned columns, from at least
-six unrelated taxa spanning bacteria and archaea, at 13--18\% sequence identity} --- while
-\textbf{0 of 16 same-batch controls} recruit any. % [N.P3.1] [N.P3.4] [CL-32]
-The controls are what make this readable: five positive controls recover their expected
-fold at 95.7--99.9\% on the identical pipeline, and three shuffled-sequence controls fall
-below 18.7\%.
+In VII-A1, remote profile--profile comparison recruited
+DUF3800-annotated sequences for nine of 16 query profiles
+and none of 16 controls. This supports DUF3800
+\emph{family association} in the tested representatives,
+despite no curated call, but does not determine a fold
+or biochemical function. The 221 modules represent only
+13 clusters at 30\% identity, and a deposited experimental
+DUF3800 structure was absent from the reference snapshot.
+% [N.P3.1/3/5] [A.N.P3.8] CORRECTED [CL-32/33]
 
-This supports a \textbf{DUF3800 family association for the tested representatives}. It is
-not an experimental determination and it is not a statement about function. The sequences
-recruited carry annotations themselves derived from the same profile family, so the
-association is established against an annotation lineage rather than against an experiment;
-and the counting unit is the module's 30\%-identity cluster, of which the 221 modules form
-only 13 --- a sequence-redundancy ceiling, not a count of evolutionary lineages. % [A.N.P3.8] [CL-32]
-Within those limits the reading is that the type name is correct at the family level, and
-that the curated profile's failure to reach any of the 221 modules at its gathering
-threshold is \textbf{most consistent with model sensitivity in this identity regime rather
-than with mis-annotation}.
+\begin{figure}[tbp]\centering
+\fbox{\parbox[c][1.05in][c]{0.87\linewidth}{\centering
+\small FA-17: predicted-domain fold comparisons\\
+Approved scientific figure pending.}}
+\caption[Predicted fold comparison of selected extension modules]{%
+Structural comparisons in selected computational models
+with experimental fold references and controls. These models
+provide hypotheses, not experimentally confirmed domain identities.}
+\label{rtmol:fig:folds}
+\end{figure}
 
-The fold remains unresolved, and for a stated reason. Against a structural database the
-best hit for any VII-A1 query reaches 43.3\% probability at 7.4\% query coverage, while
-depth-matched but unrelated modules on the same pipeline reach 12.5--93.4\%. % [N.P3.3] [CL-33]
-The structural negative is therefore a measured absence rather than a failure of
-sensitivity --- but it is bounded by the database snapshot used, not by the method, and it
-has an evident cause: \textbf{the DUF3800 family has no experimental structure at all}, so
-a structural database could not contain it. A relationship to the RNase H-like superfamily
-is a named and falsifiable hypothesis anchored on a single computationally annotated
-protein, and is not a fold assignment. % [N.P3.5] [CL-33]
+The additional signature databases provide annotation-level
+concordance for TIR and trypsin domains, not fully independent
+biochemical validation. A trypsin-family active-site
+histidine pattern, where detected, is also a sequence signature
+rather than evidence of protease activity.
+% [A.N.ARCH.22] PROVISIONAL; detailed member-database
+% statistics retained in the supporting register.
 
-\paragraph{Type I-C: most consistent with model sensitivity.}
-Here the profile result stands alone against four other lines. All \textbf{11 of 11}
-structurally tested I-C representatives are assigned the TOPRIM fold of Eco2, at
-target-normalised TM 0.733--0.935 with a margin of 0.240--0.387 over the next-best
-candidate; the Eco2 self-recovery control reaches 0.972; and the Motif IV acidic geometry
-is recovered within 0.41\,\AA{} of the experimental structure in 8 of 8 tested modules. % [N.STR.8] [N.STR.14] [N.STR.17] [CL-34]
-The reference authors' own fusion profile reaches 55.3\% of labelled I-C proteins in 80
-clusters, and 0.00\% in all thirteen non-fusion types. % [N.ARCH.14] [CL-40]
-And the motif-position result in \cref{rtmol:sub:motif} places the I-C median within one
-residue of the experimentally determined domain boundary.
-
-Each of these carries a qualifier and none is experimental. The structural arm rests on
-\textbf{11 representatives}, a designed selection rather than a random sample, with two
-prediction methods pooled --- two predictors agreeing is not independent validation --- and
-\textbf{a fold assigned to a predicted model is a computational hypothesis}. The authors'
-profile is not independent of the dataset that defines the class, and spans the reverse
-transcriptase as well as the TOPRIM domain. Taken together the honest statement is that
-\textbf{the absence of a curated-profile TOPRIM call in type I-C is most consistent with
-the sensitivity of that model rather than with absence of the domain} --- not that TOPRIM
-has been shown present in I-C proteins.
-
-\paragraph{What this means in general.}
-Across the five instruments the pattern is consistent: \textbf{detection of a fused
-effector at a curated gathering threshold tracks the breadth of the curated model, not the
-presence of the domain}. % [CL-39]
-The two classes a curated threshold cannot see are supported by instruments designed to
-operate below it. This does not promote either class to experimental support, and the
-population still has four experimentally supported proteins.
-
-\subsubsection{Corroboration across signature databases, and what it is worth}
-\label{rtmol:sub:interpro}
-
-For the two detected classes, a multi-database signature scan reaches the same conclusion
-as the curated profiles: the TIR domain is called by six member databases and the trypsin
-domain by five, two of them derived from structural classifications. % [A.N.ARCH.22] [CL-08]
-One result goes slightly further than domain presence: a trypsin-family \emph{histidine
-active-site} pattern is called on 98 proteins, which is the nearest thing to
-functional evidence anywhere in this chapter. % [A.N.ARCH.22]
-
-The weight of this corroboration should not be overstated. These databases are not
-mutually independent --- several derive their signatures from overlapping source
-alignments --- and their default thresholds are not the curated gathering thresholds used
-above, so a hit here is not equivalent to a curated call. \textbf{Agreement across them is
-annotation-level concordance, not independent biochemical validation.} % [A.N.ARCH.22]
-
-\subsubsection{Motif position, referenced to an experimental boundary}
+\subsection{Extension motifs and other candidates}
 \label{rtmol:sub:motif}
 
+The first C-terminal \texttt{EGxxD} pattern occurs in
+7,782 of 63,538 eligible sequences across 327 clusters.
+Its median position in I-C is 111 residues into the
+extension, close to the motif position in Eco2 (112),
+whose experimentally assigned TOPRIM boundary is at
+offset 107. In the five most populated non-fusion
+types, the corresponding medians are 36--46 residues.
+This is a descriptive within-dataset positional contrast:
+no sequence-length- and composition-matched null exists,
+and a short motif does not independently establish a
+TOPRIM fold. % [N.ARCH.2-6] [CL-36]
+
 \begin{figure}[tbp]\centering
-  % Provisional FA-18 preview is NOT approved and is not included.
-  % Prior asset: FA-18_preview_v1.pdf
-  \fbox{\parbox[c][1.05in][c]{0.87\linewidth}{\centering\small FA-18: figure under scientific review.\\ No approved PDF asset supplied.}}
-  \caption[EGxxD motif position by type]{%
-    First-occurrence offset of the TOPRIM Motif IV \texttt{EGxxD} pattern within the
-    C-terminal extension, by type, canonical register. Box, interquartile range; point,
-    median; whisker, observed range. The pattern is detected in 7,782 of 63,538 eligible
-    extensions (12.25\%) across 327 clusters, and per-type counts are printed. Dashed and
-    dotted lines mark Eco2, whose experimentally determined TOPRIM boundary lies at offset
-    107 and whose own motif lies at 112. Types with fewer than 30 positives are omitted
-    here. This is a between-type contrast: no composition- and length-matched null exists
-    for this pattern, so it is not evidence of retron-specific discrimination, and an
-    offset is not evidence of a TOPRIM fold in any individual protein.}
-  \label{rtmol:fig:egxxd}
+\fbox{\parbox[c][1.05in][c]{0.87\linewidth}{\centering
+\small FA-18: extension-motif position\\
+Approved scientific figure pending.}}
+\caption[Position of an EGxxD-like extension motif]{%
+Per-type distributions of the first occurrence of the
+pattern, with Eco2 experimental reference coordinates.
+No matched null supports a retron-specific diagnostic claim.}
+\label{rtmol:fig:egxxd}
 \end{figure}
 
-The most striking positional result in this chapter concerns not whether a motif is
-present but \emph{where} it falls. The \texttt{EGxxD} pattern of TOPRIM Motif IV is
-detected in 7,782 of the 63,538 eligible extensions, 12.25\%, across 327 clusters. % [N.ARCH.2] [CL-36]
-Its median first-occurrence offset separates the fusion types sharply from the
-well-populated non-fusion types: \textbf{111 residues in type I-C} (6,539 positives,
-82.79\% of searched extensions, 109 clusters), 109 in type XII and 211 in type XI, against
-36--46 in the five best-populated non-fusion types. % [N.ARCH.3]--[N.ARCH.6] [CL-36]
+A preliminary domain-signature survey also suggested
+RlmD-like, Schlafen-like, histidine-kinase-like and
+restriction-endonuclease-like C-terminal modules. The
+317 candidate-bearing proteins include 315 with a detectable
+RT core; the two core-less entries cannot be assigned
+reliable C-terminal topology with this partition.
+These are \emph{provisional module candidates}, not new
+biochemically characterized effector families. The
+35 reported cluster incidences across groups cannot be
+read as the distinct cluster union.
+% [A.N.ARCH.23] PROVISIONAL [CL-11]:
+% 32 RlmD-like, 24 Schlafen-like, 228 histidine-kinase-like,
+% 33 endonuclease-like; final two single-database only.
 
-\textbf{Eco2's own motif lies at offset 112, and its experimentally determined TOPRIM
-domain boundary at 107.} % [N.ARCH.3]
-The median position of a motif across 6,539 proteins falling within one residue of the
-corresponding position in the one experimentally characterised member of that class is the
-closest positional correspondence between this population and an experimental structure
-anywhere in this work.
+Separately encoded neighbouring domain matches belong to
+a different population and use homolog-group or locus
+denominators, not RT-polypeptide denominators.
+Their preliminary counts cannot be compared directly
+with fused-domain frequencies and are kept in the
+genomic-context supporting material.
+% [A.N.CLB.1] ACCEPTED; [A.N.CLB.2] PROVISIONAL [CL-22].
 
-Three qualifications belong in the same breath. \textbf{No composition- and length-matched
-null exists for this pattern}, so this is a contrast between types within the population
-and not a demonstration that the position discriminates retrons from other families.
-A five-residue pattern will occur by chance in long extensions, and 12.25\% is a detection
-rate for a regular expression, never a sensitivity. And the type labels being contrasted
-come from the annotation database, so they are not independent ground truth. The result is
-suggestive of shared architecture and is not, by itself, evidence of a TOPRIM fold in any
-individual protein. % [CL-36]
-
-\subsubsection{The repertoire is wider than four}
-\label{rtmol:sub:newmodules}
-
-H4 is refuted. A signature scan of the C-terminal extensions, excluding whole-protein
-family models and signatures naming reverse-transcriptase families, identifies four
-candidate modules that no prior description of these systems reports: a TRAM plus
-SAM-dependent methyltransferase module of the RlmD type, called by six member databases in
-32 proteins; a Schlafen-like module called by two databases in 24 proteins; a
-histidine-kinase module in 228 proteins; and a restriction-endonuclease type II-like fold
-in 33 proteins. % [A.N.ARCH.23] [CL-11]
-
-The ceiling on this result is more important than the result. \textbf{315 of the 317
-proteins carry a reverse-transcriptase core}; the remaining two, both in the RlmD-like
-group, have no positively scoring domain and therefore book their whole length to the
-N-terminal object, which makes their topology assignment an artefact of the partition
-convention and excludes them from any C-terminal claim. % [A.N.ARCH.23]
-The proteins fall into 35 cluster incidences at 30\% identity summed across the four
-modules --- these are sequence-redundancy groups, not independently established
-evolutionary lineages, and the distinct union across modules cannot be derived from the
-available table. All 317 carry no effector call in the resource, which is why they are
-unreported, and also why nothing internal corroborates them. The first two modules are
-reported as direct observations at member-database default thresholds; \textbf{the last
-two rest on a single database each and are candidates, not observations}.
-
-\subsubsection{The same domains, encoded separately}
-\label{rtmol:sub:classb}
-
-A mirror observation bears on how the fusion results should be read. In the neighbourhood
-population, TOPRIM is recovered as a \emph{separately encoded} protein in 63 homolog
-groups comprising 939 member proteins across 20,842 loci and 7,220 distinct genomic
-windows; DUF3800 in 74 groups and 271 proteins; HEPN in 133 groups and 273 proteins; and a
-nucleoside deoxyribosyltransferase in 8 groups and 32 proteins. % [A.N.CLB.2] [CL-22]
-
-Three properties of these numbers must travel with them. The member-protein counts carry
-\textbf{homology propagation by construction} --- they are members of homolog groups, so
-the independence denominator is the group count, 63 rather than 939. The locus counts
-carry \textbf{recurrence}: the ratio of loci to distinct genomic windows is 2.887 for
-TOPRIM against 1.31 for DUF3800, so TOPRIM's locus inflation is more than double. And the
-identity is a \textbf{domain-name match} to the family the reference classification named,
-not an independent call on each protein, and not a functional claim.
-
-With those stated, the contrast stands: TOPRIM is abundant as a separate protein and
-nearly absent as a fusion, 2 of 10,302 labelled I-C proteins; DUF3800 and HEPN likewise.
-\textbf{Two readings remain open.} Either these fusions are genuinely rarer than the class
-definitions imply, or fused copies are systematically invisible to the sequence profiles
-used to find them --- which is what \cref{rtmol:sub:nondetect} suggests for I-C in
-particular. The data presented here do not distinguish the two, and the two populations are
-never plotted on a shared axis, because a fusion rate and a neighbour rate share no
-denominator.
-
-% =====================================================================================
 \section{Structural evidence and experimentally characterised molecular features}
 \label{rtmol:sec:struct}
 
