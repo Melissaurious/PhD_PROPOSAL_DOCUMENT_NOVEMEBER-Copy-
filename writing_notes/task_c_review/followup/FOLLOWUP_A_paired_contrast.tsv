@@ -1,0 +1,4 @@
+blocking	n_blocks	mean_delta	ci_lo	ci_hi	excludes_zero
+rt_unit	772	0.0427	0.0224	0.0636	True
+component	78	0.0726	0.0028	0.1446	True
+family	20	0.0022	-0.0495	0.057	False

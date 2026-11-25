@@ -1,0 +1,4 @@
+stratum	n_queries	n_rt_units	auc_centroid	auc_random	auc_congruence	cong_minus_random	ci_lo	ci_hi	excludes_zero	ci_lo_component	ci_hi_component	n_blocks_component	ci_lo_family	ci_hi_family	n_blocks_family
+C-low	744	461	0.2266	0.4739	0.3761	-0.0698	-0.1065	-0.0324	True	-0.1477	0.1164	52	-0.183	-0.0453	19
+C-mid	259	187	0.6387	0.5104	0.6271	0.1148	0.0544	0.1764	True	-0.1459	0.21	17	-0.0094	0.2808	17
+C-high	517	295	0.9167	0.5028	0.7727	0.2398	0.1983	0.2814	True	0.215	0.5241	22	0.1906	0.2993	17

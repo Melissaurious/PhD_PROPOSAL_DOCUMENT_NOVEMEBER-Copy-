@@ -1,0 +1,8 @@
+score	auc_shipped	auc_retained	auc_removed	retained_minus_removed
+random	0.4988	0.49	0.5081	-0.0181
+taxonomy	0.514	0.5098	0.5184	-0.0086
+knn_congruence	0.6139	0.5538	0.6768	-0.1231
+knn_length	0.5626	0.5768	0.5478	0.0291
+knn_gc	0.5542	0.5242	0.5855	-0.0613
+centroid	0.5338	0.5315	0.5361	-0.0046
+knn_kmer	0.5884	0.5661	0.6118	-0.0457
