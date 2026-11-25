@@ -88,7 +88,7 @@ Each question has an explicit purpose. The sessions should return **a source pat
 - Correctly screened five-seed retrieval values by family; all 18 published-predictor evaluation native readings; conditional retron modelling 86-run provenance tables; the six-row experimental-panel training-exposure table (Table D8).
 - Existing experimental-panel assay image should remain with the panel introduction/experimental section. Do not duplicate it in this DL chapter unless a specific conceptual connection is made.
 
-**Tables already inserted:** a nine-method task/output overview and a 2×2 conditional retron modelling retrieval table. No additional main-text table is required merely to inventory every model or run.
+**Tables in the original concise draft:** one methods table and one 2×2 conditional retrieval table. **The current expanded technical draft contains seven LaTeX tables**, including the full method representations, objectives, component results, stability/calibration details, conditional retrieval and per-family exclusion results. Keep the full methods table; decide which remaining tables belong in the main text only after author review.
 
 **Deliverable request to the computational figure sessions:** provide each plate in vector PDF and high-resolution PNG, an exact data-source path, generating script/commit, caption with denominator and estimator, and any known incomplete or superseded panels. Do not invent filenames or regenerate the figures without agreeing on the exact specification.
 
@@ -200,7 +200,7 @@ This section answers **what is substantively reusable**, not simply which docume
 5. **Do not restore superseded claims:** `DL_LATEST.tex`'s caution that a proper W3 observed-data test 'remains to be done' is now superseded by the exact joint relabelling analysis in the uploaded draft. Similarly, a completed power calculation alone was never an observed-effect significance test.
 6. **Do not duplicate the experimental-panel characterization:** the original six-panel characterisation and experimental images can be referenced from their established sections. Their current actual section labels and figure paths still need checking before adding fixed cross-references.
 
-**Author decision still open:** How much introductory explanation would make the chapter teachable without becoming an exhaustive survey? My recommendation is to restore the first three targeted items **after** the author has read the new draft and identified which passages remain unclear. This log records candidate rescues; no old text was pasted into the thesis in this step.
+**Historical decision (superseded by §10):** The first three targeted restorations were subsequently implemented in the expanded manuscript. The remaining question is which explanations genuinely help the author and reader, and which technical receipts can be moved to supplementary information.
 
 
 ## 10. Decisions and additional questions after restoring the detailed chapter (25 November 2026)
