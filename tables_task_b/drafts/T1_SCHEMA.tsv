@@ -1,0 +1,12 @@
+table	status	resolved_version	path_relative_to_workspace	unit	primary_key	n_rows	n_columns	format	sha256
+M1_locus.parquet	CARRIED_UNCHANGED_FROM_v0.1	v0.1	RTRNA_MOLANNO_v0.1/tables/M1_locus.parquet	genomic locus	physical_locus_key	563707	31	parquet (zstd)	eae67008c428eaa86d98b49872e6d487a8f50ce5bc49014a3d3b79e5ff227c9c
+M2_rna_hit.parquet	CARRIED_UNCHANGED_FROM_v0.1	v0.1	RTRNA_MOLANNO_v0.1/tables/M2_rna_hit.parquet	RNA hit / CM call	locus_candidate_id	333532	51	parquet (zstd)	e26da0a1b18b88ee3cccf85cc36b04462878d75cfeb1dbb33aff8ea89686e797
+M3_rna_sequence.tsv	CARRIED_UNCHANGED_FROM_v0.1	v0.1	RTRNA_MOLANNO_v0.1/tables/M3_rna_sequence.tsv	exact oriented RNA sequence	rna_id	23133	24	TSV	c2035deb7d7595b65fba0183b6709af102eaa307d5408c21680fbc0982e68982
+M4_rt_rna_association.tsv	CARRIED_UNCHANGED_FROM_v0.1	v0.1	RTRNA_MOLANNO_v0.1/tables/M4_rt_rna_association.tsv	RT-RNA association	combination_id	43255	34	TSV	2c7f048bae4c5a052e13d6522f3e356d25a456f37c3e27de2332a1bf28c53a9e
+M5_interval_evidence.tsv	REVISED_in_v0.1.1	v0.1.1	RTRNA_MOLANNO_v0.1.1/tables/M5_interval_evidence.tsv	reference x interval class	reference_id+interval_class	700	18	TSV	947547701dcc7178a6c9d82320100c36f1f6b6b2a35bf2dcbc5255a8684cedf0
+M6_experimental_correspondence.tsv	REVISED_in_v0.1.1	v0.1.1	RTRNA_MOLANNO_v0.1.1/tables/M6_experimental_correspondence.tsv	published reference entry	reference_id	175	56	TSV	a33c585eb4555677f130bd873a6f547e8ad6d6a6a9aee92dd72a22cd795771f3
+M7_model_registry.tsv	CARRIED_UNCHANGED_FROM_v0.1	v0.1	RTRNA_MOLANNO_v0.1/tables/M7_model_registry.tsv	covariance model	cm_name	21	18	TSV	cc0f31952757135192612910fc29ab2c77e548091c5ce4560a780d4ccc235a58
+M8_analysis_link.tsv	REVISED_in_v0.1.1	v0.1.1	RTRNA_MOLANNO_v0.1.1/tables/M8_analysis_link.tsv	completed analysis	analysis	12	16	TSV	95ca663ce946c96ea89ef7ddd06f0af0bb54960b2ff50269dd6b8fc8e0ba65d7
+M9_feature_evidence_class.tsv	REVISED_in_v0.1.1	v0.1.1	RTRNA_MOLANNO_v0.1.1/tables/M9_feature_evidence_class.tsv	feature type	feature	17	11	TSV	7b51830729a9d6d538c98a19e3a4e10c86a279ab5a66f63f5aae47d878bd23cc
+M10_hit_classification_audit.tsv	NEW_in_v0.1.1	v0.1.1	RTRNA_MOLANNO_v0.1.1/tables/M10_hit_classification_audit.tsv	hit inclusion class	row_kind+inclusion_in_accepted_release	4	26	TSV	4217889f71c3e1efc6ef223a873c99435116d77ffdd34039e1e0a08a95d2e9de
+M11_reference_locus_correspondence.tsv	REVISED_in_v0.1.2_key_safety	v0.1.2	RTRNA_MOLANNO_v0.1.2/tables/M11_reference_locus_correspondence.tsv	reference x locus scope	row_id	8	53	TSV	265cb1c5bdf43688bd364ceb67fb252388a91c88ec392dbf138e54a01d100db9
