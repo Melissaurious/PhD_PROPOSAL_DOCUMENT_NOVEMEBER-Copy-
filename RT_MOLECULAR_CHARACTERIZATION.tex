@@ -215,180 +215,108 @@ sequencing or assembly error.}
 \section{Molecular evidence for reverse-transcriptase identity}
 \label{rtmol:sec:rt}
 
-\subsection{The catalytic core}
+\subsection{Conservation of the catalytic core}
 \label{rtmol:sub:catalytic}
 
+The \texttt{RVT\_1} profile aligns the catalytic aspartates to match
+states 154 and 155. Among proteins with assessable positions, these residues
+are conserved at frequencies of 0.9992 and 0.9953. Of 67,821 assessable
+proteins, 67,451 retain both aspartates and 370 have a non-canonical
+residue at one or both positions, distributed across 150 sequence
+clusters. The other 10,466 canonical proteins are \emph{not assessable},
+rather than demonstrated catalytic variants. The result supports a
+widely conserved RT-like catalytic architecture, not experimentally
+verified activity of each protein.
+% [N.RT.1-7] [CL-01] [CL-26]
+
 \begin{figure}[tbp]\centering
-  % Provisional FA-02 preview is NOT approved and is not included.
-  % Prior asset: FA-02_preview_v1.pdf
-  \fbox{\parbox[c][1.05in][c]{0.87\linewidth}{\centering\small FA-02: figure under scientific review.\\ No approved PDF asset supplied.}}
-  \caption[Conservation across the 205 RVT\_1 match states]{%
-    Residue conservation across the 205 match states of the \texttt{RVT\_1} profile,
-    canonical register. The catalytic aspartates at states 154 and 155 are conserved at
-    0.9992 and 0.9953 and are assessable in 67,821 of 78,287 proteins (86.63\%) across
-    3,684 of 5,598 clusters; a conserved non-catalytic aspartate at state 74 serves as an
-    internal control. Each state has its own assessable denominator. Grey hairlines mark
-    the 23 of 205 columns that fail concordance between two independently constructed
-    alignments. The profile covers 58.4\% of the experimentally defined reverse-transcriptase
-    domain of Eco2, and the region of highest observed RNA contact in that system lies
-    outside it. Absence of an assessment is coverage, not absence of catalysis.}
-  \label{rtmol:fig:conservation}
+\fbox{\parbox[c][1.05in][c]{0.87\linewidth}{\centering
+\small FA-02: catalytic-site conservation\\
+Approved scientific figure pending.}}
+\caption[Conservation and assessability of RT catalytic positions]{%
+Residue conservation in the \texttt{RVT\_1} match-state frame;
+assessable proteins and alignment uncertainty are reported separately.
+No profile assessment is not evidence of absent catalysis.}
+\label{rtmol:fig:conservation}
 \end{figure}
 
-Reverse transcriptases are defined by a two-aspartate catalytic motif in the palm of the
-polymerase fold. In the match-state frame of the \texttt{RVT\_1} profile these fall at
-states 154 and 155, and both are \textbf{conserved at 0.9992 and 0.9953}, with Shannon
-entropies of 0.0117 and 0.0482 bits. % [N.RT.6] [N.RT.7] [CL-01]
-The conservation is measured over the proteins in which those states are assessable:
-\textbf{67,821 of 78,287, or 86.63\%, distributed across 3,684 of 5,598 clusters.} % [N.RT.1]
-The clustering matters --- a near-identical conservation figure computed over a few
-redundant sequence families would mean very little, and 3,684 independent clusters is a
-substantial fraction of the population's diversity.
+This frame does not describe the whole RT protein. It spans only
+58.4\% of Eco2's experimentally defined RT domain; the segment
+with strongest observed contact to its processed RNA--DNA
+product lies outside it. Moreover, 23 of 205 profile columns fail
+concordance between independently constructed alignments.
+These are limits on transferring profile coordinates into
+candidate RNA-interaction regions.
+% [N.RT.14] [N.P1.14] [CL-02]
 
-The remaining 10,466 proteins, in 2,319 clusters, are not assessable. % [N.RT.5]
-This is a property of the instrument, not of the proteins: the profile could not place
-those positions, usually because the match region is incomplete. \textbf{It is coverage,
-not evidence that catalysis is absent.}
-
-Two internal controls support the reading. A third aspartate, at state 74, is conserved at
-0.9990 but is not part of the catalytic pair; % [N.RT.8]
-its conservation shows that the frame reports high conservation where high conservation is
-expected independently of the catalytic claim. And three further positions --- a histidine
-at state 64 (0.9653), a threonine or serine at 150, and a serine at 159 (0.9840) --- are
-conserved at levels consistent with structural rather than catalytic roles. % [N.RT.9] [N.RT.10] [N.RT.11]
-
-Of the proteins where the pair is assessable, 67,451 carry both aspartates intact and 370
-carry a non-canonical residue at one of the two positions. % [N.RT.3] [N.RT.4]
-As \cref{rtmol:sub:cost} records, an audit of ten of the 150 clusters containing such
-variants found no record defect, so these are unlikely to be translation artefacts in the
-audited subset --- though a ten-cluster audit does not establish that for all 370.
-
-\subsection{The fold is shared, and that is the limit of what it can establish}
+\subsection{Generic RT identity versus retron ancestry}
 \label{rtmol:sub:fold}
 
-Structural comparison of the deposited reverse-transcriptase chains available for this
-work shows the core fold shared across every family tested, from 0.839 between retron
-structures down to 0.649 between a retron and a retroviral enzyme --- all above the
-threshold conventionally taken to indicate the same fold. % [N.STR.1]--[N.STR.6] [CL-03]
-These 20 chains represent 19 distinct molecules, one structure contributing two chains,
-across six families. % [N.STR.7] [CL-03]
+Comparisons among deposited RT structures from six families
+show a shared catalytic fold. This supports the expected
+RT-like architecture, but a conserved fold shared with other
+RT lineages cannot, by itself, identify a protein as
+retron-associated. Family association therefore requires
+comparative evolutionary evidence beyond catalytic conservation.
+% [N.STR.1-7] [CL-03]; 20 chains, 19 distinct molecules.
 
-This is a positive result about reverse transcriptases and \textbf{a negative result about
-retrons}, and the negative is the more important of the two. Because the core fold is
-generic --- shared with group II intron maturases, diversity-generating retroelements and
-retroviral enzymes alike --- recovering it establishes that a protein is a reverse
-transcriptase and \emph{cannot} establish that it is a retron reverse transcriptase. No
-amount of additional structural coverage of the core changes this. It is the reason this
-chapter does not attempt a classifier, and the reason the lineage question in
-\cref{rtmol:sec:lineage} has to be approached through comparative reference sets rather
-than through the proteins themselves.
-
-\subsection{The bound the profile frame imposes}
-\label{rtmol:sub:bound}
-
-Every statement made in the 205-state frame inherits a limitation that is easy to lose
-sight of. \textbf{The \texttt{RVT\_1} profile covers 58.4\% --- 215 of 368 residues --- of
-the experimentally defined reverse-transcriptase domain of Eco2, and the region of that
-protein showing the highest observed contact with nucleic acid lies outside the covered
-frame.} % [N.RT.14] [CL-02]
-The instrument that establishes identity for the whole population is therefore blind to
-the part of the one well-characterised member that does most of the observed work on RNA.
-
-A second limit is internal. Of the 205 columns, 23 pass occupancy and posterior-probability
-filters but fail concordance between two independently constructed alignments, and these
-include states 60 and 63, which fall inside a window of interest in a second
-experimentally characterised system. % [N.P1.14]
-Whether those columns are non-homologous or merely difficult to align is unresolved. They
-are marked in Figure~\ref{rtmol:fig:conservation} and no result in this chapter rests on
-them alone.
-
-% =====================================================================================
 \section{Retron-lineage association and comparative RT evolution}
 \label{rtmol:sec:lineage}
 
-\subsection{Held-out clusters are the strongest statement available}
+\subsection{Comparative findings}
 \label{rtmol:sub:holdout}
 
+In a whole-cluster holdout analysis, 28 of 31 retron reference
+clusters were recovered within their own reference family,
+and none was placed inside the tested alternative-family
+clades. This supports retron-reference association among
+the families actually represented; it is not a validated
+classification accuracy for the entire RT population.
+% [N.P1.8] [CL-05]
+
+Across ten phylogenetic analyses varying alignments, masks
+and reference composition, the retron references formed a
+clade in all ten but passed the prespecified joint support
+criterion (SH-aLRT at least 80; ultrafast bootstrap at least
+95) in only two. The group-II-intron method control formed
+a clade in six trees and passed the same criterion in none.
+The analyses therefore indicate limited phylogenetic
+resolution, without uniquely attributing that limitation
+to the number of aligned columns.
+% [N.P1.5-7] [CL-04]
+
 \begin{figure}[tbp]\centering
-  % Provisional FA-08 preview is NOT approved and is not included.
-  % Prior asset: FA-08_preview_v1.pdf
-  \fbox{\parbox[c][1.05in][c]{0.87\linewidth}{\centering\small FA-08: figure under scientific review.\\ No approved PDF asset supplied.}}
-  \caption[Lineage support beside its method control, and reference feasibility]{%
-    Reference-conditioned lineage evidence. \textbf{A}: across ten trees spanning two
-    independently constructed alignments, three masks and two reference compositions, the
-    retron arm is recovered as a clade in 10 of 10 but meets the declared joint support
-    criterion in only 2 of 10; the group II intron method control is a clade in 6 of 10 and
-    meets the criterion in 0 of 10. The control being recovered less reliably than the
-    subject localises the limit to the information content of the alignment rather than to
-    anything specific to retrons. \textbf{B}: independent 30\%-identity clusters available
-    per comparator family. Only two of twelve clear the threshold declared for comparison;
-    nine have none and are drawn as explicit zeros.}
-  \label{rtmol:fig:lineage}
+\fbox{\parbox[c][1.05in][c]{0.87\linewidth}{\centering
+\small FA-08: evolutionary support and reference coverage\\
+Approved scientific figure pending.}}
+\caption[Conditional retron-lineage evidence and method control]{%
+Clade recovery and branch-support criteria across the controlled
+retron and group-II-intron comparisons, alongside independently
+curated reference coverage.}
+\label{rtmol:fig:lineage}
 \end{figure}
 
-The most direct test of lineage identity available here is a holdout: remove an entire
-30\%-identity cluster of retron references from the reference set, then ask where its
-members are placed. \textbf{Of 31 held-out retron clusters, none was placed inside the
-clade of group II intron, DGR, DRT or G2L4, and 28 of 31 were recovered within their own
-family.} % [N.P1.8] [CL-05]
-The unit here is the cluster, not the sequence, which is what makes the result meaningful:
-each removal takes a whole band of sequence similarity out of the reference, so recovery
-cannot be explained by a near-identical sequence remaining behind.
-
-\subsection{Monophyly, read beside its control}
-\label{rtmol:sub:monophyly}
-
-Across ten trees --- two independently constructed alignments, three masking schemes and
-two reference compositions --- the retron reference arm is recovered as a clade in all ten.
-It meets the support criterion declared in advance for this analysis, requiring both an
-SH-aLRT value of at least 80 and an ultrafast bootstrap of at least 95 on the decisive
-split, in \textbf{two of ten}. % [N.P1.5] [N.P1.6] [CL-04]
-
-Reported alone, that would be a weak result of uncertain cause. The analysis therefore
-carried a method control: group II introns, the one comparator family with independently
-curated labels and enough independent clusters to be treated the same way. \textbf{The
-control is recovered as a clade in 6 of 10 and meets the joint criterion in 0 of 10.} % [N.P1.7]
-
-The control being recovered \emph{less} reliably than the subject is the finding. It
-places the limit in the information content of the roughly 150 reliably homologous
-reverse-transcriptase core columns the alignment supports, rather than in anything
-particular to retrons. The honest summary is that \textbf{retron-lineage identity is
-supported conditionally on the reference set and remains unresolved at the bar this
-project set itself} --- and that the bar is not currently reachable for any family by this
-route. A larger tree over the same references would not help: adding population sequences
-to a reference set of this size adds redundancy rather than information.
-
-\subsection{Why no stronger comparative statement is possible}
+\subsection{Limits of independent references}
 \label{rtmol:sub:references}
 
-The constraint is reference acquisition, not analysis, and it is severe.
-\textbf{Nine of twelve comparator family groups have no reference with a family assignment
-independent of the instrument that generated our own labels.} % [N.P1.2] [CL-06]
-Only retron and group II intron clear the threshold of ten independent clusters declared
-for comparison; the next best, DRT, has six. The consequence is categorical:
-\textbf{no statement about retrons versus DGR, G2L4, Abi, CRISPR-associated or any
-unclassified group is possible in either direction}, and the apparent absence of such
-comparisons in this chapter is a property of the available references rather than an
-oversight.
+Only retron and group-II-intron references met the minimum
+of ten independent sequence clusters defined for this
+comparison. Nine of twelve comparator groups lacked
+independently assigned family references; the population-free
+analysis therefore used 19 retron and 15 group-II-intron
+clusters. More extensive and independently verified
+comparators are needed before making general claims
+about separation from other RT families.
+% [N.P1.2-4] [CL-06-07]; the earlier reference arm with
+% 85.87% exact-substring overlap was excluded from independent
+% evidence; placement LWRs are not membership probabilities.
 
-Our own reference arm carries, in addition, the defect that disqualified a published
-alignment from use at the project's own quality gate: \textbf{85.87\% of the independent-tier
-retron references are exact substrings of our own population, against 0.0000 for every
-comparator arm}. % [N.P1.3] [CL-07]
-Rather than report around this, the analysis was rebuilt on a population-free reference
-composition --- 19 retron and 15 group II intron clusters with no overlap with the
-population --- and the figures above are from that design. % [N.P1.4]
+Taken together, these results provide \emph{reference-conditioned
+retron-lineage support}, while monophyly remains unresolved
+under the adopted support criterion. No retron-classifier
+sensitivity, specificity or false-discovery rate can be
+inferred from this reference design.
 
-Two methodological limits follow the lineage work into any downstream use. A likelihood
-weight ratio of 1.000 is returned for queries whose family is \emph{entirely absent} from
-the reference, so such ratios are not family-membership confidences and must not be used
-as features or filters; the ratio of pendant length to the reference tree's median branch
-behaves correctly instead, at roughly twofold when the family is present and four- to
-sevenfold when it is absent. % [N.P1.10] [N.P1.11]
-And per-protein placement is not reportable at all: only 19 of 36 panel proteins place
-stably across five seeds. % [N.P1.12]
-
-% =====================================================================================
 \section{Molecular regions and diversity of protein architectures}
 \label{rtmol:sec:regions}
 
