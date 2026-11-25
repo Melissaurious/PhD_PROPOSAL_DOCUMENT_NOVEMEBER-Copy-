@@ -806,11 +806,89 @@ retron protein identity would require an independently
 characterized test set with appropriate alternative RT
 families. The mining labels, tool consensus and related
 eligibility flags cannot provide such ground truth.
-Similarly, genomic co-occurrence and a system-RT label
-do not establish binding of a particular RNA, much
-less a selective cognate interaction or productive
-RT--DNA synthesis.
+In the accepted canonical atlas, 75,664 proteins
+carry the system-RT annotation flag; this
+means the annotation resource places them in
+a retron-labelled system. The flag does not
+independently establish that a neighbouring
+candidate RNA was found, a molecular partnership
+was verified or RT--DNA was produced. Genomic
+co-occurrence, physical binding, selective
+recognition and productive RT--DNA synthesis
+are distinct evidence levels.
 % [N.NOT.1-2] [A.N.POP.6] ACCEPTED [CL-30/31]
+
+
+\subsection{Molecular annotation and feature resources}
+\label{rtmol:sub:atlas}
+
+A completed molecular-annotation atlas makes the
+characterization reusable at the exact-protein level.
+Three row-aligned tables contain the accepted protein
+annotations, the later pilot evidence and the
+eligibility assignments. They share 78,292 distinct
+sequence-hash identifiers, including the 78,287
+canonical proteins used here; the join has no
+duplicate or malformed keys in the accepted audit.
+The tables describe different \emph{annotations},
+not three independent measurements of retron identity.
+% SOURCE: MOLECULAR_ATLAS_SOURCE_REGISTER.tsv ATL-01..03;
+% CHAPTER_BLUEPRINT_v2.md three-way join validation.
+% The 78,292 full register is mentioned here ONLY to
+% define the shared atlas schema, not a competing
+% biological population denominator.
+
+The available fields include protein and RT-profile
+evidence, catalytic-state outcomes, sequence lengths
+and insertion/extension intervals, candidate domain
+calls, selected evolutionary and structure-evidence
+flags, genomic-system annotation and nucleotide
+record-quality flags. Their measurement coverage
+varies by feature: the five-object sequence
+partition is defined across the canonical set;
+both catalytic positions are assessable in
+67,821 proteins; and the architecture search
+has 63,538 extension-eligible proteins
+(\cref{tab:rtmol:coverage}). Missingness
+therefore needs to retain its original meaning:
+\emph{not searched}, \emph{not assessable},
+\emph{searched without a hit} or
+\emph{not yet available}.
+% [N.RT.1] [N.ARCH.1] [CL-15/20/29]
+% Do not confuse axis_B_catalytic with
+% catalytic_core_addressable; 5,362 disagree.
+
+A distinct sequence-representation resource
+contains embeddings generated using
+ESM-C 300M. The accepted FDA09
+feature-availability extract reports embeddings
+for 32,879 of the 78,287 canonical proteins.
+These embeddings are stored separately from
+the row-aligned annotation atlas, as are
+individual predicted structure models and
+large structural-similarity matrices.
+Model outputs may be joined to annotations
+by verified exact-sequence identifiers, but
+their existence does not establish protein
+function, cognate RT--ncRNA binding,
+compatibility or orthogonality.
+% FDA09: figure-data extract acceptance and 32,879 count
+% supplied by the author for this review. Underlying FDA09
+% extract is NOT attached; verify its file/key provenance
+% before treating this line as independently re-extracted.
+
+These molecular assets can support later
+sampling, cluster-aware comparisons, model
+featurization and hypothesis generation.
+They are not suitable as ground-truth labels
+for retron identity: using the annotation-derived
+evidence tier, system label or eligibility
+view as a target would evaluate reproduction
+of the annotation system rather than independent
+molecular biology.
+% [CL-30] [TASK_A_COMPLETION_ASSESSMENT.md C]
+% Full feature dictionary, evidence classes and
+% coverage/missingness matrix remain supplementary.
 
 \subsection{Biological implications}
 \label{rtmol:sub:implications}
