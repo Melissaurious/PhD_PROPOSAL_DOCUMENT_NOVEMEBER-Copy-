@@ -311,3 +311,29 @@ skip unless you want all four figures on one rendering convention.
    cited by this chapter. Unchanged and still reported rather than patched — it is not a
    Task B file.
 3. The Ec67 deposit-ID conflict in §6(a) cannot be resolved inside the operating rules.
+
+---
+
+## 10. Regression found while integrating the remote branch (fixed)
+
+The remote `task-b/ncrna-review-2026-11-25` had moved: commit `a789701` merged `main`
+into it, bringing Task A's revision and an Overleaf round-trip (`8c47e09`
+"Updates from Overleaf"). Integrated here by merge — no rebase, no force-push. All Task B
+deliverables are byte-identical to `23c1289` across the merge
+(`ncRNA_MOLECULAR_CHARACTERIZATION_REVIEW.tex`, `figures_task_b/`, `tables_task_b/`), and
+`ncRNA_MOLECULAR_CHARACTERIZATION.tex` remains byte-identical to `origin/main`.
+
+**The Overleaf sync re-enabled the original Task B chapter alongside the review chapter.**
+`Thesis.tex` had gained an uncommented `\include{ncRNA_MOLECULAR_CHARACTERIZATION}`
+immediately below the commented one that warns against exactly that. Compiling it would
+have produced two ncRNA chapters in the PDF and **multiply defined all 7 shared labels** —
+`ncrnamol:chapter` plus all six section labels (`:scope`, `:identity`, `:architecture`,
+`:folding`, `:resources`, `:conclusions`) — so every `\ref{ncrnamol:…}` in the review
+chapter would have resolved to the *original* chapter's numbering. Re-disabled, with the
+reason recorded inline. This was the one change I made outside the plan, because it
+contradicts a standing instruction and would have invalidated the PDF review it precedes.
+
+Two further Overleaf changes are **left alone** as outside Task B, and noted only so they
+are not a surprise in the compiled PDF: `\include{YARA_6x6_refined}` (renamed from
+`YARA_6x6_chatGPT_refined`) and `\include{NOVEMBER_25_DL_PART}` were both un-commented and
+will now compile.
