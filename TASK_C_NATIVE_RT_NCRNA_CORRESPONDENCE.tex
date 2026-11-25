@@ -1,15 +1,38 @@
-% Native retron RT--ncRNA correspondence: scientifically restructured draft v2
-% Revised from the archived initial draft on 2026-11-25.
+% Native retron RT--ncRNA correspondence: scientifically revised draft v3
+% v3 on 2026-11-25, after an independent re-derivation of every quantitative
+% claim from the producing tables and scripts (not from the evidence register).
+% Review of record: writing_notes/task_c_review/SCIENTIFIC_CHAPTER_REVIEW.md
+% Embedding-resource review:  writing_notes/task_c_review/EMBEDDING_RESOURCE_REVIEW.md
+%
+% v3 changes, each keyed to a finding in that review:
+%   F1  274-query margin is query-weighted; family-mean alternative given
+%   F2  one-per-family stratum is drawn from the 19 eligible, not the 15
+%   F4  family-centroid control reported (65 % of the margin, no pairing info)
+%   F5  full control ladder reported; length and 3-mers outrank full sequence
+%   F6  genus validation reverses the ranking; -45 % margin, rank 1 -> 3
+%   F7  MI ladder host-genus rung added (44 % residual) alongside RT rungs
+%   F8  partial correlations given numerically (0.597->0.099 vs 0.707->0.521)
+%   F9  out-of-operon sign reversal stated (rank Delta rho +0.155, CI > 0)
+%   F10 per-family retrieval heterogeneity table, incl. the outgroup failure
+%   F11 the most favourable DCA group is an outgroup model
+%   F12 clade-block tree null added as independent corroboration
+%   F13 candidate population size and composition given (43,255; 6,374/226)
+%   F14 learned-representation evidence added, with its exhaustion constraint
+%   F15 permutation p-value floors and the co-change blind spot stated
+%
+% Three figures are now rendered from source tables, with provenance sidecars,
+% in figures_task_c/. No new biological computation was performed: every
+% plotted value is a stored cell or a difference of stored cells.
+%
 % Single included chapter; do not add a preamble.
 % Sources: v1.1 scientific-writing handoff, dossiers D1--D10 and source tables.
-% Source-of-truth numerical details and disallowed interpretations remain
-% in HANDOFF_SCIENTIFIC_STATUS.md and SUPERSEDED_CLAIMS_v2.md.
+% Disallowed interpretations remain governed by SUPERSEDED_CLAIMS_v2.md;
+% the superseded 30,886 / PAIR-ELIG-30924 / 16,458 / 17,325 identifiers are
+% excluded from prose by its section 18 and do not appear here.
 % This is a DRAFT for scientific review, not a validated functional-pair catalogue.
-% Prior draft preserved as:
-% TASK_C_NATIVE_RT_NCRNA_CORRESPONDENCE_v1_archived_2026-11-25.tex
-%
-% Figure identifiers are placeholders pending figure-session approval;
-% no image paths are assumed. No modifications to Thesis.tex.
+% Prior drafts preserved as:
+% TASK_C_NATIVE_RT_NCRNA_CORRESPONDENCE_v1_archived_2026-11-25.tex (initial)
+% and in git history (v2, commit d883f3a and ancestors).
 
 \chapter{Genomic and evolutionary evidence for native retron RT--ncRNA correspondence}
 \label{ch:taskc-native}
@@ -84,6 +107,19 @@ require interpretable RT alignment regions, RNA alignment columns
 and sufficient variation. The associated eligibility rules are
 reported with the relevant experiments, not imposed retrospectively
 as an all-purpose definition of a retron system.
+
+These analyses draw on 43,255 exact combinations of an RT and a
+co-observed candidate ncRNA. That population is not uniform:
+9,306 of the combinations rest on outgroup models, and 1,285 are
+anchored on an accessory phosphoribosyltransferase rather than on
+an RT, so the total should never be used flat as a count of
+retron systems. Nor are the combinations independent. The
+subset selected below for the most stringent evolutionary
+comparisons --- 6,374 combinations --- collapses to 226 RT
+30\,\%-identity clusters, roughly 28 combinations per cluster,
+and an identity cluster is a blocking unit rather than a lineage
+or an independent evolutionary event. Every count in this chapter
+should be read against the unit it was measured in.
 
 \subsection{Relationship to experimentally studied retrons}
 \label{sec:taskc:experimental-anchor}
@@ -172,10 +208,13 @@ the controlled experiment, because placeholders and higher-rank
 taxa had sometimes been recorded as genera. After filtering,
 the two relevant analyses retained 1,520 queries in the validated
 subset of the original retrieval design and 274 in a separate
-two-sided representation analysis. The former result is weighted
-by query, whereas the latter uses one query per retained
-identity-based unit; their estimates must not be interpreted as
-two bounds on one effect.
+two-sided representation analysis. Both estimates are weighted by query; the designs
+differ in which sequence representations they vary, not in how
+queries are counted. Pooling the second design by RNA family
+instead of by query gives a smaller margin (0.079 rather than
+0.094), so the weighting is a stated choice and not a neutral
+summary. The two estimates must not be interpreted as two bounds
+on one effect.
 
 \subsection{What information does retrieval use?}
 \label{sec:taskc:retrieval-results}
@@ -190,17 +229,84 @@ positive results show that the candidate associations
 are not arbitrary under the tested decoy constructions;
 they do not measure recognition, binding or functionality.
 
-The sequence controls substantially qualify the interpretation.
-In the 1,520-query experiment, a length-only retrieval
-score achieved AUC 0.5768, exceeding the full-sequence
-score on the same population. In the separate
-274-query experiment, RT 3-mer composition performed
-similarly to the full RT representation, whereas RT
-length alone performed near chance. RNA length
-retained informative signal, but its effect relative
-to full RNA sequence depended on the precise
-retrieval design. The difference between the RNA
-and RT length results remains unexplained.
+The controls substantially qualify that reading
+(\cref{fig:taskc:m3-controls}a). Every nearest-neighbour score
+uses the same RT sequence distances to choose a query's
+neighbours; what differs between them is how the candidate RNA
+is described. On the validated population, describing the RNA
+only by its \emph{length} gave AUC 0.5768 and describing it by
+3-mer composition gave 0.5661 --- both above the full-sequence
+score of 0.5538. Even GC fraction alone reached 0.5242.
+More directly, the family-centroid control, which carries no
+pairing information whatsoever because it simply ranks each
+candidate by its distance to the typical RNA of its family,
+reached 0.5315, or 65\,\% of the full-sequence margin.
+
+Two conclusions follow. First, most of the retrieval margin does
+not require knowing which RNA accompanies which RT: it is
+recovered by picking a typical family RNA, or by coarse
+descriptors such as length that track RNA family membership.
+Second, the full-sequence score carries no advantage over those
+descriptors here, so a positive margin cannot be read as
+evidence that RT and RNA sequences share partner-specific
+information. In the separate 274-query experiment, RT 3-mer
+composition performed similarly to the full RT representation
+while RT length alone performed near chance; the contrast
+between informative RNA length and uninformative RT length
+remains unexplained.
+
+Validating the host-genus labels was itself consequential
+(\cref{fig:taskc:m3-controls}b). Before placeholders and
+higher-rank taxa were removed, the full-sequence score led every
+control with a margin of 0.1151, and the centroid control
+reproduced only 30\,\% of it. After validation the margin fell
+by 45\,\% and the score ranked third of six, behind length and
+3-mer composition, while the centroid share rose to 65\,\%. The
+apparent superiority of sequence congruence over trivial
+baselines was therefore substantially an artefact of invalid
+genus assignments, which is the clearest available demonstration
+of why the taxonomic control had to be validated before the
+experiment was interpreted.
+
+The pooled 274-query estimate also conceals substantial
+variation between RNA families
+(\cref{tab:taskc:retrieval-families}). Only two of seven
+families have a confidence interval excluding chance, and the
+one family that falls below its own randomised baseline is the
+outgroup RNA model --- the group included precisely because it
+is not expected to behave like a retron. That the control family
+behaves as a control is reassuring, but it also shows that the
+pooled figure is carried by two retron families rather than
+expressed uniformly across them.
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\caption[Partner retrieval by RNA family]{
+Partner retrieval in the 274-query representation experiment,
+by RNA family. The margin is each family's AUC minus its own
+randomised baseline; the interval is on the AUC itself, so an
+interval containing 0.5 indicates a family whose retrieval is
+not distinguishable from chance. Query counts are not
+independent evolutionary events.}
+\label{tab:taskc:retrieval-families}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{RNA family} & \textbf{queries} & \textbf{AUC} &
+\textbf{margin} & \textbf{95\,\% interval}\\
+\midrule
+Outgroup model A & 23 & 0.3913 & $-0.1594$ & 0.246--0.536\\
+Type I-C1/I-C2   & 80 & 0.5375 & $+0.0581$ & 0.471--0.601\\
+Type III-A3      & 13 & 0.6346 & $+0.0769$ & 0.490--0.750\\
+Ec107-like       & 17 & 0.6225 & $+0.0931$ & 0.476--0.760\\
+Type I-A/II-A1   & 84 & 0.7018 & $+0.1387$ & \textbf{0.637--0.760}\\
+Type I-B1        & 15 & 0.6000 & $+0.1500$ & 0.472--0.728\\
+Type I-B2        & 42 & 0.7226 & $+0.1940$ & \textbf{0.619--0.815}\\
+\midrule
+pooled by query  & 274 & 0.6173 & $+0.0935$ & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 Thus a positive AUC cannot be attributed to specific
 RT--RNA contacts. Length and short-word composition
@@ -210,14 +316,78 @@ through genomic annotation and CM detection, so the
 test is not calibrated against independently validated
 molecular partnerships.
 
-% MAIN FIGURE M3 (not rendered): explanatory example of retrieval
-% and side-by-side controls. The two AUC differences must have their
-% distinct 1,520-query and 274-query weighting labels. Display the
-% validated 1,520-query length-only AUC 0.5768 and full AUC 0.5538
-% on the same panel. Do not combine with ancestry-aware MI nulls.
-% Sources: D2, S2 v1, M3_AUC_MARGIN_PROVENANCE.tsv;
-% V61_c06_same_genus_validated.tsv (pooled);
-% P10_ablation_grid.tsv, P10_ablation_contrasts.tsv.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures_task_c/drafts/fig1_retrieval_controls}
+\caption[What information partner retrieval uses]{
+\textbf{Most of the retrieval margin does not require
+partner-level information.}
+\textbf{(a)} The four nearest-neighbour scores (blue) choose a
+query's neighbours by the same RT sequence distances and differ
+only in how the candidate RNA is described; the grey scores
+carry no pairing information. Length alone and 3-mer composition
+outrank the full-sequence score (orange), and the family
+centroid reproduces 65\,\% of its margin.
+\textbf{(b)} The same scores before and after removing queries
+whose recorded genus was a placeholder or a higher-rank taxon:
+the full-sequence score loses 45\,\% of its margin and falls
+from first to third.
+Source: \texttt{V61\_c06\_same\_genus\_validated.tsv}.}
+\label{fig:taskc:m3-controls}
+\end{figure}
+
+\subsection{Learned molecular representations reach the same conclusion}
+\label{sec:taskc:representations}
+
+The retrieval experiments above describe molecules by their
+sequences directly. A separate body of work described the same
+molecules using pretrained neural sequence models --- a protein
+language model for the RT and an RNA language model for the
+ncRNA --- and asked whether those representations identify the
+co-observed partner. Because the two approaches share almost no
+assumptions, their agreement is informative.
+
+The representations do contain substantial shared structure: the
+dominant shared axis between RT and ncRNA representations is
+retron type, and partner retrieval against randomly chosen
+candidates is far above chance. But the result is the same as
+above once the comparison is controlled. When candidate RNAs
+were matched on retron type, the advantage over a trivial
+k-mer baseline was no longer distinguishable from zero, and a
+pre-registered stop rule recorded that failure rather than
+reinterpreting it. Examined directly, local neighbourhoods in
+the shared representation space proved type-specific rather than
+pair-specific: the observed partner was the nearest neighbour for
+0.56\,\% of queries, with a median rank of 238 among 2,756
+candidates, while 51.9\,\% of nearest neighbours shared the
+query's retron type against a background prevalence of
+9.4\,\%.
+
+One analysis went further than the sequence-distance methods of
+\cref{sec:taskc:congruence} can. It compared conditioning a
+predictive model on the \emph{observed} RT against conditioning
+it on a representative of that RT's own 50\,\%-identity homolog
+group --- a lineage control --- using cross-fitting that kept
+related systems out of one another's training data. Most of the
+predictive gain was attributable to the homolog group, but a
+small advantage for the observed RT survived, with an interval
+excluding zero. That increment is weak at the level of
+individual pairs, decays roughly tenfold as the alternative RT
+is drawn from closer relatives, and is not stable enough across
+training runs for its magnitude to be quoted. It is nonetheless
+the one indication in this chapter that something beyond
+homolog-group lineage is present.
+
+Two constraints govern how far this evidence can be taken. The
+analyses are descriptive: their population was exhausted by the
+cross-fitting that made them rigorous, no untouched subset
+remains within it, and confirmatory pairing claims from it are
+therefore foreclosed. And the same analyses supply the sharpest
+available statement of non-independence in this work: the
+1,075 connected components of the RT--ncRNA relatedness graph
+carry an effective sample size of about 12.5, so counts of pairs
+overstate the information available by more than three orders of
+magnitude.
 
 \section{Evolutionary correspondence and linked inheritance}
 \label{sec:taskc:congruence}
@@ -282,9 +452,13 @@ representatives, had neighbours predicted to lie
 in the same operon and formed the primary
 comparison. To prevent RNA families represented
 by several comparator groups from dominating
-the summary, the analysis was repeated with
+the summary, the analysis was also run with
 only one neighbouring-protein group per RNA
-family (nine groups; 579 representatives).
+family, keeping the largest group in each (nine
+groups; 579 representatives). That reduction is
+taken over all 19 eligible groups rather than over
+the 15, so it is a parallel stratum and not a subset
+of the primary comparison.
 These representatives and groups are not
 independent evolutionary events.
 
@@ -317,31 +491,40 @@ advantage increased with the fraction of
 its group assigned to the RT's predicted
 operon (slope of $\Delta r$ $=-0.235$,
 95\% interval $-0.466$ to $-0.090$).
-The smaller group of neighbours that were
-outside or only partly within the predicted
-operon did not show the same pattern.
-These are associations with \emph{predicted}
+Among the four groups whose neighbours lay outside
+or only partly within the predicted operon the
+pattern did not merely weaken but reversed: on the
+rank-based measure their mean difference was
+$+0.155$ (95\,\% interval $+0.055$ to $+0.349$),
+favouring the RT, and these four groups contain both
+of the only two comparisons in the whole analysis in
+which the RT exceeded its neighbour. The neighbour's
+advantage is thus specific to neighbours predicted to
+share the RT's transcriptional unit, which is what a
+shared-cassette explanation predicts and a generic
+methodological artefact does not.
+These remain associations with \emph{predicted}
 operon organization; they are not direct
 observations of cassette transmission.
 
 \begin{figure}[tbp]
 \centering
-\fbox{\parbox[c][1.2in][c]{0.88\linewidth}{
-\centering\small
-M4: RT--RNA versus neighbouring-protein--RNA congruence\\
-Approved vector figure pending.
-}}
-\caption[RT--RNA evolutionary correspondence versus a linked-history comparator]{
-\textbf{Figure placeholder, not a rendered or approved analysis graphic.}
-The planned principal panel compares matched RT--RNA and
-neighbour--RNA distance congruence across 15 predicted in-operon
-comparator groups from nine RNA families. Negative $\Delta r$
-favours the neighbour. Individual point estimates (14 of 15
-negative) and support categories (zero RT-supported, nine
-neighbour-supported, six indeterminate) must be shown separately.
-Predicted operon membership does not establish co-transcription;
-the neighbour is a linked-history comparator rather than
-a proven non-interacting control.}
+\includegraphics[width=\linewidth]{figures_task_c/drafts/fig2_congruence_comparator}
+\caption[RT--RNA correspondence versus a linked-history comparator]{
+\textbf{A neighbouring protein tracks the ncRNA's evolution at
+least as well as the RT does, except outside the predicted
+operon.} $\Delta r = r(\mathrm{RT},\mathrm{RNA}) -
+r(\mathrm{neighbour},\mathrm{RNA})$ over matched RT
+identity-cluster representatives.
+\textbf{(a)} Stratum means with bootstrap intervals.
+\textbf{(b)} The 15 in-operon groups individually; 14 negative
+point estimates is a count of signs, not of supported
+differences. \textbf{(c)} Statistical support, a different
+question. The neighbour is a linked-history comparator, not a
+demonstrated non-interacting control, and representatives are
+not independent evolutionary events.
+Sources: \texttt{P09\_triangulation\_meta.tsv},
+\texttt{P08\_triangulation.tsv}.}
 \label{fig:taskc:m4-congruence}
 \end{figure}
 
@@ -350,14 +533,21 @@ indicates that an RT does not possess a
 distinguishable advantage in evolutionary
 congruence with its RNA over another protein
 associated with the same genomic history.
-Using the neighbour as a conditioning variable
-also removed much of the mean RT--RNA
-correlation, but the remaining partial
-correlation cannot be interpreted as
-molecular coadaptation: phylogenetic
-autocorrelation can inflate partial
-Mantel significance, and no single
-neighbour captures the complete history
+Holding one comparator constant makes the
+asymmetry explicit. Across the 15 in-operon groups,
+conditioning on the neighbouring protein reduced the
+mean RT--RNA correlation from 0.597 to 0.099
+(95\,\% interval 0.029 to 0.186), a loss of 83\,\%.
+Conditioning instead on the RT reduced the mean
+neighbour--RNA correlation from 0.707 only to 0.521
+(0.413 to 0.622), a loss of 26\,\%. Almost
+everything the RT shares with the RNA is therefore
+already contained in what the neighbour shares with
+it, while the converse does not hold. The residual
+partial correlation still cannot be interpreted as
+molecular coadaptation: phylogenetic autocorrelation
+can inflate partial Mantel significance, and no
+single neighbour captures the complete history
 of a cassette.
 
 A conceptually distinct retrieval comparison
@@ -380,11 +570,16 @@ Together, distance congruence and retrieval
 support shared genomic inheritance as a
 substantial contributor to the observed
 RT--RNA relationship. They do \emph{not}
-establish whether vertical inheritance,
-horizontal transfer or finer RT-lineage
-structure is primarily responsible, nor
-exclude selective molecular coadaptation
-that these methods are unable to resolve.
+establish whether vertical inheritance or
+horizontal transfer of the cassette is primarily
+responsible, nor exclude selective molecular
+coadaptation that these methods are unable to
+resolve. Finer RT-lineage structure is the one
+alternative that has been probed directly, by the
+lineage-controlled comparison in
+\cref{sec:taskc:representations}, which found a
+small residual advantage for the observed RT over a
+representative of its own homolog group.
 The next question is therefore what
 molecular and genomic components actually
 recur together.
@@ -689,16 +884,30 @@ therefore determines which evolutionary
 relationships are deliberately preserved.
 
 All five investigated groups showed
-apparent MI under naive randomization.
-However, the fraction of mean MI remaining
-after preservation of 95\%-identical RT
-groups was only about 0.03--0.11\%.
-This indicates that fine-scale RT ancestry
-reproduces nearly all the measured
-alignment-column dependence. The conclusion
-must be expressed in terms of effect size,
-not simply whether a permutation p-value
-is below a significance threshold.
+apparent MI under naive randomization, which
+preserves nothing: about 77\% of the mean MI
+survived it. What the ladder then shows is that the
+two candidate ancestries behave very differently
+(\cref{fig:taskc:mi-ladder}). Preserving the
+\emph{host genus} still left 44\% of the mean MI
+standing, ranging from 36\% to 64\% across groups.
+Preserving \emph{RT relatedness} removed almost all
+of it: 2.6\% survived blocking within 80\%-identical
+RT groups, and only 0.03--0.11\% survived blocking
+within 95\%-identical groups.
+
+The dissociation is the informative result. Shared
+host taxonomy does not account for the apparent
+amino-acid--nucleotide dependence, whereas fine-scale
+RT relatedness accounts for essentially all of it,
+and does so progressively as relatedness is preserved
+more finely. The coupling therefore tracks the
+history of the retron element rather than the
+history of its host. That conclusion must be
+expressed in terms of effect size, not simply
+whether a permutation p-value falls below a
+threshold; with 200 permutation replicates the
+smallest attainable p-value here is 0.005.
 
 These controls are conservative in a
 particular sense: if biologically important
@@ -712,7 +921,45 @@ has a unique genomic window, exchanging
 RNAs \emph{within identical-window groups}
 leaves the data unchanged. That permutation
 is uninformative, not evidence that molecular
-coadaptation is absent.
+coadaptation is absent. Nine of the 20
+window-blocked comparisons return a p-value of
+exactly 1 for this reason, and they should not be
+counted among the informative nulls.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures_task_c/drafts/fig3_mi_null_ladder}
+\caption[Ancestry-preserving nulls for alignment-column mutual information]{
+\textbf{Apparent amino-acid--nucleotide coupling tracks RT
+relatedness, not host taxonomy.}
+Each permutation reassigns the observed ncRNAs while preserving
+one evolutionary relationship; the residual fraction is how much
+of the mean alignment-column mutual information survives that
+preservation, so a low value means the preserved relationship
+already accounts for the coupling.
+\textbf{(a)} Preserving host genus leaves 44\,\% standing;
+preserving RT sequence identity at 95\,\% leaves 0.07\,\%.
+\textbf{(b)} The window-based nulls are degenerate and are shown
+separately so that they are not read as results.
+Blocking within closely related RTs can also absorb genuine
+coupling among those RTs, so these nulls bound the effect rather
+than measure its absence.
+Source: \texttt{O09\_null\_ladder.tsv}.}
+\label{fig:taskc:mi-ladder}
+\end{figure}
+
+A separate analysis of three of these groups
+replaced identity blocking with permutations defined
+on the inferred RT trees, exchanging RNAs only
+within small clades or between sister groups. Its
+conclusion agrees: the strongest observed column
+pair exceeded a globally randomized reference in
+every group ($p \leq 0.009$) but not a
+clade-preserving one ($p = 0.19$ to $0.998$).
+Because that null shares none of the assumptions of
+an identity threshold, the agreement makes an
+arbitrary choice of identity cut-off an unlikely
+explanation for the collapse.
 
 \subsection{Evolutionary changes on inferred RT trees}
 \label{sec:taskc:tree-cochange}
@@ -755,7 +1002,13 @@ has limited resolution: the RT
 topology is not an independently
 reconstructed RNA history, and Fitch
 minimum-change counts do not uniquely
-locate substitutions on branches.
+locate substitutions on branches. The index is
+also blind in one specific direction: because
+changes are counted on the RT tree, a coupling
+expressed as RNA change along branches on which
+the RT does not change cannot be detected at all.
+With 50 permutation replicates the smallest
+attainable p-value is 0.020.
 The analysis therefore does not
 demonstrate correlated molecular
 substitutions, without establishing
@@ -788,7 +1041,11 @@ free parameter per effective sequence.
 Even the most favourable tested
 group required approximately
 31.3 parameters per effective
-sequence in a rank-four formulation.
+sequence in a rank-four formulation ---
+and that group is an outgroup RNA model
+rather than a retron family, so the most
+favourable case available is not even a
+case of biological interest.
 \emph{No full DCA model was fitted};
 this is a feasibility assessment
 under those particular model
@@ -848,10 +1105,13 @@ The preceding analyses establish an important distinction
 between \emph{evolutionary correspondence} and
 \emph{specific molecular recognition}. In the sampled
 genomes, an RT's sequence contains some information
-about the candidate RNA found with it. However,
-much of that information can be recovered from
-coarse sequence features or from a homologous
-neighbouring protein. The evolutionary congruence
+about the candidate RNA found with it. However, most
+of that information can be recovered without knowing
+which RNA belongs to which RT at all --- by choosing
+a typical RNA of the family, or by coarse
+descriptors such as length --- and the remainder is
+matched or exceeded by a homologous neighbouring
+protein. The evolutionary congruence
 result is especially informative: the RT does
 not show greater agreement with the RNA than
 a protein sharing its genomic context,
@@ -865,12 +1125,25 @@ cassettes. Such linked inheritance maintains
 associations among molecular components
 without requiring every correlated substitution
 to be a direct response to changing recognition
-specificity. The operon-associated comparator
-gradient supports this contribution. It does
-not distinguish stable vertical transmission
-of a cassette from horizontal transfer of
-the cassette, nor completely separate
-RT lineage from cassette history. Nor
+specificity.
+
+Two results narrow this interpretation rather than
+merely illustrating it. The comparator advantage
+scales with predicted operon membership and reverses
+outside it, which is what a shared transcriptional
+unit predicts and what a generic artefact of the
+comparison would not produce. And at the level of
+individual sites, preserving host taxonomy leaves
+most of the apparent coupling intact while
+preserving RT relatedness removes nearly all of it,
+so the correspondence follows the history of the
+retron element rather than that of its host. Host
+ancestry is thereby largely excluded as the carrier
+of these patterns. What remains inseparable is
+shared RT lineage from shared cassette history: the
+analyses here cannot distinguish stable vertical
+transmission of a cassette from horizontal transfer
+of the same cassette. Nor
 does it imply that selective molecular
 recognition does not operate within
 these inherited combinations.
@@ -945,12 +1218,23 @@ underlying functional RT--RNA
 recognition and RT--DNA synthesis.
 
 % MANUSCRIPT REVIEW RECORD
-% This revised draft intentionally excludes chronological script history,
+% This draft intentionally excludes chronological script history,
 % accession-correction tables, invalid prior estimators, non-nested
 % population funnels and unvalidated accessory-function naming.
-% No additional computations were performed for this revision.
+% No additional biological computation was performed for this revision;
+% every number was re-derived from the producing tables and matched the
+% text, except where v3 corrects it (see the header).
 % No new retron type or functional accessory-protein class is asserted.
-% M4 is the central figure placeholder; M3 and M5/M6 are optional
-% secondary graphics, with MI/DCA and detailed eligibility supplemental.
-% Original working draft archived in GitHub unchanged.
+% Three figures are rendered and source-verified; none is scientifically
+% approved. M5/M6 remain optional, and the arrangement census is left to
+% the database chapter rather than duplicated here.
+% Earlier drafts preserved in GitHub unchanged.
 % Version status: SCIENTIFIC DRAFT FOR REVIEW, not accepted evidence.
+%
+% KNOWN BUILD DEFECT, NOT INTRODUCED HERE AND NOT REPAIRED HERE:
+% the label `rt-mining-characterization' is defined in BOTH
+% RT_MOLECULAR_CHARACTERIZATION.tex and DATABASE_CHAPTER_FINAL_NON23_refined.tex,
+% which Thesis.tex includes together. LaTeX will warn about a multiply
+% defined label and this chapter's \cref at the chapter opening will resolve
+% to whichever is read second. Repairing it means editing an accepted
+% chapter, so it is reported rather than changed.

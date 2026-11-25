@@ -1,0 +1,12 @@
+field	value
+figure	fig3_mi_null_ladder
+caption_intent	Ancestry-preserving MI null ladder: host genus versus fine RT relatedness.
+width_mm	145.00
+height_mm	132.00
+master	fig3_mi_null_ladder.pdf
+preview	fig3_mi_null_ladder.png
+built_utc	2026-11-25T09:40:33Z
+built_from_commit	0fa616e
+plotting_script	figures_task_c/src/style_taskc.py
+new_computation	NONE - all values read from the source tables below
+source::mi_null_ladder	/home/borg/retron-rt-ncrna-compatibility-FINAL/REVIEW/TASK_C_THESIS_WORKSPACE_2026-11-25/09_chatgpt_handoff/B_figure_development/01_source_data/O09_null_ladder.tsv sha256=2db424846119d44e4253add80716f5715b97e7120e6dda9327c439d6c3c02857

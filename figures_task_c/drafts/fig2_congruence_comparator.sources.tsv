@@ -1,0 +1,13 @@
+field	value
+figure	fig2_congruence_comparator
+caption_intent	RT-RNA versus neighbour-RNA congruence by stratum, per group, and by statistical support.
+width_mm	145.00
+height_mm	152.00
+master	fig2_congruence_comparator.pdf
+preview	fig2_congruence_comparator.png
+built_utc	2026-11-25T09:46:56Z
+built_from_commit	0fa616e
+plotting_script	figures_task_c/src/style_taskc.py
+new_computation	NONE - all values read from the source tables below
+source::stratum_meta	/home/borg/retron-rt-ncrna-compatibility-FINAL/REVIEW/TASK_C_THESIS_WORKSPACE_2026-11-25/09_chatgpt_handoff/B_figure_development/01_source_data/P09_triangulation_meta.tsv sha256=6121b7c2f7ecc766e0c077a977324524ca411266dc54ef8682497dc307ba31a1
+source::per_group	/home/borg/retron-rt-ncrna-compatibility-FINAL/REVIEW/TASK_C_THESIS_WORKSPACE_2026-11-25/09_chatgpt_handoff/B_figure_development/01_source_data/P08_triangulation.tsv sha256=7226098db0acc4aa20c71ef7b149703e0502dd46548f993c5e41467f03ee7119

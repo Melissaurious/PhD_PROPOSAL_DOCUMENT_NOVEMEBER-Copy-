@@ -1,0 +1,12 @@
+field	value
+figure	fig1_retrieval_controls
+caption_intent	What information partner retrieval uses: full control ladder on the genus-validated population, and the effect of genus-label validation.
+width_mm	145.00
+height_mm	138.00
+master	fig1_retrieval_controls.pdf
+preview	fig1_retrieval_controls.png
+built_utc	2026-11-25T09:36:34Z
+built_from_commit	0fa616e
+plotting_script	figures_task_c/src/style_taskc.py
+new_computation	NONE - all values read from the source tables below
+source::retrieval_auc_pooled	/home/borg/retron-rt-ncrna-compatibility-FINAL/REVIEW/TASK_C_THESIS_WORKSPACE_2026-11-25/09_chatgpt_handoff/B_figure_development/01_source_data/V61_c06_same_genus_validated.tsv sha256=5097d8c85afa4a00228a09a778306953718d9323bec40c92b2c34eed13fa8d30
