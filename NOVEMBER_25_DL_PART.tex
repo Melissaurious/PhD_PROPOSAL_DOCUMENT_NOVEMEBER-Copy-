@@ -1,9 +1,10 @@
-% Expanded draft of the predictor evaluation from CHAPTER_DRAFT.md (16--17 Nov 2026).
-% Panel selection, characterization and F3 are in experimental_6x6_chatGPT.tex.
-% Numerical results follow the source's corrected interpretations.
-% the conditional modelling analysis preliminary text is included from STUDY_B.tex; joint conclusions remain for later refinement.
-% Bibliography TODO: map primary method papers to verified References.bib keys.
-% Figures TODO: import approved CH2_* plots, rather than inventing filenames.
+% NOVEMBER 25 DL CHAPTER -- expanded author-review draft.
+% Restored technical descriptions and analyses from DL_STUDY_A_B.tex,
+% integrated conditional modelling from STUDY_B.tex, cross-checked
+% against uploaded DL_CHAPTER_DRAFT.md's corrected claims.
+% Original concise version archived in NOVEMBER_25_DL_PART_SHORT_2026-11-25.tex.
+% TODO: verify method citations, main-thesis cross-references, figure assets.
+% Questions: NOVEMBER_25_DL_REVIEW_QUESTIONS.md.
 
 \chapter{Protein--RNA learning for retron correspondence and conditional ncRNA modelling}
 \label{chap:nov25_dl}
@@ -28,14 +29,19 @@ preference are related but distinct quantities. A high score for an alternative
 combination cannot, in the absence of functional measurements, be declared a biological
 error.
 
-This chapter joins two related studies. the predictor evaluation examines published protein--RNA
-prediction methods, their representations and fusion mechanisms, and the behaviour of
-their released implementations on the retron panel. It asks three linked questions: what
-determines a model's pair scores; whether the scores recover the genomic cognates; and
-where partner dependence appears in the computation. the conditional modelling analysis adapts a protein-conditioned RNA generator to retron data and
-examines whether its conditional scores favour genomic RT--ncRNA partners. The purpose of
-the predictor evaluation is not to name the best retron compatibility predictor, but to establish which
-kinds of evidence existing methods provide and which are still missing.
+The chapter follows two distinct investigations. First, we evaluated
+published protein--RNA prediction methods, the representations they
+use, the way the protein and RNA enter the same computation, and
+the behaviour of their released implementations on the
+\emph{experimental panel}. We asked what determines their pair
+scores, whether the scores favour nominated genomic partners,
+and where any partner-dependent effect first appears in the
+model. Second, we adapted a protein-conditioned RNA generator
+to genomic retron associations and examined whether its
+conditional likelihoods favour genomic partners, including
+closely related systems within a retron family. Neither
+investigation provides a direct measure of productive RT-DNA
+synthesis, and the two do not have comparable score scales.
 
 \section{Background: protein--RNA prediction tasks and representations}
 \label{sec:dl_background}
@@ -949,20 +955,6 @@ a productive partner of a particular other molecule. This distinction motivates 
 development and assessment of conditional RT--ncRNA models and constrains the evidence
 required to interpret any generated sequences.
 
-% \subsection{Transition to the conditional modelling analysis}
-% \label{subsec:dl_study_b_transition}
-
-% the predictor evaluation provides an analysis of published prediction methods and their limitations for
-% the present retron panel. the conditional modelling analysis addresses conditional generation, a different learning
-% objective whose outputs must not be interpreted as binding probabilities or measured
-% RT-DNA activities without additional evidence. The representational and evaluation
-% distinctions established here supply a framework for examining that study, but do not
-% anticipate its results.
-
-% the conditional modelling analysis -- preliminary manuscript text, 18 November 2026.
-% Evidence: SB_OPENCRISPR_STUDY_B_FINDINGS_REPORT_01.md.
-% This is a concise description of completed work; figures can be added later.
-%
 \section{From interaction prediction to conditional RNA modelling}
 \label{sec:dl_conditional_transition}
 
@@ -1149,7 +1141,7 @@ genomic partners above chance within families represented during
 training. The leave-one-family-out experiments indicate that this
 behaviour is not yet robust to the four tested unseen families.
 
-The six-system retron panel discussed earlier in this chapter cannot
+The six-system experimental panel discussed earlier in this chapter cannot
 currently serve as an independent validation set for these checkpoints:
 four of the six systems have exact or closely related RT--ncRNA
 training examples, including one exact cognate pair. The results
