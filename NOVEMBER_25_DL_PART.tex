@@ -1017,6 +1017,44 @@ consistently annotated \emph{msr}/\emph{msd} sub-boundaries, each ncRNA was
 represented as one sequence segment rather than as two annotated components.
 No predicted RNA structure was supplied to the primary model.
 
+\paragraph{Implementation details that affect interpretation.}
+The source model is the guide-RNA component of the published
+CRISPR--Cas system, rather than a retron-specific architecture
+trained by its original authors. The retron adaptation retained
+the released architecture, tokenisation, teacher-forced sequence
+loss and masking, while the retron corpus, grouped splits, training
+harness and evaluation controls were constructed for this work.
+The frozen ESM-2 encoder provides \emph{per-residue} representations
+of the RT, projected into the RNA decoder; the RNA embedding
+itself is learned rather than supplied by an RNA foundation
+model. The adapted network has 705,930 trainable parameters,
+not counting the frozen protein encoder.
+
+The released RNA vocabulary uses lowercase nucleotide tokens
+\texttt{a,c,g,t}, four segment delimiters
+\texttt{1,2,3,4}, plus gap and padding tokens.
+The retron RNA occupies only the first segment:
+separate msr/msd sub-boundaries could not be assigned
+consistently across the corpus. Padding and gaps are
+excluded from the RNA loss, while segment delimiters
+are retained. This is not a neutral preprocessing
+choice: the model has not been supplied with a validated
+retron secondary structure or consistently delimited
+biological msr/msd components. The source audit also
+identified a token-conversion hazard for unexpected
+uppercase and U-containing RNA inputs; the retron
+corpus used lowercase \texttt{acgt}, avoiding that path.
+
+The model's reported score is an average negative
+log-likelihood per included predicted token
+(\emph{nats per token}), already length-normalised.
+Lower values mean a particular RNA is more likely
+\emph{under the model given that RT}. They do not
+represent measured binding strength, a probability
+of a physical interaction, or functional RT-DNA yield.
+
+
+
 The primary dataset comprised 12,720
 genomically associated RT--ncRNA records. RNA sequences were taken from
 the covariance-model alignment spans, and the pairing label therefore
@@ -1024,7 +1062,31 @@ represents a genomic association rather than a measured biochemical
 interaction. To reduce closely related examples crossing partitions, we
 constructed 3,521 genomic groups and allocated 10,180, 1,272 and 1,268
 records to training, validation and test, respectively, with no group
-shared across partitions. The primary fine-tuning and from-scratch
+shared across partitions.
+
+The 12,720 records contain 11,528 distinct protein sequences,
+10,471 distinct ncRNA sequences and 11,671 distinct RT--ncRNA
+sequence pairs in the source inventory. Grouping by genomic
+context limits direct group leakage but does not ensure
+sequence-disjoint testing: the audit found 16 of the 1,268
+test records (1.26\%) byte-identical to training pairs.
+These records remain in the reported pooled comparison.
+Thus, neither a group-disjoint test nor a different locus
+is sufficient on its own to establish evolutionary novelty.
+
+The original source gRNA model was trained with 112,212
+type-II CRISPR--Cas effector proteins and associated
+guide RNAs. The principal retron fine-tuning and
+from-scratch comparison used the same retron training
+data and split, five seeds each, and 40 epochs,
+with final-epoch checkpoints used for the
+reported values. Other intervention and family-exclusion
+arms used three seeds each. Standard deviation across
+seeds measures optimisation variability on a fixed
+dataset split, not variability between independent
+biological samples.
+
+ The primary fine-tuning and from-scratch
 comparisons each used five seeds, trained for 40 epochs and were assessed
 at their final-epoch checkpoints.
 
