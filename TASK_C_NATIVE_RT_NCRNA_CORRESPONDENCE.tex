@@ -1,701 +1,132 @@
-% TASK C — Native RT--ncRNA correspondence
-% DRAFT, 2026-11-25. Evidence state: Task C v1.1 (ongoing, not final).
-% This is a single included chapter, not a standalone LaTeX document.
-% No new preamble or changes to Thesis.tex are required at drafting stage.
-% Separate Task B destination ncRNA_MOLECULAR_CHARACTERIZATION.tex left untouched.
+% Native retron RT--ncRNA correspondence: scientifically restructured draft v2
+% Revised from the archived initial draft on 2026-11-25.
+% Single included chapter; do not add a preamble.
+% Sources: v1.1 scientific-writing handoff, dossiers D1--D10 and source tables.
+% Source-of-truth numerical details and disallowed interpretations remain
+% in HANDOFF_SCIENTIFIC_STATUS.md and SUPERSEDED_CLAIMS_v2.md.
+% This is a DRAFT for scientific review, not a validated functional-pair catalogue.
+% Prior draft preserved as:
+% TASK_C_NATIVE_RT_NCRNA_CORRESPONDENCE_v1_archived_2026-11-25.tex
 %
-% Primary writing inputs:
-% A_scientific_writing/01_manuscripts/S1_observed_correspondence_and_experimental_reference_v2.md
-% A_scientific_writing/02_dossiers/D8_experimental_reference_correspondence_v2.md
-% A_scientific_writing/04_corrections/R17_DENOMINATOR_RESOLUTION.md
-% A_scientific_writing/04_corrections/SUPERSEDED_CLAIMS_v2.md
-% Task C v1.1 HANDOFF_SCIENTIFIC_STATUS.md
-% Key source tables: MESTRE_EXPERIMENTAL_RECONCILIATION.tsv,
-% M04_KHAN_Q6_SUPPORT.tsv, M01_TRACED_NCRNA_MOLECULES.tsv.
-% Scientific wording and denominators remain subject to thesis review.
-%
-% Scope: do not duplicate the database chapter's RNA inventory, arrangement
-% census, or the Task A protein characterization. Figure placeholders are
-% comments pending approved figure files, captions, and source manifests.
+% Figure identifiers are placeholders pending figure-session approval;
+% no image paths are assumed. No modifications to Thesis.tex.
 
 \chapter{Genomic and evolutionary evidence for native retron RT--ncRNA correspondence}
 \label{ch:taskc-native}
 
-The preceding database and protein-characterization chapters describe the
-genomic mining resource and evidence for retron-associated RT identity
-(\cref{rt-mining-characterization,ch:rtmol}). Separate RNA characterization
-addresses the identity of candidate non-coding RNAs. Here we ask a different
-question: what evidence connects an RT to a particular ncRNA in its native
-genomic context? We distinguish observed co-location, statistical
-correspondence, shared evolutionary history, molecular recognition and
-productive RT--DNA synthesis. Genomic and comparative analyses can investigate
-the first three, but cannot by themselves establish the last two.
+Retrons contain a reverse transcriptase (RT) and an associated non-coding
+RNA (ncRNA) that participates in synthesis of a covalently linked RNA--DNA
+product. A genomic survey can identify an RT-like coding sequence and a
+nearby candidate RNA, but proximity alone does not establish whether those
+two molecules recognize one another, whether either has another partner,
+or whether the combination is active.
 
-\section{Observed associations and experimental-reference grounding}
+The preceding chapters establish the genomic collection and investigate
+the molecular identity of retron-associated RTs and candidate ncRNAs
+(\cref{rt-mining-characterization,ch:rtmol,subsec:rt-rna-inventory}).
+The question here is different: \emph{what is the biological basis of
+native RT--ncRNA correspondence?} In particular, RTs and RNAs may display
+similar evolutionary patterns because specific molecular features constrain
+their interaction, because they are transmitted together as part of a
+genomic cassette, or through a combination of these processes. These
+explanations make different predictions but cannot be distinguished from
+genomic co-location alone.
+
+We investigated correspondence at three complementary scales. First,
+we asked whether RT sequence properties distinguish the RNA co-observed
+with an RT from alternative RNA candidates. Second, we compared
+RT--RNA evolutionary congruence with that of homologous proteins
+neighbouring the same RTs, to assess how much correspondence could
+reflect shared inheritance. Third, we examined natural variation in
+cassette organization and tested whether apparent amino-acid--nucleotide
+co-variation exceeds patterns attributable to shared ancestry.
+Throughout, we distinguish a \emph{co-observed candidate} from a
+biochemically demonstrated functional partner.
+
+\section{Molecular evidence underlying native associations}
 \label{sec:taskc:observed}
 
-\subsection{Definition and observational scope}
-\label{sec:taskc:observed-scope}
-
-The database chapter documents candidate-RNA discovery, co-detection and
-position relative to RT-associated coding sequences
-(\cref{subsec:rt-rna-inventory,subsec:rt-genomic-organization}). Task C begins
-from these observations rather than repeating their arrangement census.
-A \emph{candidate association} means that the annotated protein anchor and a
-covariance-model-detected RNA sequence are co-observed in genomic context; it
-does not designate a validated cognate molecular pair.
-
-The sequence-indexed Task C resource contains 43,255 distinct protein-anchor
-and RNA-sequence combinations. These are not interchangeable with its 29,759
-arrangement-eligible pair records or the 306,553 retron-model RNA placements
-over 302,227 loci; the exact joins needed to establish nesting between those
-resources remain unresolved. The 43,255 combinations are heterogeneous:
-9,306 involve one of the two outgroup RNA models, while 1,285 are anchored on
-an accessory phosphoribosyltransferase, not an RT. These provenance strata
-may overlap and must not be subtracted as disjoint populations. No
-combination is independently validated by this resource as a native
-functional RT--RNA partnership.
-
-\subsection{Correspondence to experimentally assayed molecules}
-\label{sec:taskc:reference}
-
-We investigated which genomic candidates could be connected to published
-retron experiments in the Khan and Buffington reference catalogues
-\cite{khan2025,buffington2025}. Two distinct approaches were retained:
-an accession-and-coordinate crosswalk and a separate exact-sequence
-comparison. The sequence comparison required the published RT amino-acid
-sequence and the published ncRNA sequence to occur together in one
-candidate association. Matching the RNA alone was insufficient to attach
-an RT-specific experimental measurement.
-
-Twelve published ncRNA sequences were byte-identical to accepted RNA
-candidates. Of these, ten additionally had the assayed RT protein
-co-observed with the exact matching RNA. Thus, 12 counts exact RNA
-correspondences, whereas ten counts exact RT--RNA sequence
-correspondences. Neither demonstrates that the complete experimental
-construct is identical to the genomic candidate or that the genomic
-pair is functional in its native host. The ten represent only 0.023\%
-of the 43,255 candidate combinations, and are an ascertained
-experimental-reference subset rather than an appropriate basis for
-calibrating corpus-wide partner predictions.
-
-Experimental outcomes were retained at the level of their published
-assay constructs. Among the ten exact-sequence correspondences,
-RT--DNA production was detected in six, measured as zero in two
-and not reported in two; human editing was positive in five,
-measured as zero in two and undetermined in three
-\cite{khan2025}. Bacterial and phage editing outcomes are
-undetermined for all ten in the available local source. These
-endpoints are not interchangeable, and they were not transferred
-to genomic candidates by RNA-sequence identity alone. No direct
-biochemical RT--ncRNA product endpoint is available in the local
-reference material used here.
-
-% MAIN FIGURE M1 — PLACEHOLDER ONLY, NOT YET RENDERED OR APPROVED.
-% Show the observational claim ladder and the 12 exact RNA vs 10 exact
-% co-observed RT--RNA sequences; show assay endpoint states separately.
-% These are distinct counting units, NOT successive funnel stages.
-% Insert approved vector PDF, scientific caption, and
-% \label{fig:taskc:experimental-reference} after provenance verification.
-
-\subsection{Limits of reference recovery and RNA-model detection}
-\label{sec:taskc:reference-limits}
-
-Failure to recover a published system from the accepted candidate resource
-is not a biological disagreement. Of 173 non-reaching published-reference
-placements, 161 were blocked by source-accession availability, seven by
-candidate-interval limitations, and five had neither reported molecule
-represented in the release; none was classified as verified biological
-disagreement. This attribution is at the 173-placement grain and must
-not be merged with the separate 175-reference-row accounting.
-
-The RNA detection instrument adds a distinct limitation. Of 169
-Khan-panel ncRNAs located independently by exact sequence containment
-in recovered genomic windows, 70 (41.4\%), representing 68 distinct
-traced RT systems, had no covariance-model call of any kind at the
-traced RT. This calculation is restricted to the Khan-panel
-recovery route; the 105 Buffington entries were not testable by
-that route. Exact containment identifies the published sequence
-without using a covariance model, and thus reveals an RNA-side
-detection limitation without implying biological absence.
-The model library lacks curated GA, TC and NC thresholds, has unequal
-reference-seed depths, and searches only the stored per-locus DNA
-interval. None of those observations permits treating a
-non-detection as proof that the RNA does not exist.
-
-The experimental references therefore ground some molecular
-identities and published readouts, but do not create validated
-labels for all candidate RT--ncRNA associations. We next test
-whether co-observed RT and RNA sequences show statistical
-correspondence, while explicitly controlling and qualifying
-their shared ancestry.
-
-% SECTION 1 provenance: S1 v2 §§1.M, 1.R.4--1.R.7;
-% D8 v2; R17 source-table join; HANDOFF_SCIENTIFIC_STATUS §§2--5.
-% Corrected values: 70/169 over 68 traced systems (not 77);
-% geometry 166/166 and 109 upstream (not 167/167 and 110).
-% The original producer notes and corrections remain in the v1.1 handoff.
-
-\section{Controlled statistical RT--ncRNA correspondence}
-\label{sec:taskc:retrieval}
-
-\subsection{Question, comparisons and ascertainment}
-\label{sec:taskc:retrieval-design}
-
-The existence of co-observed sequences does not show that an RT distinguishes
-its own RNA from alternative candidate RNAs. We therefore tested a
-\emph{statistical retrieval} question: does RT sequence information help rank
-the co-observed RNA above decoy RNAs? Retrieval was summarized by the area
-under a receiver-operating-characteristic curve (AUC), where 0.5 represents
-chance discrimination. This measures ranking of a constructed candidate set,
-not physical interaction or RT--DNA synthesis.
-
-Each query RT was compared with its co-observed RNA and at least three
-decoys, using a five-nearest-neighbour sequence-similarity procedure.
-Decoys from the same host genus test whether a signal persists when
-the coarse taxonomic label is held fixed; a separate same-family pool
-offers greater coverage but weaker taxonomic control. \emph{Same genus}
-does not mean the same RT phylogeny, nor does it remove fine-scale
-ancestry within a genus. Repeated loci and closely related RTs
-were addressed through identity-based units and alternative
-weightings, not interpreted as independent evolutionary events.
-All observed and control scores are conditional on these
-candidate-selection rules.
-
-The genus field itself required validation. Among 2,425 RT
-50\%-identity representatives, 547 had a non-empty label that
-was not a usable genus. Correcting placeholders and misplaced
-higher-rank names reduced the eligible same-genus pool from
-563 to 284 queries; the two-sided ablation retained 274 queries.
-This restriction limits the representativeness of the controlled
-comparison and precludes carrying forward a previously published
-margin obtained with the uncorrected genus field.
-
-\subsection{Corrected retrieval results}
-\label{sec:taskc:retrieval-results}
-
-Two validated estimates address related but non-identical
-retrieval populations. On the validated subset of an inherited
-retrieval experiment, 1,520 queries contributed to a
-\emph{query-weighted} AUC of 0.5538 for the congruence score,
-versus 0.4900 for the random-score baseline, giving a margin
-of approximately +0.064. In the separately implemented
-two-sided analysis, 274 validated queries gave an AUC of
-0.6173 versus 0.5238 for its random control, a margin
-of +0.0935. The second result uses a different construction
-and query/identity-unit relationship. These margins are
-therefore reported \emph{separately}, not as endpoints of an
-uncertainty interval; the validated RT-unit-weighted result
-for the 1,520-query population has not been computed.
-
-The corrected 1,520-query source table also supplies a
-particularly important control. A length-only retrieval
-score (\texttt{knn\_length}) reaches AUC 0.5768, a margin
-of +0.0868 against the same 0.4900 random baseline:
-larger than the full congruence score's margin on
-\emph{the same population}. Thus the positive retrieval
-result cannot be attributed to a uniquely pair-specific
-molecular match. This comparison does not establish why
-the length-only control performs well.
-
-On the 274-query two-sided analysis, changing the RT
-representation from full sequence to 3-mer composition
-changed AUC by $-0.0015$ (95\% interval $-0.0362$ to
-$+0.0350$), whereas reducing the RT representation to
-length substantially degraded retrieval (difference
-$+0.1996$). Replacing the ncRNA full-sequence representation
-by length changed AUC by $+0.0554$ (95\% interval
-$+0.0055$ to $+0.1043$); replacing it by 3-mer
-composition changed AUC by $+0.0409$ (95\% interval
-$+0.0025$ to $+0.0800$). The magnitude of
-full-versus-3-mer improvement is analysis-design-sensitive.
-These findings show dependence on broad sequence
-properties but do not identify residue--nucleotide
-recognition determinants. The different length-control
-behaviours across designs remain unexplained and must
-not be combined as if they arose from one experiment.
-
-\subsection{A co-inherited protein as a retrieval comparator}
-\label{sec:taskc:retrieval-neighbour}
-
-To examine whether retrieval reflects a special RT--RNA
-relationship or shared history, the same comparison was
-repeated using a homologous neighbouring protein from
-the predicted RT operon as the query. The neighbour is
-a \emph{linked-history comparator}, not a demonstrated
-non-interacting negative control: it may itself have
-a biological role in the cassette.
-
-For full RNA sequences, the RT-minus-neighbour AUC
-difference was $-0.0817$ (95\% interval $-0.141$ to
-$-0.024$) in the narrowly sampled, same-genus arm,
-and $-0.0121$ (95\% interval approximately
-$-0.023$ to $-0.002$) in the larger same-family arm.
-The controlled arm has very few comparator groups;
-the family arm includes 1,047 queries over 36
-group arms but does not fix host genus. They are
-not pooled because their decoy pools estimate
-different quantities.
-
-The neighbour's ability to retrieve the co-observed
-RNA at least as well as the RT is consistent with
-shared cassette history contributing substantially
-to the ranking signal. It argues against reading
-this signal as evidence of a particular physical
-RT--RNA recognition mechanism, without excluding
-such a mechanism. Section~\ref{sec:taskc:congruence}
-tests this alternative using a distinct evolutionary
-comparison rather than another retrieval statistic.
-
-% MAIN FIGURE M3 — PLACEHOLDER ONLY, NOT YET RENDERED OR APPROVED.
-% Partner retrieval (not the MI null ladder). Separate 1,520-query
-% query-weighted and 274-query margins, and length-only +0.0868 on
-% the identical 1,520-query population. Do not mix pre-validation
-% taxonomy/centroid AUC rows with validated V61 pooled AUCs.
-% Figure sources: V61_c06_same_genus_validated.tsv,
-% P10_ablation_grid.tsv, M3_AUC_MARGIN_PROVENANCE.tsv.
-%
-% SECTION 2 producer evidence: D2, D3, S2 v1, primary reports F09 and
-% ADDENDUM_POST_AUDIT_2026-11-21; controls and numerical source tables
-% P10_ablation_contrasts.tsv, P10_ablation_grid.tsv, V61_*.
-% CAUTION for scientific reconciliation: S2 v1 reports 68 matched
-% same-genus queries / 4 group-arms in its prose, whereas the shipped
-% P10_ablation_contrasts.tsv row reads 52 / 3 groups for the -0.0817
-% contrast. The chapter does not silently choose either denominator.
-% Resolve this source discrepancy before a quantitative matched-arm table.
-
-\section{Evolutionary congruence and linked cassette history}
-\label{sec:taskc:congruence}
-
-\subsection{Why a third molecular component is necessary}
-\label{sec:taskc:congruence-design}
-
-RT and ncRNA sequences may exhibit correlated evolutionary distances
-because they are inherited together, even if there has been no
-selective matching of residues in one molecule with nucleotides
-in the other. To examine this ambiguity, we compared three
-distance matrices on identical sets of RT representatives:
-the RT, its co-observed RNA, and a homologous neighbouring
-protein. The neighbour was selected from recurrent homolog
-groups within predicted operons and functions as a
-\emph{linked-history comparator}. It is not a known
-non-interacting protein; if it has a role in the cassette,
-this comparison remains a test of whether the RT itself
-carries an exceptional evolutionary signal.
-
-For each eligible group we calculated a distance-matrix
-correlation between the RT and RNA, and separately between
-the neighbour and the same RNA. Their difference,
-$\Delta r = r(\mathrm{RT},\mathrm{RNA}) -
-r(\mathrm{neighbour},\mathrm{RNA})$, asks whether RT
-congruence exceeds what a co-inherited protein can reproduce.
-We required adequate divergence of all three components,
-rather than accepting correlations in almost invariant
-sequences, and repeated the summary with only one comparator
-group per RNA family. Predicted operon membership, obtained
-from genomic organization, is not experimental evidence
-of co-transcription.
-
-\subsection{The neighbour reproduces the evolutionary signal}
-\label{sec:taskc:congruence-results}
-
-Among 15 in-operon comparator groups spanning nine RNA
-families and 792 RT identity-cluster tips, the mean
-$\Delta r$ was $-0.110$ (95\% interval $-0.163$ to
-$-0.066$). Fourteen of 15 point estimates were
-negative. That is distinct from the support
-classification: nine groups supported greater
-neighbour--RNA congruence, six were indeterminate,
-and none supported greater RT--RNA congruence.
-Restricting the summary to one group per family
-gave $\Delta r=-0.093$ across nine groups.
-
-This result is not simply a consequence of the neighbour
-sequence having a wider range of pairwise distances:
-the rank-based comparison also favoured the neighbour.
-Moreover, the neighbour's relative advantage increased
-with the fraction of group members assigned to the RT's
-predicted operon (slope of $\Delta r$ on that fraction,
-$-0.235$, 95\% interval $-0.466$ to $-0.090$).
-The mixed/outside-operon comparison showed a different
-direction, but had only four groups and an interval
-crossing zero. These results are consistent with
-strongly linked inheritance contributing to
-RT--RNA evolutionary congruence.
-
-In a partial-correlation analysis, conditioning on
-neighbour divergence reduced mean RT--RNA congruence
-from 0.597 to 0.099, whereas conditioning on RT
-divergence reduced mean neighbour--RNA congruence
-from 0.707 to 0.521. The residual 0.099 is
-\emph{inconclusive}: partial Mantel tests can
-over-reject under phylogenetic autocorrelation,
-and a single neighbouring homolog group cannot
-capture all shared genomic history. These
-measurements neither demonstrate specific molecular
-coadaptation nor establish that cassette inheritance
-is the sole mechanism. Host-lineage structure,
-vertical cassette inheritance and horizontal transfer
-remain incompletely distinguishable.
-
-% MAIN FIGURE M4 — PLACEHOLDER, numeric-source-verified, not rendered.
-% Main: 15-group / 9-family Delta r and distinct point-estimate/support
-% encodings (14/15 negative vs 0 RT-supported / 9 neighbour-supported /
-% 6 indeterminate). The 9-group family sensitivity is separate.
-% Supplementary S-M4b: partial correlations and operon gradient.
-% Evidence: D3; P09_triangulation_meta.tsv, P08_triangulation.tsv,
-% P06_comparator_groups.tsv. No tree-backed event direction is asserted.
-
-\section{Genomic neighbourhood conservation and natural contrasts}
-\label{sec:taskc:neighbourhood}
-
-\subsection{An RT-centred cohort and interpretable absence}
-\label{sec:taskc:neighbourhood-design}
-
-An association-centred matrix cannot test RNA absence
-reliably because it includes only loci for which an RNA
-candidate has already been selected. We therefore examined
-the pre-existing RNA-blind, RT-centred architecture cohort
-and treated evidence for a neighbouring coding sequence
-as separate from evidence for an ncRNA. Of 563,065 loci
-represented in the architecture resource, 398,159 had
-sufficient recorded neighbouring-CDS scope to interpret
-homolog-group absence. Collapsing deposited redundancy
-yielded 118,062 distinct stored genomic windows for
-the comparison. These are different counting units,
-and an absent homolog-group call was not asserted
-when the relevant interval was incomplete.
-
-The binary comparison was restricted to 90 selected
-neighbouring-CDS homolog-group columns satisfying the
-declared cross-window and cross-genus eligibility rules.
-The six additional continuity-based groups were
-exploratory and failed at least one rule. Furthermore,
-2,696 other otherwise eligible homolog groups
-did not become matrix columns. Thus equality across
-the 90 selected columns describes a limited projection
-of neighbourhood content, not identical genomic
-architecture or a complete cassette. The selected
-groups include common housekeeping proteins rather
-than a verified catalogue of retron effectors.
-
-\subsection{Neighbourhood conservation across candidate RNA differences}
-\label{sec:taskc:neighbourhood-results}
-
-We next asked whether distinct accepted RNA sequences
-occur alongside changes in selected neighbouring-CDS
-content when the exact RT protein sequence is held
-fixed. The contrast arm was explicitly selected
-for two accepted RNA detections at one exact RT;
-it is therefore \emph{not} an unbiased test of whether
-RTs associate with RNAs. From 179 HIGH-labelled
-contrast candidates, 173 belonged to the
-same-exact-RT route; six sister-RT contrasts
-were excluded by route rather than by quality.
-Only 78 of the 173 had two sufficiently documented
-CDS neighbourhoods, and 32 of those 78 contained
-none of the selected homolog groups on either side.
-The remaining 46 were informative for comparison.
-
-Forty of the 46 informative pairs (87.0\%)
-had identical states across the 90 selected
-neighbouring-CDS homolog-group columns. Six
-differed, of which four contained seven
-homolog-group cells without a recorded alternative
-explanation. A separately constructed RNA-identical
-comparison had content differences in 201 of 1,270
-informative pairs (15.83\%), versus six of 46
-(13.04\%) in the RNA-variable arm. Thus
-\emph{no excess of neighbouring-CDS content difference
-was detected under this descriptive comparison}.
-This is not evidence that RNA variation has no
-effect. The two arms differ in the fraction
-informative (0.59 versus 0.32), the sampled
-RTs and the upstream selection applied to
-RNA-variable cases; they do not support a
-causal or equivalence test.
-
-The seven differing cells corresponded to an MFS
-transporter, YidC, an aldehyde dehydrogenase,
-SmpB, a polyketide cyclase and two unannotated
-homolog groups. They do not provide
-evidence of retron accessory-gene turnover.
-Three of the four contrasts have RNA
-differences confounded by candidate-interval
-or boundary changes. The remaining
-substitution-only RNA contrast involves a
-differing unannotated group whose present
-sequence was not searched by Pfam.
-An additional cross-genus contrast (C110)
-was excluded because its homolog assignment
-was ambiguous at the stated subgroup
-threshold; its existence precludes a claim
-that every differing contrast is same-genus.
-Neither contrast direction nor ancestral
-state can be inferred without an outgroup.
-A two-locus comparison is not, by itself,
-a demonstrated gene gain, gene loss or
-cassette rearrangement event.
-
-Redundancy further restricts the evidence:
-the 46 informative rows reduce to 19
-comparisons when blocked by exact RT, or
-12 using an alternative 30\%-identity RT
-clustering of that same pool. These are
-\emph{alternative}, not sequential,
-blocking rules; requiring distinct genomic
-backgrounds under the exact-RT blocking
-leaves only two comparisons. They are
-comparison-unit counts rather than
-independent evolutionary events.
-
-\subsection{Why an RNA non-detection is not a component-loss event}
-\label{sec:taskc:negative-evidence}
-
-The RNA-blind cohort also permits an audit of
-what an RNA-negative search record actually
-means. Among 54,299 documented-negative
-window rows, 26,853 (49.45\%) carry an RT
-type for which the 21-model library contains
-no nomenclaturally corresponding ncRNA
-covariance model. Type-expected RNA detection
-is therefore not assessable with that library
-for these records. This is not the statement
-that \emph{no} RNA model could detect any RNA:
-44 of 27,135 windows representing the same
-seven no-model RT types nevertheless had an
-RNA detected by a different model.
-
-The RT-type-to-model correspondence itself
-comes from protein-side annotations and
-shared nomenclature within PADLOC, not an
-independently measured biological
-pairing. The remaining negative grades
-also depend on model seed depth and
-the available search interval; none
-supplies a calibrated false-negative
-probability. Consequently the genomic
-comparison supports conserved context
-and detects a small number of candidate
-differences, but does not demonstrate
-RNA loss or replacement events.
-
-% MAIN FIGURES M5 and M6 — PLACEHOLDERS, NOT RENDERED.
-% M5: 90 selected columns, informative/zero-occupancy denominators,
-% 6/46 versus 201/1270 shown as DESCRIPTIVE with selection asymmetry.
-% M6: attrition as a TREE: 179 HIGH -> 173 route R1 -> 78 -> 46;
-% then BRANCH to 19 (exact RT) and 12 (id30 cluster);
-% 2 nested under the 19 (distinct genomic background).
-% Supplement: G2 library coverage, 44 exceptions, and selected
-% homolog-group eligibility; S-P9 RT-aligned matrix remains blocked
-% by missing RT-tree and underlying presence/absence matrix.
-% Evidence: D9 v3; D10 v2; CHAPTER_BLUEPRINT_v7;
-% G1_* and G2_* source tables; P03_selected_columns.tsv.
-% No claims of bona fide accessory domains or polarised events.
-
-\section{Ancestry-aware tests of molecular co-variation}
-\label{sec:taskc:mi}
-
-\subsection{A molecular hypothesis distinct from cassette inheritance}
-\label{sec:taskc:mi-method}
-
-If particular RT amino-acid sites and RNA nucleotide
-positions evolve in a coordinated fashion, they may
-show statistical co-variation across alignments.
-However, residues can co-vary solely because
-related systems inherit the same sequence states.
-To separate these effects, we examined mutual
-information (MI), a measure of dependence between
-two alignment columns, under permutation controls
-that preserve successively finer features of
-ancestry and genomic redundancy.
-
-These analyses used \emph{actually co-observed}
-RT--RNA sequence combinations. An earlier
-representative-link pilot contained links never
-observed together at a locus and was excluded
-from molecular inference. The comparative gate
-retained 6,374 observed pairs distributed across
-226 RT 30\%-identity clusters, so raw row counts
-do not represent independent sequence variation.
-The RT alignment frame was restricted to the
-191 reference match states of the RVT-Retrons
-profile, and each RNA was compared in its own
-covariance-model consensus frame. These
-alignment positions are not a universal
-structural contact map.
-
-\subsection{Site correspondence is dominated by lineage}
-\label{sec:taskc:mi-results}
-
-A naive permutation can make MI appear significant
-by disrupting the ancestry shared by both molecules.
-The ancestry-aware comparison instead shuffled
-within host-genus groups, RT identity blocks or
-related genomic windows, and recorded the available
-permutation space. In the five investigated groups,
-host-genus blocking still left substantial
-mean MI unexplained (approximately 36--64\%),
-whereas blocking on 95\% RT sequence identity
-left only 0.03--0.11\% of the original mean MI
-as a residual. Thus, nearly all measured
-site-column dependence is reproduced by
-fine-scale RT-lineage structure.
-
-A small p-value is not itself a large biological
-effect: in several groups the remaining residual
-was statistically distinguishable but only
-a tiny fraction of the observed dependence.
-A whole-window permutation can be
-\emph{vacuous} when nearly every pair occupies
-a distinct window, because virtually no
-reassignment is possible. This is a
-failure of the null's testability, not a
-negative result for cassette effects.
-A separate tree-aware co-change analysis
-also failed to identify individual
-site pairs exceeding its lineage-aware
-expectation. These results bound
-detectable coadaptation within the
-tested alignments; they cannot establish
-that molecular coadaptation is absent.
-
-\subsection{Feasibility of an intermolecular coupling model}
-\label{sec:taskc:dca}
-
-Direct coupling analysis (DCA) would seek
-dependencies between multiple RT and RNA
-positions while accounting for indirect
-correlations. Such models require sufficient
-effectively independent sequences relative
-to the number of free parameters.
-A predeclared feasibility calculation
-examined full-length, informative-column,
-reduced-alphabet and low-rank
-cross-molecule formulations. None of
-45 eligible groups met the chosen
-parameters-per-effective-sequence criterion.
-Even for the most favourable tested
-group, the rank-four formulation
-required about 31.3 free parameters per
-effective sequence, and the estimated
-maximum feasible rank was
-$K^*=0.1277$, below one.
-
-These quantities are a \emph{feasibility
-heuristic}, not the performance of a
-fitted DCA model: no full DCA model
-was fitted. They concern the tested
-full-length formulations, observed
-variation and alignment representations,
-not every possible local biochemical
-contact model. In particular, the
-RT-core alignment does not capture
-all experimentally implicated
-RNA-recognition regions. Additional
-independent variation, alternative
-molecular alignments and functional
-assays would be needed to test such
-hypotheses.
-
-% SUPPLEMENTARY FIGURES S-M7 and S-M7b — PLACEHOLDERS.
-% Keep the DCA K* heuristic separate from ancestry-aware MI nulls.
-% Record permutation-space degeneracy rather than reporting all
-% p=1.000 as a meaningful absence; outgroup model groups remain labelled.
-% Evidence: D4; O09_null_ladder.tsv, O09_checks.tsv,
-% MI_DCA_FAMILY_FEASIBILITY.tsv, E08_mi_null_summary.tsv
-% (v1.1 package B, not new computations in this writing session).
-
-\section{Integrated interpretation and future directions}
-\label{sec:taskc:discussion}
-
-This chapter distinguishes a series of progressively
-stronger claims. Co-location of RT-associated
-proteins and RNA-model candidates is established
-as a genomic observation, but the candidate
-estate contains no validated native partnerships.
-Sequence identity with published experimental
-molecules provides a limited reference anchor,
-not transferable native activity labels.
-Controlled retrieval suggests statistical
-correspondence among co-observed components,
-although its magnitude depends on query
-construction, weighting and coarse sequence
-features, including length-only controls.
-
-Comparisons with a homologous neighbouring
-protein show that RT--RNA evolutionary
-congruence is not specific to the RT.
-Shared cassette history contributes
-substantially to the observed correspondence,
-but the tests cannot uniquely separate
-vertical cassette inheritance, horizontal
-transfer and fine-scale RT lineage.
-Neighbourhood analyses identify conserved
-selected genomic context yet provide no
-unambiguous, independent RNA-variant and
-retron-accessory-content turnover event.
-Ancestry-aware site analyses do not
-demonstrate residue--nucleotide
-coadaptation, and the existing sequence
-diversity does not support fitting
-the tested intermolecular coupling models.
-
-\subsection{Implications for specificity and orthogonality}
-\label{sec:taskc:next}
-
-Molecular specificity and orthogonality
-remain experimental questions.
-Genomic association, compositional retrieval
-and even shared evolutionary history do not
-show whether a particular RT can use an
-alternative precursor RNA or produce RT--DNA
-with it. The present analyses instead identify
-how to design an informative test: select
-sequence-diverse native systems with
-well-grounded RT and RNA molecular identities;
-contrast close RT relatives with divergent
-candidate RNAs while preserving documented
-genomic context; and choose controls that
-separate phylogenetic similarity from
-potential molecular recognition.
-
-A functional matrix of native and exchanged
-RT--ncRNA combinations, assayed for RT--DNA
-production and ideally supported by direct
-RNA-recognition measurements, would test
-whether natural correspondence predicts
-activity and whether non-native pairs retain
-function. Structural and sequence comparisons
-can then be evaluated against those
-measurements rather than used as their
-surrogate. Candidate RNA boundaries, model
-coverage, fused-protein assignments and
-experimentally grounded RT recognition
-regions should be resolved where they
-limit interpretation.
-
-These prospective experiments are
-proposals rather than outcomes of Task C.
-The defensible conclusion of the present
-work is that statistical RT--ncRNA
-correspondence is observable and strongly
-entangled with linked inheritance; specific
-molecular recognition and functional
-compatibility have not yet been established
-for the genomic candidates by these
-comparative analyses.
-
-% SCIENTIFIC STATUS / REVISION NOTES
-% - Task C evidence handoff v1.1 is provisional, not frozen.
-% - Figures M1/M3/M4/M5/M6 are reserved; no figure was rendered here.
-% - The database chapter already owns the position/strand census (M2
-%   may be supplementary if retained at all).
-% - Supplementary source provenance and methods reside in D1--D10;
-%   this manuscript is a selective synthesis, not an inventory.
-% - Still open: U-1 three non-nested pair counts; U-2 13 missing
-%   architecture records; U-4 conflicting reference RT assignments;
-%   U-5 unrecovered published genomes; O-1 common-unit AUC aggregation;
-%   O-2 length-only asymmetry; S2 matched-neighbour query count conflict.
-% - No genome assembly, RNA discovery or evolutionary analysis was
-%   rerun for this draft. No functional cognacy claims introduced.
+\subsection{What the two molecular-characterization analyses establish}
+\label{sec:taskc:molecular-evidence}
+
+Interpretation of native correspondence depends on correctly identifying
+both molecular components. An RT-like gene does not automatically
+identify the functional retron RT. The protein-characterization chapter
+distinguishes catalytic-core evidence, retron-lineage annotations and
+additional domains fused to the RT (\cref{rtmol:sec:rt,rtmol:sec:arch}).
+These distinctions matter here: in some merged type-III annotations
+the selected protein anchor is an accessory phosphoribosyltransferase
+rather than an RT. Such an anchor must not enter an RT-specific
+molecular comparison as if its amino-acid sequence represented the
+polymerase. Conversely, failure to detect a conserved domain in a
+divergent RT is not sufficient evidence that the protein is not an RT.
+
+Candidate ncRNAs were identified principally by covariance-model (CM)
+homology, which combines sequence and conserved secondary-structure
+information \cite{nawrocki2013infernal,mestre2020}. This supports
+relationship to a reference RNA family but does not directly measure
+transcription, processed RNA boundaries, RT binding or RT--DNA synthesis.
+These limitations affect both the identities of the candidates and the
+sequence positions compared across genomes. The RNA molecular analyses
+also show why orientation alone is inadequate: some partial,
+opposite-strand Type II-A2 detections reflect a reverse-complement
+alignment artefact, whereas a divergent Type XIII-A population has
+independent comparative support for a structured homologous RNA.
+The latter remains untested as an RT partner. Thus, an RNA may be
+supported as a molecule without its native association being
+functionally established.
+
+The correspondence analyses therefore retain only the molecular
+identities and evidence classes appropriate to each question.
+Sequence-based comparisons are restricted to genuinely co-observed
+RT--RNA candidates; stringent evolutionary analyses additionally
+require interpretable RT alignment regions, RNA alignment columns
+and sufficient variation. The associated eligibility rules are
+reported with the relevant experiments, not imposed retrospectively
+as an all-purpose definition of a retron system.
+
+\subsection{Relationship to experimentally studied retrons}
+\label{sec:taskc:experimental-anchor}
+
+Published retron studies provide molecular reference sequences and
+experiment-specific functional observations \cite{khan2025,buffington2025}.
+We used them to ground candidate identity rather than to label every
+genomically co-located combination as functional. Twelve reported
+ncRNA sequences matched accepted candidate RNAs exactly; ten of
+these also had the reported assayed RT sequence co-observed with
+the RNA. These are exact \emph{sequence correspondences} to
+assayed molecules, not evidence that the unmodified genomic
+pairs have been functionally tested.
+
+The distinction is biologically relevant because different assays
+measure different processes, including RT--DNA production and
+editing in engineered settings. Their measured outcomes belong to
+the tested constructs and cannot be assigned to an alternative
+RT simply because it carries an identical RNA. The small
+reference overlap also does not provide a representative
+positive-and-negative training set for molecular compatibility.
+
+Importantly, absence from the candidate resource does not refute a
+published retron: the genomic source may be unavailable, and
+a homologous RNA may escape a reference CM or have uncertain
+boundaries. In an independent exact-sequence localization of
+169 published Khan-panel ncRNAs, 70 had no CM call at their
+traced RT. This finding identifies a practical detection
+limitation, not evidence of biological RNA absence.
+The full accession-recovery accounting and RNA-search
+status classes are retained in the supporting methods.
+
+Taken together, the preceding molecular evidence establishes
+which candidate sequences are defensible objects of comparison.
+It does not tell us whether the RT recognizes a particular
+RNA. The following analyses ask what additional information
+is carried by the association itself.
+
+% Source register for Section 1:
+% D1 (instrument reach), D7 (RNA structure and strand), D8 v2
+% (experimental correspondence); S1 v2; R17 crosstab.
+% Source exact counts: 12 RNA sequence matches, 10 co-observed RT--RNA
+% sequence matches; 70/169 no CM call over 68 traced RT systems.
+% No statement transfers assay outcomes to genomic candidates.
+% RNA population-B structural support: CM-free LocARNA and
+% cross-model mapping; no transcription or RT pairing demonstrated.
