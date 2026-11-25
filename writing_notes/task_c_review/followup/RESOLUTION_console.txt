@@ -1,0 +1,51 @@
+population: 2973 shipped -> 1520 validated, 109 genus blocks
+gate: reproduced 147 published same_genus cells (auc and auc_by_rt_unit) to 1e-4
+======================================================================================
+RESOLUTION 1 - the AUC columns were QUERY-weighted; the contrast was RT-UNIT-weighted
+======================================================================================
+Both weightings now shown. Within a weighting the columns subtract exactly.
+
+--- C-low   n_queries=744   distinct RT units=461
+    QUERY-weighted : centroid 0.2266  random 0.4739  congruence 0.3761   ->  0.3761 - 0.4739 = -0.0978   CI [-0.1288, -0.0665]
+    UNIT-weighted  : centroid 0.2320  random 0.4666  congruence 0.3968   ->  0.3968 - 0.4666 = -0.0698   CI [-0.1065, -0.0324]
+--- C-mid   n_queries=259   distinct RT units=187
+    QUERY-weighted : centroid 0.6387  random 0.5104  congruence 0.6271   ->  0.6271 - 0.5104 = +0.1167   CI [+0.0621, +0.1702]
+    UNIT-weighted  : centroid 0.6383  random 0.5171  congruence 0.6319   ->  0.6319 - 0.5171 = +0.1148   CI [+0.0544, +0.1764]
+--- C-high   n_queries=517   distinct RT units=295
+    QUERY-weighted : centroid 0.9167  random 0.5028  congruence 0.7727   ->  0.7727 - 0.5028 = +0.2699   CI [+0.2356, +0.3040]
+    UNIT-weighted  : centroid 0.9023  random 0.5192  congruence 0.7590   ->  0.7590 - 0.5192 = +0.2398   CI [+0.1983, +0.2814]
+
+  the previously tabled -0.0698 / +0.1148 / +0.2398 were the UNIT-weighted contrasts
+  printed beside QUERY-weighted AUCs. The values were each correct; the table was not.
+
+======================================================================================
+RESOLUTION 2 - 943 stratum-level unit memberships across 772 distinct units
+======================================================================================
+  distinct RT units in the validated set : 772
+  stratum-level memberships (sum over strata of distinct units) : 943
+    units appearing in 1 stratum/strata: 635
+    units appearing in 2 stratum/strata: 103
+    units appearing in 3 stratum/strata: 34
+
+  137 units (18 %) straddle strata, because one RT's queries can differ in centroid AUC.
+  CONSEQUENCE: the per-stratum bootstrap blocks are (stratum x RT unit) cells, not
+  whole RT units. Blocking is therefore valid WITHIN a stratum but the three strata
+  are NOT independent of one another, and must not be read as three separate samples.
+
+======================================================================================
+RESOLUTION 3 - the pre-specified negative control
+======================================================================================
+  Pre-spec section 3: 'random must stay near 0.5 within every stratum. If it does not,
+  the stratification is inducing an artefact and the stratified result is void.'
+
+  stratum    random (qw)       SE       z   random (uw)   verdict
+  C-low           0.4739   0.0120   -2.18        0.4666   FAILS the pre-specified check
+  C-mid           0.5104   0.0217   +0.48        0.5171   passes
+  C-high          0.5028   0.0147   +0.19        0.5192   passes
+
+  C-low FAILS. By the rule fixed in advance, the C-low stratified comparison is NOT
+  a valid test of residual partner information and is reported as descriptive only.
+  C-mid and C-high pass, but they are the strata where the centroid control already
+  succeeds, so they cannot answer the question either.
+
+  wrote RESOLUTION_strata_weighting.tsv

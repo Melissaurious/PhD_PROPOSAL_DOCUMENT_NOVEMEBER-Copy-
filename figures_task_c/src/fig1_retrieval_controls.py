@@ -76,14 +76,14 @@ ax.set_xlabel("AUC margin over the random baseline (0.4900)\n"
               "Grey: carries no pairing information.",
               fontsize=8.4, linespacing=1.45)
 grid_x(ax)
-ax.set_title("(a)  Genus-validated population, 1,520 queries",
+ax.set_title("(a)  1,520 genus-validated queries, query-weighted",
              loc="left", pad=6, color=INK)
 
 # the one annotation that carries the finding
-ax.annotate(f"{100*val['centroid']/cong:.0f} % of the reported margin",
+ax.annotate("ranks by typicality alone:\nthe RT is never consulted",
             xy=(val["centroid"], 1), xycoords="data",
-            xytext=(0.615, 0.30), textcoords="axes fraction",
-            fontsize=8.2, color=INK2, ha="left", va="center",
+            xytext=(0.615, 0.285), textcoords="axes fraction",
+            fontsize=8.0, color=INK2, ha="left", va="center", linespacing=1.35,
             arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.7,
                             shrinkA=0, shrinkB=3,
                             connectionstyle="angle3,angleA=0,angleB=90"))
@@ -116,7 +116,7 @@ ax2.set_ylabel("AUC margin over random")
 ax2.set_ylim(0, 0.126)
 ax2.set_axisbelow(True)
 ax2.yaxis.grid(True, color="#ededed", linewidth=0.5)
-ax2.set_title("(b)  Effect of removing invalid genus labels",
+ax2.set_title("(b)  Removing invalid genus labels, query-weighted",
               loc="left", pad=6, color=INK)
 
 

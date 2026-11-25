@@ -16,6 +16,66 @@ computed.
 
 ---
 
+## 0 · Resolution of the conditional-table discrepancy (review point 1)
+
+**The reviewer is right, and the cause is a labelling error of mine, not a numerical one.**
+In the first version of the conditional table the three AUC columns were **query-weighted**
+while the contrast column was **RT-unit-weighted**, so the columns did not subtract. Each
+number was correct for its own estimator; the table was not.
+
+Both weightings are now given, and within a weighting the columns subtract exactly:
+
+| stratum | queries | RT units | | centroid | random | congruence | contrast | 95 % CI |
+|---|---:|---:|---|---:|---:|---:|---:|---|
+| **C-low** | 744 | 461 | query-wt | 0.2266 | 0.4739 | 0.3761 | **−0.0978** | [−0.1288, −0.0665] |
+| | | | unit-wt | 0.2320 | 0.4666 | 0.3968 | −0.0698 | [−0.1065, −0.0324] |
+| **C-mid** | 259 | 187 | query-wt | 0.6387 | 0.5104 | 0.6271 | **+0.1167** | [+0.0621, +0.1702] |
+| | | | unit-wt | 0.6383 | 0.5171 | 0.6319 | +0.1148 | [+0.0544, +0.1764] |
+| **C-high** | 517 | 295 | query-wt | 0.9167 | 0.5028 | 0.7727 | **+0.2699** | [+0.2356, +0.3040] |
+| | | | unit-wt | 0.9023 | 0.5192 | 0.7590 | +0.2398 | [+0.1983, +0.2814] |
+
+The reviewer's arithmetic (−0.0978, +0.1167, +0.2699) is the query-weighted contrast and
+is now the headline column. Verified in code: within each weighting,
+`AUC(congruence) − AUC(random)` equals the bootstrapped mean contrast to 1e-9.
+
+### The 943 memberships across 772 units
+
+461 + 187 + 295 = 943 stratum-level RT-unit memberships, over 772 distinct units. The
+excess is real and matters: **137 units (18 %) straddle strata**, because one RT's
+several queries can fall on different sides of a centroid cut-point — 103 units appear in
+two strata and 34 in all three.
+
+**Consequence.** The per-stratum bootstrap blocks are (stratum × RT unit) cells, not whole
+RT units. Blocking is valid *within* a stratum, but **the three strata are not independent
+of one another** and must not be read as three separate samples.
+
+### The negative control failed where it mattered (review point 2)
+
+The pre-specification fixed the rule in advance: *"random must stay near 0.5 within every
+stratum. If it does not, the stratification is inducing an artefact and the stratified
+result is void."*
+
+| stratum | random (query-wt) | SE | z | verdict |
+|---|---:|---:|---:|---|
+| **C-low** | 0.4739 | 0.0120 | **−2.18** | **fails the pre-specified check** |
+| C-mid | 0.5104 | 0.0217 | +0.48 | passes |
+| C-high | 0.5028 | 0.0147 | +0.19 | passes |
+
+**C-low fails.** I honour the rule I wrote rather than argue around it: subtracting the
+randomised score does **not** eliminate the selection, and my earlier phrasing that the
+contrast "absorbs" it was too confident. The C-low comparison is reported as **descriptive
+only** and is not evidence about residual partner-specific information. C-mid and C-high
+pass, but they are the strata in which the centroid control already succeeds, so they
+cannot answer the question either.
+
+Accordingly, throughout what follows: the conditional analysis is **descriptive**, it is
+**not** equivalent to score-level residualization, and **no claim is made that the RT
+supplies no information beyond family typicality.**
+
+---
+
+---
+
 ## 1 · The headline: the two checks disagree about which result is fragile
 
 I expected unit weighting to shrink the retrieval margin and the centroid comparison to
@@ -55,15 +115,15 @@ Stratifying the 1,520 validated queries by how well the family centroid does, an
 comparing congruence to `random` **within** each stratum (so the stratum selection
 affects both equally):
 
-| stratum | queries | RT units | centroid AUC | random | congruence | congruence − random | 95 % CI |
-|---|---:|---:|---:|---:|---:|---:|---|
-| **C-low** (centroid ≤ 0.5) | 744 | 461 | 0.2266 | 0.4739 | **0.3761** | **−0.0698** | [−0.1065, −0.0324] |
-| C-mid (0.5–0.75) | 259 | 187 | 0.6387 | 0.5104 | 0.6271 | +0.1148 | [+0.0544, +0.1764] |
-| C-high (≥ 0.75) | 517 | 295 | 0.9167 | 0.5028 | 0.7727 | +0.2398 | [+0.1983, +0.2814] |
+**See §0 for the corrected, consistently weighted table.** Query-weighted contrasts are
+−0.0978 (C-low), +0.1167 (C-mid) and +0.2699 (C-high).
 
-On the **49 % of queries where the true partner is atypical for its family**, the
-co-evolution score ranks it *below chance*, with an interval excluding zero. Congruence
-works exactly where "pick the typical family RNA" works, and fails where it fails.
+On the 49 % of queries where the true partner is atypical for its family, the
+co-evolution score does not exceed chance. **This is descriptive, not a test**: the strata
+are cut on an observed score, the scores share a candidate set, and C-low fails the
+pre-specified negative control (§0). It bounds how confidently the margin can be called
+partner-specific; it does **not** show that the RT carries no information beyond family
+typicality.
 
 **The mechanism is visible in the score definition and confirmed in the data.**
 `knn_congruence` is the mean ncRNA distance to the true partners of the *k nearest RTs*;
@@ -313,3 +373,30 @@ should be explicit:
 3. **Why RNA length is informative while RT length is near chance** remains unexplained,
    and §3 above makes it the leading open question about this experiment rather than a
    footnote: length is now the largest surviving effect in the retrieval design.
+
+
+---
+
+## 8 · Disposition of W1–W7 after review
+
+| | review ruling | what was applied |
+|---|---|---|
+| **W1** | modify substantially | The "65 % of the margin" claim is **removed everywhere**, in text and figure. The centroid AUC (0.5315) is retained with a plain statement that the control never consults the RT. The conditional result is kept as explicitly exploratory, with the weighting named and the failed negative control stated. No claim that RT-specific information is absent, or that congruence "merely reproduces" the centroid. |
+| **W2** | adopt | Applied: 1,520 queries = 772 RT 50 %-identity clusters; query-weighted +0.0638, cluster-weighted +0.0631 on a separately recalculated baseline of 0.4840; the central estimate is stable to the counting unit while the controls' relative standing is not. No margin ratios presented as information fractions. |
+| **W3** | reject as written | Rejected and rewritten. The orthogonality claim is gone. The text now states that RNA length is the strongest single descriptor under either weighting, that the score **still selects its evidence through the RT's sequence neighbourhood** so length is not shown to be free of partner-level information, and that the RNA-length / RT-length asymmetry is unresolved and is the central open question about the design. |
+| **W4** | adopt with qualifications | Applied: the correlation-scale interval includes zero (+0.058, −0.009 to +0.153); the rank-scale interval excludes it; 4 groups and 139 representatives against 15 and 792, interval three times wider. Framed as an exploratory difference associated with predicted operon position, explicitly not a demonstrated reversal or mechanism. The M4 caption now carries the same qualification. |
+| **W5** | adopt with clarification | Applied in the weaker form. Exact molecular overlap **cannot be computed**: neither `P08_triangulation.tsv` nor `O09_block_structure.tsv` retains group membership, only group sizes. The text therefore reports shared RNA-**family labels** (four of five), says the underlying observations cannot be settled from the retained tables, and avoids calling the analyses independent confirmations. |
+| **W6** | adopt | Applied: validation removes queries and recomputes nothing; removed queries scored higher (0.677 vs 0.554) because a placeholder genus drew decoys from a block that is not a genus, so the stated control was never in force for them. |
+| **W7** | modify | Applied: both panels labelled query-weighted; the margin-ratio annotation replaced with "ranks by typicality alone: the RT is never consulted"; the caption now explains what the centroid and length controls mean biologically instead of quoting ratios, and points to the text for the cluster-weighted sensitivity. |
+
+### Additional safeguards applied
+
+- The retrieval procedure is described as a descriptive comparison of ranking performance,
+  **not a validated predictor of molecular coevolution**.
+- The embedding work keeps its separate historical status, with the **absence of a verified
+  crosswalk** to the accepted resource stated in the chapter itself.
+- Its effective sample size (~12.5) is explicitly confined to that population and **must not
+  be carried over** to the genomic associations.
+- The conditional analysis is nowhere presented as confirmatory or as residualization.
+- The M4 comparison and the ancestry-aware MI ladder remain central, with their population
+  and evolutionary limitations intact.

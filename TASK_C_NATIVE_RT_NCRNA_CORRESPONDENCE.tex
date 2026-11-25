@@ -233,40 +233,78 @@ The controls substantially qualify that reading
 (\cref{fig:taskc:m3-controls}a). Every nearest-neighbour score
 uses the same RT sequence distances to choose a query's
 neighbours; what differs between them is how the candidate RNA
-is described. On the validated population, describing the RNA
-only by its \emph{length} gave AUC 0.5768 and describing it by
-3-mer composition gave 0.5661 --- both above the full-sequence
-score of 0.5538. Even GC fraction alone reached 0.5242.
-More directly, the family-centroid control, which carries no
-pairing information whatsoever because it simply ranks each
-candidate by its distance to the typical RNA of its family,
-reached 0.5315, or 65\,\% of the full-sequence margin.
+is then described. Describing the RNA only by its \emph{length}
+gave AUC 0.5768, and by 3-mer composition 0.5661 --- both above
+the full-sequence score of 0.5538 --- while GC fraction alone
+reached 0.5242. A further control is of a different kind: the
+family centroid ranks each candidate purely by how typical it is
+of its RNA family, and consults the RT at no point, so it
+contains no information about which RNA belongs with which RT.
+It reached 0.5315. These are query-weighted values, and the
+distances between them should not be read as shares of one pool
+of information: AUC margins are not additive, and the ratio
+between any two of them moves with the weighting.
 
-Two conclusions follow. First, most of the retrieval margin does
-not require knowing which RNA accompanies which RT: it is
-recovered by picking a typical family RNA, or by coarse
-descriptors such as length that track RNA family membership.
-Second, the full-sequence score carries no advantage over those
-descriptors here, so a positive margin cannot be read as
-evidence that RT and RNA sequences share partner-specific
-information. In the separate 274-query experiment, RT 3-mer
-composition performed similarly to the full RT representation
-while RT length alone performed near chance; the contrast
-between informative RNA length and uninformative RT length
-remains unexplained.
+Because a single RT can contribute several queries, the
+comparison was repeated with each RT weighted once. The 1,520
+validated queries represent 772 RT 50\,\%-identity clusters.
+Weighting those clusters equally leaves the full-sequence margin
+essentially unchanged --- $+0.063$, against a separately
+recalculated randomised baseline of 0.4840, compared with
+$+0.064$ query-weighted --- so the central estimate is stable to
+the counting unit. The standing of the controls is not: under
+cluster weighting the family-centroid margin falls to about a
+third of the full-sequence margin while the length-only margin
+rises to nearly twice it. Any statement ranking these scores
+against one another must therefore name its weighting.
+
+RNA length deserves particular attention, because it is the
+strongest single descriptor on this population under either
+weighting, and it achieves that while reducing the candidate to
+one number. This does not show that length is free of
+partner-level information: the score still selects its evidence
+through the query RT's sequence neighbourhood, and only the
+final description of the candidate is reduced to length. Nor is
+the reverse comparison consistent. In the separate 274-query
+experiment, RT 3-mer composition performed similarly to the full
+RT representation while RT length alone performed near chance.
+Why length should be so informative on the RNA side and so
+uninformative on the RT side is unresolved, and it is the
+central open question about this design rather than a detail.
+
+A further exploratory observation concerns where the
+full-sequence score succeeds. Across queries it tracks the
+family-centroid control closely (Pearson $r = 0.61$), and it
+exceeds chance only in the subsets where that control already
+does; on the 744 queries whose partner is atypical for its
+family it does not. This is descriptive and not a test: the
+subsets are defined using an observed score, the two scores are
+computed on a shared candidate set, and in that subset the
+randomised control itself departs from 0.5 by more than the
+tolerance set in advance, so no inference about residual
+information can rest on it. It is reported because the coupling
+is strong and has a mechanical explanation --- the full-sequence
+score averages over the partners of the nearest RTs, the
+centroid over the whole family --- and because it bounds how
+confidently the margin can be presented as partner-specific. It
+does not establish that the RT supplies no information beyond
+family typicality, and it is not equivalent to removing one
+score's contribution from the other.
 
 Validating the host-genus labels was itself consequential
 (\cref{fig:taskc:m3-controls}b). Before placeholders and
 higher-rank taxa were removed, the full-sequence score led every
-control with a margin of 0.1151, and the centroid control
-reproduced only 30\,\% of it. After validation the margin fell
-by 45\,\% and the score ranked third of six, behind length and
-3-mer composition, while the centroid share rose to 65\,\%. The
-apparent superiority of sequence congruence over trivial
-baselines was therefore substantially an artefact of invalid
-genus assignments, which is the clearest available demonstration
-of why the taxonomic control had to be validated before the
-experiment was interpreted.
+control with a margin of 0.1151; after validation it fell by
+45\,\% and ranked third of six. No score was recomputed in that
+step. Validation removes queries and leaves every retained
+query's value untouched, so the change is a change of
+population, not a within-query correction of the scoring method.
+The removed queries scored markedly higher (0.677 against
+0.554), and the reason is visible in the design: a query whose
+recorded genus was a placeholder such as \emph{uncultured} drew
+its same-genus decoys from a block that is not a genus, so the
+taxonomic control the experiment claims was never in force for
+it. Those queries are removed rather than corrected.
 
 The pooled 274-query estimate also conceals substantial
 variation between RNA families
@@ -314,24 +352,28 @@ can track RNA family, RT lineage and evolutionary
 history. Furthermore, the true candidate is defined
 through genomic annotation and CM detection, so the
 test is not calibrated against independently validated
-molecular partnerships.
+molecular partnerships. The procedure is a descriptive
+comparison of ranking performance between sequence
+descriptions; it is not a validated predictor of
+molecular coevolution.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figures_task_c/drafts/fig1_retrieval_controls}
 \caption[What information partner retrieval uses]{
-\textbf{Most of the retrieval margin does not require
-partner-level information.}
-\textbf{(a)} The four nearest-neighbour scores (blue) choose a
-query's neighbours by the same RT sequence distances and differ
-only in how the candidate RNA is described; the grey scores
-carry no pairing information. Length alone and 3-mer composition
-outrank the full-sequence score (orange), and the family
-centroid reproduces 65\,\% of its margin.
+\textbf{Coarse descriptions of the candidate RNA rank it as well
+as its full sequence, or better.} Margins are query-weighted;
+the text gives the cluster-weighted sensitivity.
+\textbf{(a)} The blue scores select a query's evidence by the
+same RT sequence distances and differ only in how the candidate
+RNA is then described --- by its length, its 3-mer composition,
+its GC fraction, or its full sequence. The grey scores use no
+pairing information: host taxonomy ranks by organism
+relatedness, and the family centroid ranks a candidate purely by
+how typical it is of its RNA family, never consulting the RT.
 \textbf{(b)} The same scores before and after removing queries
-whose recorded genus was a placeholder or a higher-rank taxon:
-the full-sequence score loses 45\,\% of its margin and falls
-from first to third.
+whose recorded genus was a placeholder, for which the intended
+same-genus control was never in force; no score is recomputed.
 Source: \texttt{V61\_c06\_same\_genus\_validated.tsv}.}
 \label{fig:taskc:m3-controls}
 \end{figure}
@@ -378,16 +420,21 @@ training runs for its magnitude to be quoted. It is nonetheless
 the one indication in this chapter that something beyond
 homolog-group lineage is present.
 
-Two constraints govern how far this evidence can be taken. The
-analyses are descriptive: their population was exhausted by the
-cross-fitting that made them rigorous, no untouched subset
+Three constraints govern how far this evidence can be taken.
+The analyses are descriptive: their population was exhausted by
+the cross-fitting that made them rigorous, no untouched subset
 remains within it, and confirmatory pairing claims from it are
-therefore foreclosed. And the same analyses supply the sharpest
-available statement of non-independence in this work: the
-1,075 connected components of the RT--ncRNA relatedness graph
-carry an effective sample size of about 12.5, so counts of pairs
-overstate the information available by more than three orders of
-magnitude.
+foreclosed. That population is also a separately assembled one,
+and no verified correspondence between its sequence identifiers
+and the candidate resource used elsewhere in this chapter has
+been established, so it is reported here as a historically
+explored set rather than as a subset or sample of that resource.
+Finally, these analyses quote an effective sample size of about
+12.5 independent units behind their 1,075 relatedness
+components, which is the sharpest such figure anywhere in this
+work; it describes that population and must not be carried over
+to the genomic associations analysed in the rest of the
+chapter.
 
 \section{Evolutionary correspondence and linked inheritance}
 \label{sec:taskc:congruence}
@@ -492,17 +539,24 @@ its group assigned to the RT's predicted
 operon (slope of $\Delta r$ $=-0.235$,
 95\% interval $-0.466$ to $-0.090$).
 Among the four groups whose neighbours lay outside
-or only partly within the predicted operon the
-pattern did not merely weaken but reversed: on the
-rank-based measure their mean difference was
-$+0.155$ (95\,\% interval $+0.055$ to $+0.349$),
-favouring the RT, and these four groups contain both
-of the only two comparisons in the whole analysis in
-which the RT exceeded its neighbour. The neighbour's
-advantage is thus specific to neighbours predicted to
-share the RT's transcriptional unit, which is what a
-shared-cassette explanation predicts and a generic
-methodological artefact does not.
+or only partly within the predicted operon, the
+pattern weakened and its point estimate changed sign.
+On the correlation scale --- the scale on which the
+primary comparison is reported --- the interval still
+includes zero ($+0.058$, $-0.009$ to $+0.153$); on
+the rank scale it excludes zero ($+0.155$, $+0.055$
+to $+0.349$). This stratum holds 4 comparator groups
+and 139 representatives against 15 and 792, and its
+interval is three times wider, so it does not stand
+on the same footing as the primary comparison. What
+can be said is that the neighbour's advantage is not
+detectable outside the predicted operon, and that
+both of the only two comparisons in the whole
+analysis favouring the RT fall here. That is an
+exploratory difference associated with predicted
+operon position; it is neither a demonstrated
+reversal nor a demonstrated mechanism of cassette
+inheritance.
 These remain associations with \emph{predicted}
 operon organization; they are not direct
 observations of cassette transmission.
@@ -512,17 +566,19 @@ observations of cassette transmission.
 \includegraphics[width=\linewidth]{figures_task_c/drafts/fig2_congruence_comparator}
 \caption[RT--RNA correspondence versus a linked-history comparator]{
 \textbf{A neighbouring protein tracks the ncRNA's evolution at
-least as well as the RT does, except outside the predicted
-operon.} $\Delta r = r(\mathrm{RT},\mathrm{RNA}) -
+least as well as the RT does.} $\Delta r =
+r(\mathrm{RT},\mathrm{RNA}) -
 r(\mathrm{neighbour},\mathrm{RNA})$ over matched RT
 identity-cluster representatives.
-\textbf{(a)} Stratum means with bootstrap intervals.
+\textbf{(a)} Stratum means with bootstrap intervals. The
+outside-operon stratum (4 groups, 139 representatives) changes
+sign, but its correlation-scale interval includes zero, so it is
+exploratory.
 \textbf{(b)} The 15 in-operon groups individually; 14 negative
 point estimates is a count of signs, not of supported
 differences. \textbf{(c)} Statistical support, a different
 question. The neighbour is a linked-history comparator, not a
-demonstrated non-interacting control, and representatives are
-not independent evolutionary events.
+demonstrated non-interacting control.
 Sources: \texttt{P09\_triangulation\_meta.tsv},
 \texttt{P08\_triangulation.tsv}.}
 \label{fig:taskc:m4-congruence}
@@ -1127,19 +1183,27 @@ without requiring every correlated substitution
 to be a direct response to changing recognition
 specificity.
 
-Two results narrow this interpretation rather than
-merely illustrating it. The comparator advantage
-scales with predicted operon membership and reverses
-outside it, which is what a shared transcriptional
-unit predicts and what a generic artefact of the
-comparison would not produce. And at the level of
-individual sites, preserving host taxonomy leaves
-most of the apparent coupling intact while
-preserving RT relatedness removes nearly all of it,
-so the correspondence follows the history of the
+Two results narrow this interpretation, though they
+are not independent confirmations of one another. The
+comparator advantage scales with predicted operon
+membership and is not detectable outside it. And at
+the level of individual sites, preserving host
+taxonomy leaves most of the apparent coupling intact
+while preserving RT relatedness removes nearly all of
+it, so the correspondence follows the history of the
 retron element rather than that of its host. Host
 ancestry is thereby largely excluded as the carrier
-of these patterns. What remains inseparable is
+of these patterns. The two analyses differ in
+question, in method and in counting unit, but four of
+the five groups in the site-level analysis carry
+RNA-family labels that also appear among the nine
+families of the comparator analysis, and whether they
+rest on the same underlying observations cannot be
+settled from the retained tables, which record group
+sizes but not group membership. Their agreement
+therefore bounds the risk that either is an artefact
+of its own method; it does not make them independent
+samples. What remains inseparable is
 shared RT lineage from shared cassette history: the
 analyses here cannot distinguish stable vertical
 transmission of a cassette from horizontal transfer

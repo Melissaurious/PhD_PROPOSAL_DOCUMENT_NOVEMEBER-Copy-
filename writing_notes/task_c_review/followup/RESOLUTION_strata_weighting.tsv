@@ -1,0 +1,4 @@
+stratum	n_queries	n_rt_units	auc_centroid_qw	auc_random_qw	auc_congruence_qw	contrast_qw	ci_lo_qw	ci_hi_qw	auc_centroid_uw	auc_random_uw	auc_congruence_uw	contrast_uw	ci_lo_uw	ci_hi_uw
+C-low	744	461	0.2266	0.4739	0.3761	-0.0978	-0.1288	-0.0665	0.232	0.4666	0.3968	-0.0698	-0.1065	-0.0324
+C-mid	259	187	0.6387	0.5104	0.6271	0.1167	0.0621	0.1702	0.6383	0.5171	0.6319	0.1148	0.0544	0.1764
+C-high	517	295	0.9167	0.5028	0.7727	0.2699	0.2356	0.304	0.9023	0.5192	0.759	0.2398	0.1983	0.2814
