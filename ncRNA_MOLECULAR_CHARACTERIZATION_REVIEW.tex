@@ -263,12 +263,22 @@ distinct extended RT-locus regions containing 513 positive regions contributed b
 58 distinct reachable reference molecules, a prevalence of about 1:691. The
 \emph{evaluation} was performed on a molecule-disjoint test half --- every clonal
 copy of a given reference molecule assigned wholly to one side --- comprising
-177{,}349 regions with 254 positives, a prevalence of about 1:698. On that test
-half, precision at recall 0.50 was 0.0114, against a pre-declared target of 0.10
+177{,}349 regions with 254 positives, a prevalence of about 1:698. The split sizes
+and the test-half prevalence are both recorded in the producing tables; the positive
+count itself is not, and 254 is \emph{derived} as the only integer consistent with
+them.\footnote{The producing table records 176{,}891 development and 177{,}349 test
+regions, and the result document records the test prevalence as 1:698. For integer
+$p$, $\mathrm{round}(177{,}349/p) = 698$ holds only at $p = 254$, which also leaves
+$513 - 254 = 259$ development positives at 1:683. The figure is reported here as a
+derived quantity rather than a recorded one.} On that test half, precision at recall 0.50 was 0.0114, against a pre-declared target of 0.10
 and a chance value of 0.0014. Adding the learned representation to genomic geometry
-improved precision by a factor of 1.45 (0.0114 against 0.0078), so the
-representation carries real and independent information; the combined result is
-nonetheless roughly nine-fold short of usable.
+improved precision by a factor of 1.45 (0.0114 against 0.0078). That is an
+incremental gain in ranking performance on this task, measured against this geometry
+baseline on this split, and it is the whole of what the comparison establishes: it
+does not show that the representation captures retron-specific sequence properties,
+and it would be consistent with the representation encoding any correlate of the
+positives that geometry does not already carry. The combined result is in any case
+roughly nine-fold short of usable.
 
 Low prevalence is what makes the target demanding, and the demand can be stated
 exactly rather than asserted. On this test half, recall 0.50 corresponds to 127 true
@@ -341,34 +351,20 @@ result establishes transcription, RT binding or DNA synthesis.
 \begin{landscape}
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.96\linewidth]{figures_task_b/drafts/F1_discrimination_vs_deployability.pdf}
+\includegraphics[width=200mm]{figures_task_b/drafts/F1_discrimination_vs_deployability.pdf}
 \caption[Sequence discrimination is not genome-scale identification]
-{\textbf{Sequence discrimination is not genome-scale identification. DRAFT --- not
-yet approved.} A learned sequence representation (RiNALMo), \emph{not} covariance-model
-bit score, is the measurement throughout; the 68 positives are reference RNAs the
-covariance models cannot recognize.
-(\textbf{a}) Against 340 length- and GC-matched non-retron Rfam negatives the
-representation reaches 0.8555 (0.8063--0.8994) and 0.8439 under whole-family
-hold-out, with the length$+$GC ruler at chance (0.5103); margin $+0.345$.
-\emph{Unit: molecule}, 68 vs 340, prevalence 0.1667.
-(\textbf{b}) Against provenance-matched negatives the like-for-like arm reaches
-0.7436 (0.6594--0.8200) against the ruler's 0.6878, so the margin collapses to
-$+0.056$. \emph{Unit: molecule}, 68 vs 74.
-(\textbf{c}) The pre-committed gate applies to the drop from the 0.8555 reference,
-$\Delta = 0.1119$ (0.0355--0.1961): the point estimate fires it while the interval
-straddles it. \emph{Unit: a derived AUROC difference, not a population.}
-(\textbf{d}) Precision at recall 0.50 on the molecule-disjoint test half
-(177{,}349 regions, 254 positives, prevalence 1:698; the scan of 354{,}240 regions
-and 513 positives is 1:691): combined 0.0114 against a 0.10 target, with the
-ablation criterion passing at $1.45\times$ geometry-only.
-\emph{Four panels, four counting units; they are never pooled.}
-Panel~(a) is historical and conditional evidence, never independently validated.
-Panel~(b)'s negatives are provenance-matched, biologically harder (77.0\% group~II
-intron and DGR within the 74 scored) \emph{and not clean negatives}: all 74 were
-themselves found by retron covariance models, 12 by the outgroup models.
-\emph{Falsified by} a provenance-matched margin recovering to about $+0.3$ on a set
-that is both matched and biologically comparable, or a molecule-disjoint precision
-at recall 0.50 reaching 0.10.}
+{\textbf{Sequence discrimination is not genome-scale identification. DRAFT.}
+A learned sequence representation (RiNALMo), \emph{not} covariance-model bit score,
+is the measurement; the 68 positives are reference RNAs the models cannot recognize.
+(\textbf{a}) Matched Rfam negatives: 0.8555, and 0.8439 under whole-family hold-out,
+against a length$+$GC ruler at chance. (\textbf{b}) Provenance-matched negatives:
+the margin over that ruler collapses to $+0.056$. (\textbf{c}) The pre-committed gate
+applies to the drop from the 0.8555 reference; the point estimate fires it, the
+interval straddles it. (\textbf{d}) Precision at recall 0.50 on the molecule-disjoint
+TEST half, 8.8-fold short of target. \emph{Four panels, four counting units; never
+pooled.} Panel~(b)'s negatives are not clean negatives --- all 74 were themselves
+found by retron covariance models. Values, denominators and controls are given in
+Section~\ref{ncrnamol:sec:identity}.}
 \label{ncrnamol:fig:discrimination}
 \end{figure}
 \end{landscape}
@@ -838,33 +834,21 @@ comparable observed/expected ratios on non-homologous alignments.}
 \begin{landscape}
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.90\linewidth]{figures_task_b/drafts/F6_deposit_level_fold_recovery.pdf}
+\includegraphics[width=200mm]{figures_task_b/drafts/F6_deposit_level_fold_recovery.pdf}
 \caption[Predicted fold against observed base pairs, at the deposit unit]
 {\textbf{A predicted free-RNA fold against observed pairs, at the deposit unit.
-DRAFT --- not yet approved.} (\textbf{a}) Native-context recovery, one point per
-deposit and one row per system, with system medians as rules. Four of six systems
-recover essentially completely; one recovers about half (Ec86, 52.27\%) and one is
-underpowered (Eco7, 0\% of 2 and 3 observed pairs). \textbf{The median is
-unit-dependent and all three values belong together: 92.86\% per chain ($n = 36$),
-83.93\% per deposit ($n = 14$), 96.43\% per system ($n = 6$).} (\textbf{b}) The
-within-system state control: Retron-Eco1 in native context (3 deposits, 6 chains) at
-52.27\% against the engineered a2-oligonucleotide filaments (3 deposits, 16 chains)
-at 0.00\%. \textbf{Same retron system and the same a1/a2 sequence content, but not
-the same molecular assembly} --- a2 is supplied \emph{in trans} as a separate 14-nt
-oligonucleotide, so the construct is a two-molecule assembly and the duplex register
-is intermolecular by construction. That is what makes the arm a state control and
-simultaneously what bars it from being read as a same-molecule comparison: the zero
-is the control working, not a prediction failure. (\textbf{c}) A non-retron arm
-computed by the identical pipeline, preserved and never previously reported, drawn as
-\emph{context and not as a control}: its chains are 111--829 nt against the retrons'
-38--63 nt and the ranges do not overlap. \emph{Unit:} deposit --- the chain unit is
-pseudoreplicated, since 7 of 15 multi-chain deposits have every chain numerically
-identical. All 17 deposits are protein-bound post-synthesis complexes, so this
-concerns the paired core in the state the deposits capture. Not mergeable with
-Figure~\ref{ncrnamol:fig:architecture}: the geometric pair criteria differ.
-\emph{Falsified by} the result failing on removal of the largest system, a
-length-matched non-retron set achieving comparable recovery, or recomputation under
-the other criterion moving the median.}
+DRAFT.} (\textbf{a}) Native-context recovery, one point per deposit, one row per
+system. \textbf{The median is unit-dependent and all three values belong together:
+92.86\,\% per chain ($n=36$), 83.93\,\% per deposit ($n=14$), 96.43\,\% per system
+($n=6$).} (\textbf{b}) The within-system state control: Retron-Eco1 native context at
+52.27\,\% against the engineered a2-oligonucleotide filaments at 0.00\,\%. Same system
+and same a1/a2 sequence, but \emph{not} the same assembly --- a2 is supplied
+\emph{in trans}, so the register is intermolecular by construction and the zero is the
+control working, not a prediction failure. (\textbf{c}) A non-retron arm, drawn as
+\emph{context and not as a control}: 111--829 nt against the retrons' 38--63 nt, ranges
+not overlapping. \emph{Unit: deposit} --- the chain unit is pseudoreplicated. Not
+mergeable with Figure~\ref{ncrnamol:fig:architecture}. See
+Section~\ref{ncrnamol:sec:folding}.}
 \label{ncrnamol:fig:foldrecovery}
 \end{figure}
 \end{landscape}

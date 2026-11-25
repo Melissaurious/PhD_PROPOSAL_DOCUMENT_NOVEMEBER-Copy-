@@ -409,3 +409,73 @@ Three T-4 cells were scoped to match.
 No numerical value, coordinate, source table, figure or citation. All five corrections
 are to inference and scope, not to measurement. The chapter's structural validation
 re-runs clean (0 problems).
+
+---
+
+## 6 · Visual-preparation phase (r8, 2026-11-25)
+
+Four bounded tasks. Items 1 and 2 are text; items 3 and 4 are figure work.
+
+### R8-1 · "real and independent information" narrowed
+
+**Was:** *"\ldots so the representation carries real and independent information."*
+Read alongside the ablation, that invites exactly the inference R7-2 removed.
+
+**Now:** the sentence reports the incremental gain and bounds it — *"an incremental
+gain in ranking performance on this task, measured against this geometry baseline on
+this split, and it is the whole of what the comparison establishes: it does not show
+that the representation captures retron-specific sequence properties, and it would be
+consistent with the representation encoding any correlate of the positives that
+geometry does not already carry."*
+
+### R8-2 · provenance of the derived TEST positive count preserved
+
+The chapter now states in the text that the split sizes and test prevalence are
+recorded but the positive count is not, and carries a footnote giving the derivation:
+`round(177,349/p) = 698` holds only at $p = 254$, which also leaves $513-254 = 259$
+development positives at 1:683, *"reported here as a derived quantity rather than a
+recorded one."*
+
+### R8-3 · F-1 and F-6 re-rendered at thesis dimensions
+
+**Root cause found.** Each figure carried a long prose footer placed outside the axes.
+With `bbox_inches="tight"` that footer expanded the saved canvas far beyond the
+declared `figsize` — F-1 by 1.83× — and LaTeX then scaled the image down to the text
+block, shrinking the panels with it. The footer was caption material rendered as
+pixels at 6.2 pt.
+
+Fixes, all typographic: prose routed to the caption and body text (no wording lost);
+`figsize` set toward final display size; F-6's legend anchor and row spacing
+re-tightened; F-6's panel-a title shortened where it collided with panel b's; F-6's
+suptitle wrapped. Essential in-axes annotations were kept throughout — including the
+Ec67 *modelled covalent* and Ec86 *nonbonded contact* branch labels.
+
+Measured result at the new 200 mm include width: panel titles **4.6 → 6.6 pt** (F-1)
+and **5.1 → 6.6 pt** (F-6). The original verified renders are preserved in
+`figures_task_b/review_scale_verified/`.
+
+**A reproducibility defect was found and fixed in F-6.** Row order came from
+`sorted({set}, key=...)` with three systems tied at 100 %. Set iteration order is
+hash-randomised per process, so the script produced a **different row order on every
+run**. A deterministic tie-break on system name was added; three consecutive renders
+now give a byte-identical PNG. No plotted value was ever affected.
+
+### R8-4 · F-3 and F-4 inspected; left unchanged, and why
+
+Inspection found the **same defect and worse** — F-3 sets its panel titles at 3.6 pt
+and F-4 at 4.2 pt — but the remedy is a re-layout, not a rescale, so both were left
+alone pending a compiled PDF:
+
+- **F-3** is two stacked panels, 251 mm tall at its canvas aspect. A landscape page is
+  145 mm high; portrait forces 0.56× scaling.
+- **F-4**'s three note blocks must stay on the figure face — they carry the CM-relative
+  FP definition and the missing-matched-control warning — and they are what makes the
+  canvas 220 mm tall.
+
+Recorded as the remaining figure blocker in `figures_task_b/README.md`.
+
+### Caption trimming
+
+F-1's and F-6's captions were shortened so figure plus caption fit a landscape page.
+Every value, denominator, control and falsification criterion removed from those two
+captions is stated in the body of Sections 2 and 4; nothing was lost.

@@ -2,43 +2,76 @@
 
 Branch `task-b/ncrna-review-2026-11-25`. **All figures are DRAFT and not yet approved.**
 
-## Source
+## Two sets, deliberately
 
-Copied byte-identical (SHA-256 verified) from the accepted figures handoff:
+| directory | what it holds |
+|---|---|
+| `review_scale_verified/` | the **original verified r6 renders** of F-1 and F-6, byte-identical to the accepted handoff. Preserved unchanged for provenance. |
+| `drafts/` | what the chapter includes. F-1 and F-6 are **thesis-dimension re-renders**; F-3 and F-4 are still the verified r6 assets, byte-identical to the handoff. |
 
-`/home/borg/retron-rt-ncrna-compatibility-FINAL/REVIEW/TASK_B_THESIS_WORKSPACE_2026-11-25/09_handoffs/TASK_B_FIGURES_TABLES_HANDOFF_2026-11-25.zip`
-(revision r6, sha256 `a5a6d547…`)
+Source of the verified assets:
+`/home/borg/retron-rt-ncrna-compatibility-FINAL/REVIEW/TASK_B_THESIS_WORKSPACE_2026-11-25/09_handoffs/TASK_B_FIGURES_TABLES_HANDOFF_2026-11-25.zip` (r6).
 
-Nothing was redesigned and no scientific analysis was rerun. The PDFs are the
-typeset assets; the PNGs are previews for review only.
+**No scientific analysis was rerun and no source table changed.** The F-1 and F-6
+source tables still match their render-time SHA-256 values.
 
-| figure | file | what it carries | chapter float |
+## Why F-1 and F-6 were re-rendered (typographic only)
+
+Every figure declared a sensible `figsize`, but each also carried a long prose footer
+placed *outside* the axes. With `bbox_inches="tight"` that footer expanded the saved
+canvas far beyond the declared size — F-1 by 1.8× — and LaTeX then scaled the whole
+image down to fit the text block, taking the panels with it. Measured effect at the
+original include widths:
+
+| figure | panel title | axis labels | in-plot notes |
 |---|---|---|---|
-| **F-1** | `drafts/F1_discrimination_vs_deployability.{pdf,png}` | RiNALMo discrimination, the provenance-matched collapse, the gate interval, and genome-scale precision | `ncrnamol:fig:discrimination` |
-| **F-3** | `drafts/F3_Ec67_Ec86_architecture_map.{pdf,png}` | Prediction / observation / measurement on five tracks in Ec67 and Ec86 | `ncrnamol:fig:architecture` |
-| **F-4** | `drafts/F4_covariation_vs_power.{pdf,png}` | Covariation against measured power, PPV with the FP reference defined on the panel, power | `ncrnamol:fig:covariation` |
-| **F-6** | `drafts/F6_deposit_level_fold_recovery.{pdf,png}` | Deposit-unit fold recovery, the within-Eco1 state control, the non-retron context arm | `ncrnamol:fig:foldrecovery` |
+| F-1 (before) | 4.6 pt | 4.1 pt | 3.4 pt |
+| F-6 (before) | 5.1 pt | 4.5 pt | 3.7 pt |
+| **F-1 (now, at 200 mm)** | **6.6 pt** | **5.9 pt** | 5.3 pt |
+| **F-6 (now, at 200 mm)** | **6.6 pt** | **5.9 pt** | 5.3 pt |
+
+Changes made, all typographic:
+
+1. The prose footer and, in F-6, three further prose blocks were routed to a no-op and
+   now live in the LaTeX caption and the body text. **No wording was lost** — it moved
+   from a 6.8 pt bitmap into the thesis body font.
+2. `figsize` set toward the final display size; F-6's legend anchor and row spacing
+   re-tightened for the shorter canvas; F-6's panel-a title shortened (it had been
+   colliding with panel b's title); F-6's suptitle wrapped to two lines.
+3. **A reproducibility defect was found and fixed in F-6.** Its row order came from
+   `sorted({set}, key=...)` where three systems tie at 100 %. Set iteration order is
+   hash-randomised per process, so the same script produced a *different row order on
+   every run*. A deterministic tie-break on the system name was added; three
+   consecutive renders now produce a byte-identical PNG. Values were never affected.
+
+Re-render scripts: `…/TASK_B_THESIS_WORKSPACE_2026-11-25/04_figures/thesis_render/`.
+The original scripts in `04_figures/drafts/` are untouched.
+
+## Remaining blocker — F-3 and F-4
+
+Inspection shows the **same defect, worse**, but the remedy is not typographic:
+
+| figure | panel title | axis labels | in-plot notes |
+|---|---|---|---|
+| F-3 | **3.6 pt** | 3.3 pt | 2.7 pt |
+| F-4 | **4.2 pt** | 3.8 pt | 3.1 pt |
+
+They were left unchanged because fixing them properly is a re-layout, not a rescale:
+
+- **F-3** is two stacked panels. At its canvas aspect it is 251 mm tall; in landscape
+  the page is only 145 mm high, and in portrait it must shrink to 0.56× to fit.
+- **F-4**'s three note blocks are *required on the figure face* — they carry the
+  CM-relative FP definition and the missing-matched-control warning. They cannot be
+  moved to the caption, and they are what makes the canvas 220 mm tall.
+
+Both need their text re-wrapped for a narrower column, which changes layout and should
+be reviewed against a compiled PDF rather than done blind.
+
+## Caption lengths
+
+F-1's and F-6's captions were trimmed so figure plus caption fit a landscape page
+(figure 110 mm and 104 mm, leaving 35 mm and 41 mm). Nothing was lost: every value,
+denominator, control and falsification criterion removed from those two captions is
+stated in Sections~\ref{ncrnamol:sec:identity} and~\ref{ncrnamol:sec:folding}.
 
 `approved/` is intentionally empty: no figure has been approved.
-
-## Caption requirements carried into the chapter
-
-- **F-1** — the caption states RiNALMo as the measurement, **not** covariance-model bit
-  score, and gives the 0.8555 / 0.5103 source values. Panel d separates the 354,240-region
-  scan (1:691) from the 177,349-region TEST half (1:698) on which 0.0114 is measured.
-- **F-3** — observed base pairs, the **modelled covalent** 2′–5′ branch linkage
-  (1.44–1.49 Å, Ec67) and the **nonbonded close contact** (3.16–3.34 Å, Ec86) are
-  distinguished by glyph and in words, and are never pooled.
-- **F-4** — FP is defined on the panel as *significant and not in the proposed structure*,
-  explicitly not an experimentally labelled error, and the **missing matched
-  non-homologous control** is preserved on the figure face and in the caption.
-- **F-6** — deposit unit; the within-Eco1 52.27 % → 0.00 % state control. The superseded
-  92.86 % vs 0 % native/engineered contrast is **not** revived, and the caption says why.
-
-## Known layout issue for final approval
-
-The four figures were rendered at review scale (F-1 is 1240 × 585 pt). At the thesis
-text width of ~412 pt, F-1 and F-6 are set in `landscape` to stay legible; even so,
-their smallest annotations fall near 4–5 pt. **Before approval these two should be
-re-rendered at thesis column width** rather than scaled down. This is a typographic
-change only — no scientific value, source table or analysis would change.
