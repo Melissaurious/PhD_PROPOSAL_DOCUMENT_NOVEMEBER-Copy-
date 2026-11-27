@@ -82,12 +82,9 @@ Coverage is also incomplete at the level of the retron classification itself. Te
 of the 25 declared retron types have no covariance model at all; the 41 reference
 entries representing those ten types receive no model call, and a further 22 panel
 entries carry no declared subtype. This yields the rule that licenses every identity
-statement in this chapter:
-
-\begin{quote}
-For a retron type with no covariance model, a non-detection is
+statement in this chapter: For a retron type with no covariance model, a non-detection is
 \textbf{not testable}, never \emph{not detected}.
-\end{quote}
+
 
 The comparative classification of Mestre and colleagues reached the same boundary
 from the other side, recognizing msr/msd-like structures in eight of eleven retron
@@ -111,37 +108,37 @@ RNA --- carry an explicit sentinel on all 23{,}133 RNAs rather than a blank. Tha
 three-way grading, rather than any single count, is the reusable product of this
 chapter and is returned to in Section~\ref{ncrnamol:sec:resources}.
 
-\begin{table}[H]
-\centering
-\footnotesize
-\caption[Counting units, molecular objects and coordinate frames]
-{\textbf{The units this chapter counts in, the molecular objects it keeps apart, and
-the frames their coordinates live in.} \textbf{DRAFT.} Rates may not be formed
-across units. Source: \texttt{COUNTING\_UNITS\_AND\_COORDINATE\_FRAMES.md} and the
-version-resolved molecular annotation resource.}
-\label{ncrnamol:tab:units}
-\begin{tabularx}{\textwidth}{@{}l r X@{}}
-\toprule
-\textbf{Unit} & \textbf{$n$} & \textbf{What it is, and what it is not} \\
-\midrule
-Genomic locus & 563{,}707 & Searched positions. 242{,}874 were searched with no reported call, which conditions every rate below. \\
-Model call (RNA hit) & 333{,}532 & Individual \texttt{cmsearch} reports; one molecule may generate many. Not a molecule count. \\
-\textbf{Exact oriented RNA} & \textbf{23{,}133} & \textbf{The molecular inventory.} 16{,}197 retron-family $+$ 6{,}936 outgroup-only, partitioned exactly. \\
-RT--RNA association & 43{,}255 & Pairings over 34{,}950 distinct RT proteins. Not an RT-population frequency. \\
-Published reference entry & 175 & The experimental census \cite{khan2025}. \\
-Published construct & 171 & Sequence-defined RT--RNA pairs; 175 entries collapse to 171. \\
-Covariance model & 21 & 19 retron-family $+$ 2 non-defence outgroup. Not a retron taxonomy. \\
-\midrule
-\multicolumn{3}{@{}l}{\textbf{Five molecular objects, never conflated}} \\
-\midrule
-CM-detected interval & --- & Where a model matched. The candidate extent; the thing assessed. \\
-Published predicted extent & --- & What a paper proposed. A comparator, and \emph{itself a prediction}. \\
-Template region & --- & The RNA copied into DNA. Bounded below by the next row; a lower bound on msd. \\
-Observed RT-DNA endpoints & --- & A wet-lab measurement. The only measurement in any boundary assessment here. \\
-Transcript boundary & --- & \textbf{Never measured} for any accepted RNA or panel reference (one bounded literature exception, Section~\ref{ncrnamol:sec:architecture}). \\
-\bottomrule
-\end{tabularx}
-\end{table}
+% \begin{table}[H]
+% \centering
+% \footnotesize
+% \caption[Counting units, molecular objects and coordinate frames]
+% {\textbf{The units this chapter counts in, the molecular objects it keeps apart, and
+% the frames their coordinates live in.} \textbf{DRAFT.} Rates may not be formed
+% across units. Source: \texttt{COUNTING\_UNITS\_AND\_COORDINATE\_FRAMES.md} and the
+% version-resolved molecular annotation resource.}
+% \label{ncrnamol:tab:units}
+% \begin{tabularx}{\textwidth}{@{}l r X@{}}
+% \toprule
+% \textbf{Unit} & \textbf{$n$} & \textbf{What it is, and what it is not} \\
+% \midrule
+% Genomic locus & 563{,}707 & Searched positions. 242{,}874 were searched with no reported call, which conditions every rate below. \\
+% Model call (RNA hit) & 333{,}532 & Individual \texttt{cmsearch} reports; one molecule may generate many. Not a molecule count. \\
+% \textbf{Exact oriented RNA} & \textbf{23{,}133} & \textbf{The molecular inventory.} 16{,}197 retron-family $+$ 6{,}936 outgroup-only, partitioned exactly. \\
+% RT--RNA association & 43{,}255 & Pairings over 34{,}950 distinct RT proteins. Not an RT-population frequency. \\
+% Published reference entry & 175 & The experimental census \cite{khan2025}. \\
+% Published construct & 171 & Sequence-defined RT--RNA pairs; 175 entries collapse to 171. \\
+% Covariance model & 21 & 19 retron-family $+$ 2 non-defence outgroup. Not a retron taxonomy. \\
+% \midrule
+% \multicolumn{3}{@{}l}{\textbf{Five molecular objects, never conflated}} \\
+% \midrule
+% CM-detected interval & --- & Where a model matched. The candidate extent; the thing assessed. \\
+% Published predicted extent & --- & What a paper proposed. A comparator, and \emph{itself a prediction}. \\
+% Template region & --- & The RNA copied into DNA. Bounded below by the next row; a lower bound on msd. \\
+% Observed RT-DNA endpoints & --- & A wet-lab measurement. The only measurement in any boundary assessment here. \\
+% Transcript boundary & --- & \textbf{Never measured} for any accepted RNA or panel reference (one bounded literature exception, Section~\ref{ncrnamol:sec:architecture}). \\
+% \bottomrule
+% \end{tabularx}
+% \end{table}
 
 \section{Identity beyond a covariance-model label}
 \label{ncrnamol:sec:identity}
@@ -554,107 +551,107 @@ The operational consequence is that an atypical candidate must be allowed to
 that forces every molecule into the canonical architecture will mislabel precisely
 the molecules that are most interesting.
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.92\linewidth]{figures_task_b/drafts/F3_Ec67_Ec86_architecture_map.pdf}
-\caption[Prediction, observation and measurement in the two fully characterized molecules]
-{\textbf{Prediction, observation and measurement in the two molecules where all
-three exist. DRAFT --- not yet approved.} Five kinds of evidence are drawn on five
-tracks and never pooled: the CM-inferred a1/a2 window (a \emph{prediction}, and an
-11--13 nt superset of the 3--6 bp helix actually observed), observed long-range base
-pairs (solid arcs; variant registers dashed), the observed RNA:DNA hybrid, the
-\emph{measured} RT-DNA template, and the branch site. The branch distinction is
-carried by glyph, not colour: Ec67 shows a \emph{modelled covalent} 2$'$--5$'$
-linkage at 1.44--1.49\,\AA{} (filled marker, solid stem) at 6 of 28 DNA 5$'$ ends
-across 11 structures; Ec86 shows only a \emph{nonbonded close contact} at
-3.16--3.34\,\AA{} (open marker, dashed stem) at 2 of its 4 DNA 5$'$ ends, the other
-two modelling no linkage at all. \emph{Unit:} one molecule per panel, $n = 2$ of 175
-references and of 23{,}133 RNAs. Panel~(a) is near-circular --- the model's build
-filename names Ec67 and its consensus length equals Ec67's published length ---
-whereas panel~(b) is genuine homology transfer. Ec67's terminal helix appears in 1 of
-3 deposited copies and the competing register is drawn; Ec86's a2 pairs are observed
-\emph{in trans} on a separate 14-nt entity. Every deposit is a protein-bound
-post-synthesis complex and no accepted RNA is annotated from any deposit. An absent
-pair means ``not a canonical pair in these coordinates'', never ``no interaction''.
-\emph{Falsified by} a redeposition moving the Ec67 branch distance outside covalent
-range, or the Ec86 contacts being modelled as a bond in a later structure.}
-\label{ncrnamol:fig:architecture}
-\end{figure}
+% \begin{figure}[H]
+% \centering
+% \includegraphics[width=0.92\linewidth]{figures_task_b/drafts/F3_Ec67_Ec86_architecture_map.pdf}
+% \caption[Prediction, observation and measurement in the two fully characterized molecules]
+% {\textbf{Prediction, observation and measurement in the two molecules where all
+% three exist. DRAFT --- not yet approved.} Five kinds of evidence are drawn on five
+% tracks and never pooled: the CM-inferred a1/a2 window (a \emph{prediction}, and an
+% 11--13 nt superset of the 3--6 bp helix actually observed), observed long-range base
+% pairs (solid arcs; variant registers dashed), the observed RNA:DNA hybrid, the
+% \emph{measured} RT-DNA template, and the branch site. The branch distinction is
+% carried by glyph, not colour: Ec67 shows a \emph{modelled covalent} 2$'$--5$'$
+% linkage at 1.44--1.49\,\AA{} (filled marker, solid stem) at 6 of 28 DNA 5$'$ ends
+% across 11 structures; Ec86 shows only a \emph{nonbonded close contact} at
+% 3.16--3.34\,\AA{} (open marker, dashed stem) at 2 of its 4 DNA 5$'$ ends, the other
+% two modelling no linkage at all. \emph{Unit:} one molecule per panel, $n = 2$ of 175
+% references and of 23{,}133 RNAs. Panel~(a) is near-circular --- the model's build
+% filename names Ec67 and its consensus length equals Ec67's published length ---
+% whereas panel~(b) is genuine homology transfer. Ec67's terminal helix appears in 1 of
+% 3 deposited copies and the competing register is drawn; Ec86's a2 pairs are observed
+% \emph{in trans} on a separate 14-nt entity. Every deposit is a protein-bound
+% post-synthesis complex and no accepted RNA is annotated from any deposit. An absent
+% pair means ``not a canonical pair in these coordinates'', never ``no interaction''.
+% \emph{Falsified by} a redeposition moving the Ec67 branch distance outside covalent
+% range, or the Ec86 contacts being modelled as a bond in a later structure.}
+% \label{ncrnamol:fig:architecture}
+% \end{figure}
 
-\begin{table}[H]
-\centering
-\scriptsize
-\caption[Molecular architecture evidence matrix]
-{\textbf{What can be annotated on a retron ncRNA, and on what evidence. DRAFT.}
-E1 observed or measured $\cdot$ E2 homology-transferred with explicit alignment
-$\cdot$ E3 comparative $\cdot$ E4 predicted $\cdot$ E5 not testable. ``Assignable''
-means the feature can be attached to an individual accepted RNA sequence as a
-verified label. Source: \texttt{ARCHITECTURE\_FEATURE\_EVIDENCE\_MATRIX.tsv} (25
-features); abridged here to the features discussed in the text.}
-\label{ncrnamol:tab:architecture}
-\begin{tabularx}{\textwidth}{@{}l c X c@{}}
-\toprule
-\textbf{Feature} & \textbf{Grade} & \textbf{Coverage, and the comparator or control} & \textbf{Assignable} \\
-\midrule
-a1/a2 --- observed base pairs & E1 & 2 molecules; Ec67 3 pairs, Ec86 6 pairs, read by geometric rule from coordinates. Both have a coordinate-verified accepted counterpart (Ec67 identical frames; Ec86 offset $-1$); 4 accepted RNAs are merely \emph{eligible} and \textbf{0} are annotated from any deposit & 2 verified, 0 annotated \\
-a1/a2 --- per-molecule positions & E2 & 39 anchored references by explicit alignment; structurally confirmed in 2 of 39 & 0 in release \\
-a1/a2 --- family consensus window & E3 & all 16{,}197 retron-family RNAs; family-constant, so it is family identity in disguise & no \\
-a1/a2 --- presence criterion (IR) & E4 & 81.3\% of published retron ncRNAs vs 9.6\% of 210{,}862 group II intron spans; AUROC 0.69 vs intergenic DNA & no \\
-Branching G --- covalent linkage & E1 & 6 of 28 DNA 5$'$ ends, 1.44--1.49\,\AA{}, all Ec67, 2 entries, published position 14 & 1 system \\
-Branching G --- nonbonded contact & E1 & 2 of 4 Ec86 DNA 5$'$ ends at 3.16--3.34\,\AA{}; \textbf{not a bond} & 1 system \\
-Branching G --- sequence rule & E4 & 21 of 35 anchors (60.0\%) vs 24.9\% shuffle; \textbf{a2-boundary control not clean} & no \\
-msd / template --- measured & E1 & 81 of 175 references; 4 of 4 observed hybrids inside, 2 reproducing a boundary exactly & 39 \\
-msd / template --- transferred & E5 & route \textbf{closed}: fails a fixed fractional-position baseline under its own pre-registered bar & no \\
-Observed RNA:DNA hybrid & E1 & 4 of 175 references & 4 \\
-msr region and msr/msd boundary & E5 & 0 of 23{,}133 and 0 of 175; no coordinate exists; junction observed in 2 systems & no \\
-Native transcript 5$'$/3$'$ end & E5 & 0 of 23{,}133 and 0 of 175; one bounded Se72 literature exception & no \\
-CM consensus structure --- completeness & E3 & 4 of 21 families; 32/51/44/64 pairs; incomplete in 2 of the 4 & family level \\
-Predicted secondary structure & E4 & 1{,}086 of 23{,}133 (4.7\%), from 3 of 21 families; robustness measured over extent and parameters \textbf{within that sample only} & yes, as prediction \\
-Predicted fold vs observed pairs & E1/E4 & 14 native-context deposits of 6 systems \textbf{only}; construct state decides comparability; silent on systems without a deposit & no \\
-Chemical-probing structure & E1 & 1 system; no probing data exists for any other retron ncRNA & 1 system \\
-Functional validation & E5 & 0 of 23{,}133 by construction; sentinel, not blank & no \\
-\bottomrule
-\end{tabularx}
-\end{table}
+% \begin{table}[H]
+% \centering
+% \scriptsize
+% \caption[Molecular architecture evidence matrix]
+% {\textbf{What can be annotated on a retron ncRNA, and on what evidence. DRAFT.}
+% E1 observed or measured $\cdot$ E2 homology-transferred with explicit alignment
+% $\cdot$ E3 comparative $\cdot$ E4 predicted $\cdot$ E5 not testable. ``Assignable''
+% means the feature can be attached to an individual accepted RNA sequence as a
+% verified label. Source: \texttt{ARCHITECTURE\_FEATURE\_EVIDENCE\_MATRIX.tsv} (25
+% features); abridged here to the features discussed in the text.}
+% \label{ncrnamol:tab:architecture}
+% \begin{tabularx}{\textwidth}{@{}l c X c@{}}
+% \toprule
+% \textbf{Feature} & \textbf{Grade} & \textbf{Coverage, and the comparator or control} & \textbf{Assignable} \\
+% \midrule
+% a1/a2 --- observed base pairs & E1 & 2 molecules; Ec67 3 pairs, Ec86 6 pairs, read by geometric rule from coordinates. Both have a coordinate-verified accepted counterpart (Ec67 identical frames; Ec86 offset $-1$); 4 accepted RNAs are merely \emph{eligible} and \textbf{0} are annotated from any deposit & 2 verified, 0 annotated \\
+% a1/a2 --- per-molecule positions & E2 & 39 anchored references by explicit alignment; structurally confirmed in 2 of 39 & 0 in release \\
+% a1/a2 --- family consensus window & E3 & all 16{,}197 retron-family RNAs; family-constant, so it is family identity in disguise & no \\
+% a1/a2 --- presence criterion (IR) & E4 & 81.3\% of published retron ncRNAs vs 9.6\% of 210{,}862 group II intron spans; AUROC 0.69 vs intergenic DNA & no \\
+% Branching G --- covalent linkage & E1 & 6 of 28 DNA 5$'$ ends, 1.44--1.49\,\AA{}, all Ec67, 2 entries, published position 14 & 1 system \\
+% Branching G --- nonbonded contact & E1 & 2 of 4 Ec86 DNA 5$'$ ends at 3.16--3.34\,\AA{}; \textbf{not a bond} & 1 system \\
+% Branching G --- sequence rule & E4 & 21 of 35 anchors (60.0\%) vs 24.9\% shuffle; \textbf{a2-boundary control not clean} & no \\
+% msd / template --- measured & E1 & 81 of 175 references; 4 of 4 observed hybrids inside, 2 reproducing a boundary exactly & 39 \\
+% msd / template --- transferred & E5 & route \textbf{closed}: fails a fixed fractional-position baseline under its own pre-registered bar & no \\
+% Observed RNA:DNA hybrid & E1 & 4 of 175 references & 4 \\
+% msr region and msr/msd boundary & E5 & 0 of 23{,}133 and 0 of 175; no coordinate exists; junction observed in 2 systems & no \\
+% Native transcript 5$'$/3$'$ end & E5 & 0 of 23{,}133 and 0 of 175; one bounded Se72 literature exception & no \\
+% CM consensus structure --- completeness & E3 & 4 of 21 families; 32/51/44/64 pairs; incomplete in 2 of the 4 & family level \\
+% Predicted secondary structure & E4 & 1{,}086 of 23{,}133 (4.7\%), from 3 of 21 families; robustness measured over extent and parameters \textbf{within that sample only} & yes, as prediction \\
+% Predicted fold vs observed pairs & E1/E4 & 14 native-context deposits of 6 systems \textbf{only}; construct state decides comparability; silent on systems without a deposit & no \\
+% Chemical-probing structure & E1 & 1 system; no probing data exists for any other retron ncRNA & 1 system \\
+% Functional validation & E5 & 0 of 23{,}133 by construction; sentinel, not blank & no \\
+% \bottomrule
+% \end{tabularx}
+% \end{table}
 
-\begin{table}[H]
-\centering
-\footnotesize
-\caption[Measured template intervals and coordinate containment]
-{\textbf{The measured reverse-transcription template, and how far it travels. DRAFT.}
-All intervals are in the published ncRNA frame, 1-based inclusive. The template is a
-\emph{lower bound on msd}: a sequenced product reports what was copied, not where the
-region ends. Sources: \texttt{T5\_B1\_template\_label\_per\_reference.tsv},
-\texttt{T5\_B2\_template\_label\_per\_rna.tsv},
-\texttt{T5\_T02\_reference\_level\_containment.tsv}.}
-\label{ncrnamol:tab:template}
-\begin{tabularx}{\textwidth}{@{}X r l@{}}
-\toprule
-\textbf{Quantity} & \textbf{Value} & \textbf{Evidence} \\
-\midrule
-Published references with a measured template interval & 81 of 175 & E1 wet-lab, sequenced RT-DNA \\
-\quad agreement with the historical interval table & 81 of 81 & zero mismatches \\
-Accepted RNAs that can carry it as a verified label & \textbf{39} & complete containment, unique offset \\
-\quad partial projection only & 3 & \\
-\quad measured references reaching no accepted RNA & 38 of 81 & \\
-\quad as a share of the inventory & 0.17\% & 39 of 23{,}133 \\
-\midrule
-Reference systems where CM extent is testable & 36 & both a placed template and a placeable call \\
-\quad CM extent contains the measured template & 30 & \\
-\quad \textbf{falsified --- substantial omission} & 2 & 127 nt and 62 nt uncovered (0.332, 0.544 contained) \\
-\quad \textbf{falsified --- marginal overhang} & 2 & 5--7 nt, both outgroup-model calls (0.927, 0.948) \\
-Median slack, published extent vs measured & 57 nt (5$'$), 15 nt (3$'$) & zero slack at both ends: 0 of 37 \\
-\midrule
-Structural corroboration (independent modality) & 4 of 4 inside & 2 reproduce a boundary exactly \\
-\quad Ec86 measured 72--156 & hybrid 72--78, 156 & \textbf{both boundaries exact} \\
-\quad Ec67 measured 51--117 & hybrid 51--62 & 5$'$ exact in resting \emph{and} activated states \\
-\midrule
-Transfer to homologues via consensus frame & \textbf{withdrawn} & fails its own pre-registered bar \\
-\quad CM transfer vs fixed-position baseline (leave-one-out) & 0.9296 vs 0.8986 & $p = 0.076$, not significant \\
-\quad under leave-one-genus-out & 0.8750 vs 0.8876 & \textbf{baseline ahead} \\
-\bottomrule
-\end{tabularx}
-\end{table}
+% \begin{table}[H]
+% \centering
+% \footnotesize
+% \caption[Measured template intervals and coordinate containment]
+% {\textbf{The measured reverse-transcription template, and how far it travels. DRAFT.}
+% All intervals are in the published ncRNA frame, 1-based inclusive. The template is a
+% \emph{lower bound on msd}: a sequenced product reports what was copied, not where the
+% region ends. Sources: \texttt{T5\_B1\_template\_label\_per\_reference.tsv},
+% \texttt{T5\_B2\_template\_label\_per\_rna.tsv},
+% \texttt{T5\_T02\_reference\_level\_containment.tsv}.}
+% \label{ncrnamol:tab:template}
+% \begin{tabularx}{\textwidth}{@{}X r l@{}}
+% \toprule
+% \textbf{Quantity} & \textbf{Value} & \textbf{Evidence} \\
+% \midrule
+% Published references with a measured template interval & 81 of 175 & E1 wet-lab, sequenced RT-DNA \\
+% \quad agreement with the historical interval table & 81 of 81 & zero mismatches \\
+% Accepted RNAs that can carry it as a verified label & \textbf{39} & complete containment, unique offset \\
+% \quad partial projection only & 3 & \\
+% \quad measured references reaching no accepted RNA & 38 of 81 & \\
+% \quad as a share of the inventory & 0.17\% & 39 of 23{,}133 \\
+% \midrule
+% Reference systems where CM extent is testable & 36 & both a placed template and a placeable call \\
+% \quad CM extent contains the measured template & 30 & \\
+% \quad \textbf{falsified --- substantial omission} & 2 & 127 nt and 62 nt uncovered (0.332, 0.544 contained) \\
+% \quad \textbf{falsified --- marginal overhang} & 2 & 5--7 nt, both outgroup-model calls (0.927, 0.948) \\
+% Median slack, published extent vs measured & 57 nt (5$'$), 15 nt (3$'$) & zero slack at both ends: 0 of 37 \\
+% \midrule
+% Structural corroboration (independent modality) & 4 of 4 inside & 2 reproduce a boundary exactly \\
+% \quad Ec86 measured 72--156 & hybrid 72--78, 156 & \textbf{both boundaries exact} \\
+% \quad Ec67 measured 51--117 & hybrid 51--62 & 5$'$ exact in resting \emph{and} activated states \\
+% \midrule
+% Transfer to homologues via consensus frame & \textbf{withdrawn} & fails its own pre-registered bar \\
+% \quad CM transfer vs fixed-position baseline (leave-one-out) & 0.9296 vs 0.8986 & $p = 0.076$, not significant \\
+% \quad under leave-one-genus-out & 0.8750 vs 0.8876 & \textbf{baseline ahead} \\
+% \bottomrule
+% \end{tabularx}
+% \end{table}
 
 \section{Predicted structure, and what it is worth}
 \label{ncrnamol:sec:folding}
@@ -804,32 +801,32 @@ since inclusion is defined by score; observation count does not separate the two
 groups, which is the internal negative control. Borderline candidates should be
 treated as their own stratum rather than pooled or discarded.
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.88\linewidth]{figures_task_b/drafts/F4_covariation_vs_power.pdf}
-\caption[Covariation support against measured statistical power]
-{\textbf{Covariation support sits at the rate the measured power predicts. DRAFT ---
-not yet approved.} (\textbf{a}) Observed covarying pairs ($E \leq 0.05$) against the
-number expected from measured per-pair power, on the identity line, for the whole CM
-structure, the a1/a2 basal helix alone, and the thermodynamic comparators. The open
-grey point is the same structure on a low-divergence cluster (28 sequences at
-98.48\% identity, median pair power 0.00): its zero is \emph{insufficient power},
-never a negative. (\textbf{b}) Positive predictive value, with the false-positive
-reference defined on the panel: FP $=$ \emph{significant and not in the proposed
-structure}. This is \textbf{not} an experimentally labelled false positive --- a pair
-outside the consensus may be a real helix the model does not encode, and CaCoFold,
-re-folding the same alignments, recovers 68/71 and 103/107 of them with FP $=0$.
-(\textbf{c}) The statistical power the test actually had. \emph{Unit:} annotated base
-pair, grouped by CM family. The analysis is CM-guided and family-level: the alignment
-is a \texttt{cmalign} alignment against the very model whose structure is tested, so
-only the covariation \emph{signal} is model-independent. \textbf{A depth-, diversity-,
-gap- and power-matched non-homologous control has never been run}, and this is stated
-on the figure. Covariation cannot distinguish ``a1/a2'' from ``the outermost
-long-range helix''; three pseudoknot families skip the a1/a2 gate and neither outgroup
-family was tested. \emph{Falsified by} the pending matched control reproducing
-comparable observed/expected ratios on non-homologous alignments.}
-\label{ncrnamol:fig:covariation}
-\end{figure}
+% \begin{figure}[H]
+% \centering
+% \includegraphics[width=0.88\linewidth]{figures_task_b/drafts/F4_covariation_vs_power.pdf}
+% \caption[Covariation support against measured statistical power]
+% {\textbf{Covariation support sits at the rate the measured power predicts. DRAFT ---
+% not yet approved.} (\textbf{a}) Observed covarying pairs ($E \leq 0.05$) against the
+% number expected from measured per-pair power, on the identity line, for the whole CM
+% structure, the a1/a2 basal helix alone, and the thermodynamic comparators. The open
+% grey point is the same structure on a low-divergence cluster (28 sequences at
+% 98.48\% identity, median pair power 0.00): its zero is \emph{insufficient power},
+% never a negative. (\textbf{b}) Positive predictive value, with the false-positive
+% reference defined on the panel: FP $=$ \emph{significant and not in the proposed
+% structure}. This is \textbf{not} an experimentally labelled false positive --- a pair
+% outside the consensus may be a real helix the model does not encode, and CaCoFold,
+% re-folding the same alignments, recovers 68/71 and 103/107 of them with FP $=0$.
+% (\textbf{c}) The statistical power the test actually had. \emph{Unit:} annotated base
+% pair, grouped by CM family. The analysis is CM-guided and family-level: the alignment
+% is a \texttt{cmalign} alignment against the very model whose structure is tested, so
+% only the covariation \emph{signal} is model-independent. \textbf{A depth-, diversity-,
+% gap- and power-matched non-homologous control has never been run}, and this is stated
+% on the figure. Covariation cannot distinguish ``a1/a2'' from ``the outermost
+% long-range helix''; three pseudoknot families skip the a1/a2 gate and neither outgroup
+% family was tested. \emph{Falsified by} the pending matched control reproducing
+% comparable observed/expected ratios on non-homologous alignments.}
+% \label{ncrnamol:fig:covariation}
+% \end{figure}
 
 \begin{landscape}
 \begin{figure}[H]
@@ -895,11 +892,13 @@ label --- and the largest annotations fall in the last class.
 \centering
 \footnotesize
 \caption[Representation coverage and the supervision ceiling]
-{\textbf{What the resource can supply, and what it can supervise. DRAFT.}
+{\textbf{What the resource can supply, and what it can supervise.}
 Denominator throughout is the 23{,}133 accepted exact oriented RNA sequences.
-Coverage is high and labels are scarce; the two must not be confused. Sources:
-\texttt{T7\_RNA\_FEATURE\_READINESS.tsv}, \texttt{T7\_A3\_pooled\_store\_registry.tsv},
-\texttt{T7\_D1\_evidence\_class\_separation.tsv}.}
+Coverage is high and labels are scarce; the two must not be confused.
+% Sources:
+% \texttt{T7\_RNA\_FEATURE\_READINESS.tsv}, \texttt{T7\_A3\_pooled\_store\_registry.tsv},
+% \texttt{T7\_D1\_evidence\_class\_separation.tsv}.
+}
 \label{ncrnamol:tab:resources}
 \begin{tabularx}{\textwidth}{@{}X r r X@{}}
 \toprule
