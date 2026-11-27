@@ -25,7 +25,9 @@
 \label{rtmol:sec:aims}
 
 The genomic survey in the preceding chapter provides 78,287 distinct
-retron-labelled protein sequences. Here we examine the proteins themselves.
+protein sequences from retron-labelled records, including 2,699 assigned
+a non-RT accessory role. We examine their RT-protein evidence, rather
+than treating every starting annotation as a confirmed retron RT.
 We ask which catalytic and sequence features are shared with other reverse
 transcriptases (RTs), whether a retron-associated evolutionary or motif
 signature can be resolved using suitable reference proteins, and how
@@ -53,8 +55,18 @@ discriminating comparison is scientifically necessary.
 \section{Shared catalytic architecture and retron-associated sequence features}
 \label{rtmol:sec:sequence}
 
-\subsection{Catalytic RT domain and sequence quality}
+\subsection{Sequence quality and the catalytic RT domain}
 \label{rtmol:sub:core}
+
+Before molecular characterization, we checked translations against source
+nucleotide records and flagged partial genes, premature stops and genuine
+mismatches. The source audit reports 75,090 concordant translations,
+20,095 partial gene calls, 1,291 in-frame stops and 86 true translation
+mismatches. These categories overlap and were not sequential exclusion
+filters. The existing atlas defines 50,653 model-ready, 24,931
+discovery-retained, 2,699 accessory-assigned and four chain-exact
+reference proteins as different analytical eligibility views; choosing
+only the model-ready group would discard substantial sequence diversity.
 
 We first aligned the collection to the RVT\_1 reverse-transcriptase
 profile, Pfam family PF00078, using its 205-match-state coordinate frame.
@@ -101,6 +113,39 @@ groups. These observations support substantial catalytic-motif
 conservation across assessable sequences, while motivating a
 separate treatment of incompletely aligned or defective records.
 
+% BORG -- SOURCE QC AND LENGTH OUTLIERS, READ-ONLY FIRST:
+% Check original N.P2/N.ELIG source rows, file hashes and whether
+% any existing Task A experiment *actually excluded* poor-quality
+% proteins (as opposed to labelling them). Provide per-experiment
+% exact inclusion rules: 78,287 annotated; V1 50,653; V2 24,931;
+% V3 accessory 2,699; V4 reference 4; paired catalytic 67,821;
+% extension searched 63,538; ESMFold matched 6,172.
+% Assess short/long outliers relative to reference RT-family length,
+% aligned catalytic coverage, gene completeness and fusion evidence;
+% keep a discoverable flagged set rather than global hard deletion.
+% Toro (2014) removed proteins <200 aa as probable fragments, but
+% this was study-specific and must not become our universal cutoff.
+% Test any proposed length criterion against independent full-length
+% positive references and enrichment of truncated gene calls;
+% examine long proteins for true extensions and fusion modules.
+% Nakamura et al 2025 Bth1 (DOI 10.1371/journal.pbio.3003042)
+% is a published edge case: group-II intron disrupts the retron RT
+% gene while RT-DNA production persists; annotation of a disrupted
+% ORF or second RT is not automatically a retron false positive.
+%
+% LEGACY WARNING: REPORT_old_unverified_RT_charaacterization.md
+% studies a 501,561 all-RT population, NOT the 78,287 Task A set.
+% It contains explicit supersessions; before reuse locate latest
+% STAGE2_AUDIT_AND_FIXES.md, FROZEN_BASELINE.md, STAGE2B_HANDOFF.md.
+% It reports author-numbered vs sequence-numbered structure boundary
+% offsets (0--34 residues), unreliable thumb boundaries in 18/24,
+% seed truncation 332/2,047, false biological mosaic calls and a
+% withdrawn 1,897-protein clade claim. The older crystal 5HHJ
+% was not a retron RT; correct all reference family assignments.
+% Treat this as a method-audit lead, NOT certified region masks.
+% Its 310,944/364,064 refer to all RT families; never insert as
+% retron-specific Task A counts.
+%
 % BORG -- EXPERIMENT S1: AUDIT / NO AUTOMATIC RECOMPUTATION.
 % Scientific question: Which proteins have a reliably located catalytic
 % RT core, and which are genuinely unusual after source-quality review?
@@ -245,7 +290,8 @@ from evidence independent of the labels being tested.
 
 The existing phylogenetic analysis tested whether retron-associated
 references recover their expected grouping when complete sequence
-redundancy groups are withheld from the reference. The final
+redundancy groups are withheld from the reference. These were selected
+reference units, not a tree of all 78,287 canonical protein sequences. The final
 population-free reference composition contained 19 retron and 15
 group-II-intron sequence groups. In the reported holdout analysis,
 28 of 31 retron test units were recovered within their designated
@@ -263,10 +309,38 @@ criterion. We therefore treat the existing phylogeny as a
 reference-conditioned evolutionary comparison rather than as a
 resolved universal retron-versus-other-RT discriminator.
 
+% BORG -- COMPARATIVE LITERATURE BENCHMARK (NO RAW COUNT RATIO):
+% Toro & Nisa-Martinez 2014: 742 RT references in RT0--RT7 MSA,
+% selected at <=85% identity; 254 informative columns in final tree;
+% study-specific <200-aa exclusion, DOI 10.1371/journal.pone.0114083.
+% Mestre 2020: 1,912 retron-labelled +16 experimental RT references
+% in RT0--RT7 alignment, 11 retron clades; systems classified into
+% 13 architecture types (DOI 10.1093/nar/gkaa1149).
+% SPIRE/Toro 2026: 107,078 species-level representative genomes;
+% 1,286 native candidates from 1,187 genomes; classified using
+% 28 calibrated type-specific HMM groups + phylogenetic placement
+% on Mestre reference; DOI 10.1128/msystems.00732-26.
+% Producer: harmonize genomic sampling, exact-sequence vs reference
+% counts, species redundancy, detection criteria, RNA filters,
+% identity threshold, RT length policy, system labels and types.
+% Compare overlap, lineage coverage or family-resolved novelty only
+% after a matched design. Do not compare 78,287/1,912/1,286 as
+% if those numbers represent a common unit of biodiversity.
+% Distinguish the CURRENT cross-family holdout tree from an
+% INTRA-retron reference tree derived from RT0--RT7.
+%
 % BORG -- EXPERIMENT S3: P1 / REFERENCE RECONCILIATION, FIRST.
 % Inputs: accepted FD18-FD20 producing rows, 46-unit reference
 % panel, two alignments, three masks, reference compositions,
 % individual IQ-TREE outputs, placement and holdout summary.
+% Establish exact use of two MSAs, three column-masking policies,
+% and alternative reference compositions/outgroups: 2x3x2=12
+% theoretical combinations, yet 10 trees are reported, so obtain
+% the real manifest and don't invent a complete factorial design.
+% Verify that RT0--RT7 source-defined residue blocks were actually
+% represented among the ~150 retained homologous core positions;
+% incomplete block-name transfer does NOT automatically invalidate
+% a well-supported homologous-column alignment.
 % Identify exact 31 retron test units. Tabulate 28 recovered +
 % THREE remaining outcomes, not a guessed "two non-recoveries".
 % Reconcile 19/15 source-independent cluster composition versus
@@ -463,9 +537,10 @@ assembly states; studies/constructs must not be pooled\\
 External fold controls & 4INL, 8ISZ, 2ETJ &
 Reported trypsin-like, TIR and RNase-HII fold comparisons;
 not all are retron RTs\\
-Sequence-exact ESMFold asset & 6,172 proteins; 877
-operational groups & Predicted models available for targeted
-complete-architecture analysis, subject to quality inspection\\
+Sequence-matched ESMFold asset & 6,172 proteins; 877
+operational groups & Models available for targeted
+architecture analysis; verify actual residue coverage,
+truncation, confidence and fusion status\\
 \hline
 \end{tabularx}
 \caption{Structural resources and their distinct experimental or
@@ -477,9 +552,11 @@ sequence-and-chain reference register belongs in the annex.}
 \end{table}
 
 These comparisons quantify fold conservation but do not
-describe complete architectures. The asset inventory contains
-6,172 sequence-exact full-length ESMFold models covering
-877 operational sequence groups. The existing 5,256-by-5,256
+describe complete architectures. The asset inventory reports
+sequence-exact ESMFold model assignments for 6,172 canonical
+proteins across 877 operational sequence groups. Whether the
+actual model coordinates cover each complete amino-acid sequence
+must be checked before describing the models as full length. The existing 5,256-by-5,256
 structural similarity matrix uses cropped RT cores, not
 complete proteins. We therefore retain the core comparison as
 a baseline and prioritize complete, sequence-verified structures
@@ -499,6 +576,18 @@ for examining insertions and appended domains.
 % source tables have a reproducibility defect.
 % Output: concise main-text "experimental sources" table if useful;
 % full 20-chain reference register in annex.
+%
+% BORG -- MANDATORY CROSS-FAMILY STRUCTURE ESTATE CHECK:
+% Build two linked, non-confused inventories: retron-labelled
+% 78,287 exact proteins vs 501,561 distinct all-family RTs.
+% For EACH all-RT class (GII, DGR, G2L, DRT, CRISPR, Abi, UG etc),
+% count sequence-matched ESMFold/PDB/AF3 files, ACTUAL residue
+% coverage, truncation, pLDDT, core/profile coverage, full-length
+% models, non-fusion versus fusion, and selection bias.
+% Determine which experimental chains are correct RT references;
+% do not rely on 5HHJ old erroneous retron-label assignment.
+% Report availability before proposing retron-vs-other-RT
+% discrimination from structural features.
 %
 % BORG -- EXPERIMENT S5b: QUALITY-GATED FULL-LENGTH STRUCTURES.
 % First inventory all *existing* ESMFold models:
