@@ -8,6 +8,9 @@
 % produce an explicit framed note instead of stopping compilation.
 %
 % SOURCE OF EXISTING NUMBERS: 2026-11-25 RT_MOLECULAR_CHARACTERIZATION.tex.
+% SPIRE 2026 manuscript DOI 10.1128/msystems.00732-26 is not yet
+% present in the shared References.bib; add citation via separate
+% bibliography review before promoting the comparison into prose.
 % They remain source-REPORTED until the original N./A. registers, FD/FDA
 % producing tables, and corrections have been checked at Borg. Do not
 % silently replace these counts with competing old V1/V4 counts.
@@ -151,6 +154,14 @@ separate treatment of incompletely aligned or defective records.
 % RT core, and which are genuinely unusual after source-quality review?
 % Inputs: canonical exact FASTA, source nucleotide CDS, Task A P2
 % classifications, 205-state per-sequence alignment and N.RT/P2 tables.
+% PF00078 RVT_1 is a general Pfam-family model, NOT the custom
+% Toro/Mestre historical RT0--RT7 alignment. Toro2014 used an
+% RT0--RT7 reference MSA; Mestre2020 reconstructed a 1,928-RT
+% RT0--RT7 phylogeny and custom accessory-domain annotations.
+% Toro2026 SPIRE uses independent project-specific global + calibrated
+% type HMMs: not an alternative version of Pfam PF00078, and not
+% independently labelled biological truth if trained on Mestre refs.
+% Check local Pfam HMM provenance/version before choosing a frame.
 % Verify exact Pfam model HEADER (NAME/ACC/LENG/description/release),
 % whether "frame_rvt_v1.hmm" is unmodified PF00078.32 or derived,
 % hmmalign/hmmsearch version, thresholds, and state-to-reference map.
@@ -193,8 +204,8 @@ FA-02\_v2 instead of making an unrelated MSA graphic.}
 We next examined whether particular retron-associated sequence
 landmarks could be recovered across related proteins. Historical
 RT0--RT7 denote conserved sequence blocks used in comparative RT
-alignments, while retron regions X and Y are reference-defined
-sequence landmarks. These are analyzed separately from the
+alignments \cite{toro2014,mestre2020}, while retron regions X and Y
+are reference-defined sequence landmarks. These are analyzed separately from the
 three-dimensional fingers, palm and thumb subdomains.
 
 The original mapping supports the RT5 catalytic YxDD anchor and
