@@ -1,0 +1,505 @@
+% ============================================================================
+% TASK A -- PUBLICATION-ORIENTED WORKING CHAPTER SKELETON (2026-11-27)
+%
+% STATUS: SCIENTIFIC OUTLINE / EVIDENCE RECONCILIATION IN PROGRESS.
+% NOT a completed results chapter. Square-bracket passages are intentional
+% placeholders; figure frames represent planned exhibits, not observed data.
+%
+% This file is separate from RT_MOLECULAR_CHARACTERIZATION.tex.
+% Do not \include both files simultaneously: they share chapter/section labels.
+% No accepted Task A data or original chapter has been modified.
+%
+% SCIENTIFIC SCOPE:
+%   Protein sequence and structural properties of retron-associated RTs.
+%   RNA biology is invoked only to interpret experimentally anchored RT features.
+%   No functional RT--ncRNA specificity is inferred from co-localisation.
+%
+% PRODUCER GATE: Before replacing ANY numerical placeholder, trace:
+%   original producing table + exact population + unit + eligibility +
+%   controlling experiment + correction status + alternative explanation.
+% Consult accepted number/method registers, the correction ledger,
+% P1F atlas, experiment-specific scripts and structure manifest on Borg.
+%
+% MAIN TEXT: biological problem -> design -> result -> interpretation.
+% ANNEXES: detailed threshold sweeps, legacy motifs, alternate masks,
+% full tree sensitivity, instrument diagnostics, asset/path inventory,
+% extended statistical tables and negative-control results.
+% ============================================================================
+
+\chapter{Molecular characterization of retron-associated reverse transcriptases}
+\label{ch:rtmol}
+
+\section{Scientific rationale and objectives}
+\label{rtmol:sec:objectives}
+
+The preceding chapter established a sequence collection from annotated retron
+systems. The presence of a retron-associated annotation is a starting
+classification, not direct evidence that every encoded protein is an active
+retron reverse transcriptase (RT). The molecular question addressed here is
+what the protein sequences and structures establish about RT identity,
+evolutionary relationships and domain architecture.
+
+We organized this characterization around three related questions.
+First, which conserved catalytic and structural features support an RT-like
+molecular identity, and which sequences cannot be reliably assessed?
+Second, which sequence signatures or evolutionary relationships distinguish
+retron-associated RTs from other bacterial RT families, rather than simply
+reflecting properties common to RTs?
+Third, how do insertions, extensions and fused domains diversify RT
+architecture, and what additional information can experimentally
+determined and predicted protein structures provide?
+
+We distinguish an RT-like catalytic fold, retron-lineage association and
+experimentally demonstrated function. This chapter concerns the RT protein.
+Published RT--RNA structures and binding experiments are used only as
+reference evidence for protein regions; ncRNA characterization and
+native-partner correspondence are addressed in separate chapters.
+
+% DESIGN POSITION:
+% These are research questions, not a list of computational pipelines.
+% Do not promise a retron/not-retron diagnostic classifier. Performance
+% metrics require independently grounded positive and alternative-family
+% labels; current reference sets may not satisfy this prerequisite.
+
+\section{Protein collection, reference resources and study design}
+\label{rtmol:sec:study-design}
+
+\subsection{Starting population and observational units}
+\label{rtmol:sub:population}
+
+The starting population comprises 78,287 distinct amino-acid sequences
+associated with retron-labelled records in the curated database.
+This count describes unique protein sequences, not independent species,
+biological lineages or experimentally verified retron enzymes.
+Each subsequent analysis defines its eligible population explicitly.
+
+For robustness to extensive sequence redundancy, an existing MMseqs2
+partition groups these sequences into 5,598 clusters at an operational
+30\% sequence-identity threshold. This partition is used to examine
+sensitivity to overrepresented sequence groups and to select comparison
+representatives; it is not used as a biological retron-family definition.
+Sequence clustering is also not a substitute for phylogenetic independence.
+Where inference concerns evolutionary divergence, reference identity,
+clade membership and dependence between samples require separate attention.
+
+% SOURCE CHECK: Verify the canonical membership predicate and MMseqs2
+% coverage/identity definition against the accepted original cluster table.
+% WHY 30%? Retain only as an operational redundancy sensitivity; justify
+% its effect on the claimed result rather than treating 30% as an axiomatic
+% or natural evolutionary cutoff.
+% If 30% clustering does not change any primary inference, move its
+% detailed statistics to the annex, retaining a short methods sentence.
+
+\subsection{Reference evidence and controls}
+\label{rtmol:sub:references}
+
+Our evidence sources include protein sequences and nucleotide-record quality
+flags, curated RT-family profiles, independently described experimental RT
+systems, deposited protein structures and precomputed prediction resources.
+Comparisons are separated into: (i) experimentally characterized or
+independently supported reference proteins; (ii) other computationally
+annotated bacterial RTs, whose family labels may be uncertain; and
+(iii) retron-labelled population sequences.
+
+Protein-level comparisons use exact sequences as the counting unit;
+deposited chains from the same molecule are not independent biological
+replicates. Predictions from one protein are repeated representations of
+that protein, not independent observations. A negative profile hit is
+interpretable only when the appropriate region was searched and assessable.
+
+% ASSET REGISTER: Maintain a separate versioned working table with:
+% asset / exact path / sequence namespace / original producer /
+% experimental-versus-predicted / coverage / intended use /
+% independence from detection labels / important limitations.
+% The asset register belongs in annex / reproducibility material,
+% not as a long catalog in the main results.
+
+% FIGURE A0 [OPTIONAL, MOSTLY ANNEX]: compact study design diagram:
+% frozen population -> quality and alignment eligibility -> controlled
+% comparators -> sequence and structure experiments.
+% Avoid a misleading cumulative funnel: categories overlap.
+
+\section{Conservation and assessability of the RT catalytic architecture}
+\label{rtmol:sec:core}
+
+\subsection{Question and analysis design}
+\label{rtmol:sub:core-design}
+
+We first asked how much of the retron-labelled protein population retains
+the sequence landmarks expected of RT catalytic domains, and whether unusual
+residues reflect assessable sequence variation or uncertain source records.
+The existing 205-match-state RVT\_1 alignment provides reproducible
+coordinates for assessable catalytic positions. A profile match is evidence
+of homologous sequence, not a direct activity measurement.
+
+At each relevant match state, the analysis must distinguish amino-acid
+identity among assessable sequences from failure to align or evaluate
+that state. Noncanonical cases are interpreted with source nucleotide
+translations, coding completeness and representative reference structures.
+Catalytic conservation is compared with alternative RT families only to
+separate generic RT properties from potential lineage-associated patterns.
+
+\subsection{Findings and interpretation}
+\label{rtmol:sub:core-findings}
+
+\emph{[Insert source-verified numbers: total assessed at each catalytic
+state; proteins assessable at both catalytic aspartates; DD-intact,
+noncanonical and unassessable cases; distribution across independent
+sequence groups. Resolve addressable versus assessable columns.]}
+
+\emph{[Insert interpretation: which observations establish a broadly
+conserved RT-like catalytic architecture; which anomalous classes remain
+unresolved; what cannot be concluded about catalytic activity or retron
+lineage from a conserved catalytic site.]}
+
+% CURRENT REPORTS, NOT HERE REPRODUCED: 67,821 pair-assessable;
+% 67,451 DD-intact; 370 noncanonical; 10,466 not assessable.
+% The nucleotide audit sampled 10/150 variant clusters. Recheck the
+% original numerator, denominator and correction status before finalizing.
+
+\begin{figure}[tbp]
+\centering
+\fbox{\parbox{0.92\linewidth}{\small
+\textbf{Figure 1 -- PLANNED SOURCE-DERIVED EXHIBIT.}
+Reference-anchored protein alignment with YxDD and other
+experimentally supported catalytic landmarks, paired with a separate
+track showing match-state assessability. Show a limited number of
+non-redundant retron and alternative RT references, with original
+sequence and position identifiers. Do not label whole RT0--RT7
+intervals that lack established boundaries.}}
+\caption[Conservation and assessability of the retron RT catalytic core]{
+Reserved for a reference-anchored catalytic sequence comparison and
+its measurement-coverage control. The final legend will specify the
+actual sample, profile frame, independent comparison groups and
+source-verified denominators.}
+\label{rtmol:fig:core}
+\end{figure}
+
+\section{Comparative sequence features and evolutionary association}
+\label{rtmol:sec:comparative}
+
+\subsection{What can distinguish retron-associated RTs from alternative RTs?}
+\label{rtmol:sub:comparative-design}
+
+A conserved catalytic core establishes RT homology but cannot, on its own,
+establish retron lineage. We therefore separate two possible sources of
+evidence: evolutionary relationships inferred from homologous sequence
+positions, and sequence features whose relative prevalence may differ
+across reference RT families.
+
+These are distinct questions. A candidate residue or motif may be conserved
+within a retron-labelled lineage yet also occur in other RTs. Conversely,
+a differential feature may reflect shared ancestry, sampling or compositional
+bias rather than a retron-specific biological mechanism. We evaluate
+comparison quality and label independence before interpreting such contrasts.
+
+% DECISION GATE:
+% Do not build or report an identity ROC/AUC as if this were a supervised
+% biological validation until independent positive and negative truth labels
+% and ancestry-aware holdouts are justified.
+% Do not infer that all discriminatory sequence variation must lie outside
+% the catalytic core from similarity of generic RT folds.
+
+\subsection{Evolutionary reference comparisons}
+\label{rtmol:sub:phylogeny}
+
+The existing phylogenetic investigation compared retron reference proteins
+with available representatives of other RT families using alternative
+alignments, masks and reference compositions. Its primary scientific
+purpose was to test whether the retron-associated grouping could be
+recovered without assuming that detector-derived labels establish a clade.
+
+\emph{[Insert reconciled primary outcome: number of independent reference
+units; reference provenance and potential sequence leakage; test
+composition; group recovery; topology support; outgroup sensitivity;
+positive and method-control outcomes.]}
+
+\emph{[Interpretation: reference-conditioned evolutionary association
+versus unsupported global monophyly or classification accuracy.
+State whether the existing controls can distinguish poor phylogenetic
+resolution from incorrect biological grouping.]}
+
+% ORIGINAL SOURCE ISSUE TO RESOLVE:
+% The 2026-11-25 chapter says 28 of 31 recovered, but describes two
+% non-recoveries. Reconcile all individual placement categories.
+% All-ten retron-clade statement refers only to MMLV-pruned trees.
+% Original Mestre/Toro trees, exact sequence accession crosswalks,
+% reference-composition and branch-support tables must be checked.
+% Do not simply add new trees because more tree files are possible.
+
+\subsection{Historical motifs, aligned landmarks and candidate signatures}
+\label{rtmol:sub:motifs}
+
+Historical RT0--RT7 and RT2a designations are alignment-relative sequence
+regions, not seven universal folded domains. Retron regions X and Y,
+and the group-II-intron maturase domain X, are distinct concepts.
+Our analysis therefore separates an identifiable catalytic residue,
+a literature-anchored local motif, a homologous sequence interval and
+a structurally defined subdomain.
+
+\emph{[Insert source-supported positive landmarks, family-level comparisons
+and explicit mapping uncertainties. List only contrasts for which the
+comparison population, aligned position and negative/null control are
+defensible. Place exploratory legacy strings and failed motif controls
+in the annex.]}
+
+\emph{[Interpretation: whether any feature is (a) generic to RTs,
+(b) conserved within a retron lineage, or (c) supported as differentially
+prevalent across independently justified reference groups. No motif
+is presented as a biochemical specificity determinant without an assay.]}
+
+\begin{figure}[tbp]
+\centering
+\fbox{\parbox{0.92\linewidth}{\small
+\textbf{Figure 2 -- PLANNED CONTROLLED COMPARISON.}
+One coherent visual result: a source-audited reference phylogeny or
+reference-comparison summary with the relevant group-II/alternative-family
+method control; optionally a small aligned motif comparison only if
+independent controls support it. Do not display an unsupported
+classifier ROC or a universal seven-block RT map.}}
+\caption[Comparative evidence for retron RT sequence relationships]{
+Reserved for a comparison in which the reference units, source
+independence, uncertainty and alternative-family controls are explicit.
+Interpretation remains pending original-result reconciliation.}
+\label{rtmol:fig:comparative}
+\end{figure}
+
+\section{Domain architecture and RT fusion diversity}
+\label{rtmol:sec:architecture}
+
+\subsection{Distinguishing fused domains from separately encoded proteins}
+\label{rtmol:sub:architecture-design}
+
+The retron classification of Mestre and colleagues includes both genes
+encoding proteins near RTs and domains fused within an RT-containing
+polypeptide \cite{mestre2020}. For protein molecular characterization
+we count fused domains only when supported within the same protein
+sequence. Separately encoded accessory proteins are biologically important
+but belong to the system-architecture inventory of the preceding chapter,
+not to the RT fusion denominator.
+
+The previously proposed C-terminal fusion classes include type I-C TOPRIM,
+type XI trypsin-like protease, type XII TIR and type VII-A1 DUF3800.
+Their names are starting architectural hypotheses, not automatically
+independent confirmations of the annotated type.
+
+We examine the fraction of the protein outside the alignable RT profile,
+the availability of an extension long enough to test, domain-profile
+evidence, selected remote-homology results and, when appropriate,
+independently characterized structural references. An absent domain hit
+is reported separately from an extension that was never searched or was
+insufficiently complete.
+
+\subsection{Observed and candidate architectures}
+\label{rtmol:sub:architecture-findings}
+
+\emph{[Insert source-verified architecture results. Report, per class:
+labelled exact proteins; distinct sequence groups; extension-eligible
+proteins; positive and negative domain hits among those searched;
+structural or remote-homology support; relevant alternative explanation.]}
+
+\emph{[Interpretation: which fusion architectures have strong homology
+support; which remain provisional; whether domain combinations are
+type-associated without claiming exclusivity to retrons.]}
+
+% DO NOT ADD all neighbouring effector families to this protein-fusion
+% table. Use the full Mestre Table 1 as a reference asset / annex
+% checklist of retron-system modularity, with a column stating
+% FUSED_WITH_RT versus SEPARATE_CDS.
+% Do not report an extension motif such as EGxxD as a validated TOPRIM
+% detector without its length/composition-matched controls.
+
+\begin{table}[tbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}p{0.19\linewidth}p{0.20\linewidth}X X@{}}
+\hline
+\textbf{Type} & \textbf{Proposed fusion} &
+\textbf{Independent evidence} & \textbf{Conclusion}\\
+\hline
+I-C & TOPRIM & [Profile and structure audit] & [Pending]\\
+XI & Trypsin-like & [Profile and structure audit] & [Pending]\\
+XII & TIR & [Profile and structure audit] & [Pending]\\
+VII-A1 & DUF3800 & [Profile and remote-homology audit] & [Pending]\\
+\hline
+\end{tabularx}
+\caption[Evidence supporting RT fusion architectures]{
+Planned evidence table. Final version must include separately
+documented eligibility denominators, per-type sequence-group counts,
+negative calls and missing-data categories. Type names originate
+from system classification; the evidence column is a different
+source of molecular support.}
+\label{rtmol:tab:fusions}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\fbox{\parbox{0.92\linewidth}{\small
+\textbf{Figure 3 -- PLANNED ARCHITECTURE EXHIBIT.}
+A representative full-length protein-domain map, aligned on
+the homologous catalytic RT region, contrasting a non-fusion RT
+with TOPRIM-, trypsin-, TIR- and DUF3800-associated examples.
+Use real sequence lengths and validated domain coordinates.
+Differentiate sequence profile hits, experimentally established
+domains, structure-supported folds and unknown segments.}}
+\caption[Protein architectures associated with retron RTs]{
+Reserved for a domain architecture comparison using measured
+protein boundaries, explicit evidence type and representative
+selection rules.}
+\label{rtmol:fig:architecture}
+\end{figure}
+
+\section{Structural characterization of retron-associated RTs}
+\label{rtmol:sec:structures}
+
+\subsection{Questions, structural references and selection design}
+\label{rtmol:sub:structure-design}
+
+Experimentally determined structures are used to locate the catalytic
+fold, to establish source-specific subdomain geometries and to provide
+external reference folds for candidate-domain comparisons. Predicted
+structures supply broader but nonrandom coverage. Structural similarity
+must be evaluated with aligned length, structural region, model confidence,
+and dependence among closely related proteins explicitly stated.
+
+We distinguish two complementary comparisons. The first tests the extent
+of catalytic-fold conservation among retron and alternative RT references.
+The second examines whether complete proteins exhibit conserved or
+divergent noncore regions and fusion-domain architectures. The latter
+requires full-length or demonstrably complete models, rather than a
+cropped-core similarity matrix.
+
+For predicted-model comparisons, existing full-length ESMFold structures
+are the initial common source. Non-fusion representatives provide a
+less-confounded first comparison of complete RT architecture. Proteins
+with substantial terminal fusions are analyzed separately, with
+domain-matched structural comparisons and complete-protein schematics;
+a low whole-protein TM-score alone cannot resolve a difference in
+RT-fold architecture from a difference in appended domain content.
+
+% STRUCTURE ASSET GATE:
+% Verify model sequence identity, full-length coverage, truncation,
+% protein/domain length, pLDDT and available relative-orientation
+% uncertainty. Identify all deposited protein chains independently.
+% Experimental and predicted models are distinct evidence levels.
+% ESMFold is the initial comparison predictor; AF3 availability is
+% an asset inventory unless selected models answer a separate question.
+% Existing cropped-core TM matrix is supporting/supplementary evidence,
+% not a full-length structure analysis and not independent validation.
+
+\subsection{Core fold conservation and full-length architecture}
+\label{rtmol:sub:structure-results}
+
+\emph{[Insert reconciled experimental-structure reference panel and
+observed RT-core comparisons. State whether the central result was
+measured between deposited experimental structures or predictions.]}
+
+\emph{[Insert a representative, quality-controlled full-length
+ESMFold analysis only if the original completed outputs support it;
+otherwise state that this is a proposed experiment and do not invent
+its results. Compare within and between families, with appropriate
+non-RT and positive-fold controls.]}
+
+\emph{[Interpretation: conserved RT catalytic fold; architecture and
+noncore variation; uncertainty from structures and sampling; no inference
+of catalytic activity merely from model similarity.]}
+
+\subsection{What can be assigned to fingers, palm and thumb?}
+\label{rtmol:sub:structural-subdomains}
+
+Fingers, palm and thumb are structural concepts, whereas RT0--RT7
+are historical sequence-comparison labels. The present study therefore
+does not require a universal set of residue intervals transferable to
+every RT. Where experimental references provide explicit assignments,
+we retain them as reference-specific annotations. Where authors apply
+different conventions, the discrepancy is reported rather than
+silently resolved.
+
+\emph{[Insert if supported: selected structural-region comparisons with
+sequence-to-structure coordinate crosswalks, alignment coverage and
+confidence. Otherwise retain as a limitation and future, lineage-restricted
+annotation objective.]}
+
+Published structures bound to processed nucleic-acid products may
+identify protein contact regions, but those contacts cannot be
+equated automatically with initial precursor binding or native
+partner selectivity. This distinction is needed only to bound the
+protein-molecular interpretation, not to investigate ncRNA biology
+within this chapter.
+
+\begin{figure}[tbp]
+\centering
+\fbox{\parbox{0.92\linewidth}{\small
+\textbf{Figure 4 -- PLANNED STRUCTURAL EXHIBIT.}
+Experimental RT reference structure(s) beside carefully selected,
+quality-assessed full-length ESMFold models: aligned catalytic cores
+and separately indicated insertions, postcore RT regions and
+fused domains. Indicate pLDDT/coverage and observed structural
+correspondence. Use consistent orientation, but avoid mistaking
+visual resemblance for a quantitative structural test.}}
+\caption[Conserved RT structure and variation in full-length architecture]{
+Reserved for a reference-anchored structure comparison with
+separate evaluation of catalytic-core and noncore regions,
+model quality and source-specific subdomain definitions.}
+\label{rtmol:fig:structures}
+\end{figure}
+
+\section{Discussion: molecular conclusions and their limits}
+\label{rtmol:sec:discussion}
+
+\subsection{What has been established?}
+\label{rtmol:sub:established}
+
+\emph{[Synthesize no more than three principal findings, each tied
+to its source-verified figure or table. Distinguish catalytic
+RT identity, comparative lineage evidence and architecture diversity.]}
+
+\subsection{What remains uncertain?}
+\label{rtmol:sub:uncertainty}
+
+\emph{[State the particular unresolved biological ambiguities, not a
+generic list of every unrun analysis. Examples: incomplete RT cores,
+reference-composition dependence, poorly annotated noncore regions,
+prediction-quality limitations and unknown biochemical function.]}
+
+\subsection{Contribution to subsequent molecular studies}
+\label{rtmol:sub:implications}
+
+The principal output of this chapter is an evidence-qualified molecular
+description of the RT proteins, including sequence landmarks,
+characterized and candidate fusion architectures, representative
+structural comparisons and explicit limits on interpretation.
+It establishes a basis for subsequent experimental selection and
+molecular modeling without presuming that protein homology or
+genomic annotation demonstrates a functional partnership.
+
+% ============================================================================
+% SCIENTIFIC REVIEW AND ANNEX DECISIONS (not thesis prose)
+%
+% Keep in main chapter if justified:
+%   1. Assessable RT catalytic hallmarks with real coverage and controls.
+%   2. One comparative lineage/motif result with independent references.
+%   3. An architecture result grounded against Mestre Table 1 and
+%      domain/reference evidence (fusions versus separate CDS).
+%   4. Controlled, representative structural comparison with
+%      full-length ESMFold assets where quality allows.
+%
+% Annex / supplementary:
+%   -- Full MMseqs2 threshold ladder and cluster composition details;
+%   -- Complete nucleotide-quality and per-state occupancy tables;
+%   -- Alternative MSA frames, RT0--RT7 historical extraction attempts;
+%   -- Negative legacy motif controls and unconfirmed pattern strings;
+%   -- Tree sensitivity, outgroup reference and EPA-ng run diagnostics;
+%   -- Individual Pfam/InterPro/HH-suite results and eligibility;
+%   -- Model manifest, cropped-core TM matrix, prediction provenance;
+%   -- All author-specific fingers/palm/thumb masks and crosswalk failures.
+%
+% Decision before adding ANY new experiment:
+% (A) Does the producing result already exist on Borg?
+% (B) Is the biological endpoint actually unresolved?
+% (C) What positive, negative and alternative-explanation controls
+%     distinguish the competing hypotheses?
+% (D) Is the effective sample defined by actual independent groups?
+% (E) Will the result change a principal claim, or only add detail?
+%
+% This skeleton is intentionally not substituted into Thesis.tex.
+% ============================================================================
