@@ -365,6 +365,26 @@ domain, whereas the VII-A1 result is presently a remote
 family-homology assignment rather than an experimentally
 established fold.
 
+\begin{figure}[tbp]\centering
+\IfFileExists{figures_task_a/refined/RT_full_length_fusion_architectures.png}{%
+\includegraphics[width=\linewidth]{figures_task_a/refined/RT_full_length_fusion_architectures.png}%
+}{%
+\fbox{\parbox{0.90\linewidth}{\small
+\textbf{New architecture figure -- conditional on source audit.}
+Scale 1--2 full-length proteins per supported fusion class;
+draw matched Pfam RT domain, structurally supported additional
+RT residues, fused domain with actual amino-acid endpoints,
+and incomplete/unknown regions. Show one non-fusion retron RT
+and a relevant non-retron RT comparator. Evidence-coded domain
+calls must distinguish Pfam, remote homology and structure.}}%
+}
+\caption{Full-length protein architectures associated with
+retron-annotated RT systems. Proteins and boundaries must be
+selected from verified sequence and annotation records; each
+segment is drawn at its measured length.}
+\label{rtmol:fig:fullarch}
+\end{figure}
+
 % BORG -- EXPERIMENT S4: COMPLETE MESTRE FUSION COVERAGE AUDIT.
 % Inputs: Mestre 2020 TABLE 1 (every type/subtype, source reference),
 % canonical full-length amino acid sequences and type labels, accepted
@@ -532,6 +552,26 @@ for examining insertions and appended domains.
 % add separately aligned and full-length TM-score with coverage.
 % Existing cropped-core comparison belongs in annex if full-length
 % figure conveys the key finding more effectively.
+
+\begin{figure}[tbp]\centering
+\IfFileExists{figures_task_a/refined/RT_full_length_structure_comparison.png}{%
+\includegraphics[width=\linewidth]{figures_task_a/refined/RT_full_length_structure_comparison.png}%
+}{%
+\fbox{\parbox{0.90\linewidth}{\small
+\textbf{New structural comparison -- conditional on quality gate.}
+Show two non-fused experimental-reference/ESMFold
+comparisons and one full-length fusion example.
+In each, align and measure the RT fold separately from appended
+domains. Annotate the RVT\_1 sequence envelope, additional
+structure-supported RT residues, insertions and domain labels.
+Print aligned coverage, regional TM-score and model confidence.}}%
+}
+\caption{Experimental-reference-anchored comparisons of
+complete RT architectures. The final display must report
+matched sequence identifiers, aligned residue coverage,
+predicted-model quality and separate RT/noncore measurements.}
+\label{rtmol:fig:fullstructures}
+\end{figure}
 
 \section{Conclusions}
 \label{rtmol:sec:conclusions}
