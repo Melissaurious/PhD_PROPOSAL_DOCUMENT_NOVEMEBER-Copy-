@@ -1,0 +1,1403 @@
+\chapter{Molecular identity and protein architecture of retron-associated reverse transcriptases}
+\label{ch:rtmol}
+
+
+The genomic survey in the preceding chapter (\cref{rt-mining-characterization,sec:gc:units}) yields 78,287 unique protein sequences from retron-labelled records. This chapter evaluates the molecular evidence supporting retron-RT identity rather than treating initial annotations as verified functions. Specifically, we address three questions: (i) which catalytic motifs and sequence profiles support RT identity and distinguish retron lineages from other RT families; (ii) how conserved RT regions and accessory domain fusions organize full-length protein architecture; and (iii) what available experimental structures and predicted models reveal—and leave unresolved—about structural features relevant to RNA recognition. These questions are examined through record-quality checks, sequence profile searches, controlled outgroup comparisons, domain annotations, and structural analyses. 
+
+
+
+\section{Shared catalytic architecture and retron-associated sequence features}
+\label{rtmol:sec:sequence}
+
+\subsection{Sequence quality and the catalytic RT domain}
+\label{rtmol:sub:core}
+
+
+% ============================================================================
+% TASK A -- PROSPECTIVE MOCK CHAPTER (independent, question-first design)
+% Created 2026-11-27. New file; no existing thesis include was edited.
+% STATUS: DESIGN AND SCIENTIFIC RATIONALE ONLY. NO NEW RESULTS OR EXPERIMENTS.
+% PURPOSE: show possible thesis prose, study population, alternative experiments,
+% controls, endpoints, figures and evidence-to-claim conditions before approval.
+% This is an \input{}-ready fragment (no preamble/documentclass).
+% Reference keys are supplied in the companion TASK_A_Q1_Q2_REFERENCES.bib.
+% Items marked [DECISION], [RESULT PLACEHOLDER], or [OPTIONAL] must be resolved
+% with the researcher; DO NOT recast any proposal below as completed research.
+% The surrounding thesis is assumed to have already introduced retrons,
+% msr/msd, msDNA, their diversity and their biological motivation.
+% ============================================================================
+
+\section{Molecular evidence for retron-associated reverse-transcriptase identity}
+\label{sec:taskA-prospective-molecular-identity}
+
+% EDITORIAL NOTE: Begin with the actual research questions, not another
+% general introduction to retron biology. If the thesis already contains a
+% chapter-level aims paragraph, shorten this opening further.
+
+\subsection{Biological questions, hypotheses and standards of evidence}
+\label{sec:taskA-prospective-questions}
+
+The preceding chapters described the identification of candidate reverse-
+transcriptase (RT) genes and their putative retron associations. The present
+question is what the encoded proteins themselves can establish. A computational
+retron label may originate from protein homology, neighboring genes, RNA-profile
+searches or a combination of these observations; none of these labels alone is
+an experimental observation of RT--DNA synthesis. The molecular study therefore
+has two linked, but non-equivalent, aims.
+
+\paragraph{Question 1: Is an annotated candidate a credible RT-superfamily
+protein?}
+The first aim is to establish how confidently the available amino-acid and
+coding-sequence evidence supports an RT-like molecular identity, separating
+assessable full-length proteins from fragments, divergent homologs, altered
+catalytic sites and probable gene-prediction or annotation errors. The proposed
+null or alternative explanations are that a poor RT match may reflect assembly
+or translation error, incomplete domain recovery, remote homologous divergence
+or an unrelated protein family. A conserved catalytic sequence is evidence for
+RT-like ancestry and an intact-looking active site, but cannot establish that
+the encoded protein actively synthesizes DNA.
+
+\paragraph{Question 2: What supports retron-associated lineage identity among
+credible RTs?}
+The primary Task A aim is to identify molecular features shared across multiple
+retron-associated RT families, and to determine whether they discriminate
+retron-associated lineages from group-II-intron, diversity-generating
+retroelement (DGR), defense-associated and other RT families. Related, but
+separate, aims are to recognize lineage-restricted signatures, interpret
+ambiguous candidates and nominate possible previously uncharacterized retron
+lineages. The central hypothesis is that some informative features may be found
+in homologous residue patterns, local insertions or overall RT architecture,
+although no single motif is assumed to be universal. A competing explanation
+is that apparently retron-enriched features reflect unequal family sampling,
+shared ancestry, model-training history, sequence composition or selection of
+only particularly complete proteins.
+
+\paragraph{Scope of biological inference.}
+RT-superfamily homology, retron-lineage association, genomic association with
+retron-related RNA, direct RNA recognition, measured RT--DNA synthesis and
+retron-dependent phenotypes are different observations. In particular, a
+retron-like protein sequence cannot establish a native RNA substrate, a
+cognate-partner preference or an intact defense mechanism. Experimental
+reference systems can anchor hypotheses about conserved protein features,
+but their biochemical results cannot be transferred to all untested homologs
+\cite{inouye1999,inouye2004,mestre2020,wang2022ec86}.
+
+\paragraph{Decision-oriented outcome.}
+The desired output is an evidence-qualified molecular characterization: which
+protein features are recognizable and where; which of them support generic RT
+homology versus retron-associated identity; whether such features are robust
+across lineages; which candidates remain unresolved; and which observations
+motivate, but do not replace, downstream RNA-related functional experiments.
+
+\subsection{Comparison populations, reference provenance and inference units}
+\label{sec:taskA-prospective-populations}
+
+% PROPOSED METHODS: do not state that the panels below have been assembled.
+% [DECISION] Later evidence reconciliation must audit whether these panels,
+% controls and splits already exist and are usable; do not rerun by default.
+
+\paragraph{An experimentally anchored reference set, not a computational gold
+standard.}
+The reference atlas would begin with traceable sequences from the retron
+classification of Rodr\'iguez Mestre and colleagues \cite{mestre2020}, together
+with later experimentally characterized systems and relevant experimentally
+determined structures \cite{khan2025,wang2022ec86}. All retron-class reference
+sequences could be retained in this atlas, but they would not receive the same
+evidence label. The hierarchy would distinguish (i) systems with a reported
+molecular/functional readout, with the actual readout specified; (ii) proteins
+with experimentally determined structures or well-established structural
+assemblies; (iii) literature reference proteins assigned by phylogenetic and
+comparative evidence; and (iv) newly predicted, weakly supported or uncertain
+family assignments. An experimentally determined structure demonstrates a
+fold or molecular complex under particular conditions, not necessarily
+catalytic activity; experimental RT--DNA synthesis is more specific evidence
+for activity but does not settle evolutionary position by itself.
+
+\paragraph{Relevant alternative RT families.}
+Group-II-intron RTs and DGR RTs provide especially informative alternatives
+because they are bona fide RTs with biological functions distinct from the
+canonical retron reaction. Additional comparison groups should represent
+DRT-like and other defense-associated RTs, G2L/unknown bacterial RT lineages,
+CRISPR-associated and Abi-like RTs where well-supported references are
+available, and, for more distant structural/evolutionary comparisons, a small
+set of retroviral RTs. These comparisons should not presume that every
+historical computational label represents a biological truth set
+\cite{simon2008,toro2014,myrt2022}. Confirmed unrelated polymerases and
+non-RT proteins are different negative controls: they test generic RT
+recognition, not discrimination between bona fide RT families.
+
+\paragraph{Three intentionally different study panels.}
+\begin{description}
+  \item[Anchor/reference panel.] Independently characterized or carefully
+  source-graded representatives spanning retron and comparator RT families.
+  This panel is used to define biological expectations and test method
+  recovery without confusing literature references with new discoveries.
+  \item[Comparative discovery panel.] A purpose-built, evolutionary-group-aware
+  selection of candidate RTs from the wider mining resource. It should cover
+  multiple retron-associated types and plausible comparator families while
+  preserving protein completeness, sequence-length and label provenance.
+  Its labels may be provisional and hence support conditional associations,
+  not independent classifier accuracy.
+  \item[Challenge/holdout panel.] Previously unseen or poorly represented
+  lineages, divergent sequences, inconsistent protein calls and atypical
+  architectures. It tests generalization and whether explicit abstention is
+  preferable to forced assignment.
+\end{description}
+
+\paragraph{No universal redundancy cutoff.}
+Identical proteins may be deduplicated exactly for sequence-characterization
+counts, but a protein may occur at many genomic loci, each with a different
+system context. Sequence-identity clustering at 30--90\% identity can be used
+as a series of sensitivity analyses rather than a biological definition of
+independent lineages. Clustering depends on whether coverage is measured on
+the shorter sequence, longer sequence or both and on whether the full protein
+or only the RT core is compared. A fragment sharing a short core with a
+full-length fusion is not necessarily equivalent to that fusion. Evolutionary
+independence and holdout design should be reassessed using relevant tree,
+family and genome-background information rather than inferred from a single
+percent-identity threshold.
+
+\paragraph{Counting units and denominators.}
+Primary sequence measurements are made per distinct amino-acid sequence;
+genomic-context information belongs to a genomic locus or system; structures
+belong to experimentally distinct molecules/constructs rather than repeated
+PDB chains; and comparative significance should use an independently sampled
+lineage or appropriately grouped family as its effective inferential unit.
+Each result must explicitly report the number eligible for the feature,
+observed-positive, observed-negative and unassessable, without treating the
+last category as biological absence. For rare independent lineages, a
+qualitative description with mapped reference coordinates may be more
+credible than a narrow numerical confidence interval.
+
+\paragraph{Guarding against source and model leakage.}
+If a protein participated in training, constructing or selecting a family
+profile, or is near-identical to such a sequence, its recovery by that model
+cannot be called independent confirmation. Comparisons should identify
+reference overlap by exact sequence and homologous groups, and where feasible
+hold out whole biological groups prior to motif selection, threshold fitting,
+model choice or alignment optimization. Agreement among methods sharing
+reference sequences, profiles or databases is correlated evidence, not
+independent replication.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Proposed interpretation of molecular evidence. These categories
+refer to the evidence available for a claim, not to experimentally established
+states of the mined proteins.}
+\label{tab:taskA-prospective-evidence-levels}
+\begin{tabular}{p{0.21\linewidth}p{0.34\linewidth}p{0.35\linewidth}}
+\hline
+Evidence channel & Potentially supported claim & Claim not supported by itself\\
+\hline
+CDS integrity & Credibly encoded protein and identifiable partiality & RT-superfamily identity or activity\\
+RT-profile homology & Homologous RT-like sequence/core & Retron identity or catalysis\\
+Catalytic-site context & Compatibility with a known catalytic architecture & Productive RT--DNA synthesis\\
+Evolutionary reference & Conditional retron-lineage relationship & Universal specificity or direct binding\\
+Structure/fold & Local/global fold correspondence and contacts in a defined construct & Unmeasured activity in new proteins\\
+Fusion architecture & Type-associated molecular module, if verified & A universal retron marker\\
+Genomic RNA association & Candidate retron-system organization & Physical binding/functional pairing\\
+Direct molecular assay & The experimentally measured interaction or product & Generalization to untested proteins\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Investigation I (Q1): sequence integrity and the RT catalytic framework}
+\label{sec:taskA-prospective-q1}
+
+\subsubsection{Why sequence integrity precedes interpreting missing motifs}
+
+An amino-acid sequence in a microbial genome assembly is often a gene-call
+prediction. Truncated contigs, unusual initiation sites, internal stop codons,
+frameshifts and alternative gene calls can affect apparent protein length,
+domain coverage and detection of C-terminal modules. Therefore, absence of a
+motif or fusion domain should only be interpreted for proteins that actually
+contain enough assessable sequence to accommodate that feature. Conversely,
+removing all short or atypically long proteins before characterization may
+systematically exclude divergent lineages, fragments and biologically meaningful
+fusion architectures.
+
+\paragraph{Proposed inputs.}
+The primary inputs would be exact amino-acid sequences; original nucleotide
+coding sequences and genomic coordinates; strand, translation table and gene
+caller; contig boundaries; ambiguous nucleotide/amino-acid positions; and
+identifiers connecting multiple records to the same source protein and genomic
+locus. If the nucleotide evidence is absent, the record should be marked
+\emph{not verifiable}, not assumed to be correct.
+
+\paragraph{Proposed comparisons and controls.}
+For a stratified panel, compare annotated proteins against retranslation from
+the corresponding coding sequence. Include complete published RT genes as
+positive integrity references, known gene-edge partials as partiality controls,
+and intentionally truncated reference RT sequences as a controlled measurement
+of which features disappear as coverage is reduced. An alternative approach
+for suspicious cases is targeted inspection of raw nucleotide/assembly context
+and alternative ORF predictions, not an automatic global rerun of gene calling.
+The analysis should stratify by contig-edge position, protein length, predicted
+family and genome/source rather than imposing one universal cutoff.
+
+\paragraph{Measurements and inferential limits.}
+The endpoints are translation agreement, coding completeness, internal stop
+or frameshift evidence, RT-domain coverage conditional on completeness, and
+availability of N-/C-terminal architecture for assessment. Protein-level
+frequencies are descriptive; error-rate comparisons across biological sources
+require genome/source-aware grouping. Informative outcomes include an apparent
+missing catalytic motif explained by contig-edge truncation, or an intact
+unusual RT-like protein that should remain in the divergent-candidate panel.
+An unresolved original gene call is not evidence that the protein is inactive.
+
+\paragraph{Q1 decision.}
+Only if integrity changes which proteins are eligible for molecular claims does
+this warrant a main-text result. Otherwise the detailed audit is supplementary,
+with the essential eligibility and abstention definitions retained in Methods.
+
+\subsubsection{Homology: what a profile HMM measures and what it cannot}
+
+Profile hidden Markov models (HMMs) summarize the residue preferences and
+gap behavior of aligned homologous sequences. In HMMER-style profiles, model
+\emph{match states} index positions in the modeled alignment; insertions and
+deletions accommodate residues not represented as one-to-one match states.
+Consequently, a model with a specified number of match states does not imply
+that a matching full-length protein has the same length, or that the HMM
+boundary coincides with a structurally defined RT-domain boundary
+\cite{eddy2011,finn2011}. The Pfam RVT\_1/PF00078 model, other RT-superfamily
+profiles, family-specific RT profiles and conserved-domain libraries offer
+related but not necessarily independent evidence.
+
+An RT-like sequence can be classified according to the presence and extent of
+its homologous core, whether catalytic positions are alignable, and whether
+alternative RT-family profiles provide a better explanation. A domain score
+must be interpreted with model coverage, sequence coverage, alignment quality,
+score significance, model length, low-complexity bias and sequence completeness.
+Two profile hits cannot be interpreted as independent confirmation if one
+profile was constructed from sequences or seeds used by the other.
+
+\paragraph{Catalytic landmarks and assessability.}
+Conserved acidic residues and the Y/FxDD-like motif are valuable landmarks
+within the RT superfamily, but the exact motif composition varies among
+families. The scientific question is whether the homologous catalytic positions
+are confidently mapped and which amino acids occupy them, not simply whether
+an unanchored regular expression is present anywhere in the protein. A profile
+position missing from the aligned sequence is a nonassessment, whereas an
+observed, confidently aligned noncanonical residue is a sequence variation.
+Such substitutions may indicate altered catalysis, error, or a divergent
+mechanism; they are not automatically proof of inactivity.
+
+\paragraph{Comparative method choices.}
+A generic RT HMM is appropriate for broad detection. Family-specific profile
+comparisons can test competing identities, but should not be turned into
+independent retron truth labels by comparing model scores on their own
+training sequences. A de novo pairwise/local alignment against well-characterized
+proteins, or selected structural comparisons, may be more informative for
+remote homologs. HMM envelope lengths are reported as instrument-dependent
+coverage, not as universal RT domain boundaries.
+
+\paragraph{Proposed endpoint and controls.}
+The proposed primary outcome is the proportion of independently characterized
+reference RTs whose generic RT homology is supported at a predeclared operating
+point, alongside false RT calls in unrelated-polymerase/non-RT controls and the
+fraction abstained because the domain or catalytic position is not assessable.
+Report these by source-independent reference group, not by pooled near-identical
+sequences. If the available reference panel is too small or incomplete, provide
+case-based recovery evidence without population-level sensitivity claims.
+
+\paragraph{Q1 result states (proposed, not yet assigned).}
+\begin{description}
+\item[Credible complete RT-like protein.] Sufficient coding integrity,
+substantial homologous RT domain and interpretable molecular landmarks.
+\item[Credible partial RT-like protein.] RT homology is supported, but
+critical protein regions are missing or untestable owing to coding/assembly
+partiality.
+\item[Divergent plausible RT.] Weak/ambiguous standard profiles but further
+homology/structural evidence remains compatible with RT ancestry.
+\item[RT homolog with atypical active site.] Homology appears credible but
+one or more catalytic positions contain verified atypical residues; activity
+must remain unspecified.
+\item[Probable alternative identity.] Independent evidence supports a
+non-RT or a different kind of polymerase identity.
+\item[Unresolved.] Available evidence is too weak, incomplete or correlated
+to determine a defensible category.
+\end{description}
+
+% [RESULT PLACEHOLDER Q1] Insert only source-verified eligible denominators,
+% observed core/motif states, alternative-family findings and abstentions.
+% Suggested main figure: reference-aligned catalytic landmarks, with an explicit
+% core/insert/missingness key. Supplement: full QC and model-coverage tables.
+
+\subsection{Investigation II (Q2): conserved regions and retron-associated
+sequence signatures}
+\label{sec:taskA-prospective-q2-sequence}
+
+\subsubsection{Historical sequence regions are hypotheses about positional
+homology}
+
+RT1--RT7 are historical conserved sequence blocks defined in comparative
+studies of RTs, not seven independently folded protein domains. RT0, RT2a,
+retron regions X and Y, group-II-intron maturase domain X and the structural
+fingers/palm/thumb represent different nomenclatures and coordinate systems
+\cite{xiong1990,simon2008,toro2014}. The fact that a catalytic motif can be
+mapped to a profile state does not provide the complete start/end boundaries
+of a historical region. Neither absence from a particular cross-family
+alignment nor low occupancy establishes that the corresponding physical
+protein element is absent.
+
+For phylogenetic inference, what is needed is a defensible alignment of
+homologous positions carrying usable evolutionary information. A universal
+RT0--RT7 boundary assignment is not a prerequisite if those positions cannot
+be transferred reliably. Rather, literature-defined reference blocks and
+experimentally characterized residues can guide which alignment columns
+are credible, while alternative core alignments or structure-informed
+correspondence are evaluated on their own merits.
+
+\paragraph{Proposed boundary-transfer study.}
+Use exact reference sequences, traceable original alignment figures or
+machine-readable alignments, structure-based reference landmarks when
+available, and full-length target proteins. Record explicit coordinate maps
+among the reference amino-acid number, alignment column, HMM match state,
+original protein position and structural-chain position. Test a small number
+of suitably anchored lineages before proposing transfer to divergent groups.
+Include held-out reference landmarks and alternative alignment methods as
+controls. Report landmarks and intervals separately; abstain on a full
+historical-region boundary when either boundary is not supported.
+
+\paragraph{Interpretation.}
+A positive result is reproducible localization of reference-defined landmarks
+across members of a particular lineage, possibly extending to a region when
+both boundaries are supported. A contradictory result is transfer that changes
+substantially with alignment settings or requires implausible sequence/structure
+correspondence. An inconclusive result is a conserved catalytic anchor but
+unresolved flanking regions. The latter remains informative for phylogenetic
+core selection, while limiting interpretation of motif names.
+
+\subsubsection{Separate conservation, enrichment and generalization}
+
+A feature may be conserved in retron RTs yet also common to group-II or DGR
+RTs. Conversely, a well-defined motif may be enriched within a particular
+retron subtype but not broadly shared across retrons. The principal study
+should distinguish the following quantities:
+\begin{enumerate}
+\item \emph{Within-family conservation:} residue or motif frequency among
+assessable, appropriately weighted members of each reference lineage.
+\item \emph{Between-family contrast:} magnitude and direction of the
+difference between retron-associated references and specific competing RT
+families under comparable assessability and background composition.
+\item \emph{Out-of-discovery generalization:} whether the candidate feature
+remains informative in retron and comparator groups not used to choose it.
+\end{enumerate}
+
+The target of the primary Q2 claim is a \emph{broadly shared retron-associated
+molecular feature}; a subtype-specific signature is a secondary but valuable
+outcome, not a failure. No positive claim of a universal single-motif identity
+rule is allowed unless sufficiently diverse independent lineages support it.
+
+\paragraph{Fixed biological hypotheses before de novo search.}
+Evaluate previously published retron X- and Y-associated motifs (including
+NAXXH-like and VTG-like patterns), the well-defined catalytic sequence context,
+and any independently localized historical RT landmarks. As negative or
+specificity controls, examine catalytic/other landmarks characteristic of
+comparison families and neutral positions chosen without reference to retron
+labels. Each motif needs a specified string or position-weight representation,
+sequence location, eligible window, denominator, matched non-retron family
+comparisons and source-anchored definition. A five-residue expression found
+anywhere in the protein is not equivalent to the same expression at a
+homologous position or within a published region.
+
+\paragraph{Full-position frequency profiles.}
+Where homologous columns can be established, compare per-position amino-acid
+distributions, entropy and lineage-weighted residue preferences. A
+Jensen--Shannon divergence or other difference statistic can be a descriptive
+ranking, but high divergence is not automatically a retron-specific residue:
+phylogenetic structure, alignment uncertainty, indels and unequal coverage can
+produce the same pattern. Evaluate high-scoring columns in close comparator
+families, assess their stability to sequence weighting and alternative
+alignments, and map them onto reference structures only after correspondence
+has been demonstrated.
+
+\paragraph{Family-profile alternatives.}
+Instead of seeking individual motifs, compare fixed family-specific profile
+scores and score margins on source-disjoint reference and challenge groups.
+This may be more useful when the signal is distributed over many weakly
+informative positions. Compare such approaches against a generic RT profile,
+full-position frequency features and simple architecture rules. No per-type
+HMM built from the outcome labels should be evaluated against the same or
+near-identical proteins used to construct it.
+
+\paragraph{Controls for competing explanations.}
+Independent positive references should include documented retron systems from
+multiple distinct lineages, with special attention to rare lineages.
+Confirmed group-II and DGR RTs form essential alternative-family controls;
+DRT, G2L, Abi, CRISPR and other RT groups should be included where their
+classification is independently defensible. Amino-acid-composition and
+length-matched backgrounds test whether enrichment simply reflects sequence
+composition; matched core coverage prevents terminal-fragment ascertainment;
+within-non-retron-family comparisons estimate ordinary lineage-divergence
+signal; and motif choices must be frozen before holdout evaluation. Label
+permutations are valid only within defensibly exchangeable biological strata,
+not across arbitrary deep clades that already differ in ancestry.
+
+\paragraph{Proposed quantitative endpoints.}
+For each hypothesis, report (i) the number of independent eligible lineages,
+(ii) motif prevalence among eligible sequences and lineages, (iii) effect size
+versus each biologically appropriate comparator, (iv) an uncertainty interval
+at the independent-group level where feasible, (v) variation by retron
+subtype, (vi) holdout results and (vii) explicit abstention. For multiple
+candidate motifs, control the chosen family of tests (e.g. false-discovery
+rate), but avoid treating an adjusted $p$-value as evidence of biological
+independence. With very few references, prefer exact descriptive examples
+rather than overstated interval precision.
+
+\paragraph{Supportive, contradictory and inconclusive results.}
+A supportive result is a predeclared feature that discriminates several
+independent retron-associated lineages from appropriate RT alternatives,
+remains informative in held-out groups and is robust to assessment and
+sampling conditions. A contradictory result is that the pattern is equally
+common in other RT families or disappears with lineage balancing; such a
+result may reveal a general RT feature or a subtype-specific but nonuniversal
+pattern. An inconclusive result includes poorly aligned positions, inadequate
+comparator diversity, strongly model-dependent calls and extremely rare
+lineages. These should remain unclassified rather than converted to negatives.
+
+% [RESULT PLACEHOLDER Q2] Main figure only if a genuinely controlled
+% comparative feature is found: aligned reference examples + per-family
+% eligible prevalence, independent lineage counts and holdout effect sizes.
+% Do not show a giant sequence logo as standalone proof of specificity.
+
+\subsubsection{De novo motif discovery is optional and must answer a new question}
+\label{sec:taskA-prospective-meme}
+
+A broad motif search is justified if published features and interpretable
+alignments leave a specific unexplained molecular difference. Running many
+programs on the same labelled collection is not independent replication.
+\emph{MEME} identifies ungapped recurring motifs in protein sequences;
+\emph{STREME} identifies relatively enriched short ungapped motifs compared
+with supplied or shuffled controls; and \emph{GLAM2} searches for gapped
+patterns. Those algorithms answer different questions and require different
+backgrounds \cite{meme2015,memeoverview}. A family-specific multiple
+sequence alignment or profile comparison can be preferable when residue
+homology is already established. Conversely, an unaligned motif-discovery
+method is useful for variable short modules where a global MSA is unreliable.
+
+\paragraph{Proposed bounded discovery test.}
+If approved later, preselect a biologically meaningful input region (for
+example, an RT-adjacent insertion or conserved but unassigned segment) and
+specify motif lengths, occurrence model, amino-acid background, complete
+sequence eligibility, lineage-level discovery/test partition and primary
+comparison family before searching. Repeat with composition-matched controls
+and examine whether the motif merely reproduces the already known YxDD
+context. For a candidate motif, scanning with \emph{FIMO} localizes occurrences,
+while \emph{SEA} or \emph{AME} tests motif enrichment in a specified sequence
+contrast. \emph{CentriMo} can assess regional concentration in comparable,
+equal-length windows; \emph{MAST} can rank sequences by multiple motif
+matches if a validated motif set exists. \emph{XSTREME} can combine exploratory
+methods, but its output is not an independent test set. \emph{Tomtom} compares
+motif models, and its available/reference motif database must be appropriate
+to the protein alphabet and biological question.
+
+\paragraph{When not to use listed MEME Suite programs.}
+\emph{MoMo} is a post-translational-modification motif tool and is not
+appropriate without experimentally or otherwise identified modified-peptide
+sites. \emph{MCAST} is predominantly used for clusters of motifs in DNA
+sequence databases and is not an obvious first choice for RT protein-family
+identity. \emph{GLAM2Scan} is relevant only if a gapped motif has already been
+defined; running it after ordinary ungapped motif discovery offers no new
+independent evidence. \emph{SpaMo}, \emph{GOMo}, \emph{MEME-ChIP} and
+\emph{T-Gene} primarily target regulatory DNA-oriented questions and do not
+address the present protein-family comparison. Unavailable or unsuitable
+protein motif databases must be acknowledged rather than assumed.
+
+\paragraph{Decision criterion.}
+Retain a de novo motif in the scientific narrative only if it identifies
+an interpretable, nonredundant feature, survives appropriate family-aware
+controls and changes the Q2 conclusion relative to fixed motifs or family
+profiles. Otherwise include the exploratory result in supplementary material,
+or omit the analysis entirely.
+
+\subsection{Investigation III (Q2): full-protein architecture, insertions and fused domains}
+\label{sec:taskA-prospective-architecture}
+
+The architecture of a full-length RT may contain information not captured by
+an RT-core profile. However, a sequence outside the Pfam RVT\_1 HMM envelope
+is not automatically an independent effector domain: it may comprise an
+insertion or terminal portion of the RT fold, an unstructured linker, a second
+RT-like domain, a truly fused accessory domain, or a gene-prediction artifact.
+Likewise, a nearby separately encoded accessory protein belongs to genomic
+system organization and must not be called a covalent RT fusion.
+
+\subsubsection{What the published retron classification can and cannot supply}
+
+The classification of Rodr\'iguez Mestre and colleagues provides an explicit
+starting reference for retron molecular organization, including protein
+fusions and additional genes \cite{mestre2020}. In particular, its Table~1
+reports RTs fused with TOPRIM domains in type I-C, with DUF3800-associated
+C-terminal sequence in VII-A1, with trypsin-like peptidase modules in type XI,
+and with a TIR\_2 domain in type XII. The table also describes numerous
+\emph{separately encoded} accessory functions, including NDT-like and PRTase-like
+proteins, DNA-binding domains, transmembrane proteins, cold-shock or HTH
+proteins, HEPN-containing proteins, DUF3800-associated proteins and predicted
+other modules. Some subtypes involve complex architectures or frameshifts;
+these cases must be inspected at the actual gene/protein level rather than
+collapsed into an undifferentiated ``RT fused to effector'' category.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Non-exhaustive architectural hypotheses drawn from the system-level
+classification of Rodr\'iguez Mestre et al. (2020). The table is a proposed
+protein-architecture annotation guide, \emph{not} a claim that the queried
+proteins possess or express these modules. The full original Table~1 should
+be preserved as the classification source \cite{mestre2020}.}
+\label{tab:taskA-prospective-architecture-hypotheses}
+\begin{tabular}{p{0.18\linewidth}p{0.32\linewidth}p{0.40\linewidth}}
+\hline
+Published context & Architecture indicated in the source & Essential interpretation test\\
+\hline
+Type I-C & RT--TOPRIM fused architecture, with subtype-linked motif patterns & Is a TOPRIM-like module covalently joined, structurally distinct and eligible for detection?\\
+Type VII-A1 & RT with C-terminal DUF3800-associated module & Does sequence or structural homology support the module, and is it truly part of the same polypeptide?\\
+Type XI & RT with C-terminal trypsin-like serine-peptidase module & Is the peptidase domain present and structurally interpretable? Does it occur in alternative RT lineages?\\
+Type XII & RT with C-terminal TIR\_2 module & Is the TIR-like module supported beyond a weak generic fold resemblance?\\
+Other retron types & Separately encoded NDT-, PRTase-, HEPN-, nuclease-, DNA-binding- and other predicted modules & Separate genomic co-occurrence from protein fusion; do not assign these modules to the RT chain\\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{A systematically extensible, not arbitrarily restricted, domain
+search.}
+The published modules are starting hypotheses. A prospective broader screen
+would also compare a version-controlled, non-retron-biased protein-domain
+library across retron-associated and alternative RT families, accompanied by
+remote-homology or structural-fold methods for unassigned segments. This is
+not permission to call every weak hit an effector. All domain hits should
+carry accession, database version, significance and curated thresholds,
+coverage, boundaries, overlap resolution, sequence completeness and whether
+the hit occurs inside the same open reading frame as the RT core. A custom
+profile trained on putative retron segments must be evaluated on external
+lineages and suitable unrelated proteins; otherwise it only demonstrates
+self-recovery.
+
+\paragraph{Proposed inputs and eligibility.}
+Full-length amino-acid sequences and exact gene boundaries are essential.
+For every candidate, distinguish the HMM-aligned core, remaining
+structure-supported RT fold (if any), sequence insertions, N-/C-terminal
+extensions and separately predicted folded modules. Known fusion-positive
+references should be included, together with complete reference RTs that
+have no described fused effector. Partial C termini must be coded as
+\emph{fusion status not assessable}; absence of a model hit in a very short
+or divergent segment does not prove biological absence.
+
+\paragraph{Three complementary measurement methods.}
+\begin{enumerate}
+\item \emph{Sequence-domain evidence:} Pfam/InterPro/CDD-like profiles at
+curated operating points; explicit positive controls for known modules and
+length/coverage-matched negative controls. Multiple overlapping databases
+are not independent evidence by default.
+\item \emph{Remote-homology evidence:} profile--profile comparisons (for
+example, HH-suite-family methodology) when a plausible extension is too
+divergent for an ordinary sequence-profile hit, with calibration on known
+homologous and nonhomologous modules.
+\item \emph{Structural domain evidence:} compare a well-supported isolated
+or full-context module against experimental/domain reference structures;
+record local alignment coverage, model confidence and alternatives. A
+fold resemblance is not by itself proof of nuclease, protease or signaling
+activity.
+\end{enumerate}
+
+\paragraph{Biological controls and competing hypotheses.}
+Positive controls are independently known RT--fusion proteins and described
+retron reference architectures. Negative/control proteins include complete
+retron RTs from non-fusion systems, non-retron RTs with and without their own
+accessory domains, and length-matched unrelated multidomain proteins.
+Competing explanations include a generic polymerase-associated extension,
+a highly prevalent domain found in unrelated proteins, an erroneous protein
+boundary, a split gene incorrectly joined, or simply a poorly detectable
+true fusion. Comparisons must not be conditioned only on very long retron
+proteins while including all-length comparator proteins.
+
+\paragraph{Primary endpoints.}
+Report the number of eligible complete proteins and independently represented
+lineages with each supported architecture; domain coverage, overlap,
+confidence level and explicit unknown-module status; subtype distribution;
+per-family comparative prevalence; and fold corroboration where available.
+A separately encoded associated gene should be reported as system-level
+context rather than included in the RT fusion count. Novel modules require
+a controlled alternative-family search and, ideally, structural evidence
+before nomination as candidate retron-associated modules.
+
+\paragraph{Supportive and negative outcomes.}
+A subtype-restricted fusion verified in multiple independent retron lineages
+can reinforce association with that subtype, even if it is not common across
+all retrons. If the module also occurs in unrelated RT families, this limits
+its utility as a retron discriminator and may suggest a broader modular
+recruitment pattern. An unassignable extension is an unresolved architecture,
+not a validated new domain. The decision to extend this analysis beyond
+published modules should depend on whether novel, confidence-supported
+architectures would change Q2 interpretation.
+
+% Suggested main figure: 4--6 actual published protein reference diagrams,
+% each with true protein length, experimental RT fold, statistical HMM
+% envelope, remaining RT thumb/insertions, and fused effector where present.
+% A separate neighboring-CDS lane distinguishes accessory genes.
+% Supplement: exhaustive domain list and thresholds, overlap rules, length
+% eligibility, confidence classes, candidate extensions and alternatives.
+
+\subsection{Investigation IV (Q1--Q2): experimental structures and predictive
+structure-assisted molecular comparisons}
+\label{sec:taskA-prospective-structure}
+
+An experimental structure is a direct observation of a defined molecular
+state and construct, subject to resolution and model-quality constraints.
+A predicted structure from ESMFold or AlphaFold3 is a testable model, not an
+independent experimental observation. Structure-based homology can recover
+relationships that are too remote for simple sequence similarity, but the
+polymerase right-hand fold and catalytic architecture occur across several RT
+families. Thus \emph{generic RT-fold recovery} and \emph{retron-specific
+structural discrimination} must be separate endpoints
+\cite{wang2022ec86,foldseek2023,esmfold2023,alphafold3_2024}.
+
+\subsubsection{Biological questions and reference examples}
+
+The first structural question is whether an uncertain protein contains a
+credible RT-like fold. The second is whether its local or global structural
+features better support an independently characterized retron lineage than
+competing bacterial RT families. The third is whether structural comparison
+can resolve the organization of insertions, peripheral RT regions and fused
+modules that sequence-core profiles do not cover.
+
+As illustrative experimentally anchored references, Ec86 RT--RNA--msDNA
+complexes provide a specific fold and RNA-contact framework
+\cite{wang2022ec86}. Experiments involving the C-terminal 91-residue Ec86
+recognition-associated region and the isolated 66-residue binding fragment
+are evidence from different constructs and endpoints
+\cite{inouye1999,inouye2004}. These references are useful for mapping
+candidate positions only where actual residue homology is justified; contacts
+in a mature RT--RNA--DNA product cannot automatically be equated with initial
+precursor recognition or partner specificity.
+
+\subsubsection{Proposed structural sampling and technical controls}
+
+\paragraph{Stratified sampling.}
+Select an interpretable small panel across independent retron reference
+lineages and matched group-II/DGR/other RT controls; include known atypical
+and sequence-ambiguous candidates and proteins with putative non-core modules.
+Select based on a predeclared biological question, not only model availability.
+Where structures already exist, they should be inventoried before predicting
+new ones. Repeated PDB chains, different assemblies of the same construct
+and nearly identical homologs must not be counted as independent systems.
+
+\paragraph{Predictor comparability.}
+Comparisons may use existing ESMFold and AlphaFold3 structures, but a
+retron-vs-other comparison where predictor identity is confounded with
+biological family cannot establish a family-level structural effect. Prefer
+experimentally determined anchors and, where possible, like-for-like
+predictor comparisons with coverage-matched quality strata. On selected
+proteins, comparison of two available prediction methods can characterize
+model sensitivity; agreement between predictions is correlated computational
+evidence, not experimental confirmation. Do not claim that an AF3 model exists
+as an inspected structure merely because an external asset register marks it
+as available.
+
+\paragraph{Structural quantities.}
+Record sequence/chain crosswalk, number of modeled/observed residues, which
+region is compared, structural alignment length and coverage, TM-score under
+both query- and target-normalization when relevant, local RMSD or mapped
+contacts, and confidence/uncertainty for the compared residues. Foldseek/3Di
+searches offer a fast initial homology screen; TM-align or another
+structure-superposition method can provide local/global follow-up. Differences
+in construct length and additional fused domains must not be allowed to
+silently redefine the RT core. A high local score on the palm may coexist
+with unrelated overall architecture \cite{foldseek2023,tmalign2005}.
+
+\paragraph{Model quality and flexible regions.}
+Local pLDDT-like confidence, where provided, does not establish correct
+domain-domain orientation. Predicted aligned error (PAE), where available,
+helps assess relative domain-position uncertainty. A low-confidence insert
+should not be interpreted as a new fold or as structural absence; conversely,
+filtering every low-confidence insert would select against precisely the
+structural novelty being investigated. Compare high-confidence cores
+separately from exploratory low-confidence peripheral segments, and report
+selection/missingness rather than removing all ambiguous cases
+\cite{alphafold3_2024,esmfold2023}.
+
+\subsubsection{Structural rescue as a falsifiable comparison}
+
+\paragraph{Inputs and controls.}
+A prospective rescue panel would comprise sequence-profile-ambiguous
+proteins and independently characterized true RTs intentionally challenged
+at similar sequence divergence. Controls include experimentally established
+RT folds across families, structurally unrelated but length-matched proteins,
+and plausible non-RT polymerase folds. Candidate reference matches should be
+investigated for alternative family identities, not merely matched to the
+closest retron structure in the database.
+
+\paragraph{Primary endpoint.}
+The most useful measurement is \emph{incremental molecular resolution}:
+how often does structural comparison turn a genuinely ambiguous Q1 identity
+into an evidence-supported RT-like fold, and how often does it resolve Q2
+retron-versus-competing-RT association \emph{beyond} sequence evidence?
+These outcomes must be reported separately, with explicit uncertain calls
+and matched-model/coverage sensitivity. Structural rescue of generic RT
+homology, but not of retron identity, remains a scientifically informative
+result. A small descriptive panel is preferable to an enormous uncontrolled
+all-versus-all matrix.
+
+\paragraph{What would justify a deeper structural experiment?}
+A reproducible, model-quality-qualified non-core feature or architecture
+that distinguishes independent retron and related non-retron references;
+or a divergent candidate whose identity becomes meaningfully clearer with
+structure. A shared RT fold by itself does not justify a large new search.
+
+% [RESULT PLACEHOLDER] Do not imply any predicted structure was generated.
+% Proposed composite figure: experimental anchors + one successfully
+% justified local structural comparison + model confidence/coverage bars.
+% Caption must distinguish deposited experiment from prediction.
+
+\subsection{Investigation V (Q2): evolutionary context without imposing
+unresolved region boundaries}
+\label{sec:taskA-prospective-phylogeny}
+
+The primary reason to perform phylogenetic inference is to test an
+evolutionary hypothesis, not to obtain a colored tree for every protein.
+An RT-core tree might support a retron-associated group relative to specific
+alternative RT families; a within-retron tree instead addresses diversity
+among retron-associated references. Neither tree can replace independent
+biological characterization of its family labels. Ancient RT divergence,
+sequence saturation, short alignable cores, missing lineages and unstable
+insertions may limit the reliability of deep relationships
+\cite{simon2008,toro2014,mestre2020}.
+
+\subsubsection{Alternative approaches and their distinct estimands}
+
+\begin{description}
+\item[Cross-RT-family maximum-likelihood tree.] Tests which reference
+proteins share supported evolutionary splits across the sampled RT families.
+Requires sufficient, credibly homologous aligned positions and taxon sampling.
+\item[Within-retron reference tree.] Characterizes the diversity and
+placement of retron-associated reference types; it does not independently
+prove all included queries are retrons.
+\item[Placement onto a reference tree.] Tests where a query best fits among
+\emph{available} branches; a high likelihood-weight ratio is conditional on
+the given reference tree and does not detect a biologically absent alternative
+family \cite{epang2019}.
+\item[Profile score matrix.] A cheaper, interpretable sequence-homology
+alternative for many identity questions; does not itself reconstruct ancestry.
+\item[Sequence-similarity network.] Describes similarity and remote links
+without asserting a resolved bifurcating evolutionary history.
+\item[Feature/architecture matrix.] Tests whether molecular traits map onto
+reference-defined groups; similarity of traits may reflect convergence,
+module transfer or shared ancestry and cannot be equated with a tree.
+\end{description}
+
+\subsubsection{Proposed gated phylogenetic feasibility test}
+
+\paragraph{Gate 1: reference quality.}
+Establish a small, source-disjoint set of independently characterized retron
+and alternative RT-family references, including appropriate close bacterial
+comparators. A named reference in a published tree can be an excellent
+historical anchor even if it lacks experimental activity data; its evidence
+tier must be explicit. Toro and Nisa-Mart\'inez (2014), Rodr\'iguez Mestre
+et al. (2020), the myRT framework and more recent SPIRE-based studies supply
+different comparison strategies rather than one authoritative topology
+\cite{toro2014,mestre2020,myrt2022,toro2026spire}.
+
+\paragraph{Gate 2: alignability.}
+Construct or audit homologous RT-core positions with reference-catalytic
+anchors, comparing a de novo alignment and a profile-guided or selected
+structure-informed alternative when justified. Before trimming, assess the
+reliability of matched positions, group-wise coverage, insertion uncertainty
+and whether the same columns are comparable across all intended families.
+A whole-protein MSA of ancient, multidomain RTs may conflate unrelated
+extensions; a very aggressively trimmed core may lose most lineage signal.
+Record alternative sensible masks and their consequences, not an assumed
+universal RT0--RT7 partition.
+
+\paragraph{Gate 3: model and outgroups.}
+If adequate alignment signal exists, infer a reference maximum-likelihood
+tree under justified substitution models and assess sensitivity to plausible
+model classes, outgroup choice and reference balance. Distant retroviral RTs
+may be useful, but reliance on a single distant outgroup can alter inferred
+rooting and exacerbate long-branch problems. Unrooted splits and rooting
+hypotheses should be discussed separately. Assess branch support with
+UFBoot/SH-aLRT or other appropriate measures, recognizing that high
+conditional support cannot repair unmodeled ancestry or a missing comparator
+lineage \cite{iqtree2_2020}.
+
+\paragraph{Gate 4: validation rather than model self-agreement.}
+Evaluate recovery/placement of held-out independently characterized reference
+proteins or lineages and compare against plausible non-retron alternatives.
+Do not interpret reproduction of a published likelihood or the recovery of
+training tips as independent validation. If reference groups are too few,
+report topology sensitivity and descriptive placements instead of claiming
+universal retron classification performance. Bootstrap variation under a
+model does not remove phylogenetic pseudoreplication in the underlying taxon
+sample.
+
+\paragraph{Primary endpoint and decision to stop.}
+The outcome is robust versus reference-dependent evolutionary association,
+with uncertainty and ambiguous placements. If a limited alignment or tree
+cannot resolve the biological alternatives reliably, do not expand to a
+large-scale de novo phylogeny simply to increase tip count. Use reference
+profiles, feature matrices and selected structural comparisons for the
+narrower molecular question. For rare candidate lineages, a carefully
+curated case comparison is often more informative than weak bootstrap or
+misleading classifier percentages.
+
+% [RESULT PLACEHOLDER] A phylogenetic figure belongs in the main chapter
+% only if a stable, biologically informative result exists. Otherwise show
+% a short decision/evidence table; park tree sensitivity in supplement.
+
+\subsection{Integration: what would justify assigning retron-associated
+molecular identity?}
+\label{sec:taskA-prospective-integration}
+
+The proposed integrative interpretation would keep four logically distinct
+evidence channels: coding integrity, generic RT homology/catalytic framework,
+comparative retron-lineage evidence, and protein architecture/structure.
+Genomic RNA/cassette association may be annotated as an additional system
+channel, but it must not masquerade as direct biochemical or sequence-level
+proof. Correlated profiles and structurally predicted features should not be
+added into an arbitrary numerical confidence score without independent
+calibration.
+
+\paragraph{Possible evidence-qualified statements.}
+A full-length protein with credible RT-core homology and multiple independent
+retron-lineage comparisons could be described as \emph{molecularly consistent
+with a characterized retron RT lineage}. A candidate with a generic RT fold
+but equal compatibility with group-II/DGR references would remain \emph{RT-like,
+retron association unresolved}. A well-supported subtype fusion may increase
+confidence in a subtype association, but absence of a fusion in a complete RT
+does not make it non-retron. A protein without assessable C-terminal sequence
+cannot be scored fusion-negative. A sequence with a noncanonical active-site
+residue may remain a credible RT homolog while catalytic function is unknown.
+
+\paragraph{What an integrated result can and cannot claim.}
+The main thesis finding could ultimately be an evidence-qualified molecular
+atlas and a set of controlled shared or lineage-restricted signatures.
+Without independent experimental outcomes, these cannot be converted to a
+validated sensitivity, specificity, precision, false-discovery rate or
+universal retron-identity probability for arbitrary microbial genomes. The
+strength of an integrated framework lies in transparent positive and competing
+evidence, traceable coordinates and reasons for abstention.
+
+\subsection{Provisional results and discussion architecture --- not completed findings}
+\label{sec:taskA-prospective-results}
+
+% CRITICAL: all headings here are placeholders for a future evidence audit.
+% The current source has not established the listed observations.
+
+\subsubsection{Q1: which molecular RT features are assessable?}
+\emph{Required evidence before writing results:} independently sourced
+eligible denominators for gene integrity, generic RT-domain coverage,
+catalytic-state alignability, verified variations, complete versus partial
+proteins and reference recoveries. The narrative should distinguish
+validated molecular properties from method-dependent coverage. A possible
+conditional sentence is: ``Among [eligible population], [observation] was
+supported by [method/independent control], whereas [number] remained
+unassessable because of [reason].'' The placeholders must not be populated
+from a secondary summary without checking the producing sources.
+
+\subsubsection{Q2: which features are shared across retron-associated lineages?}
+\emph{Required evidence:} independent reference labels, predeclared feature
+specifications, comparably assessable non-retron RT families, lineage-aware
+effect sizes, uncertainty/holdout evidence and negative controls. A
+conditional sentence is: ``[Feature] was enriched across [independent retron
+lineages] relative to [specific alternative RT families] under [defined
+eligibility], while [exceptions] demonstrate that the association is
+[scope-limited].'' It would be inappropriate to equate a low protein-level
+$p$-value with a broadly generalizing retron marker.
+
+\subsubsection{Evolutionary interpretation and unresolved identities}
+\emph{Required evidence:} robust cross-reference mappings or explicit
+reference-dependent placements, alignment/mask/model sensitivity and
+alternative-family status. A negative or unresolved deep-family tree is a
+legitimate limit of current evidence; it does not establish that retron
+RTs lack evolutionary relationships or that a divergent protein is not an RT.
+
+\subsubsection{Full-length architecture and structural constraints}
+\emph{Required evidence:} complete protein boundaries, validated fused-domain
+hits, selected structure-aware mappings, comparator coverage, method-quality
+controls and clear separation of protein fusion from nearby accessory CDSs.
+A predicted non-core fold should be described as a functional hypothesis
+unless appropriate external validation exists.
+
+\subsubsection{Implications for downstream RT--ncRNA correspondence}
+The protein signatures developed here would define candidate molecular
+representations and hypotheses about potentially important recognition
+regions, but neither conservation nor structure of a mature product proves
+native precursor recognition or partner selectivity. Those later questions
+require their own contrastive functional experiments and are not resolved by
+Task A.
+
+\subsection{Summary of alternative designs and stopping rules}
+\label{sec:taskA-prospective-decision}
+
+\begin{table}[tbp]
+\centering\small
+\caption{A prospective, non-executed decision table. A method should be
+selected because it resolves a biological uncertainty, not because software
+or previous output is available.}
+\label{tab:taskA-prospective-method-decisions}
+\begin{tabular}{p{0.19\linewidth}p{0.35\linewidth}p{0.36\linewidth}}
+\hline
+Approach & What would justify it? & When to stop or choose an alternative\\
+\hline
+Sequence first & Generic RT identity, reliable core and eligibility assessment & Divergent sequences or alignment ambiguity require selective structure/genome review\\
+Evolution first & Sufficient independent references and homologous positions for lineage hypotheses & Sparse references or unstable alignment/topology; use descriptive or profile approaches\\
+Structure assisted & Question about remote fold, insertion, fusion or unresolved molecular identity & Only generic RT-fold confirmation, predictor/quality confounding or no incremental evidence\\
+Integrative evidence & Distinct evidence channels produce interpretable, possibly conflicting outcomes & Avoid arbitrary unvalidated identity probability; preserve explicit abstentions\\
+De novo motif search & Fixed hypotheses fail to explain a predeclared molecular contrast & Only rediscovers training labels, generic catalytic sites or composition bias\\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{Scientific closure criteria.}
+A satisfactory Task A would show (i) which candidate proteins are credibly
+RT-like and why, (ii) which molecular features distinguish at least some
+retron-associated lineages from the most appropriate RT alternatives under
+controlled comparisons, (iii) how architecture and structure affect those
+claims, and (iv) where biological identity remains unresolved. Absence of a
+universal signature is an acceptable conclusion when the negative result is
+adequately controlled.
+
+\subsection{Proposed main-text and supplementary exhibits}
+\label{sec:taskA-prospective-figures}
+
+\paragraph{Main-text figure A: molecular question and evidence ladder.}
+A simple schematic contrasts an RT-superfamily identification claim with a
+retron-associated lineage claim. Under each, indicate positive molecular
+evidence, possible alternative explanations and abstention states. Show that
+an experimental biochemical readout is an additional evidence level rather
+than the default interpretation of a computational annotation. This figure is
+useful only if these distinctions are not already clearly illustrated in the
+database chapter; otherwise retain them in a short table and avoid redundancy.
+
+\paragraph{Main-text figure B: reference-anchored sequence elements.}
+A small, biologically curated multiple alignment displays representative
+retron and non-retron RTs, catalytic positions, reported retron X/Y landmarks,
+insertions, poor-coverage positions and the limits of historical RT0--RT7
+transfer. Where exact region boundaries are not validated, show point
+landmarks without drawing invented full-length blocks. Labels must identify
+the coordinate system and external reference source. A full-size MSA should
+be supplementary.
+
+\paragraph{Main-text figure C: controlled molecular-feature comparison.}
+For a handful of predeclared motifs or aligned positions, display eligible
+retron and non-retron family counts/independent lineages, effect size and
+uncertainty. Separate motifs informative broadly across retron families from
+subtype-restricted patterns. Indicate held-out groups. A sequence logo alone
+is insufficient; if there is no validated differential feature, do not
+fabricate a discriminatory figure. The absence of a generalizable signature
+can be shown clearly as a controlled negative result.
+
+\paragraph{Main-text figure D: complete protein architecture.}
+Compare several independently described retron RT proteins on their actual
+sequence scale, distinguishing the matched PF00078 envelope, additional
+structure-supported RT portions, variable insertions, independently folded
+fusions and neighboring \emph{separate} accessory genes. Source-specific
+experimental structural boundaries and hypothetical predicted boundaries
+must use distinct visual encoding. A schematic based exclusively on a generic
+profile domain end may misclassify an extended RT thumb as a new effector.
+
+\paragraph{Main-text figure E: structural increment or decision summary.}
+If structural rescue materially changes Q1/Q2 interpretation, show a small
+number of experimental/predicted structure superpositions with chain coverage,
+local confidence and both RT-like and non-retron alternative matches. If no
+incremental resolution is demonstrated, a short evidence table is preferable
+to a crowded TM-score all-versus-all heatmap.
+
+\paragraph{Phylogeny figure: only with an interpretable finding.}
+A tree belongs in the main narrative if it robustly tests an evolutionary
+claim under adequate reference and alignment controls. Otherwise, a brief
+comparison of reference-conditioned placements and uncertainty is sufficient;
+alternative masks, models, support tests and reference-member inventories
+belong in supplementary material.
+
+\paragraph{Suggested supplementary data.}
+Provenance and overlap of original references; complete family/sample tables;
+all motif/background specifications, control windows and exploratory motifs;
+HMM/profile versions and domain envelopes; per-feature assessability;
+structural-model confidence and aligned chain coverage; all gene integrity
+exceptions; alternative trees/alignments; raw per-lineage effect estimates;
+and the source-to-coordinate crosswalk for biological landmarks.
+
+\subsection{Limitations, alternative outcomes and transition to later work}
+\label{sec:taskA-prospective-limitations}
+
+The principal limitation is not simply that some algorithms have limited
+sensitivity; it is that independently characterized bacterial RT lineages
+are unevenly represented and a computational family assignment may share its
+reference ancestry with the method being evaluated. Rare retron lineages
+may lack the statistical replication needed for a broad discriminatory
+claim. Conversely, their molecular novelty makes them important to retain
+as descriptive challenges rather than to remove for analytical convenience.
+
+Structural predictions can broaden the kinds of molecular hypotheses
+examined but cannot replace direct biochemical evidence. A shared RT-like
+fold can support remote ancestry yet fail to establish a retron lineage.
+Likewise, a confidently predicted extension may lack any experimentally
+supported function. Interpretations must be conditional on sequence
+completeness, reference coverage, model quality and alternative RT families.
+
+A scientifically informative negative result could be that previously
+proposed retron markers are also prevalent in other bacterial RTs, that
+apparent contrasts vanish after lineage balancing, or that structural
+comparisons add no retron-specific resolution beyond generic RT homology.
+Such results constrain claims of universal molecular retron identity and
+can motivate narrower subtype signatures or multi-evidence approaches.
+They are not evidence that retrons lack molecular specialization or that
+individual candidate systems are nonfunctional.
+
+The next biological objective after Task A is to determine how the defined
+RT-protein features relate to ncRNA recognition and native RT--ncRNA
+correspondence. The present chapter should transfer well-qualified protein
+coordinates, lineage hypotheses and uncertainty states into that work,
+without converting predicted RNA-binding surfaces, mature-product contacts
+or genomic co-occurrence into experimentally verified partner specificity.
+
+% ============================================================================
+% EXTENDED DESIGN NOTES: THESE ARE DRAFT WORKING MATERIAL, NOT PRESENT RESULTS
+% Possible destination: thesis methods supplement / planning annex.
+% Nothing below is an experiment approval or an instruction to rerun pipelines.
+% ============================================================================
+
+\subsection{Prospective experiment register and method-selection notes}
+\label{sec:taskA-prospective-register}
+
+% [EDIT LATER] Most of this register should move to a methodological appendix
+% or a companion internal planning document after choices have been approved.
+% It is intentionally detailed here because this is a MOCK chapter designed
+% to provoke discussion, not a final manuscript-ready length target.
+
+\subsubsection*{Study design 0 --- independently interpretable reference populations}
+\noindent\textbf{Question.} Can we assemble an independently evidence-graded,
+adequately diverse set of retron and alternative RT references against which
+Q1 and Q2 could genuinely be tested?\par
+\noindent\textbf{Raw inputs.} Published reference lists including the
+Mestre 2020 atlas, exact protein accessions and sequences, primary activity/
+structural reports, PDB identities/chain mappings, RT-family source labels,
+and known inclusion in profile/reference training sets.\par
+\noindent\textbf{Design choices.} Retain every traceable Mestre retron
+reference as a literature reference candidate, but separate experimental
+readout positives from phylogenetic-only labels; add more recently
+experimentally characterized retron structures and RT--DNA studies;
+assemble genuinely RT-positive but retron-negative controls from well-
+characterized group-II/DGR and other families; assign uncertain alternative
+families a separate tier. Construct at least two possible cross-family
+comparison balances and record absent/underrepresented lineages.\par
+\noindent\textbf{Primary output.} A reference evidence register with
+sequence/source crosswalk, biological readout, experimental versus predicted
+structure, computational label provenance, exact identity/near-overlap,
+family representation and permitted roles (training, descriptive,
+independent testing).\par
+\noindent\textbf{Possible contradictory finding.} The published and mined
+references may contain so few independent non-retron sibling families that
+cross-family classifier performance is not estimable. In that case restrict
+claims and conduct descriptive reference comparisons.\par
+\noindent\textbf{Gate.} No large-scale discrimination score or unqualified
+sensitivity claim until independent reference labels and leakage exclusions
+are possible.
+
+\subsubsection*{Study design 1 --- integrity-sensitive recognition of RT cores}
+\noindent\textbf{Question.} When a candidate lacks one apparent catalytic
+feature, is that biological variation, missing information or a questionable
+gene call?\par
+\noindent\textbf{Inputs.} Full protein, genomic CDS, contig edges, genetic
+code, profile alignments and catalytic references.\par
+\noindent\textbf{Controls.} Verified complete RTs, known partial RTs,
+intentionally truncated reference proteins, unrelated polymerases, matched
+sequence-coverage strata.\par
+\noindent\textbf{Alternatives.} Nucleotide retranslation and targeted gene
+review; alternatively compare curated RT profiles and local sequence/structure
+homology for genuine remote domains.\par
+\noindent\textbf{Endpoint.} Rates of interpretable core and catalytic-state
+calls per eligible reference group, reference misses, alternative matches,
+proportion abstained and evidence of ascertainment linked to completeness.\par
+\noindent\textbf{Gate.} Worth main-text discussion if the result changes
+which sequence subsets can support Q1; otherwise report in technical methods.
+
+\subsubsection*{Study design 2 --- literature-defined retron features versus other RTs}
+\noindent\textbf{Question.} Are historical X/Y-associated motifs and other
+preselected features conserved across several retron lineages and less
+frequent in competing RT families?\par
+\noindent\textbf{Inputs.} Frozen motif definitions, full sequences,
+source-verified reference-alignment coordinates, lineage labels, all-family
+core/region assessment masks and amino-acid backgrounds.\par
+\noindent\textbf{Controls.} Experimental retron positives from distinct
+lineages; group-II/DGR/other independently supported RT controls; unrelated
+reference RT motifs for assay sanity; matched window length/composition and
+non-retron within-family contrasts.\par
+\noindent\textbf{Alternatives.} Literal string scan in a declared window;
+profile-aligned frequency comparison; fixed family-profile score ratios.
+A literal motif enriched only in a retron-derived positional band should not
+be described as an externally validated positional discriminator.\par
+\noindent\textbf{Endpoint.} Per-family eligible motif prevalence, independent-
+lineage prevalence, effect sizes/uncertainty, leave-lineage-out
+sensitivity and motif/feature assessability.\par
+\noindent\textbf{Negative finding.} A proposed retron motif is equally
+common among other RT families or simply marks a shared catalytic constraint.
+This is a useful resolution of its scope.\par
+\noindent\textbf{Gate.} Prioritize as a central Q2 comparison; avoid a
+large unsupervised discovery sweep until this question is answered.
+
+\subsubsection*{Study design 3 --- full-position and insertion-level signal}
+\noindent\textbf{Question.} Are any molecular differences distributed over
+multiple reliably homologous core positions or non-core insertions rather
+than expressed as a short motif?\par
+\noindent\textbf{Inputs.} Reference-qualified full-length and core
+alignments, group-wise positional occupancy, structure anchors, alternative
+alignments and complete-protein eligibility.\par
+\noindent\textbf{Controls.} Leave-lineage-out groups, masked-column and
+alternative-alignment sensitivity, non-retron-vs-non-retron internal contrasts,
+composition/coverage-balanced reference sets.\par
+\noindent\textbf{Methods.} Position-wise frequencies/entropy; JSD or other
+distributional differences; controlled indel length/location comparisons;
+optional family-specific hidden-Markov or logistic baselines only if labels
+support predictive testing.\par
+\noindent\textbf{Endpoint.} Reproducible differentiating positions or
+insertion classes, with reference protein/structure maps and interpretable
+sampling-unit effects, rather than the highest possible set of correlated
+residue-level $p$-values.\par
+\noindent\textbf{Gate.} Do not claim a position is retron-specific if it
+cannot be homologously aligned or if a clade-specific contrast drives it.
+
+\subsubsection*{Study design 4 --- focused non-core motif discovery}
+\noindent\textbf{Question.} After known motifs and positional profiles,
+does a predeclared unresolved region contain an additional candidate shared
+or subtype-associated sequence pattern?\par
+\noindent\textbf{Inputs.} A deliberately restricted region and protein
+set, chosen before motif search, with source/lineage-held-out validation
+sets and appropriate protein alphabet/background.\par
+\noindent\textbf{Positive controls.} Known motif-containing proteins to
+check software/search behavior; preserve their identity relative to training.
+\textbf{Negative controls.} Non-retron comparator windows, composition-matched
+sequences, within-non-retron alternative splits.\par
+\noindent\textbf{Methods.} MEME for moderate recurring motifs; STREME
+for short discriminative ungapped motifs with good controls; GLAM2 for
+biologically plausible gapped motifs. SEA/AME test frozen enrichment;
+FIMO scans their locations; an MSA is preferable when position homology is
+already known.\par
+\noindent\textbf{Endpoint.} Independent-lineage replicate occurrence,
+holdout enrichment and proper positional/structural correspondence;
+uncertainty in region and motif identification.\par
+\noindent\textbf{Gate.} Optional and low priority without a distinct
+unresolved molecular hypothesis. Discovery on the entire protein proteome
+without matched controls is not a suitable central experiment.
+
+\subsubsection*{Study design 5 --- architecture beyond the four familiar fusions}
+\noindent\textbf{Question.} Are known and potentially novel same-chain
+RT accessory modules associated with particular retron lineages, and can
+they be distinguished from separate accessory genes and the extended RT
+fold?\par
+\noindent\textbf{Inputs.} Full-length protein, predicted coding boundaries,
+full domain-library profiles, original Mestre type architecture and curated
+fold references.\par
+\noindent\textbf{Controls.} Known fused references, complete non-fused
+retron references, other RT families bearing their own fusions,
+length-matched multidomain proteins, alternate gene boundaries.\par
+\noindent\textbf{Methods.} Curated sequence-domain scanning and overlap
+resolution; HH-type remote homology when appropriate; selected high-quality
+structure-domain comparisons; optional comparative architecture networks.
+An architecture network answers modularity, not necessarily phylogeny.\par
+\noindent\textbf{Endpoint.} Presence/absence/unknown-by-eligibility for
+same-chain modules, correspondence to published subtype architectures,
+comparative prevalence and amount of genuinely unassigned sequence.
+\par\noindent\textbf{Gate.} Retain new domains as hypotheses until a
+reference-supported fold or experimental function is available.
+
+\subsubsection*{Study design 6 --- structure-assisted rescue and structural novelty}
+\noindent\textbf{Question.} Among proteins ambiguous by sequence, can
+structural homology distinguish credible generic RT folds, retron-associated
+folds and non-RT alternatives?\par
+\noindent\textbf{Inputs.} Existing experimental structures, source-verified
+models, local confidence/PAE where available, reference sequences and
+candidate coding context.\par
+\noindent\textbf{Controls.} True RT structures of multiple families,
+non-RT polymerases, unrelated folds, predictor-matched and length/coverage-
+matched subsets, selected proteins with both prediction methods if available.
+\par\noindent\textbf{Methods.} Foldseek for candidates/reference search;
+TM-align or local structure alignment for corroboration; mapped contacts
+and domain architecture for contextual interpretation.\par
+\noindent\textbf{Endpoint.} Incremental generic-RT rescue versus
+incremental retron-specific discrimination, plus abstentions. Report
+coverage, TM-score normalizations, model quality and structural alternative
+families.\par
+\noindent\textbf{Gate.} A credible additional classification must
+survive predictor/quality and reference-composition controls. No generic
+fold-score threshold should be called a retron classifier.
+
+\subsubsection*{Study design 7 --- reference phylogeny or placement if feasible}
+\noindent\textbf{Question.} Can a curated RT reference comparison place
+retron-associated groups apart from plausible non-retron alternatives, and
+can a held-out candidate be placed robustly?\par
+\noindent\textbf{Inputs.} Independent references, a well-audited homologous
+MSA/mask, family/source labels, model choices and a plausible range of
+outgroups.\par
+\noindent\textbf{Controls.} Known group-II and DGR relationships;
+held-out experimental retron references; reference overlap removal; alternate
+outgroups, masks and substitution models.\par
+\noindent\textbf{Alternatives.} Family HMMs or an interpretable
+similarity network for identification; within-retron tree for diversity;
+EPA-ng-type placement for conditional location on a defensible reference
+\cite{epang2019}.\par
+\noindent\textbf{Endpoint.} Stability of biologically relevant clades,
+reference recovery and placement ambiguity; never treat high branch support
+or likelihood weight as proof of experimental function.\par
+\noindent\textbf{Gate.} If no stable homologous alignment/reference panel
+exists, report the limit and do not run another large tree.
+
+\subsubsection*{Study design 8 --- incremental value of integrated evidence}
+\noindent\textbf{Question.} Does architecture, structure or contextual
+retron association make an identity decision more defensible after generic
+RT and comparative sequence evidence are already available?\par
+\noindent\textbf{Inputs.} Separate evidence channels with provenance,
+source-independent reference truth where available, alternative-family
+conflicts and missingness reasons.\par
+\noindent\textbf{Controls.} Blind or held-out independent reference groups;
+comparison with sequence-only evidence; prevent correlated profile hits
+from being treated as repeated biological confirmation.\par
+\noindent\textbf{Endpoint.} Number and type of genuinely resolved cases,
+incorrect forced assignments, and abstentions under each evidence layer;
+not an uncalibrated composite identity score.\par
+\noindent\textbf{Gate.} Retain integration as explicit evidence categories
+until a broad external calibration population exists.
+
+\subsection{Statistical and biological interpretation rules for future analyses}
+\label{sec:taskA-prospective-statistics}
+
+\paragraph{Define the population and estimand first.}
+A frequency among all sequences answers an abundance-weighted collection
+question, potentially dominated by repeatedly deposited taxa. A proportion
+among representative homologous groups answers a different diversity-oriented
+question. Neither equals a probability over independent retron evolutionary
+lineages. Report both descriptive units when useful; never silently replace
+one with the other.
+
+\paragraph{Effect sizes before significance thresholds.}
+For fixed motifs, prefer eligible-group prevalence differences, risk ratios
+with justified uncertainty where denominators support them, and consistency
+across named comparison families. For sequence-profile scores, report held-out
+score distributions and error types. For structural comparisons, report
+coverage-normalized similarity and actual competing structural hypotheses.
+Sample-size requirements should follow independent group counts and expected
+heterogeneity rather than millions of near-identical protein records.
+
+\paragraph{Uncertainty and resampling.}
+If sufficiently many relatively independent evolutionary units are available,
+cluster-aware resampling or a justified phylogenetic model can be used. Ordinary
+row-wise bootstrap intervals from millions of correlated homologs would be
+misleading. Phylogenetically informed methods require a suitable tree and
+explicit assumptions; they are not a remedy for a missing or unreliable
+phylogeny. Lineage-wise descriptive estimates and sensitivity ranges may be
+preferable when controls are scarce. Permutations should not arbitrarily
+exchange labels between groups with deep fixed ancestry unless the null
+hypothesis genuinely supports that exchangeability.
+
+\paragraph{Discovery versus evaluation.}
+A motif discovered in a sample cannot be assessed as a new independent
+biological discriminator using that same sample and threshold. Holdout groups
+must be defined before selecting motifs, aligning windows for a contrast or
+choosing profile thresholds. A lineage- or source-blocked evaluation is often
+more informative than a random protein split. If the aim is new-lineage
+generalization, withholding an entire known retron subtype tests a different
+question from withholding near-identical proteins within that subtype.
+
+\paragraph{Multiple testing.}
+Hundreds of candidate strings or alignment positions produce many hypotheses.
+Predeclared biological motifs can be treated as a small confirmatory family;
+unsupervised motifs or residue rankings are exploratory and require multiple-
+comparison controls and independent replication. An $FDR$-adjusted result
+under a naive independence assumption remains biologically dependent if its
+observations are phylogenetically correlated.
+
+\paragraph{Classification metrics require credible truth.}
+ROC-AUC can be calculated for a specified independent comparison, but an AUC
+against computational labels copied from a related profile is not a biological
+validation. Sensitivity, specificity and precision are relative to the
+characterized reference universe and operating point. Positive predictive
+value further depends on deployment prevalence, which may differ sharply
+from a balanced reference panel. For open-set queries, the ability to abstain
+should be an explicit endpoint.
+
+\paragraph{Valid negative conclusions.}
+A motif detected in non-retron RTs may reflect shared RT ancestry, convergent
+functional pressure, or an overbroad pattern; distinguishing these requires
+position, group and structure context. No statistically generalizing retron
+motif is a meaningful outcome only if multiple adequately represented retron
+lineages and competing RT families were genuinely assessable. Sparse controls
+or low homology cannot establish biological absence.
+
+\subsection{Glossary of coordinate systems and commonly conflated concepts}
+\label{sec:taskA-prospective-glossary}
+
+\begin{description}
+\item[Full protein coordinate.] Amino-acid index in an exact translated CDS,
+including terminal extensions and fused domains.
+\item[Profile HMM match state.] Statistical position in a family alignment;
+not a guarantee of an amino-acid residue in every protein and not an RT
+structural boundary.
+\item[HMM envelope.] Region spanned by a profile match, which may omit
+homologous but highly divergent portions of the true structural domain.
+\item[Multiple sequence alignment column.] Proposed positional homology,
+which is conditional on method, sequences and alignment reliability.
+\item[Historical RT0--RT7 blocks.] Comparative sequence landmarks; they
+need not tile the protein or correspond to fingers, palm and thumb.
+\item[Retron X/Y.] Historically described retron-associated sequence regions;
+not identical to group-II-intron maturase domain X.
+\item[Structural fingers/palm/thumb.] Parts of a polymerase fold, possibly
+formed by sequence-discontinuous segments and defined differently by authors.
+\item[Structure chain coordinate.] Residue index in a deposited construct,
+which may omit residues or differ in numbering from the source protein.
+\item[Sequence-identity cluster.] Algorithm- and coverage-defined grouping;
+not by itself a biological lineage or an independent experimental replicate.
+\item[Lineage/reference class.] Evolutionary or experimentally anchored group,
+with explicitly declared evidence and source provenance.
+\item[Fused domain versus accessory gene.] One polypeptide containing more
+than one molecular module versus separately encoded proteins in the same
+putative system.
+\item[Generic fold rescue versus retron assignment.] Recovery of RT-like
+structural ancestry versus discrimination of a retron-associated lineage
+among other true RTs.
+\item[Family identity versus functional RT--DNA synthesis.] Homologous
+classification versus the product of a biochemical experiment.
+\end{description}
+
+\subsection{Questions retained for supervisor discussion}
+\label{sec:taskA-prospective-discuss}
+
+\begin{enumerate}
+\item Is the main Q2 result intended to establish a broadly shared feature
+of retron-associated RTs, or a principled combination of several nonuniversal
+features? These are related but nonidentical estimands.
+\item Which independent experimental readouts, literature reference sequences
+and structure deposits are strong enough for held-out family evaluation? All
+Mestre references can enter an atlas, but not all are experimental positives.
+\item Is there sufficient independent non-retron RT representation to test
+the main Q2 claim across group-II, DGR and other near-sibling families? If
+not, what narrower comparison is genuinely feasible?
+\item What should be considered an alternative-identity finding for one
+ambiguous candidate? An alternate HMM label, reference-aligned sequence
+match, structural correspondence and biological context are not equally
+independent.
+\item Which historically named RT regions are necessary for phylogenetic
+homology and which are only useful as reference landmarks? Would an
+independently justified conserved core be sufficient for the stated tree?
+\item When does a structure-assisted result add biological information beyond
+confirming an already recognized RT fold? What would falsify an alleged
+retron-specific structural signature?
+\item How should rare experimentally anchored retron lineages be represented
+without extrapolating their few examples into highly significant population
+comparisons?
+\item Which negative findings would change the study conclusion? Examples:
+a proposed retron X/Y motif common in non-retron controls; an apparently
+specific domain occurring across many bacterial RT systems; unstable deep
+phylogeny; or no incremental structure-based lineage resolution.
+\end{enumerate}
+
+% FINAL EDITORIAL CHECKLIST
+% [ ] Reconcile every numerical statement with original producing evidence.
+% [ ] Resolve cited references against the thesis bibliography.
+% [ ] Replace design-language methods with past tense ONLY if actually run.
+% [ ] Keep fixed motifs, newly discovered motifs, and mapped regions separate.
+% [ ] Report independent units and feature-specific eligible denominators.
+% [ ] Keep structural predictions distinct from deposited experiments.
+% [ ] Decide which study registers move to appendix; retain 2-4 main figures.
+% [ ] Do not add an independent "retron identity score" without calibration.
+% [ ] Seek explicit researcher approval before any computational experiments.
+
+% End of prospective Task A mock chapter.
